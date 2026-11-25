@@ -302,3 +302,19 @@ PART 2（故事 10 幕）：01 chg 電池充電器、02 fwc 中間抽頭、03 br
 
 `ch14c` 每節（iv、dec、ideal、temp、thermo）再加 7 題：4 題英文觀念＋3 題計算（id `c14<sec>-e1～e7`，編號 -9～-15），共 75 題。
 item 有 `zh` → `shared/hw.js` 以英文題幹為主，中文收在「中文翻譯」`details.hw-zh`；`calc: true` 標籤顯示「計算」。數字以程式驗算（V_T = 0.026 V）。
+
+## 11/25：CH3 場效電晶體 PART 2、PART 3（＋11/24 板書）
+
+使用者給原講義 CH3 PART 2（3-1～3-23）、CH3 PART 3（3-1～3-40；前 23 頁同 PART 2）、11/24 甲班板書（5 頁 PDF）。要求：內容全部照講義＋板書、不要多編；講義板書出現的一定要有；**圖要多，每段文字旁邊配對應的圖**（使用者選「兩種都要」：講義原圖截圖＋重畫圖）；練習「Example 3.1 改數字＋仿題」。段考後使用者說不需要額外改版型（速背卡、題目先等都不用）。
+
+| 網頁 | 原講義 | 小節 |
+|---|---|---|
+| `ch3-part2.html` | PART 2 p.1～23＋板書 ①～④ | 01 fet（p.2、3、8）02 struct（3、4、16）03 type（5～7）04 field（8～10）05 moscap（11～15）06 nmos（16～19）07 on（20～23＋板書） |
+| `ch3-part3.html` | PART 3 p.24～40（＋p.20 的 K<sub>n</sub> 補充）＋板書 ⑤ | 01 small（24、26）02 pinch（25～29）03 regions（30～32）04 kn（20、32、33）05 ex31（34、35）06 pmos（36～38）07 table（39、40） |
+| `ch3-1124.html` | 11/24 板書 | 純板書：Name → Device/Symbol、五步驟、Bias、偏壓電路、i<sub>D</sub>–V<sub>DS</sub> |
+
+- 原圖截圖：`electronics/img/ch3/*.jpg`（pdftoppm 150 dpi → convert 裁切），內文 `.tf` 元件（`shared/app.css`：文字左、圖右；`figure.tf-orig` 原圖點一下全螢幕放大 `.lbx`；`.tf-fig[data-k3]` 重畫圖）。
+- 共用畫圖：`assets/ch3-kit.js`（`__K3`：mos 剖面、cap MOS 電容、sym 符號、bias 偏壓電路、iv 曲線族、具名圖庫 F/H、名詞圖鑑 e32／e33）；`assets/ch3-common.js`（`__c3.bench` SVG 互動模組、`__c3.quiz`）。
+- 題庫：`ch3-part2-concept.js`（`__CH32C` ch32c，56 題）、`ch3-part3-concept.js`（`__CH33C` ch33c，56 題）、`ch3-part3-ex.js`（`__CH33EX`：Example 3.1＋7 題自編仿題）。
+- 驗算：Example 3.1 K<sub>n</sub> = 1.402 mA/V²、0.224 mA、2.016 mA；仿題 W=40 μm → 2.80、1.79 mA；t<sub>ox</sub>=100 Å → 2.80；v<sub>GS</sub>=1.2、v<sub>DS</sub>=0.5 → 0.77 mA、v<sub>DS</sub>=1.5 → 0.896 mA；PMOS K<sub>p</sub>=1、V<sub>TP</sub>=−0.5、v<sub>SG</sub>=1.5：v<sub>SD</sub>=2 → 1.0 mA、0.4 → 0.64 mA。故事 PART 3 謎題 v<sub>DS</sub> 0.2 → 2.2 V：0.616 → 2.016 mA。
+- 勘誤（請確認）：3-20 括號 V<sub>TP</sub> → V<sub>TN</sub>；3-23「v<sub>SG</sub> &lt; V<sub>TP</sub> &lt; 0」→ v<sub>SG</sub> &gt; |V<sub>TP</sub>|；3-32 ε<sub>ox</sub> 8.55 → 8.85 × 10<sup>−14</sup>；板書「h<sup>+</sup>：D → S」應指電流方向；板書兩個 (4)，後者應為 (5)；板書「產生電路」應為產生電流（請確認）。

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>11/24 上課筆記</title>
+<meta name="description" content="電子學 11/24 甲班板書：E-NMOS FET 解題五步驟（元件、符號、偏壓、偏壓電路、i_D–v_DS）。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/app.css">
+<link rel="stylesheet" href="../shared/story.css">
+</head>
+<body data-subject="electronics" data-look="clean" data-trk-sec="0">
+<div class="topbar">
+  <div class="topbar-in">
+    <nav class="crumbs" aria-label="所在位置">
+      <a href="../index.html">主頁</a><span>›</span><a href="index.html">電子學</a><span>›</span><a href="ch3-part2.html">CH3</a><span>›</span><b>11/24 板書</b>
+    </nav>
+    <span class="spacer"></span>
+    <button class="btn" id="theme-btn" type="button" aria-label="切換明暗主題">明 / 暗</button>
+  </div>
+</div>
+<div class="shell">
+  <nav class="rail" aria-label="章節導覽">
+    <div class="rail-title">11/24 板書</div>
+    <ol>
+      <li><a href="#n1"><i>1</i>Name → Device / Symbol</a></li>
+      <li><a href="#n2"><i>2</i>E-NMOS FET 五步驟</a></li>
+      <li><a href="#n3"><i>3</i>(3) Bias</a></li>
+      <li><a href="#n4"><i>4</i>(4) 偏壓電路</a></li>
+      <li><a href="#n5"><i>5</i>(5) v<sub>DS</sub> 與 i<sub>D</sub></a></li>
+    </ol>
+  </nav>
+  <main>
+    <div class="hero">
+      <div class="eyebrow">電子學 · CH3 場效電晶體 · 上課筆記</div>
+      <h1>11/24 上課筆記</h1>
+      <p class="sub">老師板書照順序整理。<button class="fix" type="button" data-was="（示範）">更正</button> 是寫錯、已改成正確的地方，點一下看原本寫什麼；<span class="add">補</span> 是板書沒寫、我補上的。重點講解與故事在 <a href="ch3-part2.html#on">CH3 PART 2 §07</a>、<a href="ch3-part3.html#pinch">PART 3 §02</a>。</p>
+    </div>
+
+    <section class="sec" id="n1">
+      <h2>1. Name<span class="h2-en">NAME</span></h2>
+      <div class="board">
+        <span class="bl">Name</span>
+        <span class="bl in">↙　　　↘</span>
+        <span class="bl in">Device　　Symbol</span>
+        <span class="bl in">↓　　　　↓</span>
+        <span class="bl in">Bias　　　Bias Circuit</span>
+      </div>
+      <figure class="tf-orig board"><img src="img/ch3/bd-name.jpg" alt="板書：Name、Device、Symbol" loading="lazy"><figcaption><b>板書照片</b></figcaption></figure>
+    </section>
+
+    <section class="sec" id="n2">
+      <h2>2. E-NMOS FET<span class="h2-en">E-NMOS FET</span></h2>
+      <div class="board">
+        <span class="bl">Ⓔ-Ⓝ MOS FET　（N：channel）</span>
+        <span class="bl">Sol.</span>
+        <span class="bl in">(1) 畫出 Device</span>
+        <span class="bl in">(2) 畫出 Symbol（S、B 接一起）</span>
+        <span class="bl in">(3) 由 Device 推出偏壓</span>
+        <span class="bl in">(4) 畫出偏壓電路</span>
+        <span class="bl in">(5)<button class="fix" type="button" data-was="(4)（板書寫了兩個 (4)）">更正</button> V<sub>DS</sub> 與 i<sub>D</sub> 關係（固定 V<sub>GS</sub>）　（V<sub>DS</sub>：水平）</span>
+      </div>
+      <figure class="tf-orig board"><img src="img/ch3/bd-steps.jpg" alt="板書：五步驟" loading="lazy"><figcaption><b>板書照片</b></figcaption></figure>
+      <div class="board">
+        <h3>(1) Device</h3>
+        <span class="bl">S　　G　　D</span>
+        <span class="bl in">n<sup>+</sup>　SiO<sub>2</sub>　n<sup>+</sup></span>
+        <span class="bl in">P-substrate</span>
+        <span class="bl in">B</span>
+        <h3>(2) Symbol</h3>
+        <span class="bl">D（上）、G（左）、S（下），箭頭指向通道，S、B 接一起</span>
+      </div>
+      <div class="tf"><div class="tf-figs"><figure class="tf-orig board"><img src="img/ch3/bd-device.jpg" alt="板書：Device" loading="lazy"><figcaption><b>板書照片</b> · (1) Device</figcaption></figure></div>
+        <div class="tf-figs"><figure class="tf-orig board"><img src="img/ch3/bd-symbol.jpg" alt="板書：Symbol" loading="lazy"><figcaption><b>板書照片</b> · (2) Symbol</figcaption></figure></div></div>
+    </section>
+
+    <section class="sec" id="n3">
+      <h2>3. (3) Bias<span class="h2-en">BIAS</span></h2>
+      <div class="board">
+        <span class="bl">垂直電場（建立通道）</span>
+        <span class="bl in">V<sub>GB</sub> = V<sub>GS</sub> &gt; V<sub>TN</sub> &gt; 0</span>
+        <span class="bl">水平電場（產生電路）　<span class="add">補</span> 請確認：應該是「產生電流」</span>
+        <span class="bl in">∵ e：S → D</span>
+        <span class="bl in">h<sup>+</sup>：D → S　<span class="add">補</span> 請確認：NMOS 通道裡是電子，這行應指「電流 D → S」</span>
+        <span class="bl in">故 D 要接高電位，S 接低電位</span>
+        <span class="bl in">⇒ V<sub>DS</sub> &gt; 0</span>
+        <span class="bl in">I<sub>S</sub> = I<sub>D</sub></span>
+      </div>
+      <div class="tf"><div class="tf-figs"><figure class="tf-orig board"><img src="img/ch3/bd-bias.jpg" alt="板書：Bias" loading="lazy"><figcaption><b>板書照片</b> · (3) Bias</figcaption></figure></div>
+        <div class="tf-figs"><figure class="tf-orig board"><img src="img/ch3/bd-field.jpg" alt="板書：垂直與水平電場" loading="lazy"><figcaption><b>板書照片</b> · 垂直、水平電場</figcaption></figure></div></div>
+    </section>
+
+    <section class="sec" id="n4">
+      <h2>4. (4) 偏壓電路<span class="h2-en">BIAS CIRCUIT</span></h2>
+      <div class="board">
+        <span class="bl">G 接電池 + 端（V<sub>GS</sub>），D 接電池 + 端（V<sub>DS</sub>），S 接地</span>
+      </div>
+      <figure class="tf-orig board"><img src="img/ch3/bd-circuit.jpg" alt="板書：偏壓電路" loading="lazy"><figcaption><b>板書照片</b> · (4) 偏壓電路</figcaption></figure>
+    </section>
+
+    <section class="sec" id="n5">
+      <h2>5. (5) V<sub>DS</sub> 與 i<sub>D</sub> 關係<span class="h2-en">i<sub>D</sub> VS v<sub>DS</sub></span></h2>
+      <div class="board">
+        <span class="bl">固定 V<sub>GS</sub>（垂直）下調 V<sub>DS</sub>（水平）</span>
+        <span class="bl in">非飽和：i<sub>D</sub> = K<sub>n</sub>[2(V<sub>GS</sub> − V<sub>TN</sub>)V<sub>DS</sub> − V<sub>DS</sub><sup>2</sup>]</span>
+        <span class="bl in">飽和區：i<sub>D</sub> = K<sub>n</sub>(V<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup></span>
+        <span class="bl in">分界：V<sub>DS(sat)</sub></span>
+      </div>
+      <figure class="tf-orig board"><img src="img/ch3/bd-iv.jpg" alt="板書：i_D–V_DS" loading="lazy"><figcaption><b>板書照片</b> · (5)</figcaption></figure>
+    </section>
+  </main>
+</div>
+<script src="../shared/app.js"></script>
+<script src="../shared/terms.js"></script>
+<script src="../shared/story.js"></script>
+<script src="assets/ch3-kit.js"></script>
+<script src="assets/ch3-common.js"></script>
+<script src="../shared/sync.js"></script>
+<script src="../shared/annot.js"></script>
+<script src="../shared/track.js"></script>
+</body>
+</html>

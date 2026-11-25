@@ -92,7 +92,7 @@
 - 同頁面加 `<body data-look="clean">` 會套用同一套乾淨外觀（標題卡 + 英文小字 `.h2-en`）。
 - SVG 文字裡的 `<`、`>` 一定要寫成 `&lt;`、`&gt;`，否則整個畫面 parse 失敗（踩過的坑）。
 - 下標用 `fx(['i','D',' = I','S'])` 這種寫法：下標後面的字要跟回基線的 tspan 放一起，空的 tspan 的 dy 不會生效。
-- 現有劇本：電子學 `ch1-part1～7-story.js`、`ch1-part4-thermo-story.js`（§06 溫度計補課，11/1）（PART 6 原本一頁兩段，10/31 使用者要求把故事二和後半講義拆成 `ch1-part7.html`；共用 `ch1-part6.js`／`-ex.js`／`-concept.js`，測驗題 `p: 7` 給 PART 7）、`ch2-part1-story.js`、電路學 `ch11-part1～3-story.js`、`ch12-part1～4-story.js`、工數 `laplace-story.js`、`laplace2-story.js`、`ode-story.js`、電子實習 `diode-story.js`、`rectifier-story.js`、`filter-story.js`、`zener-story.js`、電子學期中考 2 重點 `mt2-story.js`（midterm2.html 開頭，14 幕，11/9）。
+- 現有劇本：電子學 `ch1-part1～7-story.js`、`ch1-part4-thermo-story.js`（§06 溫度計補課，11/1）（PART 6 原本一頁兩段，10/31 使用者要求把故事二和後半講義拆成 `ch1-part7.html`；共用 `ch1-part6.js`／`-ex.js`／`-concept.js`，測驗題 `p: 7` 給 PART 7）、`ch2-part1-story.js`、`ch3-part2-story.js`（18 幕）、`ch3-part3-story.js`（16 幕）、電路學 `ch11-part1～3-story.js`、`ch12-part1～4-story.js`、工數 `laplace-story.js`、`laplace2-story.js`、`ode-story.js`、電子實習 `diode-story.js`、`rectifier-story.js`、`filter-story.js`、`zener-story.js`、電子學期中考 2 重點 `mt2-story.js`（midterm2.html 開頭，14 幕，11/9）。
 - 工數期中考（11/12 週三 19:00，可帶小抄）：`engineering-math/midterm.html`＝其他班考古題 13 小題逐步詳解（`assets/mid-ex.js` → `__EMMID`，五種題型 t1～t5，sympy 驗算）＋開頭故事 `assets/mid-story.js`（17 幕：翻譯機 t 世界↔s 世界、字典、兩種位移、拆開／配方、ODE、電路換裝、摺積火車過月台）＋工具箱＋朋友筆記勘誤。使用者說「看懂題目後再寫小抄」。**摺積詳細版故事（使用者 11/11：摺積看不懂）**：`assets/conv-story.js`（20 幕，`#conv-story` 在 `#t5` 前）：火車過月台 → 公式每個符號 → 翻、滑、量重疊 → 考古題四-1、四-2、三-2 一段一段走（每段標左界／右界）→ 上下限萬用法（下限取兩個左端較右者、上限取兩個右端較左者）→ 最常錯 → 速記。
 - 版面實測（看截圖總表得到的）：標題卡蓋到約 y 92（x 200～440），兩行字幕從約 y 312 開始，最後一幕的「從頭再看／往下看」按鈕在 y 285 以下 → **內容放 y 100～305，最後一幕放到 270 為止**。
 
@@ -278,6 +278,7 @@
 
 - **電子學 CH2 PART 2、3（11/4，期中考 2 範圍延伸）**：使用者給手寫板書掃描（整流器、截波／箝位）。`ch2-part2.html`（電池充電器、中間抽頭、橋式、比較）與 `ch2-part3.html`（並聯／串聯／雙向截波、箝位器），共用 `assets/ch2-common.js`（`__c2.quiz`、`__c2.tools`）。手寫看不清的地方寫在頁面「講義檢查」請使用者確認，不要斷言；練習沒有圖解故事。總複習 `review2.html` 現為 355 題（11/4 依考試重點加碼橋式 6 題、截波 10 題英文計算）。
 
+- **電子學 CH3 PART 2、3（11/25，段考後第一份）**：使用者要「內容全部照講義＋板書、不要多編、講義板書有的一定要有、**圖要多，每段文字旁邊配對應的圖**」。做法：`ch3-part2.html`（3-1～3-23＋板書 ①～④）、`ch3-part3.html`（3-24～3-40＋板書 ⑤；前 23 頁同 PART 2 不重複）、純板書 `ch3-1124.html`。每段用 `.tf`（`shared/app.css`）：左文字、右邊「講義原圖截圖 `figure.tf-orig`（`img/ch3/`，點一下全螢幕）＋重畫圖 `.tf-fig[data-k3]`」。畫圖共用 `assets/ch3-kit.js`（`__K3`：mos／cap／sym／bias／iv＋具名圖庫 `F`，名詞圖鑑 e32／e33），互動模組是 SVG（`assets/ch3-common.js` 的 `__c3.bench`）。練習＝Example 3.1 可改數字＋自編仿題（`__CH33EX`），填充 `ch32c`、`ch33c` 各 56 題。新章節照這個版型（使用者 11/25 說不用再改版型）。
 - **期中考 2 考試重點（使用者 11/4 口述，一定要記住）**：寫在 `electronics/docs/MIDTERM2.md`（6 類計算題＋7 類選擇題、整張考卷全英文）。做電子學期中考 2 相關的任何東西前先讀它。衝刺頁 `electronics/midterm2.html`（計算 `assets/mt2-calc.js` → `__MT2EX`、英文先選擇 `assets/mt2-choice.js` → `__MT2C` name `mt2c`）＋ `hw3.html`（同兩份題庫的 HW3 子集 `__HW3EX`、`__HW3C`）。截波板書使用者之後會給 → 補進 `k5`。
 
 ## 原講義 PART 標註

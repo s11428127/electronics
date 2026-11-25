@@ -1419,6 +1419,35 @@ body.prob-first .sec.pf > .cf-wrap { order: 2; }
 .rail-skip { margin-left: 6px; font-style: normal; font-size: 10.5px; font-weight: 700; color: var(--ink-3); border: 1px solid var(--line); border-radius: 99px; padding: 0 6px; }
 .chip.skip-chip { border-style: dashed; color: var(--ink-2); font-weight: 700; }
 
+/* 文字＋對應的圖（電子學 CH3 起：每段文字旁邊配講義原圖＋重畫圖） */
+.tf { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px 20px; margin: 16px 0; align-items: start; }
+@media (min-width: 900px) { .tf { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); } }
+.tf-txt > p { margin: 0 0 10px; }
+.tf-txt > p:last-child { margin-bottom: 0; }
+.tf-txt ul { margin: 0 0 8px; padding-left: 1.2em; }
+.tf-figs { display: grid; gap: 10px; min-width: 0; }
+.tf-fig { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 6px 4px; min-width: 0; }
+.tf-fig svg { width: 100%; height: auto; display: block; }
+.tf-orig { margin: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; min-width: 0; }
+.tf-orig img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+.tf-orig figcaption { font-size: 12.5px; color: var(--ink-2); background: var(--surface); padding: 6px 10px; border-top: 1px solid var(--line); line-height: 1.5; }
+.tf-orig figcaption b { color: var(--accent); }
+.tf-orig.board { background: #1f3b33; }
+.lbx { position: fixed; inset: 0; z-index: 300; background: rgba(0, 0, 0, .84); display: flex; align-items: center; justify-content: center; padding: 12px; cursor: zoom-out; }
+.lbx img { max-width: 100%; max-height: 100%; background: #fff; border-radius: 6px; }
+.k3-bench { display: grid; gap: 10px; }
+.k3-bench .k3-art { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 6px 4px; }
+.k3-bench .k3-art svg { width: 100%; height: auto; display: block; }
+.k3-ctrl { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.k3-ctrl label { display: flex; align-items: center; gap: 8px; font-size: 14px; flex: 1 1 220px; min-width: 0; }
+.k3-ctrl input[type=range] { flex: 1; min-width: 0; }
+.k3-ctrl output { font-family: var(--font-mono); font-size: 13px; min-width: 4.5em; text-align: right; }
+.k3-chk { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+.k3-chk div { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font-size: 14px; background: var(--surface); }
+.k3-chk div.ok { border-color: var(--ok); }
+.k3-chk div.no { border-color: var(--bad); }
+.k3-chk b.ok { color: var(--ok); } .k3-chk b.no { color: var(--bad); }
+
 /* ===== 電腦版放大（tools/desktop-css.py 自動產生，不要手改） ===== */
 @media (min-width: 1200px) {
   body { font-size: 17.1px; }
@@ -1684,6 +1713,10 @@ body.prob-first .sec.pf > .cf-wrap { order: 2; }
   /* 不考的小節（使用者 11/8：電路學 12.9、12.10、13.8、13.9 不考）：用 ::before 加橫幅，不動 DOM，筆跡不移位 */
 .sec.skip-sec::before { font-size: 16.0px; }
   .rail-skip { font-size: 12.0px; }
+  .tf-orig figcaption { font-size: 14.2px; }
+  .k3-ctrl label { font-size: 16.0px; }
+  .k3-ctrl output { font-size: 14.8px; }
+  .k3-chk div { font-size: 16.0px; }
 }
 @media (min-width: 1600px) {
   body { font-size: 18.6px; }
@@ -1949,5 +1982,9 @@ body.prob-first .sec.pf > .cf-wrap { order: 2; }
   /* 不考的小節（使用者 11/8：電路學 12.9、12.10、13.8、13.9 不考）：用 ::before 加橫幅，不動 DOM，筆跡不移位 */
 .sec.skip-sec::before { font-size: 17.4px; }
   .rail-skip { font-size: 13.0px; }
+  .tf-orig figcaption { font-size: 15.5px; }
+  .k3-ctrl label { font-size: 17.4px; }
+  .k3-ctrl output { font-size: 16.1px; }
+  .k3-chk div { font-size: 17.4px; }
 }
 /* ===== 電腦版放大 end ===== */
