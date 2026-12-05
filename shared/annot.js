@@ -28,7 +28,7 @@
   const TYPES = { f: '鋼筆', b: '原子筆', r: '畫筆' };
   const PRESET = { pen: [0.4, 0.8, 1.5], hl: [8, 14, 22] };
   const COLORS = ['0', '1', '2', '3', '4', '5'];
-  let cfg = { tool: 'pen', type: 'b', color: { pen: '0', hl: '5' }, w: { pen: 0.8, hl: 14 }, stab: 30 };
+  let cfg = { tool: 'pen', type: 'b', color: { pen: '0', hl: '5' }, w: { pen: 0.8, hl: 14 }, stab: 50, scrub: true };
   try { const s = JSON.parse(localStorage.getItem('ee-pen') || 'null'); if (s) cfg = Object.assign(cfg, s, { tool: 'pen' }); } catch (e) {}
   const saveCfg = () => { try { localStorage.setItem('ee-pen', JSON.stringify(cfg)); } catch (e) {} };
   const kindOf = () => (cfg.tool === 'hl' ? 'hl' : 'pen');
@@ -209,8 +209,9 @@
       (isPen ? '<div class="ann-types">' + Object.keys(TYPES).map(t => '<button type="button" data-type="' + t + '" class="' + (cfg.type === t ? 'on' : '') + '"><b>' + ({ f: '✒︎', b: '🖊', r: '🖌' })[t] + '</b><span>' + TYPES[t] + '</span></button>').join('') + '</div>' : '') +
       '<div class="ann-pcs">' + COLORS.map(c => '<button type="button" data-pc="' + c + '" title="顏色"><i class="c' + c + '"></i></button>').join('') + '</div>' +
       '<label class="ann-sl"><span>粗細</span><b data-v="w"></b><input type="range" data-s="w" min="' + (isPen ? 0.2 : 4) + '" max="' + (isPen ? 4 : 30) + '" step="' + (isPen ? 0.1 : 1) + '" value="' + cfg.w[kind] + '"></label>' +
-      (isPen ? '<label class="ann-sl"><span>筆畫穩定</span><b data-v="stab"></b><input type="range" data-s="stab" min="0" max="100" step="1" value="' + cfg.stab + '"></label>' +
-        '<p class="ann-pop-n">穩定度越高，手抖的地方越平滑，但線會稍微「跟在筆後面」。鋼筆、畫筆會跟著下筆力道變粗變細。</p>' : '') +
+      (isPen ? '<label class="ann-sl"><span>筆畫穩定</span><b data-v="stab"></b><input type="range" data-s="stab" min="0" max="200" step="5" value="' + cfg.stab + '"></label>' +
+        '<label class="ann-sl ann-ck"><span>塗抹＝擦掉<small>在字上來回塗幾下，就把塗到的筆畫擦掉</small></span><input type="checkbox" data-s="scrub"' + (cfg.scrub ? ' checked' : '') + '></label>' +
+        '<p class="ann-pop-n">穩定度越高，手抖的地方越平滑，但線會稍微「跟在筆後面」；超過 100% 是加強版，放開筆後線條會再修順一次。鋼筆、畫筆會跟著下筆力道變粗變細。</p>' : '') +
       '<p class="ann-pop-n">' + statusTxt() + '</p>';
     pop.dataset.kind = kind; pop.hidden = false;
     const btn = (anchorBtn || bar.querySelector('[data-tool="' + kind + '"]')).getBoundingClientRect();
@@ -234,7 +235,7 @@
   }
   pop.addEventListener('input', e => {
     const s = e.target.dataset.s; if (!s) return;
-    if (s === 'w') cfg.w[pop.dataset.kind] = +e.target.value; else cfg.stab = +e.target.value;
+    if (s === 'w') cfg.w[pop.dataset.kind] = +e.target.value; else if (s === 'scrub') cfg.scrub = e.target.checked; else cfg.stab = +e.target.value;
     saveCfg(); paintPop(); paintBar();
   });
   pop.addEventListener('click', e => {
@@ -287,14 +288,21 @@
     const el = anchorAt(e.target), r = el.getBoundingClientRect();
     if (!r.width) return;
     const k = kindOf();
-    cur = { el, a: keyOf(el), pid: e.pointerType + e.pointerId, touch: e.pointerType === 'touch', n: { t: k === 'hl' ? 'h' : cfg.type, c: cfg.color[k], w: cfg.w[k], z: Z }, raw: [], sm: null, pr: !!(cfg.type !== 'b' && k === 'pen') };
+    cur = { el, a: keyOf(el), pid: e.pointerType + e.pointerId, touch: e.pointerType === 'touch', n: { t: k === 'hl' ? 'h' : cfg.type, c: cfg.color[k], w: cfg.w[k], z: Z }, raw: [], q: [], sm: null, pr: !!(cfg.type !== 'b' && k === 'pen') };
     svg.appendChild(live); addPt(e);
   }, { capture: true, passive: false });
   const pres = e => (e.pointerType === 'mouse' || !e.pressure ? 0.5 : Math.max(0.05, Math.min(1, e.pressure)));
   /* 筆畫穩定：讓筆尖位置「慢慢追上」真的筆尖（指數平滑），stab 越大越平滑 */
+  /* 0～100%：a 從 1 降到 0.08；100～200%（加強版）：再降到 0.03，放開後再修順一次 */
+  const alpha = () => {
+    const st = Math.max(0, Math.min(200, cfg.stab));
+    if (kindOf() === 'hl') return 1 - 0.92 * Math.min(1, st / 100) * 0.6;
+    return st <= 100 ? 1 - 0.92 * st / 100 : 0.08 * Math.pow(0.375, (st - 100) / 100);
+  };
   function addPt(e, final) {
-    const a = 1 - 0.92 * Math.min(1, cfg.stab / 100) * (kindOf() === 'hl' ? 0.6 : 1);
+    const a = alpha();
     const q = [e.clientX, e.clientY, e.type === 'pointerup' && cur.sm ? cur.sm[2] : pres(e)];
+    if (!final && e.type !== 'pointerup') { const lq = cur.q[cur.q.length - 1]; if (!lq || Math.hypot(lq[0] - q[0], lq[1] - q[1]) >= 1) cur.q.push([q[0], q[1]]); }
     if (!cur.sm) cur.sm = q.slice();
     else { cur.sm[0] += (q[0] - cur.sm[0]) * a; cur.sm[1] += (q[1] - cur.sm[1]) * a; cur.sm[2] += (q[2] - cur.sm[2]) * Math.max(a, 0.35); }
     if (final) { cur.sm[0] = q[0]; cur.sm[1] = q[1]; }
@@ -315,7 +323,19 @@
       return;
     }
     if (!cur || e.pointerType + e.pointerId !== cur.pid) return;
-    if (cfg.stab > 0 && e.type === 'pointerup') { for (let i = 0; i < 3; i++) addPt(e); addPt(e, true); }
+    if (cfg.stab > 0 && e.type === 'pointerup') { for (let i = 0, n = cfg.stab > 100 ? 6 : 3; i < n; i++) addPt(e); addPt(e, true); }
+    /* 塗抹＝擦掉（像 GoodNotes）：用筆在同一塊來回塗 → 擦掉塗到的筆畫，這一筆本身不留 */
+    if (cfg.scrub !== false && cur.n.t !== 'h' && e.type === 'pointerup' && isScribble(cur.q)) {
+      const L = layer.getBoundingClientRect(), ids = new Set();
+      cur.q.forEach(p => hitAt([p[0] - L.left, p[1] - L.top]).forEach(id => ids.add(id)));
+      if (ids.size) {
+        cur = null; live.remove();
+        begin(); ids.forEach(id => { if (store.get(id)) del(id); }); commit();
+        toast('塗抹擦掉了 ' + ids.size + ' 筆（按 ↶ 可以復原）');
+        return;
+      }
+    }
+    if (cfg.stab > 100 && cur.raw.length > 4) cur.raw = soften(cur.raw, Math.round((cfg.stab - 100) / 34) + 1);
     const r = cur.el.getBoundingClientRect(), sc = Z / r.width, s = { a: cur.a, y: cur.n.t, c: cur.n.c, w: cur.n.w, z: Z, p: [] };
     if (cur.pr) s.r = [];
     cur.raw.forEach(p => { s.p.push(Math.round((p[0] - r.left) * sc), Math.round((p[1] - r.top) * sc)); if (s.r) s.r.push(Math.round(p[2] * 99)); });
@@ -345,14 +365,44 @@
   }, { passive: false });
   document.addEventListener('touchend', e => { if (two && e.touches.length === 0) { if (Date.now() - two.t < 350) toggleEraser(); two = null; } });
 
-  function eraseAt(q) {
-    drawn.filter(d => d.pts.some((p, i) => {
+  function hitAt(q) {
+    return drawn.filter(d => d.pts.some((p, i) => {
       if (Math.hypot(p[0] - q[0], p[1] - q[1]) < d.rad) return true;
       const o = d.pts[i - 1]; if (!o) return false;
       const dx = p[0] - o[0], dy = p[1] - o[1], L2 = dx * dx + dy * dy; if (!L2) return false;
       const t = Math.max(0, Math.min(1, ((q[0] - o[0]) * dx + (q[1] - o[1]) * dy) / L2));
       return Math.hypot(o[0] + t * dx - q[0], o[1] + t * dy - q[1]) < d.rad;
-    })).forEach(h => { if (store.get(h.id)) del(h.id); });
+    })).map(d => d.id);
+  }
+  function eraseAt(q) { hitAt(q).forEach(id => { if (store.get(id)) del(id); }); }
+  /* 判斷「來回塗」：掉頭 ≥ 4 次，而且走過的路 ≥ 範圍對角線的 3.5 倍（寫 m、w 這種字不會到） */
+  function isScribble(q) {
+    if (q.length < 12) return false;
+    let len = 0, x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    q.forEach((p, i) => { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); if (i) len += Math.hypot(p[0] - q[i - 1][0], p[1] - q[i - 1][1]); });
+    const diag = Math.hypot(x1 - x0, y1 - y0);
+    if (diag < 10 || len < 3.5 * diag) return false;
+    /* 沿 x、y 各數一次「掉頭」：反方向走超過門檻才算，抖一下不算 */
+    const turns = (k, range) => {
+      const th = Math.max(5, range * 0.25); let dir = 0, ext = q[0][k], n = 0;
+      q.forEach(p => {
+        const v = p[k];
+        if (!dir) { if (Math.abs(v - ext) > th) { dir = Math.sign(v - ext); ext = v; } }
+        else if ((v - ext) * dir > 0) ext = v;
+        else if ((ext - v) * dir > th) { n++; dir = -dir; ext = v; }
+      });
+      return n;
+    };
+    return Math.max(turns(0, x1 - x0), turns(1, y1 - y0)) >= 4;
+  }
+  /* 加強版穩定：放開後用移動平均再修順（頭尾不動） */
+  function soften(raw, k) {
+    return raw.map((p, i) => {
+      if (i < 1 || i > raw.length - 2) return p;
+      const j0 = Math.max(0, i - k), j1 = Math.min(raw.length - 1, i + k); let x = 0, y = 0, w = 0;
+      for (let j = j0; j <= j1; j++) { const c = k + 1 - Math.abs(j - i); x += raw[j][0] * c; y += raw[j][1] * c; w += c; }
+      return [x / w, y / w, p[2]];
+    });
   }
 
   /* ---------- 便條（手寫） ---------- */
