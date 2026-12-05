@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>濾波、箝位與多二極體電路</title>
+<meta name="description" content="電子學 CH2 PART 4 互動講義：濾波電容與漣波電壓、二極體電流、Design Example 2.4、箝位器（11/17、11/18 板書）、多二極體電路解題技巧、Example 2.9、2.11、二極體邏輯閘。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/app.css">
+<link rel="stylesheet" href="../shared/story.css">
+</head>
+<body data-subject="electronics" data-look="clean">
+<div class="topbar">
+  <div class="topbar-in">
+    <nav class="crumbs" aria-label="所在位置">
+      <a href="../index.html">主頁</a><span>›</span><a href="index.html">電子學</a><span>›</span><b>CH2 PART 4</b>
+    </nav>
+    <span class="spacer"></span>
+    <button class="btn" id="theme-btn" type="button" aria-label="切換明暗主題">明 / 暗</button>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="rail" aria-label="章節導覽">
+    <div class="rail-title">CH2 PART 4</div>
+    <ol>
+      <li><a href="#story-sec"><i>▶</i>故事模式（先看這個）</a></li>
+      <li><a href="#terms-pic"><i>🖼</i>名詞圖鑑</a></li>
+      <li><a href="#filter"><i>01</i>濾波電容：充一下、放一下</a></li>
+      <li><a href="#ripple"><i>02</i>漣波電壓公式</a></li>
+      <li><a href="#dcur"><i>03</i>二極體電流</a></li>
+      <li><a href="#design"><i>04</i>Design Example 2.4</a></li>
+      <li><a href="#clamp"><i>05</i>箝位器（板書 11/17、11/18）</a></li>
+      <li><a href="#multi"><i>06</i>多二極體電路＋Example 2.9</a></li>
+      <li><a href="#ex211"><i>07</i>Example 2.11 三顆二極體</a></li>
+      <li><a href="#logic"><i>08</i>二極體邏輯閘</a></li>
+      <li><a href="#ref"><i>📎</i>參考：倍壓、齊納電路</a></li>
+      <li><a href="#check"><i>!</i>講義勘誤</a></li>
+      <li><a href="#glossary"><i>★</i>名詞中英對照</a></li>
+      <li><a href="#quiz-sec"><i>✓</i>觀念小測驗</a></li>
+    </ol>
+  </nav>
+  <main>
+    <div class="hero">
+      <div class="eyebrow"><span class="part-tag">原講義 Chapter 2（FINAL）</span>Chapter 2 · 2.1.3、2.3、2.4 · 投影片 2-15～2-48</div>
+      <h1>濾波、箝位與多二極體電路</h1>
+      <p class="sub">整流完的電壓一包一包，<strong>並一顆電容</strong>就能變平；電容<strong>串在路上</strong>則能把整個波形往下搬（箝位器）；好幾顆二極體的電路就<strong>先猜 ON／OFF 再檢查</strong>。</p>
+      <div class="hero-meta">
+        <span class="chip h">🎯 第 3 次考試範圍（段考後教的）</span>
+        <span class="chip">18 個畫面的故事模式</span>
+        <span class="chip">講義原圖＋重畫圖對照</span>
+        <span class="chip">8 個互動模組</span>
+        <span class="chip">6 個可改數字例題</span>
+        <span class="chip">64 題觀念填充</span>
+        <span class="chip">10 題中英對照測驗</span>
+      </div>
+      <div class="lec-links"><a href="ch2-1117.html">📝 11/17 上課筆記（箝位器，純板書）</a><a href="ch2-1118.html">📝 11/18 上課筆記（純板書）</a><a href="ch2-part3.html">⏮ CH2 PART 3：截波與箝位</a></div>
+      <p class="note">這份 FINAL 講義的 2-1～2-14（半波、全波、橋式）跟段考前一樣，已經在 <a href="ch2-part1.html">PART 1</a>、<a href="ch2-part2.html">PART 2</a>；這頁從 2-15 開始。老師標「參考」的倍壓、齊納（2-27～2-36）收在 <a href="#ref">最後一節</a>。原圖可以點一下放大。</p>
+    </div>
+
+    <section class="sec" id="story-sec">
+      <div class="eyebrow"><span class="part-tag">原講義 Chapter 2（FINAL）</span>Story mode · 先看這段，再往下讀</div>
+      <h2>18 個畫面看懂這一段<span class="h2-en">THE STORY IN 18 SCENES</span></h2>
+      <p class="lede">點畫面（或往左滑）前進一步，點左邊四分之一退回。</p>
+      <div id="story"></div>
+    </section>
+
+    <section class="sec" id="terms-pic">
+      <div class="eyebrow"><span class="part-tag">原講義 Chapter 2（FINAL）</span>Picture glossary · 每個名詞一張圖</div>
+      <h2>名詞圖鑑：先看圖認名詞<span class="h2-en">TERMS IN PICTURES</span></h2>
+      <div class="tpic" data-set="e24"></div>
+    </section>
+
+    <div class="sec-pick" id="sec-pick"></div>
+
+    <!-- 01 -->
+    <section class="sec" id="filter">
+      <div class="eyebrow"><span class="part-tag">原講義 Chapter 2（FINAL）</span>01 · 投影片 2-15、2-16 · 2.1.3 Filters · Fig 2.8</div>
+      <h2>濾波電容：充一下、放一下<span class="h2-en">FILTER CAPACITOR</span></h2>
+      <p class="lede">整流後在電阻旁<strong>並聯</strong>一顆電容。二極體只在峰值附近開門補電，其他時間電容經 R 放電，輸出就變平了。</p>
+      <div class="eq">D ON：電容充電，v<em>O</em> = v<em>S</em>　　D OFF（v<em>S</em> &lt; v<em>O</em>）：電容經 R 放電，v<em>O</em> ∝ e<sup>−t/RC</sup></div>
+      <div class="tf">
+        <div class="tf-txt">
+          <p>半波整流或全波整流中，於電阻旁並聯一個電容即形成<strong>整流濾波電路</strong>，此電容稱為<button class="tm" data-t="濾波電容">濾波電容器</button>（filter capacitor），如 Fig 2.8。</p>
+        </div>
+        <div class="tf-figs">
+          <figure class="tf-orig"><img src="img/ch2/s2-15.jpg" alt="投影片 2-15 Fig 2.8" loading="lazy"><figcaption><b>講義原圖</b> p.2-15 · Fig 2.8 (a) 電路、(e) 穩態波形</figcaption></figure>
+          <div class="tf-fig" data-c2f="filt"></div>
+        </div>
+      </div>
+      <div class="tf">
+        <div class="tf-txt">
+          <p>(b) 輸入在 0 ～ T/4：二極體導通，v<sub>O</sub> 跟著 v<sub>S</sub>（以半波為例）。</p>
+          <p>(c) 超過 T/4 後，電容器開始以指數放電 v<sub>O</sub> ∝ e<sup>−t/RC</sup>。最高峰時開始放電，因為之後 v<sub>S</sub> 開始往下降，使得二極體無法導通。</p>
+          <p>(d) 放大圖：若電容在 t<sub>1</sub> 時還沒放電，電容與輸入電壓會大於 V<sub>γ</sub>（二極體要導通的電壓），所以是在最高峰附近 RC 放電；要接近最高峰放電，除非 RC 時間常數很大。</p>
+          <p>(e) 穩態：電容電壓上升至峰值（輸入亦達峰值），輸入下降後 Diode 成為逆偏，電容透過 R 放電，因而形成<button class="tm" data-t="漣波">漣波</button>。</p>
+        </div>
+        <div class="tf-figs">
+          <figure class="tf-orig"><img src="img/ch2/s2-16.jpg" alt="投影片 2-16 Fig 2.8(b)～(e)" loading="lazy"><figcaption><b>講義原圖</b> p.2-16 · (b)～(e)：Diode on／C charge、Diode off／C discharge</figcaption></figure>
+          <div class="tf-fig" data-k3="w_filt"></div>
+        </div>
+      </div>
+      <div class="bench">
+        <div class="bench-head"><h3>拉時間，看二極體什麼時候開門</h3><span class="spacer"></span><span class="tag">半波、V<sub>M</sub> = 10 V、RC = 2.2T</span></div>
+        <div id="kb-filt"></div>
+      </div>
+      <div class="howto">
+        <h4>畫整流濾波的輸出波形</h4>
+        <ol>
+          <li>先畫整流後的 v<sub>S</sub>（虛線）。</li>
+          <li>第一次 0 ～ T/4：v<sub>O</sub> 跟著 v<sub>S</sub> 爬到峰值。</li>
+          <li>峰值之後畫一條慢慢往下的指數曲線（RC 放電）。</li>
+          <li>下一個 v<sub>S</sub> 爬到跟它相交的地方，再跟著 v<sub>S</sub> 爬到峰值。重複。</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>常見錯誤</h4>
+        <ul>
+          <li><span class="x">✗</span> 濾波電容跟負載串聯。<span class="o">✓ 並聯</span>在電阻旁。</li>
+          <li><span class="x">✗</span> 電容經二極體放電。<span class="o">✓ 二極體逆偏不通，電容經 R 放電</span>。</li>
+        </ul>
+      </div>
+      <div class="cf-wrap" id="cf-filter">
+        <h3>🧠 觀念填充 01（不用算，用選的）</h3>
+        <div class="hw-list" data-bank="__CH24C" data-sec="filter"></div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="sec" id="ripple">
+      <div class="eyebrow"><span class="part-tag">原講義 Chapter 2（FINAL）</span>02 · 投影片 2-17～2-20 · Fig 2.9 · Example 2.3</div>
+      <h2>漣波電壓公式<span class="h2-en">RIPPLE VOLTAGE</span></h2>
+      <p class="lede">漣波＝最高減最低。電容放電很慢（T′ ≪ RC）時，指數可以拉成直線，得到 V<sub>r</sub> ≈ V<sub>M</sub>/(2fRC)。</p>
+      <div class="eq">V<em>r</em> ≜ V<em>M</em> − V<em>L</em> = V<em>M</em>(1 − e<sup>−T′/RC</sup>) ≈ V<em>M</em>(T′/RC)<br>全波：V<em>r</em> ≈ V<em>M</em> / (2fRC)　(2.9)　　半波：V<em>r</em> ≈ V<em>M</em> / (fRC)</div>
+      <div class="derive">
+        <h4>從指數放電推到 (2.9) 式</h4>
+        <ol>
+          <li><span class="d-eq">v<sub>O</sub>(t) = V<sub>M</sub>e<sup>−t′/RC</sup></span>
+            <div class="why">輸出就是電容電壓，從峰值開始放電。t′ 從輸出到達峰值後開始算。</div></li>
+          <li><span class="d-eq">V<sub>L</sub> = V<sub>M</sub>e<sup>−T′/RC</sup></span>
+            <div class="why">放電 T′ 那麼久，降到最小輸出 V<sub>L</sub>。V<sub>M</sub> 是 v<sub>O</sub> 的最大值，不是 v<sub>S</sub> 的最大值。</div></li>
+          <li><span class="d-eq">V<sub>r</sub> ≜ V<sub>M</sub> − V<sub>L</sub> = V<sub>M</sub>(1 − e<sup>−T′/RC</sup>)</span>
+            <div class="why">漣波的定義：最高減最低。講義這行少寫了 V<sub>M</sub>（見勘誤）。</div></li>
+          <li><span class="d-eq">T′ ≪ RC ⇒ e<sup>−T′/RC</sup> ≈ 1 − T′/RC</span>
+            <div class="why">假設放電很慢，用 e<sup>x</sup> = 1 + x + x<sup>2</sup>/2! + … 只留前兩項。</div></li>
+          <li><span class="d-eq">V<sub>r</sub> ≈ V<sub>M</sub>(T′/RC)</span>
+            <div class="why">代回第 3 步，1 跟 1 消掉。</div></li>
+          <li><span class="d-eq">漣波小 ⇒ T′ ≅ T<sub>p</sub>，全波 T<sub>p</sub> = 1/(2f)</span>
+            <div class="why">充電的時間很短，放電幾乎占滿兩個峰值的間隔 T<sub>p</sub>（交流弦波週期之半）。f 是 v<sub>S</sub>(t) 的頻率，不是 v<sub>O</sub> 的。</div></li>
+          <li><span class="d-eq hi">全波 V<sub>r</sub> ≈ V<sub>M</sub>/(2fRC)；半波 V<sub>r</sub> ≈ V<sub>M</sub>/(fRC)</span>
+            <p>半波的 T<sub>p</sub> 是全波的兩倍（等於整個週期 1/f），所以半波整流濾波的漣波是全波的 2 倍。</p></li>
+        </ol>
+      </div>
+      <div class="tf">
+        <div class="tf-txt">
+          <p>漣波的計算分析：以 Fig 2.9 之具 RC 濾波器之全波整流器為例。輸出電壓（電容兩端的電壓）v<sub>O</sub>(t) 可以<strong>近似</strong>為 V<sub>M</sub>e<sup>−t′/RC</sup>，最小輸出電壓 V<sub>L</sub> = V<sub>M</sub>e<sup>−T′/RC</sup>，T′ 為電容放電時間。</p>
+          <p>Remark：(1) RC ↑ → V<sub>ripple</sub> ↓　(2) (f, R, C) ↑ → V<sub>ripple</sub> ↓　(3) V<sub>r(half)</sub> ≈ 2V<sub>r(full)</sub>。Note：V<sub>r</sub> 是在某些假設下的近似。</p>
+        </div>
+        <div class="tf-figs">
+          <figure class="tf-orig"><img src="img/ch2/s2-17.jpg" alt="投影片 2-17" loading="lazy"><figcaption><b>講義原圖</b> p.2-17 · Fig 2.9、v<sub>O</sub>(t) 近似式</figcaption></figure>
+          <figure class="tf-orig"><img src="img/ch2/s2-18.jpg" alt="投影片 2-18" loading="lazy"><figcaption><b>講義原圖</b> p.2-18 · 漣波定義、T′ ≪ RC</figcaption></figure>
+          <figure class="tf-orig"><img src="img/ch2/s2-19.jpg" alt="投影片 2-19" loading="lazy"><figcaption><b>講義原圖</b> p.2-19 · 全波 vs 半波、(2.9) 式</figcaption></figure>
+          <div class="tf-fig" data-k3="w_rip"></div>
+        </div>
+      </div>
+      <div class="tf">
+        <div class="tf-txt">
+          <p><strong>Example 2.3</strong>：全波整流、60 Hz、輸出峰值 V<sub>M</sub> = 10 V、R = 10 kΩ，漣波限制在 V<sub>r</sub> = 0.2 V。由 (2.9) 把 C 和 V<sub>r</sub> 交換（Exchange）：C = V<sub>M</sub>/(2fRV<sub>r</sub>) = 10/[2(60)(10 × 10<sup>3</sup>)(0.2)] ⇒ <strong>41.7 μF</strong>。</p>
+          <p>Comment：漣波要更小就要更大的濾波電容；漣波和電容的大小都跟負載電阻 R 有關。</p>
+        </div>
+        <div class="tf-figs">
+          <figure class="tf-orig"><img src="img/ch2/s2-20.jpg" alt="投影片 2-20 Example 2.3" loading="lazy"><figcaption><b>講義原圖</b> p.2-20 · Example 2.3</figcaption></figure>
+        </div>
+      </div>
+      <div class="bench">
+        <div class="bench-head"><h3>拉 RC，比較模擬的漣波和公式</h3><span class="spacer"></span><span class="tag">V<sub>M</sub> = 10 V、理想二極體</span></div>
+        <div id="kb-rip"></div>
+      </div>
+      <div class="example live" id="ex-23"></div>
+      <div class="howto">
+        <h4>漣波題目的標準流程</h4>
+        <ol>
+          <li>先看全波還是半波：全波分母 2fRC、半波 fRC。</li>
+          <li>V<sub>M</sub> 是<strong>輸出</strong>峰值（v<sub>O</sub> 最大值）。</li>
+          <li>求 C 就把 C 和 V<sub>r</sub> 交換：C = V<sub>M</sub>/(2fRV<sub>r</sub>)。</li>
+          <li>R 用 Ω、C 用 F，算完再換 μF。</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>常見錯誤</h4>
+        <ul>
+          <li><span class="x">✗</span> 半波也用 2fRC。<span class="o">✓ 半波是 fRC，漣波是全波的 2 倍</span>。</li>
+          <li><span class="x">✗</span> f 用輸出的頻率（全波輸出 120 Hz）。<span class="o">✓ f 是 v<sub>S</sub>(t) 的頻率</span>，公式裡的 2 已經處理了。</li>
+          <li><span class="x">✗</span> 漣波很大時還用這個公式。<span class="o">✓ 它建立在 T′ ≪ RC 上</span>，漣波大就不準。</li>
+        </ul>
+      </div>
+      <div class="cf-wrap" id="cf-ripple">
+        <h3>🧠 觀念填充 02</h3>
+        <div class="hw-list" data-bank="__CH24C" data-sec="ripple"></div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="sec" id="dcur">
+      <div class="eyebrow"><span class="part-tag">原講義 Chapter 2（FINAL）</span>03 · 投影片 2-21～2-25 · Fig 2.10、2.11</div>
+      <h2>二極體電流：短時間、大電流<span class="h2-en">DIODE CURRENT</span></h2>
+      <p class="lede">二極體只在峰值前一小段 Δt 導通，要在這麼短的時間補回整段放掉的電荷，所以電流又尖又大。</p>
+      <div class="eq">ωΔt = √(2V<em>r</em>/V<em>M</em>)　(2.16)　　i<em>C,peak</em> = π(V<em>M</em>/R)√(2V<em>M</em>/V<em>r</em>)<br>i<em>D,peak</em> ≅ (V<em>M</em>/R)[1 + π√(2V<em>M</em>/V<em>r</em>)]　　ON 期間平均 i<em>D,avg</em> ≅ (V<em>M</em>/R)[1 + (π/2)√(2V<em>M</em>/V<em>r</em>)]</div>
+      <div class="derive">
+        <h4>從 i<sub>D</sub> = i<sub>C</sub> + i<sub>R</sub> 推到峰值電流</h4>
+        <ol>
+          <li><span class="d-eq">i<sub>D</sub> = i<sub>C</sub> + i<sub>R</sub> = C(dv<sub>O</sub>/dt) + v<sub>O</sub>/R</span>
+            <div class="why">Fig 2.11：二極體通的時候，電流一部分充電容、一部分給負載（KCL）。</div></li>
+          <li><span class="d-eq">v<sub>O</sub> = V<sub>M</sub>cos ωt ≅ V<sub>M</sub>[1 − (ωt)<sup>2</sup>/2]　(2.11)</span>
+            <div class="why">把峰值放在 t = 0。V<sub>ripple</sub> 甚小 → ON 的時間甚短 → 可以用泰勒展開 cos x ≈ 1 − x<sup>2</sup>/2。</div></li>
+          <li><span class="d-eq">i<sub>C</sub> = C(dv<sub>O</sub>/dt) = −ωCV<sub>M</sub>·ωt</span>
+            <div class="why">對時間微分。是一條遞減直線（類似 −kt），t = 0 時 i<sub>C</sub> = 0。</div></li>
+          <li><span class="d-eq">i<sub>C,peak</sub> = −ωCV<sub>M</sub>[ω(−Δt)] = +ωCV<sub>M</sub>ωΔt　(2.14)</span>
+            <div class="why">二極體從 t = −Δt 開始通，那時充電電流最大。所以 i<sub>C</sub> 近似一個三角形。</div></li>
+          <li><span class="d-eq">V<sub>L</sub> = V<sub>M</sub>cos[ω(−Δt)] ≅ V<sub>M</sub>[1 − (ωΔt)<sup>2</sup>/2] ⇒ ωΔt = √(2V<sub>r</sub>/V<sub>M</sub>)　(2.16)</span>
+            <div class="why">二極體開始通的那一刻，v<sub>S</sub> 剛好等於最低點 V<sub>L</sub>。移項，V<sub>r</sub> = V<sub>M</sub> − V<sub>L</sub>。</div></li>
+          <li><span class="d-eq">由 (2.9)：ωC = πV<sub>M</sub>/(RV<sub>r</sub>)　(2.17b)</span>
+            <div class="why">V<sub>r</sub> = V<sub>M</sub>/(2fRC) ⇒ fC = V<sub>M</sub>/(2RV<sub>r</sub>)，兩邊乘 2π。</div></li>
+          <li><span class="d-eq">i<sub>C,peak</sub> = π(V<sub>M</sub>/R)√(2V<sub>M</sub>/V<sub>r</sub>)</span>
+            <div class="why">把 (2.17b) 和 (2.16) 代進 (2.14)。</div></li>
+          <li><span class="d-eq">i<sub>C,avg</sub> = i<sub>C,peak</sub>/2　(2.19)；i<sub>R</sub> ≅ V<sub>M</sub>/R　(2.20)</span>
+            <div class="why">三角形面積 = 底 × 高 / 2，除以 Δt 就是峰值的一半。忽略漣波，負載電流 ≈ V<sub>M</sub>/R，也是二極體在供應。</div></li>
+          <li><span class="d-eq hi">i<sub>D,peak</sub> = i<sub>R</sub> + i<sub>C,peak</sub> ≅ (V<sub>M</sub>/R)[1 + π√(2V<sub>M</sub>/V<sub>r</sub>)]</span>
+            <p>ON 期間平均 i<sub>D,avg</sub> ≅ (V<sub>M</sub>/R)[1 + (π/2)√(2V<sub>M</sub>/V<sub>r</sub>)]。整個輸入期間的平均再乘上 Δt/T<sub>p</sub> = (1/π)√(2V<sub>r</sub>/V<sub>M</sub>)（全波）。</p></li>
+        </ol>
+      </div>
+      <div class="tf">
+        <div class="tf-txt">
+          <p>從 Fig 2.10 知，二極體在弦波輸入訊號峰值附近一小段時間 (−Δt, 0) 內會導通，Diode ON 時可以補充電容放電時所流失的電荷。Fig 2.11 是 Diode ON、電容器充電時的等效電路。</p>
+          <p>二極體充電期間，電容器上之電流可近似於 Fig 2.10(b) 中所示之三角形。</p>
+        </div>
+        <div class="tf-figs">
+          <figure class="tf-orig"><img src="img/ch2/s2-21.jpg" alt="投影片 2-21" loading="lazy"><figcaption><b>講義原圖</b> p.2-21 · Fig 2.10、2.11</figcaption></figure>
+          <figure class="tf-orig"><img src="img/ch2/s2-22.jpg" alt="投影片 2-22" loading="lazy"><figcaption><b>講義原圖</b> p.2-22 · 泰勒展開、i<sub>C</sub>、(2.14)</figcaption></figure>
+          <div class="tf-fig" data-k3="w_cur"></div>
+        </div>
+      </div>
+      <div class="tf">
+        <div class="tf-txt">
+          <p>p.2-23：漣波電壓 V<sub>r</sub> 推導（Δt 很小，可用泰勒展開），解出 ωΔt；由 (2.9) 得 ωC；代入 (2.14) 得 i<sub>C,peak</sub> 與 (V<sub>M</sub>, V<sub>L</sub>) 的關係。</p>
+          <p>p.2-24：因為電容的充電電流為三角形，充電期間電容平均電流為 i<sub>C,avg</sub> = i<sub>C,peak</sub>/2；忽略漣波，負載電流 i<sub>R</sub> ≅ V<sub>M</sub>/R。</p>
+          <p>p.2-25 結論：全波整流濾波，整個輸入期間二極體平均電流 i<sub>D(avg)</sub> ≅ (1/π)√(2V<sub>r</sub>/V<sub>M</sub>)·(V<sub>M</sub>/R)[1 + (π/2)√(2V<sub>M</sub>/V<sub>r</sub>)]。</p>
+        </div>
+        <div class="tf-figs">
+          <figure class="tf-orig"><img src="img/ch2/s2-23.jpg" alt="投影片 2-23" loading="lazy"><figcaption><b>講義原圖</b> p.2-23 · (2.16)、(2.17b)、i<sub>C,peak</sub></figcaption></figure>
+          <figure class="tf-orig"><img src="img/ch2/s2-24.jpg" alt="投影片 2-24" loading="lazy"><figcaption><b>講義原圖</b> p.2-24 · (2.19)、(2.20)</figcaption></figure>
+          <figure class="tf-orig"><img src="img/ch2/s2-25.jpg" alt="投影片 2-25" loading="lazy"><figcaption><b>講義原圖</b> p.2-25 · 結論：i<sub>D,peak</sub>、i<sub>D,avg</sub>、i<sub>D(avg)</sub></figcaption></figure>
+        </div>
+      </div>
+      <div class="bench">
+        <div class="bench-head"><h3>拉 V<sub>r</sub>，看 Δt 和二極體電流</h3><span class="spacer"></span><span class="tag">V<sub>M</sub> = 12 V、R = 100 Ω、60 Hz</span></div>
+        <div id="kb-cur"></div>
+      </div>
+      <div class="howto">
+        <h4>求二極體電流的流程</h4>
+        <ol>
+          <li>先求 V<sub>r</sub>（題目給、或用 (2.9) 算）。</li>
+          <li>算 √(2V<sub>M</sub>/V<sub>r</sub>)，後面三條式子都用它。</li>
+          <li>峰值：(V<sub>M</sub>/R)(1 + π × 它)；ON 期間平均：(V<sub>M</sub>/R)(1 + π/2 × 它)。</li>
+          <li>整個週期平均：再乘 (1/π)√(2V<sub>r</sub>/V<sub>M</sub>)。</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>常見錯誤</h4>
+        <ul>
+          <li><span class="x">✗</span> 漣波越小越好、二極體沒差。<span class="o">✓ V<sub>r</sub> 越小，Δt 越短，二極體峰值電流越大</span>。</li>
+          <li><span class="x">✗</span> 峰值和平均用同一個係數。<span class="o">✓ 峰值是 π，ON 期間平均是 π/2</span>（三角形平均＝峰值一半）。</li>
+        </ul>
+      </div>
+      <div class="cf-wrap" id="cf-dcur">
+        <h3>🧠 觀念填充 03</h3>
+        <div class="hw-list" data-bank="__CH24C" data-sec="dcur"></div>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="sec" id="design">
+      <div class="eyebrow"><span class="part-tag">原講義 Chapter 2（FINAL）</span>04 · 投影片 2-26 · Design Example 2.4 · Fig 2-12</div>
+      <h2>Design Example 2.4：設計一個全波整流器<span class="h2-en">DESIGN EXAMPLE 2.4</span></h2>
+      <p class="lede">把前三節串起來：從規格（輸出 12 V、120 mA、漣波 5%、120 V 市電）一路求出 R、匝數比、C、二極體電流、PIV。</p>
+      <div class="eq">R = V<em>O</em>/I<em>L</em> → v<em>S</em>(max) = v<em>O</em>(max) + 2V<em>γ</em> → N<em>1</em>/N<em>2</em> → V<em>r</em> → C = V<em>M</em>/(2fRV<em>r</em>) → i<em>D,peak</em>、i<em>D(avg)</em> → PIV = v<em>S</em>(max) − V<em>γ</em></div>
+      <div class="tf">
+        <div class="tf-txt">
+          <p>選橋式全波（之前討論過的優點）。R = 12/0.12 = 100 Ω；v<sub>S</sub>(max) = 12 + 2(0.7) = 13.4 V，v<sub>S,rms</sub> = 13.4/√2 = 9.48 V，N<sub>1</sub>/N<sub>2</sub> = 120/9.48 = 12.7。</p>
+          <p>V<sub>r</sub> = (0.05)(12) = 0.6 V；C = 12/[2(60)(100)(0.6)] ⇒ <strong>1667 μF</strong>（Remark：因為 R 小 → C 要夠大）。</p>
+          <p>i<sub>D,peak</sub> = (12/100)[1 + π√(2(12)/0.6)] = <strong>2.50 A</strong>；i<sub>D(avg)</sub> ⇒ <strong>132 mA</strong>；PIV = 13.4 − 0.7 = <strong>12.7 V</strong>。</p>
+          <p class="note">用程式驗算過：1666.7 μF、2.504 A、132.1 mA、12.66、12.7 V，跟講義一致。</p>
+        </div>
+        <div class="tf-figs">
+          <figure class="tf-orig"><img src="img/ch2/s2-26.jpg" alt="投影片 2-26 Design Example 2.4" loading="lazy"><figcaption><b>講義原圖</b> p.2-26 · Design Example 2.4、Fig 2-12</figcaption></figure>
+          <div class="tf-fig" data-c2f="bridge"></div>
+        </div>
+      </div>
+      <div class="example live" id="ex-24"></div>
+      <div class="howto">
+        <h4>設計題的順序（照 Example 2.4）</h4>
+        <ol>
+          <li>R = V<sub>O</sub>/I<sub>L</sub>。</li>
+          <li>v<sub>S</sub>(max) = v<sub>O</sub>(max) + 2V<sub>γ</sub>（橋式兩顆）→ 除以 √2 → 匝數比。</li>
+          <li>V<sub>r</sub> = 百分比 × V<sub>M</sub> → C。</li>
+          <li>二極體峰值、平均電流 → PIV = v<sub>S</sub>(max) − V<sub>γ</sub>。</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>常見錯誤</h4>
+        <ul>
+          <li><span class="x">✗</span> 橋式只加一個 V<sub>γ</sub>。<span class="o">✓ 一次兩顆導通，加 2V<sub>γ</sub></span>。</li>
+          <li><span class="x">✗</span> 匝數比用峰值除。<span class="o">✓ 市電 120 V 是 rms，要用 v<sub>S,rms</sub> 除</span>。</li>
+        </ul>
+      </div>
+      <div class="cf-wrap" id="cf-design">
+        <h3>🧠 觀念填充 04</h3>
+        <div class="hw-list" data-bank="__CH24C" data-sec="design"></div>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="sec" id="clamp">
+      <div class="eyebrow"><span class="part-tag">原講義 Chapter 2（FINAL）＋ 板書</span>05 · 投影片 2-37 ＋ 11/17、11/18 板書 · 2.3 Clamper</div>
+      <h2>箝位器：把整個波形往下搬<span class="h2-en">CLAMPER CIRCUIT</span></h2>
+      <p class="lede">截波器是「限制或截除」，<button class="tm" data-t="箝位器">箝位器</button>是「移動直流準位」：電容串在路上，第一次正半週充好電就 hold 住，之後輸出 = 輸入 − v<sub>C</sub>。</p>
+      <div class="eq">KVL：v<em>S</em> − v<em>C</em> − v<em>D</em> − V<em>B</em> = 0　　穩態 v<em>C</em> = V<em>M</em> − (V<em>B</em> + V<em>γ</em>)<br>v<em>O</em> = v<em>S</em> − (V<em>M</em> − (V<em>B</em> + V<em>γ</em>))　　最高 V<em>B</em> + V<em>γ</em>、最低 −2V<em>M</em> + (V<em>B</em> + V<em>γ</em>)</div>
+      <div class="tf">
+        <div class="tf-txt">
+          <p>二極體結合外部的電阻、直流偏壓與電容，在整波器（waveshaping）中可對訊號作限制、截除或移動直流準位的功能，這些電路分別叫作<strong>截波器</strong>（clippers，限制或截除）與<strong>箝位器</strong>（clampers，移動直流準位）。電路分析請見 CH2 補充講義（＝11/17 板書）。</p>
+        </div>
+        <div class="tf-figs">
+          <figure class="tf-orig"><img src="img/ch2/s2-37.jpg" alt="投影片 2-37" loading="lazy"><figcaption><b>講義原圖</b> p.2-37 · Fig 2.21 截波器、Fig 2.28 箝位器</figcaption></figure>
+          <div class="tf-fig" data-c2f="clamp"></div>
+        </div>
+      </div>
+      <div class="derive">
+        <h4>板書 11/17：第一次正半週一段一段走（初始條件 v<sub>C</sub>(0) = 0）</h4>
+        <ol>
+          <li><span class="d-eq">By KVL：v<sub>S</sub> − v<sub>C</sub> − v<sub>D</sub> − V<sub>B</sub> = 0</span>
+            <div class="why">繞一圈：電源 → 電容 → 二極體 → 電池。</div></li>
+          <li><span class="d-eq">D 剛要通、此時 v<sub>C</sub> = 0：v<sub>S</sub> = V<sub>B</sub> + V<sub>γ</sub>（D 通分界點）</span>
+            <div class="why">代 v<sub>C</sub> = 0、v<sub>D</sub> = V<sub>γ</sub>。這是 D 通與不通的分界。</div></li>
+          <li><span class="d-eq">v<sub>S</sub> &lt; V<sub>B</sub> + V<sub>γ</sub>：D 不通／C 不充 ⇒ v<sub>C</sub> = 0、v<sub>O</sub> = v<sub>S</sub></span>
+            <div class="why">二極體斷開，沒有電流，電容上沒電壓，輸出就是輸入。</div></li>
+          <li><span class="d-eq">V<sub>B</sub> + V<sub>γ</sub> &lt; v<sub>S</sub> &lt; V<sub>M</sub>：D 通／C 充 ⇒ v<sub>C</sub> = v<sub>S</sub> − (V<sub>γ</sub> + V<sub>B</sub>)、v<sub>O</sub> = V<sub>B</sub> + V<sub>γ</sub></span>
+            <div class="why">二極體通了，輸出被 D＋電池卡住；多出來的電壓都落在電容上。</div></li>
+          <li><span class="d-eq">v<sub>S</sub> = V<sub>M</sub>：D 剛要不通／C 充到最高峰 ⇒ v<sub>C</sub> = V<sub>M</sub> − (V<sub>γ</sub> + V<sub>B</sub>)</span>
+            <div class="why">輸入到頂，電容也充到最多。</div></li>
+          <li><span class="d-eq">0 &lt; v<sub>S</sub> &lt; V<sub>M</sub>（下降）：D 不通／C 不放電（hold 住）⇒ v<sub>O</sub> = v<sub>S</sub> − (V<sub>M</sub> − (V<sub>B</sub> + V<sub>γ</sub>))</span>
+            <div class="why">輸入往下，D 逆偏；電容沒有放電的路，電壓保持。</div></li>
+          <li><span class="d-eq">第一負半週 v<sub>S</sub> &lt; 0：D 不通／C 不放電 ⇒ 同上式</span>
+            <div class="why">電容一直 hold 住，之後每個週期都一樣（穩態）。</div></li>
+          <li><span class="d-eq hi">v<sub>S</sub> = −V<sub>M</sub>：v<sub>O</sub> = −V<sub>M</sub> − (V<sub>M</sub> − (V<sub>B</sub> + V<sub>γ</sub>)) = −2V<sub>M</sub> + (V<sub>B</sub> + V<sub>γ</sub>)</span>
+            <p>最高點 v<sub>S</sub> = V<sub>M</sub> 時 v<sub>O</sub> = V<sub>B</sub> + V<sub>γ</sub>。形狀不變，整個往下搬了 V<sub>M</sub> − (V<sub>B</sub> + V<sub>γ</sub>)。</p></li>
+        </ol>
+      </div>
+      <div class="tf">
+        <div class="tf-txt">
+          <p><strong>板書 11/17</strong>：箝波器（Clampers）、初始條件 v<sub>C</sub>(0) = 0、By KVL、「考慮 v<sub>D</sub> 剛要通／此時 v<sub>C</sub> = 0」⇒ v<sub>S</sub> = V<sub>B</sub> + V<sub>γ</sub>（D 通分界點）。左下角的小圖：T/4 之前是<strong>暫態</strong>、之後是<strong>穩態</strong>。</p>
+        </div>
+        <div class="tf-figs">
+          <figure class="tf-orig board"><img src="img/ch2/bd-17-1.jpg" alt="11/17 板書 1" loading="lazy"><figcaption><b>板書 11/17</b> · ① 電路、KVL、D 通分界點</figcaption></figure>
+        </div>
+      </div>
+      <div class="tf">
+        <div class="tf-txt">
+          <p>板書 ②③：四種情況各畫一張等效電路——v<sub>S</sub> &lt; V<sub>B</sub> + V<sub>γ</sub>（D 不通／C 不充）、v<sub>S</sub> = V<sub>B</sub> + V<sub>γ</sub>（D 剛要通／C 準備要充）、V<sub>B</sub> + V<sub>γ</sub> &lt; v<sub>S</sub> &lt; V<sub>M</sub>（D 通／C 充）、v<sub>S</sub> = V<sub>M</sub>（D 剛要不通／C 充到最高峰）、0 &lt; v<sub>S</sub> &lt; V<sub>M</sub>（D 不通／C 不放電，hold 住）。</p>
+          <p>板書 ④：第一負半週 v<sub>S</sub> &lt; 0（D 不通／C 不放電）與 <strong>In Summary</strong> 整理。</p>
+        </div>
+        <div class="tf-figs">
+          <figure class="tf-orig board"><img src="img/ch2/bd-17-2.jpg" alt="11/17 板書 2" loading="lazy"><figcaption><b>板書 11/17</b> · ② 三種情況（標題的不等式寫反了，見勘誤）</figcaption></figure>
+          <figure class="tf-orig board"><img src="img/ch2/bd-17-3.jpg" alt="11/17 板書 3" loading="lazy"><figcaption><b>板書 11/17</b> · ③ 充到峰值、hold 住</figcaption></figure>
+          <figure class="tf-orig board"><img src="img/ch2/bd-17-4.jpg" alt="11/17 板書 4" loading="lazy"><figcaption><b>板書 11/17</b> · ④ 第一負半週、In Summary</figcaption></figure>
+        </div>
+      </div>
+      <div class="tbl-wrap">
+        <table class="lab-tbl">
+          <thead><tr><th>板書 In Summary</th><th>D／C</th><th>v<sub>O</sub></th><th>v<sub>C</sub></th></tr></thead>
+          <tbody>
+            <tr><td>v<sub>S</sub> &lt; V<sub>B</sub> + V<sub>γ</sub></td><td>D 不通／C 不充</td><td>v<sub>S</sub></td><td>0</td></tr>
+            <tr><td>v<sub>S</sub> = V<sub>B</sub> + V<sub>γ</sub></td><td>D 剛要通</td><td>V<sub>B</sub> + V<sub>γ</sub></td><td>0</td></tr>
+            <tr><td>V<sub>B</sub> + V<sub>γ</sub> &lt; v<sub>S</sub> &lt; V<sub>M</sub></td><td>D 通／C 充</td><td class="hi">V<sub>B</sub> + V<sub>γ</sub></td><td>v<sub>S</sub> − (V<sub>B</sub> + V<sub>γ</sub>)</td></tr>
+            <tr><td>v<sub>S</sub> = V<sub>M</sub></td><td>D 剛要不通／C 充滿</td><td>V<sub>B</sub> + V<sub>γ</sub></td><td>V<sub>M</sub> − (V<sub>B</sub> + V<sub>γ</sub>)</td></tr>
+            <tr><td>0 &lt; v<sub>S</sub> &lt; V<sub>M</sub>（下降）</td><td>D 不通／C hold</td><td>v<sub>S</sub> − (V<sub>M</sub> − (V<sub>B</sub> + V<sub>γ</sub>))</td><td>V<sub>M</sub> − (V<sub>B</sub> + V<sub>γ</sub>)</td></tr>
+            <tr><td>第一負半週 v<sub>S</sub> &lt; 0</td><td>D 不通／C hold</td><td>v<sub>S</sub> − (V<sub>M</sub> − (V<sub>B</sub> + V<sub>γ</sub>))</td><td>V<sub>M</sub> − (V<sub>B</sub> + V<sub>γ</sub>)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tf">
+        <div class="tf-txt">
+          <p><strong>板書 11/17 ⑤、11/18</strong>：輸出暫態波形。v<sub>C</sub> 在第一個 T/4 從 0 爬到 V<sub>M</sub> − (V<sub>B</sub> + V<sub>γ</sub>) 後變成水平線；v<sub>O</sub> = v<sub>S</sub> − v<sub>C</sub>，t &gt; T/4 就近似穩態。</p>
+          <p>最低點：−V<sub>M</sub> − (V<sub>M</sub> − (V<sub>B</sub> + V<sub>γ</sub>)) = −2V<sub>M</sub> + (V<sub>B</sub> + V<sub>γ</sub>)。11/18 板書另外標出「D 導通、C 充電時間」只有第一個 T/4 的那一段。</p>
+        </div>
+        <div class="tf-figs">
+          <figure class="tf-orig board"><img src="img/ch2/bd-17-5.jpg" alt="11/17 板書 5" loading="lazy"><figcaption><b>板書 11/17</b> · ⑤ 輸出波形</figcaption></figure>
+          <figure class="tf-orig board"><img src="img/ch2/bd-18-1.jpg" alt="11/18 板書 1" loading="lazy"><figcaption><b>板書 11/18</b> · 第一正／負半週整理＋輸出暫態波形</figcaption></figure>
+          <figure class="tf-orig board"><img src="img/ch2/bd-18-2.jpg" alt="11/18 板書 2" loading="lazy"><figcaption><b>板書 11/18</b> · D 導通、C 充電時間；最低點怎麼算</figcaption></figure>
+          <div class="tf-fig" data-k3="w_clamp"></div>
+        </div>
+      </div>
+      <div class="bench">
+        <div class="bench-head"><h3>拉時間，一段一段看 D 和 C 在做什麼</h3><span class="spacer"></span><span class="tag">V<sub>M</sub> = 5 V、V<sub>B</sub> = 1 V、V<sub>γ</sub> = 0.7 V</span></div>
+        <div id="kb-clamp"></div>
+      </div>
+      <div class="example live" id="ex-cl"></div>
+      <div class="howto">
+        <h4>箝位器題目的標準流程</h4>
+        <ol>
+          <li>KVL 寫出 v<sub>S</sub> − v<sub>C</sub> − v<sub>D</sub> − V<sub>B</sub> = 0，找 D 通分界點 v<sub>S</sub> = V<sub>B</sub> + V<sub>γ</sub>。</li>
+          <li>第一次正半週：D 通、C 充到 v<sub>C</sub> = V<sub>M</sub> − (V<sub>B</sub> + V<sub>γ</sub>)。</li>
+          <li>之後 C hold 住：v<sub>O</sub> = v<sub>S</sub> − v<sub>C</sub>。</li>
+          <li>代 v<sub>S</sub> = ±V<sub>M</sub> 求最高、最低，畫波形（形狀不變，只平移）。</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>常見錯誤</h4>
+        <ul>
+          <li><span class="x">✗</span> 箝位器會把波形剪掉。<span class="o">✓ 那是截波器</span>；箝位器峰對峰值不變，只移動直流準位。</li>
+          <li><span class="x">✗</span> 過了峰值電容就放電。<span class="o">✓ D 不通、C 沒有放電路徑，hold 住</span>。</li>
+          <li><span class="x">✗</span> 最低點寫 −V<sub>M</sub>。<span class="o">✓ −V<sub>M</sub> − v<sub>C</sub> = −2V<sub>M</sub> + (V<sub>B</sub> + V<sub>γ</sub>)</span>。</li>
+        </ul>
+      </div>
+      <div class="cf-wrap" id="cf-clamp">
+        <h3>🧠 觀念填充 05</h3>
+        <div class="hw-list" data-bank="__CH24C" data-sec="clamp"></div>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="sec" id="multi">
+      <div class="eyebrow"><span class="part-tag">原講義 Chapter 2（FINAL）＋ 板書</span>06 · 投影片 2-38～2-42 ＋ 11/18 板書 · 2.4 Multiple-Diode Circuits · Example 2.9</div>
+      <h2>多二極體電路：先猜，再檢查<span class="h2-en">MULTIPLE-DIODE CIRCUITS</span></h2>
+      <p class="lede">Diode 是非線性元件，分析時分「導通」與「截止」；電路有多顆時，ON／OFF 的組合一堆。做法：<strong>先假設、再分析、最後驗證</strong>。</p>
+      <div class="eq">ON：V<em>D</em> = V<em>γ</em> = 0.7 V，要驗 I<em>D</em> &gt; 0　　OFF：I<em>D</em> = 0，要驗 V<em>D</em> &lt; V<em>γ</em></div>
+      <div class="tf">
+        <div class="tf-txt">
+          <p><strong>多二極體電路解題技巧</strong>（p.2-39）：</p>
+          <p>Step 1 假設二極體 ON／OFF：ON（導通）二極體電壓 V<sub>D</sub> = V<sub>γ</sub> = 0.7 V；OFF（截止）二極體電流 I<sub>D</sub> = 0。</p>
+          <p>Step 2 分析電路：根據假設，利用 KVL、KCL 與歐姆定律，求出各電壓及電流。</p>
+          <p>Step 3 驗證假設：ON 且 I<sub>D</sub> &gt; 0、V<sub>D</sub> = V<sub>γ</sub> → 正確；ON 但 I<sub>D</sub> &lt; 0 → 錯誤；OFF 且 I<sub>D</sub> = 0、V<sub>D</sub> &lt; V<sub>γ</sub> → 正確；OFF 但 V<sub>D</sub> &gt; V<sub>γ</sub> → 錯誤。</p>
+          <p>Step 4 重新假設：任一二極體的假設不成立，就修改 ON／OFF 狀態，重新分析並驗證。</p>
+          <p><strong>一句話：「假設二極體 ON，就檢查電流方向對不對；假設二極體 OFF，就檢查電壓是否足以讓它導通。」</strong></p>
+        </div>
+        <div class="tf-figs">
+          <figure class="tf-orig"><img src="img/ch2/s2-39.jpg" alt="投影片 2-39 解題技巧" loading="lazy"><figcaption><b>講義原圖</b> p.2-39 · 多二極體電路解題技巧</figcaption></figure>
+        </div>
+      </div>
+      <div class="derive">
+        <h4>Example 2.9（Modified），v<sub>I</sub> = 0（板書 11/18）</h4>
+        <ol>
+          <li><span class="d-eq">假設 D<sub>1</sub> 不通、D<sub>2</sub> 通</span>
+            <div class="why">v<sub>I</sub> = 0 很低，猜 D<sub>1</sub> 推不動。這樣只剩一條迴路：+5 → R<sub>1</sub> → D<sub>2</sub> → R<sub>2</sub> → −5。</div></li>
+          <li><span class="d-eq">By KVL：V<sup>+</sup> − i<sub>R1</sub>R<sub>1</sub> − V<sub>γ</sub> − i<sub>R2</sub>R<sub>2</sub> − V<sup>−</sup> = 0，i<sub>R1</sub> = i<sub>R2</sub></span>
+            <div class="why">D<sub>1</sub> 斷開，R<sub>1</sub>、R<sub>2</sub> 是同一個電流。</div></li>
+          <li><span class="d-eq">i<sub>R1</sub> = i<sub>D2</sub> = i<sub>R2</sub> = (5 − 0.7 − (−5))/(5 + 10) = 0.62 mA</span>
+            <div class="why">移項代數字。</div></li>
+          <li><span class="d-eq">v<sub>O</sub> = V<sup>+</sup> − i<sub>R1</sub>R<sub>1</sub> = 5 − (0.62)(5) = 1.9 V；v′ = v<sub>O</sub> − V<sub>γ</sub> = 1.2 V</span>
+            <div class="why">從 +5 往下扣 R<sub>1</sub> 的壓降，再扣 D<sub>2</sub> 的 0.7。</div></li>
+          <li><span class="d-eq hi">Check：i<sub>D2</sub> = 0.62 mA &gt; 0 ✓；v<sub>I</sub> − v′ = 0 − 1.2 = −1.2 V → D<sub>1</sub> 不通 ✓</span>
+            <p>ON 的檢查電流方向，OFF 的檢查電壓差，兩個都符合假設。</p></li>
+        </ol>
+      </div>
+      <div class="derive">
+        <h4>Example 2.9，v<sub>I</sub> = 4 V（板書 11/18）</h4>
+        <ol>
+          <li><span class="d-eq">假設 D<sub>1</sub>、D<sub>2</sub> 都通</span>
+            <div class="why">v<sub>I</sub> 夠高了。兩個 KVL 迴路、兩個方程式、兩個變數 i<sub>R1</sub>、i<sub>R2</sub>。</div></li>
+          <li><span class="d-eq">(*) v<sub>I</sub> − V<sub>γ</sub> − i<sub>R2</sub>R<sub>2</sub> = V<sup>−</sup>：4 − 0.7 − i<sub>R2</sub>(10k) = −5</span>
+            <div class="why">左邊那條：v<sub>I</sub> → D<sub>1</sub> → R<sub>2</sub> → −5。NOTE：i<sub>R2</sub> 包含 i<sub>R1</sub>。</div></li>
+          <li><span class="d-eq">(**) V<sup>+</sup> − i<sub>R1</sub>R<sub>1</sub> − V<sub>γ</sub> − i<sub>R2</sub>R<sub>2</sub> = V<sup>−</sup></span>
+            <div class="why">右邊那條：+5 → R<sub>1</sub> → D<sub>2</sub> → R<sub>2</sub> → −5。</div></li>
+          <li><span class="d-eq">i<sub>R2</sub> = 0.83 mA、i<sub>R1</sub> = 0.2 mA；v<sub>O</sub> = 5 − 0.2 × 5 = 4 V、v′ = 4 − 0.7 = 3.3 V</span>
+            <div class="why">(*) 直接解出 i<sub>R2</sub>，再代進 (**)。</div></li>
+          <li><span class="d-eq hi">Check：i<sub>D2</sub> = i<sub>R1</sub> = 0.2 mA &gt; 0 ✓；KCL 在 v′：i<sub>D1</sub> = i<sub>R2</sub> − i<sub>D2</sub> = 0.63 mA &gt; 0 ✓</span>
+            <p>兩顆都通的假設成立（v′ &gt; v<sub>I</sub> − 0.7 就是 D<sub>1</sub> 通，v<sub>O</sub> &gt; v′ 就是 D<sub>2</sub> 通）。</p></li>
+        </ol>
+      </div>
+      <div class="tf">
+        <div class="tf-txt">
+          <p>Example 2.9（Modified，2 diodes）：R<sub>1</sub> = 5 kΩ、R<sub>2</sub> = 10 kΩ、V<sub>γ</sub> = 0.7 V、V<sup>+</sup> = +5 V、V<sup>−</sup> = −5 V，求 v<sub>I</sub> = 0 與 v<sub>I</sub> = 4 V 時的 i<sub>R1</sub>、i<sub>R2</sub>、v<sub>O</sub>、v′。</p>
+          <p>NOTE：若想要一開始就猜對，可以先把二極體拿掉估 v′ = (5 − (−5)) × 10/(10 + 5) + (−5) = 1.67 V &gt; v<sub>I</sub> = 0，所以 D<sub>1</sub> 不通。</p>
+        </div>
+        <div class="tf-figs">
+          <figure class="tf-orig"><img src="img/ch2/s2-40.jpg" alt="投影片 2-40 Example 2.9" loading="lazy"><figcaption><b>講義原圖</b> p.2-40 · Example 2.9，v<sub>I</sub> = 0</figcaption></figure>
+          <div class="tf-fig" data-c2f="ex29"></div>
+        </div>
+      </div>
+      <div class="tf">
+        <div class="tf-txt">
+          <p>p.2-41：v<sub>I</sub> = 4 V 假設 D1、D2 都 ON，兩個 KVL (*)(**) 解出 i<sub>R1</sub>、i<sub>R2</sub>，再求 v′、v<sub>O</sub>；v′ &gt; v<sub>I</sub>…（D1 ON）、v<sub>O</sub> &gt; v′（D2 ON），符合兩顆都 ON 的假設。</p>
+          <p>p.2-42 最後整理兩種輸入電壓：</p>
+        </div>
+        <div class="tf-figs">
+          <figure class="tf-orig"><img src="img/ch2/s2-41.jpg" alt="投影片 2-41" loading="lazy"><figcaption><b>講義原圖</b> p.2-41 · v<sub>I</sub> = 4 V</figcaption></figure>
+          <figure class="tf-orig board"><img src="img/ch2/bd-18-3.jpg" alt="11/18 板書 v_I = 0" loading="lazy"><figcaption><b>板書 11/18</b> · v<sub>I</sub> = 0：假設 D<sub>1</sub> 不通、D<sub>2</sub> 通</figcaption></figure>
+          <figure class="tf-orig board"><img src="img/ch2/bd-18-4.jpg" alt="11/18 板書 v_I = 4" loading="lazy"><figcaption><b>板書 11/18</b> · v<sub>I</sub> = 4 V：假設 D<sub>1</sub>、D<sub>2</sub> 都通</figcaption></figure>
+        </div>
+      </div>
+      <div class="tbl-wrap">
+        <table class="lab-tbl">
+          <thead><tr><th>p.2-42 整理</th><th>v<sub>I</sub> = 0 V</th><th>v<sub>I</sub> = 4 V</th></tr></thead>
+          <tbody>
+            <tr><td>D<sub>1</sub></td><td>OFF</td><td>ON</td></tr>
+            <tr><td>D<sub>2</sub></td><td>ON</td><td>ON</td></tr>
+            <tr><td>v<sub>O</sub></td><td class="num">1.9 V</td><td class="num">4 V</td></tr>
+            <tr><td>v′</td><td class="num">1.2 V</td><td class="num">3.3 V</td></tr>
+            <tr><td>i<sub>D1</sub></td><td class="num">0 mA</td><td class="num">0.63 mA</td></tr>
+            <tr><td>i<sub>D2</sub></td><td class="num">0.62 mA</td><td class="num">0.20 mA</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="bench">
+        <div class="bench-head"><h3>拉 v<sub>I</sub>，看兩顆二極體什麼時候換狀態</h3><span class="spacer"></span><span class="tag">Fig 2.35 的數字</span></div>
+        <div id="kb-multi"></div>
+      </div>
+      <div class="example live" id="ex-29"></div>
+      <div class="howto">
+        <h4>多二極體題目</h4>
+        <ol>
+          <li>每顆先猜 ON（V<sub>D</sub> = 0.7）或 OFF（I<sub>D</sub> = 0）。</li>
+          <li>依假設畫出迴路，KVL、KCL 解電流電壓。</li>
+          <li>ON 的檢查 I<sub>D</sub> &gt; 0；OFF 的檢查兩端電壓 &lt; 0.7。</li>
+          <li>有一個不符就改那顆，重算。</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>常見錯誤</h4>
+        <ul>
+          <li><span class="x">✗</span> OFF 的二極體也去檢查電流。<span class="o">✓ OFF 的電流本來就是 0，要檢查的是電壓</span>。</li>
+          <li><span class="x">✗</span> v<sub>I</sub> = 4 V 時以為 i<sub>R1</sub> = i<sub>R2</sub>。<span class="o">✓ i<sub>R2</sub> 包含 i<sub>D1</sub> 和 i<sub>D2</sub></span>（KCL）。</li>
+        </ul>
+      </div>
+      <div class="cf-wrap" id="cf-multi">
+        <h3>🧠 觀念填充 06</h3>
+        <div class="hw-list" data-bank="__CH24C" data-sec="multi"></div>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="sec" id="ex211">
+      <div class="eyebrow"><span class="part-tag">原講義 Chapter 2（FINAL）</span>07 · 投影片 2-43、2-44 · Example 2.11 · Fig 2.40</div>
+      <h2>Example 2.11：三顆二極體，第一次猜錯<span class="h2-en">EXAMPLE 2.11</span></h2>
+      <p class="lede">先假設三顆都通，算出 I<sub>D2</sub> 是負的 → D<sub>2</sub> 其實不通，改假設再算一次。</p>
+      <div class="eq">全 ON：V<em>B</em> = −0.7、V<em>A</em> = 0 ⇒ I<em>D2</em> = −0.86 mA ✗　→　D<em>2</em> OFF：I<em>D1</em> = 1.43 mA、I<em>D3</em> = 0.86 mA、V<em>A</em> = −2.15 V、V<em>B</em> = −0.7 V</div>
+      <div class="derive">
+        <h4>照講義的兩輪</h4>
+        <ol>
+          <li><span class="d-eq">假設三顆都導通：V<sub>B</sub> = −0.7 V、V<sub>A</sub> = 0</span>
+            <div class="why">D<sub>3</sub> 陽極接地，通的話 V<sub>B</sub> = 0 − 0.7；D<sub>2</sub> 通的話 V<sub>A</sub> = V<sub>B</sub> + 0.7。</div></li>
+          <li><span class="d-eq">I<sub>D1</sub> = (V<sub>A</sub> − V<sub>γ</sub> − (−10))/R<sub>2</sub> = (0 − 0.7 + 10)/5 = 1.86 mA；I<sub>R1</sub> = (5 − V<sub>A</sub>)/5 = 1 mA</span>
+            <div class="why">R<sub>1</sub>、R<sub>2</sub> 兩端電壓都知道了，直接歐姆定律。</div></li>
+          <li><span class="d-eq">KCL：I<sub>R1</sub> = I<sub>D2</sub> + I<sub>D1</sub> ⇒ I<sub>D2</sub> = −0.86 mA</span>
+            <div class="why">負的！代表 D<sub>2</sub> 有不導通（an "on" diode would have a positive current）。</div></li>
+          <li><span class="d-eq">改假設：D<sub>2</sub> 不通，D<sub>1</sub>、D<sub>3</sub> 導通</span>
+            <div class="why">左邊變成 +5 → R<sub>1</sub> → D<sub>1</sub> → R<sub>2</sub> → −10 的串聯；右邊 0 → D<sub>3</sub> → R<sub>3</sub> → −5。</div></li>
+          <li><span class="d-eq">I<sub>D1</sub> = (5 − (−10) − V<sub>γ</sub>)/(R<sub>1</sub> + R<sub>2</sub>) = 14.3/10k = 1.43 mA；I<sub>D2</sub> = 0</span>
+            <div class="why">串聯迴路的 KVL。</div></li>
+          <li><span class="d-eq">I<sub>D3</sub> = (0 − (−5) − V<sub>γ</sub>)/5k = 4.3/5 = 0.86 mA</span>
+            <div class="why">右邊那條。</div></li>
+          <li><span class="d-eq hi">V<sub>A</sub> = 5 − I<sub>D1</sub>R<sub>1</sub> = 5 − 1.43 × 5 = −2.15 V；V<sub>B</sub> = 0 − V<sub>γ</sub> = −0.7 V</span>
+            <p>檢查 D<sub>2</sub>：V<sub>A</sub> − V<sub>B</sub> = −1.45 V &lt; 0.7，確實不通 ✓。</p></li>
+        </ol>
+      </div>
+      <div class="tf">
+        <div class="tf-txt">
+          <p>Comment：電路裡的二極體越多，ON／OFF 的組合越多，要分析的次數可能越多；多二極體電路用電腦模擬可以省時間。</p>
+        </div>
+        <div class="tf-figs">
+          <figure class="tf-orig"><img src="img/ch2/s2-43.jpg" alt="投影片 2-43 Example 2.11" loading="lazy"><figcaption><b>講義原圖</b> p.2-43 · 先假設全部導通</figcaption></figure>
+          <figure class="tf-orig"><img src="img/ch2/s2-44.jpg" alt="投影片 2-44" loading="lazy"><figcaption><b>講義原圖</b> p.2-44 · D<sub>2</sub> 不通、D<sub>1</sub>、D<sub>3</sub> 導通</figcaption></figure>
+          <div class="tf-fig" data-c2f="ex211"></div>
+        </div>
+      </div>
+      <div class="bench">
+        <div class="bench-head"><h3>自己猜三顆的 ON／OFF，看哪一組不矛盾</h3></div>
+        <div id="kb-211"></div>
+      </div>
+      <div class="example live" id="ex-211"></div>
+      <div class="howto">
+        <h4>猜錯了怎麼改</h4>
+        <ol>
+          <li>哪一顆 ON 卻算出負電流 → 把它改成 OFF。</li>
+          <li>哪一顆 OFF 卻兩端超過 0.7 V → 把它改成 ON。</li>
+          <li>一次只改有矛盾的那顆，重算後再全部檢查一次。</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>常見錯誤</h4>
+        <ul>
+          <li><span class="x">✗</span> 算出 −0.86 mA 就當答案。<span class="o">✓ 負電流＝假設錯，要重算</span>。</li>
+          <li><span class="x">✗</span> D<sub>2</sub> 改成 OFF 後 V<sub>A</sub> 還用 0。<span class="o">✓ V<sub>A</sub> 要重算 = −2.15 V</span>。</li>
+        </ul>
+      </div>
+      <div class="cf-wrap" id="cf-ex211">
+        <h3>🧠 觀念填充 07</h3>
+        <div class="hw-list" data-bank="__CH24C" data-sec="ex211"></div>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="sec" id="logic">
+      <div class="eyebrow"><span class="part-tag">原講義 Chapter 2（FINAL）</span>08 · 投影片 2-45～2-48 · 2.4.2 Diode Logic Circuits</div>
+      <h2>二極體邏輯閘：OR 與 AND<span class="h2-en">DIODE LOGIC CIRCUITS</span></h2>
+      <p class="lede">二極體與其他元件結合可以執行邏輯函數（logic function），如常用的 AND、OR。</p>
+      <div class="eq">OR（R 接地）：V<em>O</em> = 最高輸入 − V<em>γ</em>，有一輸入為 1 輸出即為 1　　AND（R 接 +5 V）：V<em>O</em> = 最低輸入 + V<em>γ</em>，有一輸入為 0 輸出即為 0</div>
+      <div class="tf">
+        <div class="tf-txt">
+          <p><strong>2-Input OR Gate</strong>（Table 2.1）：V<sub>1</sub>、V<sub>2</sub> 經 D<sub>1</sub>、D<sub>2</sub> 接到輸出，R = 10 kΩ 接地，V<sub>γ</sub> = 0.7 V。</p>
+          <p>① V<sub>1</sub> = V<sub>2</sub> = 0：D<sub>1</sub>、D<sub>2</sub> 不導通，I<sub>D1</sub> = I<sub>D2</sub> = 0、I = 0、V<sub>O</sub> = 0。② V<sub>1</sub> = 5、V<sub>2</sub> = 0：D<sub>1</sub> 通、D<sub>2</sub> 不通，V<sub>1</sub> − V<sub>γ</sub> − IR = 0 ⇒ I = 4.3/10 = 0.43 mA = I<sub>D1</sub>，V<sub>O</sub> = 4.3 V。③ 同理。④ V<sub>1</sub> = V<sub>2</sub> = 5：I = 0.43 mA，I<sub>D1</sub> = I<sub>D2</sub> = I/2 = 0.215 mA，V<sub>O</sub> = 4.3 V。</p>
+          <p>Remark：Logic 0 輸出 v<sub>O</sub> = 0 V；Logic 1 輸出 v<sub>O</sub> = 4.3 V ≅ 5 V。觀察表 2.1 → OR：V<sub>O</sub> = V<sub>1</sub> + V<sub>2</sub>，其中 + 為 "OR"。</p>
+        </div>
+        <div class="tf-figs">
+          <figure class="tf-orig"><img src="img/ch2/s2-45.jpg" alt="投影片 2-45 OR gate" loading="lazy"><figcaption><b>講義原圖</b> p.2-45 · Fig 2.41、Table 2.1</figcaption></figure>
+          <figure class="tf-orig"><img src="img/ch2/s2-46.jpg" alt="投影片 2-46" loading="lazy"><figcaption><b>講義原圖</b> p.2-46 · 四種輸入逐一算</figcaption></figure>
+          <div class="tf-fig" data-c2f="orG"></div>
+        </div>
+      </div>
+      <div class="tf">
+        <div class="tf-txt">
+          <p><strong>2-Input AND Gate</strong>（Table 2.2）：二極體反過來接，R = 10 kΩ 接 +5 V。有一輸入為 0，那顆就通，輸出被拉到 0.7 V。</p>
+          <p>Remark：Logic 0 輸出 v<sub>O</sub> = 0 V ≅ 0.7 V；Logic 1 輸出 v<sub>O</sub> = 5 V。觀察表 2.2 → AND：V<sub>O</sub> = V<sub>1</sub> • V<sub>2</sub>，其中 • 為 "AND"。</p>
+        </div>
+        <div class="tf-figs">
+          <figure class="tf-orig"><img src="img/ch2/s2-47.jpg" alt="投影片 2-47 AND gate" loading="lazy"><figcaption><b>講義原圖</b> p.2-47 · AND Gate、Table 2.2</figcaption></figure>
+          <div class="tf-fig" data-c2f="andG"></div>
+        </div>
+      </div>
+      <div class="tf">
+        <div class="tf-txt">
+          <p><strong>HOMEWORK（Smith Textbook）</strong>，V<sub>γ</sub> = 0.7 V：</p>
+          <p>左圖（1 kΩ 接地）：+3 V 那顆把節點拉到最高 → V = 3 − 0.7 = 2.3 V，I = 2.3/1k = 2.3 mA；D1 ON、D2 OFF、D3 OFF。</p>
+          <p>右圖（1 kΩ 接 +5 V）：+1 V 那顆把節點拉到最低 → V = 1 + 0.7 = 1.7 V，I = (5 − 1.7)/1k = 3.3 mA；D1 OFF、D2 OFF、D3 ON。</p>
+        </div>
+        <div class="tf-figs">
+          <figure class="tf-orig"><img src="img/ch2/s2-48.jpg" alt="投影片 2-48 HOMEWORK" loading="lazy"><figcaption><b>講義原圖</b> p.2-48 · HOMEWORK（Smith）</figcaption></figure>
+          <div class="tf-fig" data-c2f="smOR"></div>
+          <div class="tf-fig" data-c2f="smAND"></div>
+        </div>
+      </div>
+      <div class="bench">
+        <div class="bench-head"><h3>切輸入，看 OR／AND 的輸出</h3><span class="spacer"></span><span class="tag">R = 10 kΩ、V<sub>γ</sub> = 0.7 V</span></div>
+        <div id="kb-logic"></div>
+      </div>
+      <div class="example live" id="ex-or"></div>
+      <div class="howto">
+        <h4>二極體邏輯題</h4>
+        <ol>
+          <li>看 R 接地（OR 型）還是接 +5（AND 型）。</li>
+          <li>OR 型：最高的輸入那顆通，V<sub>O</sub> = 最高 − 0.7；AND 型：最低的輸入那顆通，V<sub>O</sub> = 最低 + 0.7。</li>
+          <li>其他顆檢查兩端電壓是否 &lt; 0.7 → 不通。</li>
+          <li>一樣高的幾顆一起通，電流平分。</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>常見錯誤</h4>
+        <ul>
+          <li><span class="x">✗</span> OR 的 logic 1 是 5 V。<span class="o">✓ 4.3 V（扣掉 V<sub>γ</sub>）</span>，只是 ≅ 5 V。</li>
+          <li><span class="x">✗</span> 兩個都 5 V 時每顆 0.43 mA。<span class="o">✓ 兩顆平分，各 0.215 mA</span>。</li>
+        </ul>
+      </div>
+      <div class="cf-wrap" id="cf-logic">
+        <h3>🧠 觀念填充 08</h3>
+        <div class="hw-list" data-bank="__CH24C" data-sec="logic"></div>
+      </div>
+    </section>
+
+    <!-- 參考 -->
+    <section class="sec" id="ref">
+      <div class="eyebrow"><span class="part-tag">原講義 Chapter 2（FINAL）</span>📎 · 投影片 2-27～2-36 · 老師標「參考」</div>
+      <h2>參考：倍壓電路、齊納二極體電路<span class="h2-en">FOR REFERENCE</span></h2>
+      <p class="lede">這幾頁老師標「參考」，下面只留一句話重點和原投影片，有需要再點開。</p>
+      <details class="ref-fold">
+        <summary>倍壓電路（Voltage Doubler，2-27～2-31）：v<sub>O</sub> = 2V<sub>M</sub> − 2V<sub>γ</sub></summary>
+        <div class="tf">
+          <div class="tf-txt">
+            <p>跟全波整流類似，用兩個電容取代兩個二極體。負半週 D<sub>2</sub> ON、C<sub>1</sub> 充到 V<sub>M</sub>（精確是 V<sub>M</sub> − V<sub>γ</sub>）；正半週 D<sub>1</sub> ON、C<sub>2</sub> 充到 V<sub>M</sub>；By KVL，R<sub>L</sub> 上的電壓 v<sub>O</sub> − (V<sub>M</sub> − V<sub>γ</sub>) − (V<sub>M</sub> − V<sub>γ</sub>) = 0 ⇒ 2V<sub>M</sub> − 2V<sub>γ</sub>。</p>
+            <p>Remark：接上 R<sub>L</sub> 仍然會有漣波效應；R<sub>L</sub> 不可能太小，所以不能把倍壓電路當理想電壓源（電流輸出不大）。</p>
+          </div>
+          <div class="tf-figs">
+            <figure class="tf-orig"><img src="img/ch2/s2-27.jpg" alt="投影片 2-27" loading="lazy"><figcaption><b>講義原圖</b> p.2-27</figcaption></figure>
+            <figure class="tf-orig"><img src="img/ch2/s2-28.jpg" alt="投影片 2-28" loading="lazy"><figcaption><b>講義原圖</b> p.2-28</figcaption></figure>
+            <figure class="tf-orig"><img src="img/ch2/s2-29.jpg" alt="投影片 2-29" loading="lazy"><figcaption><b>講義原圖</b> p.2-29</figcaption></figure>
+            <figure class="tf-orig"><img src="img/ch2/s2-30.jpg" alt="投影片 2-30" loading="lazy"><figcaption><b>講義原圖</b> p.2-30</figcaption></figure>
+            <figure class="tf-orig"><img src="img/ch2/s2-31.jpg" alt="投影片 2-31" loading="lazy"><figcaption><b>講義原圖</b> p.2-31 · C<sub>1</sub>、C<sub>2</sub> 充電波形</figcaption></figure>
+          </div>
+        </div>
+      </details>
+      <details class="ref-fold">
+        <summary>齊納二極體電路（2.2，2-32～2-36）：R<sub>i</sub> = (V<sub>PS</sub> − V<sub>Z</sub>)/(I<sub>Z</sub> + I<sub>L</sub>)</summary>
+        <div class="tf">
+          <div class="tf-txt">
+            <p>2.2.1 理想參考電壓電路（Fig 2.16）：負載電阻、輸入電壓在一定範圍內變動，輸出仍維持 V<sub>Z</sub>。I<sub>L</sub> = V<sub>Z</sub>/R<sub>L</sub>、I<sub>I</sub> = (V<sub>PS</sub> − V<sub>Z</sub>)/R<sub>i</sub>、I<sub>Z</sub> = I<sub>I</sub> − I<sub>L</sub>（I<sub>Z</sub> 跟 V<sub>PS</sub>、R<sub>L</sub> 有關）。</p>
+            <p>設計 R<sub>i</sub>：I<sub>Z</sub>(min) 發生在 I<sub>L</sub>(max)、V<sub>PS</sub>(min)；I<sub>Z</sub>(max) 發生在 I<sub>L</sub>(min)、V<sub>PS</sub>(max)。兩式的 R<sub>i</sub> 相等，再假設 I<sub>Z</sub>(min) = 0.1I<sub>Z</sub>(max)，得 I<sub>Z</sub>(max) = [I<sub>L</sub>(max)(V<sub>PS</sub>(max) − V<sub>Z</sub>) − I<sub>L</sub>(min)(V<sub>PS</sub>(min) − V<sub>Z</sub>)] / [V<sub>PS</sub>(min) − 0.9V<sub>Z</sub> − 0.1V<sub>PS</sub>(max)]（See example 2.5）。</p>
+            <p>2.2.2 齊納電阻 r<sub>z</sub>：逆向崩潰導通時的電阻，使穩壓輸出有些微變動（V<sub>Z</sub> = V<sub>Z0</sub> + I<sub>Z</sub>r<sub>z</sub>）。電源調節率（line regulation）看 ΔV<sub>PS</sub> → ΔV<sub>Z</sub>；負載調節率（load regulation）看 ΔR<sub>L</sub> → ΔV<sub>Z</sub>。</p>
+          </div>
+          <div class="tf-figs">
+            <div class="tf-fig" data-c2f="zreg"></div>
+            <figure class="tf-orig"><img src="img/ch2/s2-32.jpg" alt="投影片 2-32" loading="lazy"><figcaption><b>講義原圖</b> p.2-32</figcaption></figure>
+            <figure class="tf-orig"><img src="img/ch2/s2-33.jpg" alt="投影片 2-33" loading="lazy"><figcaption><b>講義原圖</b> p.2-33</figcaption></figure>
+            <figure class="tf-orig"><img src="img/ch2/s2-34.jpg" alt="投影片 2-34" loading="lazy"><figcaption><b>講義原圖</b> p.2-34</figcaption></figure>
+            <figure class="tf-orig"><img src="img/ch2/s2-35.jpg" alt="投影片 2-35" loading="lazy"><figcaption><b>講義原圖</b> p.2-35</figcaption></figure>
+            <figure class="tf-orig"><img src="img/ch2/s2-36.jpg" alt="投影片 2-36" loading="lazy"><figcaption><b>講義原圖</b> p.2-36 · 2.2.2 齊納電阻、調節率</figcaption></figure>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section class="sec" id="check">
+      <div class="eyebrow"><span class="part-tag">原講義 Chapter 2（FINAL）＋ 板書</span>Errata · 講義檢查結果</div>
+      <h2>講義勘誤（請確認）<span class="h2-en">ERRATA</span></h2>
+      <p class="lede">2-15～2-48、11/17、11/18 板書逐頁看過。Example 2.3（41.7 μF）、Design Example 2.4（1667 μF、2.50 A、132 mA、12.7 V）、Example 2.9、2.11、OR／AND 表都用程式驗算過，數字都對。下面是筆誤：</p>
+      <div class="pitfall">
+        <h4>① 投影片 2-18：V<sub>r</sub> ≜ −V<sub>L</sub> = V<sub>M</sub>(1 − e<sup>−T′/RC</sup>)</h4>
+        <ul><li>少了 V<sub>M</sub>，應為 <span class="o">V<sub>r</sub> ≜ V<sub>M</sub> − V<sub>L</sub></span>（Fig 2.9 也標成峰值到最低點的距離）。</li></ul>
+      </div>
+      <div class="pitfall">
+        <h4>② 11/17 板書第 2 張：「When V<sub>M</sub> &lt; v<sub>S</sub> &lt; V<sub>B</sub> + V<sub>γ</sub>（D 通／C 充）」</h4>
+        <ul><li>不等式寫反了，應為 <span class="o">V<sub>B</sub> + V<sub>γ</sub> &lt; v<sub>S</sub> &lt; V<sub>M</sub></span>。板書第 4 張的 In Summary、11/18 板書都寫對了。</li></ul>
+      </div>
+      <div class="pitfall">
+        <h4>③ 投影片 2-29、2-30（參考）：v<sub>O</sub> − (V<sub>M</sub> − V<sub>r</sub>) − (V<sub>M</sub> − V<sub>r</sub>) = 0</h4>
+        <ul><li>這裡的 V<sub>r</sub> 是 <span class="o">V<sub>γ</sub></span>（字型造成），不是漣波 V<sub>r</sub>：v<sub>O</sub> = 2V<sub>M</sub> − 2V<sub>γ</sub>（2-29 本文也寫 2V<sub>M</sub> − 2V<sub>γ</sub>）。</li></ul>
+      </div>
+      <div class="pitfall">
+        <h4>④ 投影片 2-40、2-41 圖上的紅字「1.0k」（R<sub>2</sub> 旁）</h4>
+        <ul><li>題目寫 R<sub>2</sub> = 10 kΩ，板書計算也用 10K，紅字應為 <span class="o">10 k</span>（請確認是不是手寫看起來像 1.0k）。</li></ul>
+      </div>
+      <p class="note src">勘誤只針對數學、符號與用詞；跟課堂說法不同時以老師為準。2-48「HOMEWOEK」是 HOMEWORK 的錯字，不影響內容。</p>
+    </section>
+
+    <section class="sec" id="glossary">
+      <div class="eyebrow"><span class="part-tag">原講義 Chapter 2（FINAL）</span>Glossary · 中英對照</div>
+      <h2>名詞中英對照表<span class="h2-en">GLOSSARY</span></h2>
+      <div class="glossary">
+        <div class="gl-row"><b>中文</b><span>English</span><code>符號</code></div>
+        <div class="gl-row"><b>濾波電容器</b><span>filter capacitor</span><code>C</code></div>
+        <div class="gl-row"><b>漣波電壓</b><span>ripple voltage</span><code>V_r = V_M − V_L</code></div>
+        <div class="gl-row"><b>放電時間</b><span>discharge time</span><code>T′</code></div>
+        <div class="gl-row"><b>時間常數</b><span>time constant</span><code>RC</code></div>
+        <div class="gl-row"><b>二極體導通時間</b><span>diode conduction time</span><code>Δt</code></div>
+        <div class="gl-row"><b>峰值二極體電流</b><span>peak diode current</span><code>i_D,peak</code></div>
+        <div class="gl-row"><b>平均二極體電流</b><span>average diode current</span><code>i_D(avg)</code></div>
+        <div class="gl-row"><b>峰值逆向電壓</b><span>peak inverse voltage</span><code>PIV</code></div>
+        <div class="gl-row"><b>匝數比</b><span>turns ratio</span><code>N_1/N_2</code></div>
+        <div class="gl-row"><b>截波器</b><span>clipper</span><code>—</code></div>
+        <div class="gl-row"><b>箝位器</b><span>clamper</span><code>—</code></div>
+        <div class="gl-row"><b>直流準位</b><span>dc level</span><code>—</code></div>
+        <div class="gl-row"><b>暫態、穩態</b><span>transient / steady state</span><code>t &lt; T/4、t &gt; T/4</code></div>
+        <div class="gl-row"><b>多二極體電路</b><span>multiple-diode circuit</span><code>—</code></div>
+        <div class="gl-row"><b>導通、截止</b><span>on (conducting) / off (cutoff)</span><code>V_D = V_γ、I_D = 0</code></div>
+        <div class="gl-row"><b>二極體邏輯電路</b><span>diode logic circuit</span><code>OR、AND</code></div>
+        <div class="gl-row"><b>倍壓電路（參考）</b><span>voltage doubler</span><code>2V_M − 2V_γ</code></div>
+        <div class="gl-row"><b>電壓調節器（參考）</b><span>voltage regulator</span><code>V_Z</code></div>
+      </div>
+    </section>
+
+    <section class="sec" id="quiz-sec">
+      <div class="eyebrow"><span class="part-tag">原講義 Chapter 2（FINAL）</span>自我檢查</div>
+      <h2>觀念小測驗<span class="h2-en">QUIZ · 中英對照</span></h2>
+      <p class="lede">10 題，中英對照，選項順序每次打亂。</p>
+      <div class="quiz" id="quiz"></div>
+    </section>
+
+    <footer class="foot">
+      <p>教材依據：Donald A. Neamen, <em>Microelectronics: Circuit Analysis and Design</em>, 4th ed.（McGraw-Hill），Chapter 2 §2.1.3、2.3、2.4；2026 Fall 課程原講義 Chapter 2（FINAL，投影片 2-15～2-48）與 11/17、11/18 甲班板書。</p>
+    </footer>
+  </main>
+</div>
+<script src="../shared/app.js"></script>
+<script src="../shared/terms.js"></script>
+<script src="../shared/story.js"></script>
+<script src="../shared/tpic.js"></script>
+<script src="../shared/schem.js"></script>
+<script src="assets/ch3-kit.js"></script>
+<script src="assets/ch3-common.js"></script>
+<script src="assets/ch2-part4-concept.js"></script>
+<script src="../shared/hw.js"></script>
+<script src="../shared/exbook.js"></script>
+<script src="assets/ch2-figs.js"></script>
+<script>
+__EXB.picker(document.getElementById('sec-pick'), [
+  { id: 'filter', no: '01', name: '濾波電容', count: '填 8' },
+  { id: 'ripple', no: '02', name: '漣波公式', count: '填 8' },
+  { id: 'dcur', no: '03', name: '二極體電流', count: '填 8' },
+  { id: 'design', no: '04', name: 'Design 2.4', count: '填 8' },
+  { id: 'clamp', no: '05', name: '箝位器', count: '填 8' },
+  { id: 'multi', no: '06', name: '多二極體', count: '填 8' },
+  { id: 'ex211', no: '07', name: 'Ex 2.11', count: '填 8' },
+  { id: 'logic', no: '08', name: '邏輯閘', count: '填 8' }
+], { key: 'ch2-part4', alwaysAll: ['ref', 'check', 'glossary', 'quiz-sec'] });
+</script>
+<script src="assets/ch2-part4.js"></script>
+<script src="assets/ch2-part4-story.js"></script>
+<script src="../shared/sync.js"></script>
+<script src="../shared/annot.js"></script>
+<script src="../shared/track.js"></script>
+</body>
+</html>

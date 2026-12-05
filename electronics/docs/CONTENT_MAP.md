@@ -325,3 +325,19 @@ item 有 `zh` → `shared/hw.js` 以英文題幹為主，中文收在「中文�
 - 第 1 次（10/5，已考完）：CH1 PART 1 ～ PART 4 §01。第 2 次（11/9，已考完）：CH1 PART 4 §02 ～ CH2 PART 3。
 - **第 3 次：CH3 起**（目前 CH3 PART 2、PART 3）；範圍終點老師還沒公布，公布後補 `.scope-end`。
 - 首頁：最上面藍框 `.scope-end.scope-now`（第 3 次），章節區分兩段 `h2.exam-band`：`#ex3`「🎯 第 3 次考試範圍」（CH3 獨立成一組，原本誤放在 Chapter 2 群組裡）在上、`#ex12`「第 1、2 次考試（已考完）」在下；CH3 卡片與頁面 hero 加「🎯 第 3 次考試範圍」，11/9 卡片標籤改「✓ 第 2 次（11/9）考試範圍」。
+
+## 12/5：CH2 PART 4（段考後 CH2 後半）＋ CH3 PMOS 板書
+
+使用者給：Chapter 2（2026 Fall FINAL，49 頁）、CH3 PART 1（14 頁，＝ PART 2 前 14 頁，只差幾個字，沒新內容）、11/17 板書（箝波器）、11/18 板書（箝位整理、Example 2.9、PMOS 剖面）、11/25 板書（E-PMOS 五步驟；檔名標題誤寫 20261225）。另附的 CH3 PART 2、PART 3、11/24 板書跟 11/25 那次給的是同一份（md5 相同）。要求：只放講義＋板書的內容，補充只在能更快理解時才放。
+
+| 網頁 | 原講義 | 小節 |
+|---|---|---|
+| `ch2-part4.html` | Chapter 2 FINAL p.15～48（2-1～14 同 PART 1、2，不重複）＋ 11/17、11/18 板書 | 01 filter（15、16）02 ripple（17～20，Ex 2.3）03 dcur（21～25）04 design（26，Design Ex 2.4）05 clamp（37＋11/17、11/18）06 multi（38～42＋11/18，Ex 2.9）07 ex211（43、44）08 logic（45～48，OR／AND、Smith HW）📎 ref（27～36 老師標「參考」：倍壓、齊納，收在 details） |
+| `ch3-part3.html#pmosb` | 11/18 板書 ⑤⑥、11/25 板書 | 06+ E-PMOS 五步驟（8 題填充 sec `pmosb`） |
+| `ch2-1117.html`、`ch2-1118.html`、`ch3-1125.html` | 純板書 | |
+
+- 檔案：`assets/ch2-part4.js`（波形圖 `w_filt w_rip w_cur w_clamp` 掛到 `__K3.F`、8 個 SVG 模組、6 個可改數字例題、測驗、名詞圖鑑 e24；`window.__c24 = { embed, solve }`）、`ch2-part4-concept.js`（`__CH24C` ch24c，64 題）、`ch2-part4-story.js`（18 幕）。電路圖加進 `ch2-figs.js`：`filt ex29 ex211 orG andG smOR smAND zreg`；內文用 `<div class="tf-fig" data-c2f="key">` 掛圖。頁面借用 `ch3-kit.js`、`ch3-common.js`（bench、quiz、燈箱）。
+- 原圖：`img/ch2/s2-NN.jpg`（整張投影片）、`img/ch2/bd-17-N.jpg`、`bd-18-N.jpg`；`img/ch3/bd-1125-N.jpg`、`bd-1118-p/c.jpg`。
+- 驗算：Ex 2.3 C = 41.7 μF；Design 2.4 R = 100 Ω、v<sub>S,rms</sub> 9.48 V、N<sub>1</sub>/N<sub>2</sub> 12.7、C 1667 μF、i<sub>D,peak</sub> 2.504 A、i<sub>D(avg)</sub> 132.1 mA、PIV 12.7 V；Ex 2.9 v<sub>I</sub>=0：0.62 mA、1.9 V、1.2 V；v<sub>I</sub>=4：0.83／0.2／0.63 mA、4 V、3.3 V；Ex 2.11 全 ON 時 I<sub>D2</sub> = −0.86 → D2 OFF：1.43、0.86 mA、V<sub>A</sub> −2.15 V、V<sub>B</sub> −0.7 V；OR 0.43／0.215 mA；Smith 2.3 mA、3.3 mA。箝位例題（自編，同 PART 3）V<sub>M</sub> 5、V<sub>B</sub> 1、V<sub>γ</sub> 0.7 → v<sub>C</sub> 3.3、v<sub>O</sub> 1.7～−8.3 V。
+- 勘誤（請確認）：2-18「V<sub>r</sub> ≜ −V<sub>L</sub>」少 V<sub>M</sub>；11/17 板書②「V<sub>M</sub> &lt; v<sub>S</sub> &lt; V<sub>B</sub>+V<sub>γ</sub>」寫反；2-29、2-30 的 V<sub>r</sub> 應為 V<sub>γ</sub>；2-40 圖上紅字「1.0k」應為 10 k；11/25 板書「Basing」→ Biasing、「substract」→ substrate；11/25 粉筆 y = 5(6x − x²) 數字看不清。
+- 首頁：第 3 次考試範圍改成「段考後的 CH2 後半＋CH3」，`#ex3` 段多一組「Chapter 2 · 二極體電路（段考後）」放 CH2 PART 4 卡。

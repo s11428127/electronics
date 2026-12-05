@@ -1444,6 +1444,11 @@ body.prob-first .sec.pf > .cf-wrap { order: 2; }
 .tf-orig.board { background: #1f3b33; }
 .lbx { position: fixed; inset: 0; z-index: 300; background: rgba(0, 0, 0, .84); display: flex; align-items: center; justify-content: center; padding: 12px; cursor: zoom-out; }
 .lbx img { max-width: 100%; max-height: 100%; background: #fff; border-radius: 6px; }
+.tf-fig .c2f-in { color: var(--ink); text-align: center; padding: 4px 2px 0; }
+.tf-fig .c2f-in svg { max-width: 100%; height: auto; }
+.c2f-cap { margin: 4px 8px; font-size: 12.5px; color: var(--ink-3); text-align: center; line-height: 1.5; }
+.ref-fold { margin: 12px 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 0 14px; }
+.ref-fold > summary { cursor: pointer; padding: 12px 0; font-weight: 600; line-height: 1.6; }
 .k3-bench { display: grid; gap: 10px; }
 .k3-bench .k3-art { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 6px 4px; }
 .k3-bench .k3-art svg { width: 100%; height: auto; display: block; }
@@ -1727,6 +1732,7 @@ body.prob-first .sec.pf > .cf-wrap { order: 2; }
 .sec.skip-sec::before { font-size: 16.0px; }
   .rail-skip { font-size: 12.0px; }
   .tf-orig figcaption { font-size: 14.2px; }
+  .c2f-cap { font-size: 14.2px; }
   .k3-ctrl label { font-size: 16.0px; }
   .k3-ctrl output { font-size: 14.8px; }
   .k3-chk div { font-size: 16.0px; }
@@ -2000,6 +2006,7 @@ body.prob-first .sec.pf > .cf-wrap { order: 2; }
 .sec.skip-sec::before { font-size: 17.4px; }
   .rail-skip { font-size: 13.0px; }
   .tf-orig figcaption { font-size: 15.5px; }
+  .c2f-cap { font-size: 15.5px; }
   .k3-ctrl label { font-size: 17.4px; }
   .k3-ctrl output { font-size: 16.1px; }
   .k3-chk div { font-size: 17.4px; }

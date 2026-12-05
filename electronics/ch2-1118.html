@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>11/18 上課筆記</title>
+<meta name="description" content="電子學 11/18 甲班板書：箝波器整理與暫態波形、Example 2.9 兩顆二極體（v_I = 0、4 V）、PMOS 剖面與載子方向。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/app.css">
+<link rel="stylesheet" href="../shared/story.css">
+</head>
+<body data-subject="electronics" data-look="clean" data-trk-sec="0">
+<div class="topbar">
+  <div class="topbar-in">
+    <nav class="crumbs" aria-label="所在位置">
+      <a href="../index.html">主頁</a><span>›</span><a href="index.html">電子學</a><span>›</span><a href="ch2-part4.html">CH2</a><span>›</span><b>11/18 板書</b>
+    </nav>
+    <span class="spacer"></span>
+    <button class="btn" id="theme-btn" type="button" aria-label="切換明暗主題">明 / 暗</button>
+  </div>
+</div>
+<div class="shell">
+  <nav class="rail" aria-label="章節導覽">
+    <div class="rail-title">11/18 板書</div>
+    <ol>
+      <li><a href="#n1"><i>1</i>箝波器整理＋暫態波形</a></li>
+      <li><a href="#n2"><i>2</i>D 導通、C 充電時間</a></li>
+      <li><a href="#n3"><i>3</i>Example 2.9：v<sub>I</sub> = 0</a></li>
+      <li><a href="#n4"><i>4</i>Example 2.9：v<sub>I</sub> = 4 V</a></li>
+      <li><a href="#n5"><i>5</i>PMOS 剖面</a></li>
+      <li><a href="#n6"><i>6</i>載子方向</a></li>
+    </ol>
+  </nav>
+  <main>
+    <div class="hero">
+      <div class="eyebrow">電子學 · CH2 二極體電路 · 上課筆記</div>
+      <h1>11/18 上課筆記</h1>
+      <p class="sub">老師板書照順序整理。重點講解在 <a href="ch2-part4.html#clamp">CH2 PART 4 §05</a>、<a href="ch2-part4.html#multi">§06</a>；PMOS 那兩張在 <a href="ch3-part3.html#pmosb">CH3 PART 3 §06+</a>。</p>
+    </div>
+
+    <section class="sec" id="n1">
+      <h2>1. 箝波器整理＋輸出暫態波形<span class="h2-en">CLAMPER SUMMARY</span></h2>
+      <div class="board">
+        <span class="bl">第一正半週 v<sub>S</sub> &gt; 0</span>
+        <span class="bl in">v<sub>S</sub> &lt; V<sub>B</sub> + V<sub>γ</sub> → v<sub>O</sub> = v<sub>S</sub></span>
+        <span class="bl in">v<sub>S</sub> = V<sub>B</sub> + V<sub>γ</sub> → v<sub>O</sub> = V<sub>B</sub> + V<sub>γ</sub></span>
+        <span class="bl in">V<sub>B</sub> + V<sub>γ</sub> &lt; v<sub>S</sub> &lt; V<sub>M</sub> → v<sub>O</sub> = V<sub>B</sub> + V<sub>γ</sub></span>
+        <span class="bl in">v<sub>S</sub> = V<sub>M</sub> → v<sub>O</sub> = V<sub>B</sub> + V<sub>γ</sub></span>
+        <span class="bl in">0 &lt; v<sub>S</sub> &lt; V<sub>M</sub> → v<sub>O</sub> = v<sub>S</sub> − (V<sub>M</sub> − (V<sub>B</sub> + V<sub>γ</sub>))</span>
+        <span class="bl">第一負半週 v<sub>S</sub> &lt; 0</span>
+        <span class="bl in">v<sub>S</sub> &lt; 0 → v<sub>O</sub> = v<sub>S</sub> − (V<sub>M</sub> − (V<sub>B</sub> + V<sub>γ</sub>))</span>
+        <span class="bl">輸出暫態波型：V<sub>M</sub>、V<sub>M</sub> − (V<sub>B</sub> + V<sub>γ</sub>)、(V<sub>B</sub> + V<sub>γ</sub>)、−V<sub>M</sub> + (V<sub>B</sub> + V<sub>γ</sub>)、−V<sub>M</sub>、−2V<sub>M</sub> + (V<sub>B</sub> + V<sub>γ</sub>)；t &gt; T/4 就近穩態</span>
+      </div>
+      <figure class="tf-orig board"><img src="img/ch2/bd-18-1.jpg" alt="板書照片" loading="lazy"><figcaption><b>板書照片</b> · ①</figcaption></figure>
+    </section>
+
+    <section class="sec" id="n2">
+      <h2>2. D 導通、C 充電時間<span class="h2-en">CHARGING INTERVAL</span></h2>
+      <div class="board">
+        <span class="bl">D 導通、C 充電時間：V<sub>γ</sub> + V<sub>B</sub> ～ V<sub>M</sub>（D 通／C 充）</span>
+        <span class="bl">之後 D 不通／C 不充不放電</span>
+        <span class="bl">0 &lt; v<sub>S</sub> &lt; V<sub>M</sub></span>
+        <span class="bl in">−V<sub>M</sub> − (V<sub>M</sub> − (V<sub>B</sub> + V<sub>γ</sub>)) = −2V<sub>M</sub> + (V<sub>B</sub> + V<sub>γ</sub>)</span>
+        <span class="bl in">0 − (V<sub>M</sub> − (V<sub>B</sub> + V<sub>γ</sub>)) = −V<sub>M</sub> + (V<sub>B</sub> + V<sub>γ</sub>)</span>
+      </div>
+      <figure class="tf-orig board"><img src="img/ch2/bd-18-2.jpg" alt="板書照片" loading="lazy"><figcaption><b>板書照片</b> · ②</figcaption></figure>
+    </section>
+
+    <section class="sec" id="n3">
+      <h2>3. Example 2.9：v<sub>I</sub> = 0<span class="h2-en">EXAMPLE 2.9 · v<sub>I</sub> = 0</span></h2>
+      <div class="board">
+        <span class="bl">v<sub>I</sub> = 0</span>
+        <span class="bl">假設 D<sub>1</sub> 不通／D<sub>2</sub> 通</span>
+        <span class="bl">By KVL</span>
+        <span class="bl in">V<sup>+</sup> − i<sub>R1</sub> × R<sub>1</sub> − V<sub>γ2</sub> − i<sub>R2</sub>R<sub>2</sub> − V<sup>−</sup> = 0（+5、5K、0.7、10K、−5）</span>
+        <span class="bl in">i<sub>R1</sub> = i<sub>R2</sub></span>
+        <span class="bl in">⇒ i<sub>R1</sub> = 0.62 (mA)、i<sub>R2</sub> = 0.62 (mA)</span>
+        <span class="bl">v<sub>O</sub> = V<sup>+</sup> − i<sub>R1</sub> × R<sub>1</sub> = 1.9 (V)</span>
+        <span class="bl">v′ = v<sub>O</sub> − V<sub>γ</sub> = 1.2 (V)</span>
+        <span class="bl">Check D<sub>2</sub> 電流方向 → 假設 OK：i<sub>R1</sub> = i<sub>D2</sub> = 0.62 (mA) &gt; 0</span>
+        <span class="bl">Check D<sub>1</sub> 電壓差 → 假設 OK：v<sub>I</sub> − v′ = 0 − 1.2 = −1.2 (V) → D<sub>1</sub> 不通假設合理</span>
+      </div>
+      <figure class="tf-orig board"><img src="img/ch2/bd-18-3.jpg" alt="板書照片" loading="lazy"><figcaption><b>板書照片</b> · ③</figcaption></figure>
+    </section>
+
+    <section class="sec" id="n4">
+      <h2>4. Example 2.9：v<sub>I</sub> = 4 V<span class="h2-en">EXAMPLE 2.9 · v<sub>I</sub> = 4 V</span></h2>
+      <div class="board">
+        <span class="bl">v<sub>I</sub> = 4 V</span>
+        <span class="bl">假設 D<sub>1</sub> 通／D<sub>2</sub> 通</span>
+        <span class="bl">By KVL</span>
+        <span class="bl in">V<sup>+</sup> − i<sub>R1</sub>R<sub>1</sub> − V<sub>γ2</sub> − i<sub>R2</sub>R<sub>2</sub> − V<sup>−</sup> = 0</span>
+        <span class="bl in">v<sub>I</sub> − V<sub>γ1</sub> − i<sub>R2</sub>R<sub>2</sub> − V<sup>−</sup> = 0</span>
+        <span class="bl in">⇒ i<sub>R1</sub> = 0.2 (mA)、i<sub>R2</sub> = 0.83 (mA)</span>
+        <span class="bl">v<sub>O</sub> = V<sup>+</sup> − i<sub>R1</sub> × R<sub>1</sub> = 4 (V)</span>
+        <span class="bl">v′ = v<sub>O</sub> − V<sub>γ1</sub> = 3.3 (V)</span>
+        <span class="bl">Check D<sub>2</sub> 電流方向：i<sub>D2</sub> = i<sub>R1</sub> = 0.2 (mA) &gt; 0　符合假設</span>
+        <span class="bl">Check D<sub>1</sub> 電流方向（in node v′ By KCL）：i<sub>D1</sub> + i<sub>D2</sub> = i<sub>R2</sub></span>
+        <span class="bl in">i<sub>D1</sub> = 0.63 (mA) &gt; 0　符合假設</span>
+      </div>
+      <figure class="tf-orig board"><img src="img/ch2/bd-18-4.jpg" alt="板書照片" loading="lazy"><figcaption><b>板書照片</b> · ④</figcaption></figure>
+    </section>
+
+    <section class="sec" id="n5">
+      <h2>5. PMOS 剖面<span class="h2-en">PMOS DEVICE</span></h2>
+      <div class="board">
+        <span class="bl">S　G（−）　D</span>
+        <span class="bl">p<sup>+</sup>　　P（通道）　　p<sup>+</sup></span>
+        <span class="bl in">h<sup>+</sup></span>
+        <span class="bl">n</span>
+      </div>
+      <figure class="tf-orig board"><img src="img/ch2/bd-18-5.jpg" alt="板書照片" loading="lazy"><figcaption><b>板書照片</b> · ⑤</figcaption></figure>
+    </section>
+
+    <section class="sec" id="n6">
+      <h2>6. 載子方向<span class="h2-en">CARRIERS</span></h2>
+      <div class="board">
+        <span class="bl">n channel → S 流到 D 是電子</span>
+        <span class="bl">p channel → S 流到 D 是電洞</span>
+        <span class="bl in">↳ 決定電晶體電流流向</span>
+      </div>
+      <figure class="tf-orig board"><img src="img/ch2/bd-18-6.jpg" alt="板書照片" loading="lazy"><figcaption><b>板書照片</b> · ⑥</figcaption></figure>
+    </section>
+  </main>
+</div>
+<script src="../shared/app.js"></script>
+<script src="../shared/terms.js"></script>
+<script src="../shared/story.js"></script>
+<script src="assets/ch3-kit.js"></script>
+<script src="assets/ch3-common.js"></script>
+<script src="../shared/sync.js"></script>
+<script src="../shared/annot.js"></script>
+<script src="../shared/track.js"></script>
+</body>
+</html>

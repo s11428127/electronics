@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>11/17 上課筆記</title>
+<meta name="description" content="電子學 11/17 甲班板書：箝波器（Clampers）第一次正半週、四種情況、In Summary、輸出波形。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/app.css">
+<link rel="stylesheet" href="../shared/story.css">
+</head>
+<body data-subject="electronics" data-look="clean" data-trk-sec="0">
+<div class="topbar">
+  <div class="topbar-in">
+    <nav class="crumbs" aria-label="所在位置">
+      <a href="../index.html">主頁</a><span>›</span><a href="index.html">電子學</a><span>›</span><a href="ch2-part4.html">CH2</a><span>›</span><b>11/17 板書</b>
+    </nav>
+    <span class="spacer"></span>
+    <button class="btn" id="theme-btn" type="button" aria-label="切換明暗主題">明 / 暗</button>
+  </div>
+</div>
+<div class="shell">
+  <nav class="rail" aria-label="章節導覽">
+    <div class="rail-title">11/17 板書</div>
+    <ol>
+      <li><a href="#n1"><i>1</i>箝波器：第一次正半週</a></li>
+      <li><a href="#n2"><i>2</i>四種情況（等效電路）</a></li>
+      <li><a href="#n3"><i>3</i>充到峰值、hold 住</a></li>
+      <li><a href="#n4"><i>4</i>第一負半週、In Summary</a></li>
+      <li><a href="#n5"><i>5</i>輸出波形</a></li>
+    </ol>
+  </nav>
+  <main>
+    <div class="hero">
+      <div class="eyebrow">電子學 · CH2 二極體電路 · 上課筆記</div>
+      <h1>11/17 上課筆記</h1>
+      <p class="sub">老師板書照順序整理。<button class="fix" type="button" data-was="（示範）">更正</button> 是寫錯、已改成正確的地方，點一下看原本寫什麼。重點講解與故事在 <a href="ch2-part4.html#clamp">CH2 PART 4 §05</a>。</p>
+    </div>
+
+    <section class="sec" id="n1">
+      <h2>1. 箝波器（Clampers）第一次正半週<span class="h2-en">CLAMPERS</span></h2>
+      <div class="board">
+        <span class="bl">箝波器（Clampers）　第一次正半週</span>
+        <span class="bl">初始條件 v<sub>C</sub>(0) = 0</span>
+        <span class="bl in">v<sub>C</sub> = V<sub>M</sub> − (V<sub>B</sub> + V<sub>γ</sub>)</span>
+        <span class="bl">By KVL</span>
+        <span class="bl in">v<sub>S</sub> − v<sub>C</sub> − v<sub>D</sub> − V<sub>B</sub> = 0</span>
+        <span class="bl">考慮 v<sub>D</sub> 剛要通／此時 v<sub>C</sub> = 0</span>
+        <span class="bl in">v<sub>S</sub> − 0 − V<sub>γ</sub> − V<sub>B</sub> = 0</span>
+        <span class="bl in">v<sub>S</sub> = V<sub>B</sub> + V<sub>γ</sub>（D 通分界點）</span>
+        <span class="bl">（小圖）D 通／容充：V<sub>B</sub> + V<sub>γ</sub> ～ V<sub>M</sub>；T/4 之前 暫態 ←　→ 穩態；D 不通／容不充</span>
+      </div>
+      <figure class="tf-orig board"><img src="img/ch2/bd-17-1.jpg" alt="板書照片" loading="lazy"><figcaption><b>板書照片</b> · ①</figcaption></figure>
+    </section>
+
+    <section class="sec" id="n2">
+      <h2>2. 四種情況<span class="h2-en">FOUR CASES</span></h2>
+      <div class="board">
+        <span class="bl">When v<sub>S</sub> &lt; (V<sub>B</sub> + V<sub>γ</sub>)（D 不通／C 不充）</span>
+        <span class="bl in">v<sub>C</sub> = 0、v<sub>O</sub> = v<sub>S</sub></span>
+        <span class="bl">When v<sub>S</sub> = V<sub>B</sub> + V<sub>γ</sub>（D 剛要通／C 準備要充）</span>
+        <span class="bl in">v<sub>C</sub> = 0、v<sub>O</sub> = V<sub>γ</sub> + V<sub>B</sub></span>
+        <span class="bl">When V<sub>B</sub> + V<sub>γ</sub> &lt; v<sub>S</sub> &lt; V<sub>M</sub><button class="fix" type="button" data-was="V_M < v_S < V_B + V_γ（不等式寫反了）">更正</button>（D 通／C 充）</span>
+        <span class="bl in">v<sub>C</sub> = v<sub>S</sub> − (V<sub>γ</sub> + V<sub>B</sub>)</span>
+        <span class="bl in">v<sub>O</sub> = V<sub>B</sub> + V<sub>γ</sub></span>
+      </div>
+      <figure class="tf-orig board"><img src="img/ch2/bd-17-2.jpg" alt="板書照片" loading="lazy"><figcaption><b>板書照片</b> · ②</figcaption></figure>
+    </section>
+
+    <section class="sec" id="n3">
+      <h2>3. 充到峰值、hold 住<span class="h2-en">PEAK AND HOLD</span></h2>
+      <div class="board">
+        <span class="bl">When v<sub>S</sub> = V<sub>M</sub>（D 剛要不通／C 充到最高峰）</span>
+        <span class="bl in">v<sub>C</sub> = V<sub>M</sub> − (V<sub>γ</sub> + V<sub>B</sub>)</span>
+        <span class="bl in">v<sub>O</sub> = V<sub>B</sub> + V<sub>γ</sub></span>
+        <span class="bl">When 0 &lt; v<sub>S</sub> &lt; V<sub>M</sub>（D 不通／C 不放電）</span>
+        <span class="bl in">v<sub>O</sub> = v<sub>S</sub> − (V<sub>M</sub> − (V<sub>B</sub> + V<sub>γ</sub>))</span>
+        <span class="bl in">v<sub>C</sub> = V<sub>M</sub> − (V<sub>γ</sub> + V<sub>B</sub>)　hold 住</span>
+      </div>
+      <figure class="tf-orig board"><img src="img/ch2/bd-17-3.jpg" alt="板書照片" loading="lazy"><figcaption><b>板書照片</b> · ③</figcaption></figure>
+    </section>
+
+    <section class="sec" id="n4">
+      <h2>4. 第一負半週、In Summary<span class="h2-en">SUMMARY</span></h2>
+      <div class="board">
+        <span class="bl">第一負半週 v<sub>S</sub> &lt; 0（D 不通／C 不放電）</span>
+        <span class="bl in">v<sub>C</sub> = V<sub>M</sub> − (V<sub>B</sub> + V<sub>γ</sub>)</span>
+        <span class="bl in">v<sub>O</sub> = v<sub>S</sub> − (V<sub>M</sub> − (V<sub>B</sub> + V<sub>γ</sub>))</span>
+        <span class="bl">In Summary</span>
+        <span class="bl">第一正半週 v<sub>S</sub> &gt; 0</span>
+        <span class="bl in">v<sub>S</sub> &lt; (V<sub>B</sub> + V<sub>γ</sub>) ⇒ v<sub>O</sub> = v<sub>S</sub>、v<sub>C</sub> = 0</span>
+        <span class="bl in">v<sub>S</sub> = (V<sub>B</sub> + V<sub>γ</sub>) ⇒ v<sub>O</sub> = V<sub>B</sub> + V<sub>γ</sub>、v<sub>C</sub> = 0</span>
+        <span class="bl in">V<sub>B</sub> + V<sub>γ</sub> &lt; v<sub>S</sub> &lt; V<sub>M</sub> ⇒ v<sub>O</sub> = V<sub>B</sub> + V<sub>γ</sub>、v<sub>C</sub> = v<sub>S</sub> − (V<sub>B</sub> + V<sub>γ</sub>)</span>
+        <span class="bl in">v<sub>S</sub> = V<sub>M</sub> ⇒ v<sub>O</sub> = V<sub>B</sub> + V<sub>γ</sub>、v<sub>C</sub> = V<sub>M</sub> − (V<sub>B</sub> + V<sub>γ</sub>)</span>
+        <span class="bl in">0 &lt; v<sub>S</sub> &lt; V<sub>M</sub> ⇒ v<sub>O</sub> = v<sub>S</sub> − (V<sub>M</sub> − (V<sub>B</sub> + V<sub>γ</sub>))、v<sub>C</sub> = V<sub>M</sub> − (V<sub>B</sub> + V<sub>γ</sub>)</span>
+        <span class="bl">第一負半週 v<sub>S</sub> &lt; 0</span>
+        <span class="bl in">v<sub>O</sub> = v<sub>S</sub> − (V<sub>M</sub> − (V<sub>B</sub> + V<sub>γ</sub>))、v<sub>C</sub> = V<sub>M</sub> − (V<sub>B</sub> + V<sub>γ</sub>)</span>
+      </div>
+      <figure class="tf-orig board"><img src="img/ch2/bd-17-4.jpg" alt="板書照片" loading="lazy"><figcaption><b>板書照片</b> · ④</figcaption></figure>
+    </section>
+
+    <section class="sec" id="n5">
+      <h2>5. 輸出波形<span class="h2-en">OUTPUT WAVEFORM</span></h2>
+      <div class="board">
+        <span class="bl">v<sub>O</sub> = v<sub>S</sub> − v<sub>C</sub></span>
+        <span class="bl in">v<sub>O</sub> = v<sub>S</sub> − (V<sub>M</sub> − (V<sub>B</sub> + V<sub>γ</sub>))</span>
+        <span class="bl">v<sub>S</sub> = 0：0 − (V<sub>M</sub> − (V<sub>B</sub> + V<sub>γ</sub>))</span>
+        <span class="bl">v<sub>S</sub> = −V<sub>M</sub>：−V<sub>M</sub> − V<sub>M</sub> + (V<sub>B</sub> + V<sub>γ</sub>) = −2V<sub>M</sub> + (V<sub>B</sub> + V<sub>γ</sub>)</span>
+        <span class="bl">t &gt; T　穩態圖</span>
+      </div>
+      <figure class="tf-orig board"><img src="img/ch2/bd-17-5.jpg" alt="板書照片" loading="lazy"><figcaption><b>板書照片</b> · ⑤</figcaption></figure>
+    </section>
+  </main>
+</div>
+<script src="../shared/app.js"></script>
+<script src="../shared/terms.js"></script>
+<script src="../shared/story.js"></script>
+<script src="assets/ch3-kit.js"></script>
+<script src="assets/ch3-common.js"></script>
+<script src="../shared/sync.js"></script>
+<script src="../shared/annot.js"></script>
+<script src="../shared/track.js"></script>
+</body>
+</html>

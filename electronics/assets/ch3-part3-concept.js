@@ -7,7 +7,7 @@
   const P = 'ch3-part3.html';
   const S = o => ({ o, a: 0 });
   const items = [];
-  const NO = { small: '01', pinch: '02', regions: '03', kn: '04', ex31: '05', pmos: '06', table: '07' };
+  const NO = { small: '01', pinch: '02', regions: '03', kn: '04', ex31: '05', pmos: '06', pmosb: '06+', table: '07' };
   const sub = s => s.replace(/(^|[^A-Za-z])([A-Za-zγμεk′])_([A-Za-z0-9()]+)/g, '$1$2<sub>$3</sub>');
   const C = (sec, n, title, q, en, b, ex) =>
     items.push({ id: 'c33' + sec + '-' + n, kind: 'cf', sec, no: NO[sec] + '-' + n, link: P + '#' + sec, title, q: sub(q), en: sub(en), b, ex });
@@ -119,6 +119,24 @@
     [S(['電流方向', '電子方向', '電壓極性', '基板型態'])], '投影片 3-37。');
   C('pmos', 8, '判斷 N', '符號中電流從通道流到 S（不是從 S 流出），表示電子從 S 流到通道，所以是 {0}。', 'If the arrow shows current flowing from the channel into S, it is ___.',
     [S(['N 通道', 'P 通道', '空乏型', '雙極性'])], '投影片 3-37 左下註解。');
+
+  /* 06+ 板書 11/25：E-PMOS 五步驟（＋11/18） */
+  C('pmosb', 1, '基板', 'E-PMOS 的元件圖：兩個 p+ 做在 {0} 基板上。', 'In the E-PMOS device, the two p+ regions sit in an ___ substrate.',
+    [S(['n 型', 'p 型', '本質', '金屬'])], '11/25 板書 (1) Device：N-substrate。');
+  C('pmosb', 2, 'SB 接一起', 'S 和 B 接在一起，所以 V_GB {0} V_GS。', 'With S and B tied, V_GB ___ V_GS.',
+    [S(['=', '>', '<', '≠'])], '11/25 板書：SB 接在一起。');
+  C('pmosb', 3, '垂直電場', 'PMOS 要感應出通道（垂直電場）：V_GS {0} V_TP {1} 0。', 'To induce the channel: V_GS ___ V_TP ___ 0.',
+    [S(['<', '>', '=', '≥']), S(['<', '>', '=', '≥'])], '11/25 板書：V_GS < V_TP < 0（板書例：−4 < −2 < 0）。');
+  C('pmosb', 4, '慣用表法', '垂直電場另一種寫法：V_SG {0} |V_TP|。', 'Equivalently, V_SG ___ |V_TP|.',
+    [S(['>', '<', '=', '≤'])], '11/25 板書：P 型慣用表法。');
+  C('pmosb', 5, '水平電場', '水平電場：V_DS {0} 0，或 P 型慣用的 V_SD {1} 0。', 'Horizontal field: V_DS ___ 0, or V_SD ___ 0.',
+    [S(['<', '>', '=', '≥']), S(['>', '<', '=', '≤'])], '11/25 板書。');
+  C('pmosb', 6, '載子方向', '板書 11/18：n channel 從 S 流到 D 的是 {0}；p channel 從 S 流到 D 的是 {1}。', 'n channel: ___ flow S to D; p channel: ___ flow S to D.',
+    [S(['電子', '電洞', '離子', '光子']), S(['電洞', '電子', '離子', '光子'])], '11/18 板書：決定電晶體電流流向。');
+  C('pmosb', 7, '飽和', '板書 ⑤：飽和區 i<sub>D</sub> = K<sub>p</sub>(V<sub>SG</sub> + V<sub>TP</sub>)²，{0} V_SD 因素。', 'In saturation, i<sub>D</sub> = K<sub>p</sub>(V<sub>SG</sub> + V<sub>TP</sub>)², ___ V_SD.',
+    [S(['沒有', '正比於', '反比於', '平方正比於'])], '11/25 板書：無 V<sub>SD</sub> 因素。');
+  C('pmosb', 8, 'Kp', '板書：K_p 叫做 {0}。', 'K_p is the ___.',
+    [S(['導電參數', '臨界電壓', '通道長度', '介電常數'])], '11/25 板書：K_p 導電參數。');
 
   /* 07 PMOS 公式、Table 3.1 */
   C('table', 1, '取代原則', 'PMOS 公式＝NMOS 公式所有電壓下標 {0}，V_TN 用 {1} 代入。', 'PMOS formulas: reverse all voltage subscripts and replace V_TN by ___.',

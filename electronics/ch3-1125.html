@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>11/25 上課筆記</title>
+<meta name="description" content="電子學 11/25 甲班板書：E-PMOS FET 五步驟（元件、符號、偏壓、偏壓電路、i_D–V_SD）。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/app.css">
+<link rel="stylesheet" href="../shared/story.css">
+</head>
+<body data-subject="electronics" data-look="clean" data-trk-sec="0">
+<div class="topbar">
+  <div class="topbar-in">
+    <nav class="crumbs" aria-label="所在位置">
+      <a href="../index.html">主頁</a><span>›</span><a href="index.html">電子學</a><span>›</span><a href="ch3-part3.html">CH3</a><span>›</span><b>11/25 板書</b>
+    </nav>
+    <span class="spacer"></span>
+    <button class="btn" id="theme-btn" type="button" aria-label="切換明暗主題">明 / 暗</button>
+  </div>
+</div>
+<div class="shell">
+  <nav class="rail" aria-label="章節導覽">
+    <div class="rail-title">11/25 板書</div>
+    <ol>
+      <li><a href="#n1"><i>1</i>(1) Device、(2) Symbol</a></li>
+      <li><a href="#n2"><i>2</i>(3) Biasing Device</a></li>
+      <li><a href="#n3"><i>3</i>垂直、水平電場</a></li>
+      <li><a href="#n4"><i>4</i>(4) Biasing Circuit</a></li>
+      <li><a href="#n5"><i>5</i>(5) i<sub>D</sub> 與 V<sub>SD</sub></a></li>
+    </ol>
+  </nav>
+  <main>
+    <div class="hero">
+      <div class="eyebrow">電子學 · CH3 場效電晶體 · 上課筆記</div>
+      <h1>11/25 上課筆記</h1>
+      <p class="sub">老師板書照順序整理。<button class="fix" type="button" data-was="（示範）">更正</button> 是寫錯、已改成正確的地方，點一下看原本寫什麼。重點講解在 <a href="ch3-part3.html#pmosb">CH3 PART 3 §06+</a>。（檔案標題寫成「20261225」，應為 11/25。）</p>
+    </div>
+
+    <section class="sec" id="n1">
+      <h2>1. E-PMOS FET：(1) Device、(2) Symbol<span class="h2-en">DEVICE AND SYMBOL</span></h2>
+      <div class="board">
+        <span class="bl">Ⓔ-Ⓟ MOS FET</span>
+        <span class="bl">(1) Device</span>
+        <span class="bl in">S　G　D；p<sup>+</sup>　SiO<sub>2</sub>　p<sup>+</sup></span>
+        <span class="bl in">N-substrate<button class="fix" type="button" data-was="N-substract">更正</button></span>
+        <span class="bl in">B</span>
+        <span class="bl">(2) Symbol</span>
+        <span class="bl in">G、D、S、B</span>
+      </div>
+    </section>
+
+    <section class="sec" id="n2">
+      <h2>2. (3) Biasing Device<span class="h2-en">BIASING DEVICE</span></h2>
+      <div class="board">
+        <span class="bl">(3) Biasing<button class="fix" type="button" data-was="Basing">更正</button> Device</span>
+        <span class="bl in">V<sub>GS</sub> &lt; V<sub>TP</sub> &lt; 0　or　V<sub>SG</sub> &gt; |V<sub>TP</sub>|</span>
+        <span class="bl in">V<sub>SD</sub> &gt; 0　or　V<sub>DS</sub> &lt; 0</span>
+        <span class="bl in">h<sup>+</sup>、I<sub>D</sub>（S → D）</span>
+      </div>
+      <figure class="tf-orig board"><img src="img/ch3/bd-1125-2.jpg" alt="板書照片" loading="lazy"><figcaption><b>板書照片</b> · (1)～(3)</figcaption></figure>
+    </section>
+
+    <section class="sec" id="n3">
+      <h2>3. 垂直電場、水平電場<span class="h2-en">FIELDS</span></h2>
+      <div class="board">
+        <span class="bl">垂直電場：</span>
+        <span class="bl in">SB 接在一起：V<sub>GB</sub> = V<sub>GS</sub></span>
+        <span class="bl in">V<sub>GS</sub> &lt; V<sub>TP</sub> &lt; 0（−4、−2）</span>
+        <span class="bl in">or　V<sub>SG</sub> &gt; |V<sub>TP</sub>|（2）</span>
+        <span class="bl">水平電場：</span>
+        <span class="bl in">V<sub>DS</sub> &lt; 0</span>
+        <span class="bl in">or　V<sub>SD</sub> &gt; 0　← P 型慣用表法</span>
+      </div>
+    </section>
+
+    <section class="sec" id="n4">
+      <h2>4. (4) Biasing Circuit<span class="h2-en">BIASING CIRCUIT</span></h2>
+      <div class="board">
+        <span class="bl">(4) Biasing<button class="fix" type="button" data-was="Basing">更正</button> Circuit</span>
+        <span class="bl in">G、D、S（S 接地）、I<sub>D</sub></span>
+      </div>
+      <figure class="tf-orig board"><img src="img/ch3/bd-1125-3.jpg" alt="板書照片" loading="lazy"><figcaption><b>板書照片</b> · 垂直、水平電場，(4)</figcaption></figure>
+    </section>
+
+    <section class="sec" id="n5">
+      <h2>5. (5) 固定 V<sub>SG</sub> 調 V<sub>SD</sub> 與 I<sub>D</sub> 關係<span class="h2-en">i<sub>D</sub> VS V<sub>SD</sub></span></h2>
+      <div class="board">
+        <span class="bl">(5) 固定 V<sub>SG</sub>（垂直）調 V<sub>SD</sub>（水平）與 I<sub>D</sub> 關係</span>
+        <span class="bl">非飽和區</span>
+        <span class="bl in">i<sub>D</sub> = K<sub>p</sub>(2(V<sub>SG</sub> + V<sub>TP</sub>)V<sub>SD</sub> − V<sub>SD</sub><sup>2</sup>)</span>
+        <span class="bl in">y = 5(6x − x<sup>2</sup>)</span>
+        <span class="bl">飽和區：</span>
+        <span class="bl in">i<sub>D</sub> = K<sub>p</sub>(V<sub>SG</sub> + V<sub>TP</sub>)<sup>2</sup> → 無 V<sub>SD</sub> 因素</span>
+        <span class="bl in">K<sub>p</sub>：導電參數</span>
+        <span class="bl">i<sub>D</sub>–V<sub>SD</sub> 圖，分界 V<sub>SD(sat)</sub></span>
+      </div>
+      <figure class="tf-orig board"><img src="img/ch3/bd-1125-4.jpg" alt="板書照片" loading="lazy"><figcaption><b>板書照片</b> · (5)</figcaption></figure>
+    </section>
+  </main>
+</div>
+<script src="../shared/app.js"></script>
+<script src="../shared/terms.js"></script>
+<script src="../shared/story.js"></script>
+<script src="assets/ch3-kit.js"></script>
+<script src="assets/ch3-common.js"></script>
+<script src="../shared/sync.js"></script>
+<script src="../shared/annot.js"></script>
+<script src="../shared/track.js"></script>
+</body>
+</html>

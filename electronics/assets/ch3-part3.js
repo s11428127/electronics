@@ -10,6 +10,16 @@
   const { mos, sym, iv, idOf, T, A, R, L, g } = K;
   const f2 = x => x.toFixed(2), f3 = x => x.toFixed(3);
   const KN = 1.4, VT = 0.4;
+  /* 板書 11/25 第 ⑤ 步：PMOS 的 i_D–v_SD（K_p = 1、V_TP = −0.5、v_SG = 1.5，自編數字只為畫形狀） */
+  K.F.ivP = () => {
+    const C = iv(120, 40, 380, 160, { Kn: 1.0, VT: 0.5, vgs: [1.5], vmax: 2.4, lab: false, sat: false, xl: 'v<sub>SD</sub>' });
+    return C.svg + L(C.X(1.0), C.Y(0), C.X(1.0), C.Y(1.0), 'ln2 dsh') + T(C.X(1.0), C.Y(0) + 20, 'v<sub>SD(sat)</sub>', { cls: 'tm', fs: 12 }) +
+      T(C.X(0.36), C.Y(0.62), '非飽和區', { cls: 't', fs: 13 }) + T(C.X(1.8), C.Y(1.0) + 26, '飽和區', { cls: 'ta', fs: 13 }) +
+      T(C.X(1.8), C.Y(1.0) - 14, 'i<sub>D</sub> = K<sub>p</sub>(v<sub>SG</sub> + V<sub>TP</sub>)<sup>2</sup>', { cls: 'ta', fs: 12 }) +
+      T(C.X(0.5), C.Y(0.25), 'i<sub>D</sub> = K<sub>p</sub>[2(v<sub>SG</sub> + V<sub>TP</sub>)v<sub>SD</sub> − v<sub>SD</sub><sup>2</sup>]', { cls: 't', fs: 11, a: 'start' }) +
+      T(310, 236, '固定 V<sub>SG</sub>（垂直）、調 V<sub>SD</sub>（水平）', { cls: 'tm', fs: 12 });
+  };
+  K.H.ivP = 250;
 
   /* 01 小 v_DS：直線 */
   B('#kb-small', {
