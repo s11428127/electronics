@@ -909,6 +909,12 @@ button.fix { display: inline-block; font: 600 10.5px/1 var(--font-body, inherit)
 .hw-tag { display: inline-block; font-size: 11px; font-weight: 700; color: var(--surface); background: var(--accent); border-radius: 99px; padding: 2px 8px; margin-right: 8px; text-decoration: none; vertical-align: 1px; }
 .scope-end { margin: 28px 0; padding: 14px 16px; border: 2px dashed var(--warn); border-radius: 12px; background: color-mix(in srgb, var(--warn) 9%, var(--surface)); color: var(--ink); font-size: 14.5px; line-height: 1.7; }
 .scope-end b { color: var(--warn); }
+.scope-end.scope-now { border-style: solid; border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+.scope-end.scope-now b { color: var(--accent); }
+/* 科目首頁：依考試分段 */
+.exam-band { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 40px 0 0; padding: 10px 14px; border-radius: 12px; background: var(--surface-2); color: var(--ink-2); font-size: 18px; line-height: 1.4; }
+.exam-band small { font-size: 13px; color: var(--ink-3); font-weight: 400; }
+.exam-band.now { background: color-mix(in srgb, var(--accent) 12%, var(--surface)); color: var(--accent); }
 .scope-ok { display: inline-block; font-size: 12px; font-weight: 700; color: var(--ok); border: 1px solid var(--ok); border-radius: 99px; padding: 3px 9px; }
 .scope-no { display: inline-block; font-size: 11px; font-weight: 700; color: var(--ink-3); border: 1px solid var(--line); border-radius: 99px; padding: 2px 8px; margin-right: 8px; vertical-align: 1px; }
 /* eyebrow 裡多了作業／範圍標籤時，窄螢幕要能換行，不然整頁會被撐出水平捲動 */
@@ -1585,6 +1591,9 @@ body.prob-first .sec.pf > .cf-wrap { order: 2; }
   .hw-more > summary { font-size: 16.0px; }
   .hw-tag { font-size: 12.5px; }
   .scope-end { font-size: 16.5px; }
+  /* 科目首頁：依考試分段 */
+.exam-band { font-size: 20.5px; }
+  .exam-band small { font-size: 14.8px; }
   .scope-ok { font-size: 13.7px; }
   .scope-no { font-size: 12.5px; }
   .xb-title span { font-size: 20.5px; }
@@ -1855,6 +1864,9 @@ body.prob-first .sec.pf > .cf-wrap { order: 2; }
   .hw-more > summary { font-size: 17.4px; }
   .hw-tag { font-size: 13.6px; }
   .scope-end { font-size: 18.0px; }
+  /* 科目首頁：依考試分段 */
+.exam-band { font-size: 22.3px; }
+  .exam-band small { font-size: 16.1px; }
   .scope-ok { font-size: 14.9px; }
   .scope-no { font-size: 13.6px; }
   .xb-title span { font-size: 22.3px; }

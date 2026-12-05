@@ -318,3 +318,10 @@ item 有 `zh` → `shared/hw.js` 以英文題幹為主，中文收在「中文�
 - 題庫：`ch3-part2-concept.js`（`__CH32C` ch32c，56 題）、`ch3-part3-concept.js`（`__CH33C` ch33c，56 題）、`ch3-part3-ex.js`（`__CH33EX`：Example 3.1＋7 題自編仿題）。
 - 驗算：Example 3.1 K<sub>n</sub> = 1.402 mA/V²、0.224 mA、2.016 mA；仿題 W=40 μm → 2.80、1.79 mA；t<sub>ox</sub>=100 Å → 2.80；v<sub>GS</sub>=1.2、v<sub>DS</sub>=0.5 → 0.77 mA、v<sub>DS</sub>=1.5 → 0.896 mA；PMOS K<sub>p</sub>=1、V<sub>TP</sub>=−0.5、v<sub>SG</sub>=1.5：v<sub>SD</sub>=2 → 1.0 mA、0.4 → 0.64 mA。故事 PART 3 謎題 v<sub>DS</sub> 0.2 → 2.2 V：0.616 → 2.016 mA。
 - 勘誤（請確認）：3-20 括號 V<sub>TP</sub> → V<sub>TN</sub>；3-23「v<sub>SG</sub> &lt; V<sub>TP</sub> &lt; 0」→ v<sub>SG</sub> &gt; |V<sub>TP</sub>|；3-32 ε<sub>ox</sub> 8.55 → 8.85 × 10<sup>−14</sup>；板書「h<sup>+</sup>：D → S」應指電流方向；板書兩個 (4)，後者應為 (5)；板書「產生電路」應為產生電流（請確認）。
+
+## 12/5：首頁依考試分段
+
+- 使用者：把第 2 次和第 3 次考試範圍分開。
+- 第 1 次（10/5，已考完）：CH1 PART 1 ～ PART 4 §01。第 2 次（11/9，已考完）：CH1 PART 4 §02 ～ CH2 PART 3。
+- **第 3 次：CH3 起**（目前 CH3 PART 2、PART 3）；範圍終點老師還沒公布，公布後補 `.scope-end`。
+- 首頁：最上面藍框 `.scope-end.scope-now`（第 3 次），章節區分兩段 `h2.exam-band`：`#ex3`「🎯 第 3 次考試範圍」（CH3 獨立成一組，原本誤放在 Chapter 2 群組裡）在上、`#ex12`「第 1、2 次考試（已考完）」在下；CH3 卡片與頁面 hero 加「🎯 第 3 次考試範圍」，11/9 卡片標籤改「✓ 第 2 次（11/9）考試範圍」。
