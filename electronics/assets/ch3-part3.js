@@ -124,116 +124,11 @@
   });
 })();
 
-/* 可改數字例題 */
+
+/* 小測驗（只在 PART 3 頁；PART 4 頁也載這支是為了 kb-sym、kb-pm） */
 (function () {
   'use strict';
-  const E = window.__EE; if (!E || !E.liveExample) return;
-  const { C, labelCJK } = E;
-  const f2 = x => x.toFixed(2), f3 = x => x.toFixed(3);
-  function curve(ctx, w, h, K, VT, vgs, vd, vmax, lab) {
-    const x0 = Math.max(46, w * 0.1), x1 = w - 70, y0 = 16, y1 = h - 26;
-    const f = v => (vgs <= VT ? 0 : v < vgs - VT ? K * (2 * (vgs - VT) * v - v * v) : K * (vgs - VT) ** 2);
-    const imax = Math.max(0.1, f(vmax)) * 1.15, X = v => x0 + v / vmax * (x1 - x0), Y = i => y1 - i / imax * (y1 - y0);
-    ctx.strokeStyle = C.ink; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0, y1); ctx.lineTo(x1 + 10, y1); ctx.stroke();
-    labelCJK(ctx, x1 + 12, y1 - 6, lab || 'v<sub>DS</sub>', C['ink-3'], 11, 'left'); labelCJK(ctx, x0 + 6, y0 + 2, 'i<sub>D</sub>', C['ink-3'], 11, 'left');
-    ctx.strokeStyle = C.accent; ctx.lineWidth = 2.4; ctx.beginPath();
-    for (let n = 0; n <= 80; n++) { const v = vmax * n / 80; n ? ctx.lineTo(X(v), Y(f(v))) : ctx.moveTo(X(v), Y(f(v))); }
-    ctx.stroke();
-    if (vgs > VT) { const vs = vgs - VT; ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = C['ink-3']; ctx.beginPath(); ctx.moveTo(X(vs), y1); ctx.lineTo(X(vs), Y(f(vs))); ctx.stroke(); ctx.restore(); }
-    if (vd != null) { ctx.fillStyle = C.accent; ctx.beginPath(); ctx.arc(X(Math.min(vmax, vd)), Y(f(vd)), 6, 0, 6.283); ctx.fill(); }
-  }
-
-  /* 03 判斷區、算 i_D */
-  E.liveExample('#ex-reg', {
-    title: '例題 · 判斷在哪一區、算 i<sub>D</sub>（自編，K<sub>n</sub>、V<sub>TN</sub> 取 Example 3.1）',
-    ratio: 0.42, minH: 180, maxH: 260,
-    givens: [
-      { id: 'xr-g', label: 'v<sub>GS</sub>', min: 0, max: 2, step: 0.05, value: 1.2, fmt: v => v.toFixed(2) + ' V' },
-      { id: 'xr-d', label: 'v<sub>DS</sub>', min: 0, max: 2.5, step: 0.05, value: 0.5, fmt: v => v.toFixed(2) + ' V' }
-    ],
-    compute: g => { const vg = g['xr-g'], vd = g['xr-d'], K = 1.4, VT = 0.4, vs = vg - VT; const reg = vg <= VT ? 'cut' : vd < vs ? 'non' : 'sat'; return { vg, vd, K, VT, vs, reg, id: reg === 'non' ? K * (2 * vs * vd - vd * vd) : reg === 'sat' ? K * vs * vs : 0 }; },
-    question: (g, r) => 'NMOS：K<sub>n</sub> = 1.4 mA/V²、V<sub>TN</sub> = 0.4 V，v<sub>GS</sub> = <b>' + f2(r.vg) + ' V</b>、v<sub>DS</sub> = <b>' + f2(r.vd) + ' V</b>。在哪一區？i<sub>D</sub> = ？',
-    questionEn: (g, r) => 'An NMOS has K<sub>n</sub> = 1.4 mA/V² and V<sub>TN</sub> = 0.4 V, with v<sub>GS</sub> = ' + f2(r.vg) + ' V and v<sub>DS</sub> = ' + f2(r.vd) + ' V. Which region? Find i<sub>D</sub>.',
-    steps: (g, r) => r.reg === 'cut' ? [{ t: 'Step 1　有沒有通道？', note: '截止區：v<sub>GS</sub> &lt; V<sub>TN</sub>。', eq: f2(r.vg) + ' ≤ 0.4 ⇒ 截止' }] : [
-      { t: 'Step 1　有沒有通道？', note: 'v<sub>GS</sub> &gt; V<sub>TN</sub> 才有。', eq: f2(r.vg) + ' &gt; 0.4 ✓' },
-      { t: 'Step 2　算夾止點。', note: 'v<sub>DS(sat)</sub> = v<sub>GS</sub> − V<sub>TN</sub>（投影片 3-27）。', eq: 'v<sub>DS(sat)</sub> = ' + f2(r.vs) + ' V' },
-      { t: 'Step 3　比大小選公式。', note: r.reg === 'non' ? 'v<sub>DS</sub> 還沒到夾止點 → 非飽和。' : '超過夾止點 → 飽和，i<sub>D</sub> 跟 v<sub>DS</sub> 無關。', eq: f2(r.vd) + (r.reg === 'non' ? ' &lt; ' : ' ≥ ') + f2(r.vs) + ' ⇒ ' + (r.reg === 'non' ? '非飽和區' : '飽和區') },
-      r.reg === 'non' ? { t: 'Step 4　代非飽和公式。', note: '', eq: 'i<sub>D</sub> = 1.4[2(' + f2(r.vs) + ')(' + f2(r.vd) + ') − ' + f2(r.vd) + '²] = ' + f3(r.id) + ' mA' }
-        : { t: 'Step 4　代飽和公式。', note: '', eq: 'i<sub>D</sub> = 1.4(' + f2(r.vs) + ')² = ' + f3(r.id) + ' mA' }],
-    answer: (g, r) => r.reg === 'cut' ? '截止區，i<sub>D</sub> = 0' : (r.reg === 'non' ? '非飽和區' : '飽和區') + '，i<sub>D</sub> = ' + f3(r.id) + ' mA',
-    draw: (ctx, w, h, g, r) => curve(ctx, w, h, r.K, r.VT, r.vg, r.vd, 2.5)
-  });
-
-  /* 04 K_n */
-  E.liveExample('#ex-kn', {
-    title: '例題 · 從尺寸算 K<sub>n</sub>（預設值＝Example 3.1）',
-    ratio: 0.3, minH: 140, maxH: 200,
-    givens: [
-      { id: 'xk-w', label: 'W', min: 5, max: 60, step: 1, value: 20, fmt: v => v + ' μm' },
-      { id: 'xk-l', label: 'L', min: 0.2, max: 2, step: 0.1, value: 0.8, fmt: v => v.toFixed(1) + ' μm' },
-      { id: 'xk-t', label: 't<sub>ox</sub>', min: 50, max: 400, step: 10, value: 200, fmt: v => v + ' Å' }
-    ],
-    compute: g => { const W = g['xk-w'], L = g['xk-l'], t = g['xk-t'], eox = 3.9 * 8.85e-14, cox = eox / (t * 1e-8); return { W, L, t, cox, kn: W * 1e-4 * 650 * cox / (2 * L * 1e-4) * 1e3 }; },
-    question: (g, r) => 'μ<sub>n</sub> = 650 cm²/V·s、ε<sub>ox</sub> = (3.9)(8.85 × 10<sup>−14</sup>) F/cm，W = <b>' + r.W + ' μm</b>、L = <b>' + r.L.toFixed(1) + ' μm</b>、t<sub>ox</sub> = <b>' + r.t + ' Å</b>。求 C<sub>ox</sub> 與 K<sub>n</sub>。',
-    questionEn: (g, r) => 'With μ<sub>n</sub> = 650 cm²/V–s, ε<sub>ox</sub> = (3.9)(8.85 × 10<sup>−14</sup>) F/cm, W = ' + r.W + ' μm, L = ' + r.L.toFixed(1) + ' μm and t<sub>ox</sub> = ' + r.t + ' Å, find C<sub>ox</sub> and K<sub>n</sub>.',
-    steps: (g, r) => [
-      { t: 'Step 1　C<sub>ox</sub> = ε<sub>ox</sub>/t<sub>ox</sub>。', note: 't<sub>ox</sub> 換 cm：1 Å = 10<sup>−8</sup> cm。', eq: 'C<sub>ox</sub> = 3.4515 × 10<sup>−13</sup> / (' + r.t + ' × 10<sup>−8</sup>) = ' + (r.cox * 1e7).toFixed(3) + ' × 10<sup>−7</sup> F/cm²' },
-      { t: 'Step 2　K<sub>n</sub> = Wμ<sub>n</sub>C<sub>ox</sub>/(2L)。', note: 'W、L 換 cm：1 μm = 10<sup>−4</sup> cm；W/L = ' + (r.W / r.L).toFixed(1) + '。', eq: 'K<sub>n</sub> = (' + r.W + ')(650)(' + (r.cox * 1e7).toFixed(3) + ' × 10<sup>−7</sup>)/(2 × ' + r.L.toFixed(1) + ') = ' + f3(r.kn) + ' mA/V²' }
-    ],
-    answer: (g, r) => 'C<sub>ox</sub> ≈ ' + (r.cox * 1e7).toFixed(3) + ' × 10<sup>−7</sup> F/cm²，K<sub>n</sub> ≈ ' + f2(r.kn) + ' mA/V²' + (r.W === 20 && Math.abs(r.L - 0.8) < 1e-9 && r.t === 200 ? '（＝Example 3.1 的 1.40）' : '')
-  });
-
-  /* 05 Example 3.1 */
-  E.liveExample('#ex-31', {
-    title: 'Example 3.1 · 飽和區電流（v<sub>GS</sub> 可以改）',
-    ratio: 0.42, minH: 180, maxH: 260,
-    givens: [{ id: 'x3-g', label: 'v<sub>GS</sub>', min: 0.4, max: 2, step: 0.05, value: 0.8, fmt: v => v.toFixed(2) + ' V' }],
-    compute: g => { const vg = g['x3-g']; return { vg, id: 1.4 * (vg - 0.4) ** 2 }; },
-    question: (g, r) => 'Example 3.1 的電晶體（K<sub>n</sub> = 1.40 mA/V²、V<sub>TN</sub> = 0.4 V）偏壓在飽和區，v<sub>GS</sub> = <b>' + f2(r.vg) + ' V</b>。i<sub>D</sub> = ？（原題 (a) 0.8 V、(b) 1.6 V）',
-    questionEn: (g, r) => 'The transistor of Example 3.1 is biased in saturation with v<sub>GS</sub> = ' + f2(r.vg) + ' V. Find i<sub>D</sub>.',
-    steps: (g, r) => [
-      { t: 'Step 1　K<sub>n</sub>（前面算過）。', note: 'W = 20 μm、L = 0.8 μm、t<sub>ox</sub> = 200 Å。', eq: 'K<sub>n</sub> = 1.40 mA/V²' },
-      { t: 'Step 2　飽和公式。', note: r.vg <= 0.4 ? 'v<sub>GS</sub> 沒超過 V<sub>TN</sub>，其實是截止。' : '只跟 v<sub>GS</sub> 有關。', eq: 'i<sub>D</sub> = 1.40(' + f2(r.vg) + ' − 0.4)² = ' + f3(r.id) + ' mA' },
-      { t: 'Step 3　跟 (a) 比。', note: '(v<sub>GS</sub> − V<sub>TN</sub>) 是平方，不是線性。', eq: 'i<sub>D</sub> / 0.224 = ' + (r.id / 0.224).toFixed(2) + ' 倍' }
-    ],
-    answer: (g, r) => 'i<sub>D</sub> = ' + f3(r.id) + ' mA',
-    draw: (ctx, w, h, g, r) => {
-      const x0 = Math.max(46, w * 0.1), x1 = w - 40, y0 = 16, y1 = h - 26, X = v => x0 + (v - 0.4) / 1.6 * (x1 - x0), Y = i => y1 - i / 3.7 * (y1 - y0);
-      ctx.strokeStyle = C.ink; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0, y1); ctx.lineTo(x1 + 10, y1); ctx.stroke();
-      labelCJK(ctx, x1 + 8, y1 - 6, 'v<sub>GS</sub>', C['ink-3'], 11, 'right'); labelCJK(ctx, x0 + 6, y0 + 2, 'i<sub>D</sub>（飽和區）', C['ink-3'], 11, 'left');
-      ctx.strokeStyle = C.accent; ctx.lineWidth = 2.4; ctx.beginPath();
-      for (let n = 0; n <= 60; n++) { const v = 0.4 + 1.6 * n / 60; n ? ctx.lineTo(X(v), Y(1.4 * (v - 0.4) ** 2)) : ctx.moveTo(X(v), Y(0)); }
-      ctx.stroke();
-      [[0.8, 0.224], [1.6, 2.016]].forEach(([v, i]) => { ctx.fillStyle = C['ink-3']; ctx.beginPath(); ctx.arc(X(v), Y(i), 4, 0, 6.283); ctx.fill(); });
-      ctx.fillStyle = C.accent; ctx.beginPath(); ctx.arc(X(r.vg), Y(r.id), 6, 0, 6.283); ctx.fill();
-    }
-  });
-
-  /* 07 PMOS */
-  E.liveExample('#ex-pm', {
-    title: '例題 · PMOS 判斷區域、算 i<sub>D</sub>（自編）',
-    ratio: 0.42, minH: 180, maxH: 260,
-    givens: [
-      { id: 'xp-g', label: 'v<sub>SG</sub>', min: 0, max: 2.5, step: 0.05, value: 1.5, fmt: v => v.toFixed(2) + ' V' },
-      { id: 'xp-d', label: 'v<sub>SD</sub>', min: 0, max: 2.5, step: 0.05, value: 2, fmt: v => v.toFixed(2) + ' V' },
-      { id: 'xp-t', label: 'V<sub>TP</sub>', min: -1.2, max: -0.2, step: 0.05, value: -0.5, fmt: v => v.toFixed(2) + ' V' }
-    ],
-    compute: g => { const vg = g['xp-g'], vd = g['xp-d'], VTP = g['xp-t'], K = 1.0, vs = vg + VTP; const reg = vg <= -VTP ? 'cut' : vd < vs ? 'non' : 'sat'; return { vg, vd, VTP, K, vs, reg, id: reg === 'non' ? K * (2 * vs * vd - vd * vd) : reg === 'sat' ? K * vs * vs : 0 }; },
-    question: (g, r) => 'E-PMOS：K<sub>p</sub> = 1.0 mA/V²、V<sub>TP</sub> = <b>' + f2(r.VTP) + ' V</b>，v<sub>SG</sub> = <b>' + f2(r.vg) + ' V</b>、v<sub>SD</sub> = <b>' + f2(r.vd) + ' V</b>。在哪一區？i<sub>D</sub> = ？',
-    questionEn: (g, r) => 'An E-PMOS has K<sub>p</sub> = 1.0 mA/V² and V<sub>TP</sub> = ' + f2(r.VTP) + ' V, with v<sub>SG</sub> = ' + f2(r.vg) + ' V and v<sub>SD</sub> = ' + f2(r.vd) + ' V. Which region? Find i<sub>D</sub>.',
-    steps: (g, r) => r.reg === 'cut' ? [{ t: 'Step 1　垂直條件。', note: '要 v<sub>SG</sub> &gt; |V<sub>TP</sub>|。', eq: f2(r.vg) + ' ≤ ' + f2(-r.VTP) + ' ⇒ 截止' }] : [
-      { t: 'Step 1　垂直條件。', note: '要 v<sub>SG</sub> &gt; |V<sub>TP</sub>|（等於 v<sub>GS</sub> &lt; V<sub>TP</sub>）。', eq: f2(r.vg) + ' &gt; ' + f2(-r.VTP) + ' ✓' },
-      { t: 'Step 2　夾止點。', note: 'NMOS 的 v<sub>GS</sub> − V<sub>TN</sub> → v<sub>SG</sub> + V<sub>TP</sub>。', eq: 'v<sub>SD(sat)</sub> = ' + f2(r.vg) + ' + (' + f2(r.VTP) + ') = ' + f2(r.vs) + ' V' },
-      { t: 'Step 3　選公式。', note: '', eq: f2(r.vd) + (r.reg === 'non' ? ' &lt; ' : ' ≥ ') + f2(r.vs) + ' ⇒ ' + (r.reg === 'non' ? '非飽和' : '飽和') },
-      { t: 'Step 4　代公式。', note: '電流方向 S → D（流出汲極為正）。', eq: r.reg === 'non' ? 'i<sub>D</sub> = 1.0[2(' + f2(r.vs) + ')(' + f2(r.vd) + ') − ' + f2(r.vd) + '²] = ' + f3(r.id) + ' mA' : 'i<sub>D</sub> = 1.0(' + f2(r.vs) + ')² = ' + f3(r.id) + ' mA' }],
-    answer: (g, r) => r.reg === 'cut' ? '截止，i<sub>D</sub> = 0' : (r.reg === 'non' ? '非飽和區' : '飽和區') + '，i<sub>D</sub> = ' + f3(r.id) + ' mA',
-    draw: (ctx, w, h, g, r) => curve(ctx, w, h, 1.0, -r.VTP, r.vg, r.vd, 2.5, 'v<sub>SD</sub>')
-  });
-})();
-
-/* 小測驗 */
-(function () {
-  'use strict';
+  if (!/ch3-part3/.test(location.pathname)) return;
   if (!window.__c3) return;
   window.__c3.quiz('#quiz', [
     { zh: 'v<sub>DS</sub> 很小、v<sub>GS</sub> &gt; V<sub>TN</sub> 時，i<sub>D</sub> 和 v<sub>DS</sub> 的關係？', en: 'For small v<sub>DS</sub> and v<sub>GS</sub> &gt; V<sub>TN</sub>, how is i<sub>D</sub> related to v<sub>DS</sub>?',

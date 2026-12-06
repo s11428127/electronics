@@ -351,3 +351,22 @@ item 有 `zh` → `shared/hw.js` 以英文題幹為主，中文收在「中文�
 - 拿掉：講義截圖（`img/ch2/s2-*.jpg` 刪除）、6 個 liveExample、二極體電流與 Ex 2.9 的模組。
 
 - 12/6：使用者問 CH3 PART 1 是不是不見了 → 首頁加「CH3 PART 1」卡片連到 `ch3-part2.html#fet`，PART 2 頁 01～05 節 part-tag 改「原講義 CH3 PART 1、2」。
+
+## 12/6：CH3 改成版型 v2 ＋ PART 4、5 ＋ 12/1、12/2 板書
+
+使用者：「CH3 也照 CH2 PART 4 的新方式改，後面我給你的範圍也是」。給 CH3_PART4_1（3-1～3-62）、CH3_PART5_1（3-1～3-93，涵蓋 PART 4）、12/1 板書（3 頁）、12/2 板書 V2（11 頁）。兩份板書 PDF 第 1 頁都是封面。
+
+| 頁面 | 講義／板書 | 小節 id |
+|---|---|---|
+| `ch3-part2.html`（重寫 v2） | 3-1～3-23＋11/24 板書 | fet struct type field moscap nmos on |
+| `ch3-part3.html`（重寫 v2） | 3-24～3-35＋12/1 板書（交流模型） | small pinch ac regions kn ex31 |
+| `ch3-part4.html`（新） | 3-36～3-68＋11/25、12/2 板書 | pmos pmosb table ex32 sym dmos dpmos cmos sum |
+| `ch3-part5.html`（新） | 3-69～3-93＋12/1 板書 | clm body other（次臨界、崩潰、溫度：`details.ref-fold` 參考，不出題）dcwhy dc |
+| `ch3-1201.html`、`ch3-1202.html`（新） | 純板書（不放照片，圖重畫） | n1…n4／n1…n9 |
+
+- v2：不放講義截圖（36 張沒用到的 `img/ch3/*.jpg` 已刪，只留板書頁用的 `bd-*`）；每種情況一張圖 `.cases`；公式卡 `.fgrid`；例題靜態詳解 `.wx`（Example 3.1、3.2、3.3）；每節填充前放計算練習（`data-title="🧮 計算練習…"`）。
+- 新圖庫 `assets/ch3-figs2.js`（掛到 `__K3.F`）：acTwo rds dnDev dnE dnD dnOff dpDev dpE dpD dnBiasE dnBiasD dpBiasE dpBiasD dnCurves cmos0 cmos1 clm clmFlat clmDev roInf roFin body2 bodyVt dcNo dcLin dcBig csFull csDC ex33 bdSym。
+- 題庫：`ch3-v2-ex.js`（`__CH3VEX`，15 題 pp：on 2、ex32 2、dmos 3、clm 3、body 1、dc 2）；`ch3-more-concept.js`（`__CH34C` ch34c，11 節 × 8 = 88 題：ac ex32 sym dmos dpmos cmos sum clm body dcwhy dc）；`ch3-part3-concept.js` 的 pmos／pmosb／table 連到 PART 4。`ch3-part3-ex.js` 的 Example 3.1 改 sec `ex31-wx`（被 `.wx` 取代，不顯示）。
+- 互動：PART 4 `#kb-dmos`（拉 v<sub>GS</sub> 看通道＋轉移曲線）、`#kb-cmos`（切輸入）；PART 5 `#kb-clm`（λ）、`#kb-q`（Q 點＋振幅）。名詞圖鑑 e34、e35。故事 `ch3-part4-story.js`（14 幕）、`ch3-part5-story.js`（13 幕）。
+- 程式驗算：Example 3.2 v<sub>SG</sub> = 2.08 V、v<sub>SD</sub> &gt; 1.58 V；Example 3.3 V<sub>GS</sub> = 2 V、I<sub>D</sub> = 0.1 mA、V<sub>DS</sub> = 3 V、P = 0.3 mW；仿題：D-NMOS I<sub>DSS</sub> = 1 mA；CLM V<sub>A</sub> = 50 V → r<sub>o</sub> = 100 kΩ；基板效應 V<sub>TN</sub> = 0.903 V；R<sub>D</sub> = 45 kΩ → 非飽和 V<sub>DS</sub> = 0.760 V、I<sub>D</sub> = 0.0942 mA。
+- 勘誤（頁面 `#check`，請使用者確認）：3-36 ε<sub>ox</sub> 的 8.55 應為 8.85×10<sup>−14</sup>；3-30 表格 I<sub>D</sub> = (K<sub>n</sub>/2)(…)<sup>2</sup> 是另一套 K<sub>n</sub> 定義；3-61「E-NMOS V<sub>PN</sub> &lt; 0」應為 E-PMOS V<sub>TP</sub> &lt; 0；3-51「二極體名稱」應為電晶體；3-20 V<sub>TP</sub> 應為 V<sub>TN</sub>；3-78 φ 下標不一致；板書「Basing」＝Biasing；12/1 板書飽和／非飽和兩行名稱寫反；12/1「V<sub>SD</sub> 變小」應指 V<sub>GD</sub>（請確認）。講義沒回答「如果含有 R<sub>S</sub>」。

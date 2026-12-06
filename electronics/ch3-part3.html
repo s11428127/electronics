@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MOSFET 電流電壓特性</title>
-<meta name="description" content="電子學 CH3 PART 3 互動講義：小 v_DS 的通道電阻、通道變薄與夾止、非飽和區與飽和區、i_D–v_DS 曲線族、導電參數 K_n 與寬長比、Example 3.1、VCCS、PMOS 與符號、Table 3.1。">
+<title>NMOS 的電流電壓特性</title>
+<meta name="description" content="電子學 CH3 PART 3：小 v_DS 的通道電阻、通道變薄與夾止、交流訊號與 VCCS、三個區、導電參數 K_n、Example 3.1。">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,42 +29,38 @@
     <ol>
       <li><a href="#story-sec"><i>▶</i>故事模式（先看這個）</a></li>
       <li><a href="#terms-pic"><i>🖼</i>名詞圖鑑</a></li>
-      <li><a href="#small"><i>01</i>v<sub>DS</sub> 很小：通道像電阻</a></li>
-      <li><a href="#pinch"><i>02</i>通道變薄與夾止（板書 ⑤）</a></li>
-      <li><a href="#regions"><i>03</i>曲線族與三個區</a></li>
-      <li><a href="#kn"><i>04</i>導電參數 K<sub>n</sub></a></li>
-      <li><a href="#ex31"><i>05</i>Example 3.1 與 VCCS</a></li>
-      <li><a href="#pmos"><i>06</i>PMOS 與電路符號</a></li>
-      <li><a href="#pmosb"><i>06+</i>板書：E-PMOS 五步驟（11/18、11/25）</a></li>
-      <li><a href="#table"><i>07</i>PMOS 公式與 Table 3.1</a></li>
+      <li><a href="#small"><i>01</i>v<sub>DS</sub> 很小</a></li>
+      <li><a href="#pinch"><i>02</i>夾止</a></li>
+      <li><a href="#ac"><i>03</i>交流與 VCCS</a></li>
+      <li><a href="#regions"><i>04</i>三個區</a></li>
+      <li><a href="#kn"><i>05</i>K<sub>n</sub> 與 W/L</a></li>
+      <li><a href="#ex31"><i>06</i>Example 3.1</a></li>
       <li><a href="#check"><i>!</i>講義勘誤</a></li>
       <li><a href="#glossary"><i>★</i>名詞中英對照</a></li>
       <li><a href="#quiz-sec"><i>✓</i>觀念小測驗</a></li>
     </ol>
   </nav>
-
   <main>
     <div class="hero">
-      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 3</span>Chapter 3 · 3.1.3～3.1.8 · 投影片 3-24～3-40</div>
-      <h1>MOSFET 的電流電壓特性</h1>
-      <p class="sub">PART 2 把通道「打開」了。這頁回答板書第 ⑤ 步：<strong>固定 v<sub>GS</sub>、把 v<sub>DS</sub> 加大，i<sub>D</sub> 怎麼變？</strong>答案是一條先上升、後變平的曲線——因為通道在汲極那一端被「夾止」了。</p>
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 3</span>Chapter 3 · 3.1.3 · 投影片 3-24～3-38 ＋ 11/24 板書 ⑤</div>
+      <h1>NMOS 的電流電壓特性</h1>
+      <p class="sub">固定 v<sub>GS</sub>，把 v<sub>DS</sub> 從小加大：i<sub>D</sub> 先像電阻一樣上升，接著越彎，最後在汲極端<strong>夾止</strong>後變平（飽和）。</p>
       <div class="hero-meta">
         <span class="chip h">🎯 第 3 次考試範圍</span>
         <span class="chip">16 個畫面的故事模式</span>
-        <span class="chip">講義原圖＋重畫圖對照</span>
-        <span class="chip">7 個互動模組</span>
-        <span class="chip">4 個可改數字例題</span>
-        <span class="chip">Example 3.1＋8 題仿題</span>
-        <span class="chip">64 題觀念填充</span>
+        <span class="chip">每種情況一張圖</span>
+        <span class="chip">2 個互動模組</span>
+        <span class="chip">Example 3.1 詳解</span>
+        <span class="chip">計算練習 4 題</span>
+        <span class="chip">填充 48 題</span>
       </div>
-      <div class="lec-links"><a href="ch3-part2.html">⏮ CH3 PART 2：構造與導通條件</a><a href="ch3-1124.html">📝 11/24 上課筆記（純板書）</a><a href="ch3-1125.html">📝 11/25 上課筆記（E-PMOS，純板書）</a><a href="ch2-1118.html#n5">📝 11/18 板書（PMOS 剖面）</a></div>
-      <p class="note">這份講義的投影片 3-1～3-23 跟 PART 2 一樣，已經放在 <a href="ch3-part2.html">PART 2</a>；這頁從 3-24 開始，另外補上 3-20 新加的 K<sub>n</sub> 說明。原圖可以點一下放大。</p>
+      <div class="lec-links"><a href="ch3-part2.html">⏮ CH3 PART 2：構造與導通條件</a><a href="ch3-part4.html">⏭ CH3 PART 4：PMOS、空乏型、CMOS</a><a href="ch3-1124.html">📝 11/24 上課筆記（純板書）</a></div>
     </div>
 
     <section class="sec" id="story-sec">
       <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 3</span>Story mode · 先看這段，再往下讀</div>
       <h2>16 個畫面看懂這一段<span class="h2-en">THE STORY IN 16 SCENES</span></h2>
-      <p class="lede">點畫面（或往左滑）前進一步，點左邊四分之一退回。前兩幕先複習 PART 2。</p>
+      <p class="lede">點畫面（或往左滑）前進一步，點左邊四分之一退回。</p>
       <div id="story"></div>
     </section>
 
@@ -76,51 +72,21 @@
 
     <div class="sec-pick" id="sec-pick"></div>
 
-    <!-- 01 -->
     <section class="sec" id="small">
       <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 3</span>01 · 投影片 3-24、3-26 · Fig 3.8 Small v<sub>DS</sub></div>
       <h2>v<sub>DS</sub> 很小：通道像一顆電阻<span class="h2-en">SMALL v<sub>DS</sub> · CHANNEL AS A RESISTOR</span></h2>
-      <p class="lede">v<sub>DS</sub> 很小時，通道厚度從頭到尾一樣，它就是一顆<strong>由 v<sub>GS</sub> 決定阻值的電阻</strong>。</p>
-      <div class="eq">v<em>GS</em> &lt; V<em>TN</em> ⇒ i<em>D</em> = 0　　v<em>GS</em> &gt; V<em>TN</em> ⇒ i<em>D</em> ∝ v<em>DS</em>（i<em>D</em> = v<em>DS</em> / R）　　v<em>GS</em> ↑ ⇒ R ↓ ⇒ 斜率 ↑</div>
+      <p class="lede">v<sub>DS</sub> 很小時，通道從頭到尾一樣厚，它就是一顆<b>由 v<sub>GS</sub> 決定阻值的電阻</b>。</p>
+      <div class="cases"><div class="case"><div class="case-h">v<sub>GS</sub> &lt; V<sub>TN</sub><small>沒有通道</small></div><div class="tf-fig" data-k3="cutoff"></div><div class="case-r"><b>i<sub>D</sub> = 0</b>（截止區）</div></div><div class="case"><div class="case-h">v<sub>GS</sub> &gt; V<sub>TN</sub>、v<sub>DS</sub> 很小<small>通道均勻</small></div><div class="tf-fig" data-k3="stage0"></div><div class="case-r">i<sub>D</sub> = v<sub>DS</sub>/R，<b>i<sub>D</sub> ∝ v<sub>DS</sub></b>（線性電阻區）</div></div></div>
       <div class="tf">
-        <div class="tf-txt">
-          <p>Fig 3.8：v<sub>DS</sub> 夠小時，i<sub>D</sub> 對 v<sub>DS</sub> 的特性曲線：</p>
-          <p>(1) v<sub>GS</sub> &lt; V<sub>TN</sub> ⇒ i<sub>D</sub> = 0（<button class="tm" data-t="截止區">截止區</button>）。</p>
-          <p>(2) v<sub>GS</sub> &gt; V<sub>TN</sub> ⇒ i<sub>D</sub> ∝ v<sub>DS</sub>（看某一條線）：固定 v<sub>GS</sub>，v<sub>DS</sub> ↑ ⇒ i<sub>D</sub> ↑，i<sub>D</sub> = v<sub>DS</sub>/R。</p>
-          <p>(3) 固定 v<sub>DS</sub>，v<sub>GS</sub> ↑ ⇒ i<sub>D</sub> ↑（看不同的線）：v<sub>GS</sub> ↑ → 反轉層越厚 → 傳導性越好（R ↓）→ 根據歐姆定律 i<sub>D</sub> ↑。</p>
-        </div>
-        <div class="tf-figs">
-          <figure class="tf-orig"><img src="img/ch3/fig38.jpg" alt="Fig 3.8 小 v_DS 的 i_D–v_DS" loading="lazy"><figcaption><b>講義原圖</b> p.24 · Fig 3.8（v<sub>GS2</sub> 通道 R 小、v<sub>GS1</sub> 通道 R 大）</figcaption></figure>
-          <div class="tf-fig" data-k3="small"></div>
-        </div>
+        <div class="tf-txt"><ul class="kp"><li>固定 v<sub>DS</sub>、v<sub>GS</sub> ↑ → 反轉層越厚 → 傳導性越好（<b>R ↓</b>）→ i<sub>D</sub> ↑。</li><li>所以 v<sub>GS</sub> 越大，那條直線越陡（斜率 = 1/R）。</li><li>之後只看<b>一條</b>特性曲線（固定一個 v<sub>GS</sub>）。</li></ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="small"></div></div>
       </div>
-      <div class="tf">
-        <div class="tf-txt">
-          <p>講義 3-26 上半（手繪圖）：v<sub>GS</sub> ↑，通道裡的電子變多、R ↓，所以那條直線越陡（斜率 = 1/R）。</p>
-          <p>之後只看<strong>一條</strong>特性曲線（固定一個 v<sub>GS</sub>），看 v<sub>DS</sub> 加大會怎樣 → 下一節。</p>
-        </div>
-        <div class="tf-figs">
-          <figure class="tf-orig"><img src="img/ch3/triode.jpg" alt="Nonsaturation Triode Region 手繪圖" loading="lazy"><figcaption><b>講義原圖</b> p.26 · Nonsaturation（Triode Region），出處：NMOS I-V Characteristics 影片</figcaption></figure>
-          <div class="tf-fig" data-k3="stage0"></div>
-        </div>
-      </div>
-      <div class="bench">
-        <div class="bench-head"><h3>拉 v<sub>GS</sub>，看那條直線變陡</h3><span class="spacer"></span><span class="tag">K<sub>n</sub> = 1.4 mA/V²、V<sub>TN</sub> = 0.4 V（Example 3.1）</span></div>
-        <div id="kb-small"></div>
-      </div>
-      <div class="howto">
-        <h4>看 Fig 3.8 的題目</h4>
-        <ol>
-          <li>先看 v<sub>GS</sub> 有沒有超過 V<sub>TN</sub>：沒有就是貼著橫軸的 0。</li>
-          <li>有的話，v<sub>DS</sub> 小 → 直線，斜率 = 1/R。</li>
-          <li>v<sub>GS</sub> 越大 → 通道越厚 → R 越小 → 線越陡。</li>
-        </ol>
-      </div>
+      <div class="fgrid"><div class="fcard key"><div class="mx">i<sub>D</sub> = <span class="fr"><span>v<sub>DS</sub></span><span>R</span></span>，R ↓ 當 v<sub>GS</sub> ↑</div><div class="fcap">Fig 3.8：v<sub>DS</sub> 夠小時</div></div></div>
       <div class="pitfall">
         <h4>常見錯誤</h4>
         <ul>
-          <li><span class="x">✗</span> v<sub>GS</sub> 越大通道電阻越大。<span class="o">✓ 越大越厚，R 越小</span>。</li>
-          <li><span class="x">✗</span> 只要 v<sub>DS</sub> &gt; 0 就有電流。<span class="o">✓ 還要 v<sub>GS</sub> &gt; V<sub>TN</sub></span>，不然在截止區。</li>
+          <li><span class="x">✗</span> v<sub>GS</sub> 越大通道電阻越大。<span class="o">✓ 越大越厚，R 越小</span></li>
+          <li><span class="x">✗</span> 只要 v<sub>DS</sub> &gt; 0 就有電流。<span class="o">✓ 還要 v<sub>GS</sub> &gt; V<sub>TN</sub></span></li>
         </ul>
       </div>
       <div class="cf-wrap" id="cf-small">
@@ -129,498 +95,208 @@
       </div>
     </section>
 
-    <!-- 02 -->
     <section class="sec" id="pinch">
-      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 3</span>02 · 投影片 3-25～3-29 ＋ 11/24 板書 ⑤ · Fig 3.9 Pinch Off</div>
-      <h2>通道變薄與夾止（板書 ⑤）<span class="h2-en">CHANNEL TAPERING AND PINCH OFF</span></h2>
-      <p class="lede">固定 v<sub>GS</sub>（&gt; V<sub>TN</sub>），把 v<sub>DS</sub> 從小加大：汲極端的通道越來越薄，薄到零就是<button class="tm" data-t="夾止">夾止</button>。</p>
-      <div class="eq">v<em>DS</em> = v<em>DG</em> + v<em>GS</em> = v<em>GS</em> − v<em>GD</em>　　夾止：v<em>GD</em> = V<em>TN</em> ⇒ v<em>DS(sat)</em> = v<em>GS</em> − V<em>TN</em></div>
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 3＋板書 ⑤</span>02 · 投影片 3-25、3-27、3-31 ＋ 11/24 板書 ⑤ · Fig 3.9 Pinch Off</div>
+      <h2>通道變薄與夾止<span class="h2-en">CHANNEL TAPERING AND PINCH OFF</span></h2>
+      <p class="lede">固定 v<sub>GS</sub>（&gt; V<sub>TN</sub>），把 v<sub>DS</sub> 加大：汲極端的通道越來越薄，薄到零就是<b>夾止</b>，之後電流不再變大。</p>
+      <div class="cases"><div class="case"><div class="case-h">(a) v<sub>DS</sub> 很小<small>通道均勻</small></div><div class="tf-fig" data-k3="stage0"></div><div class="case-r">i<sub>D</sub> ∝ v<sub>DS</sub>（線性電阻區）</div></div><div class="case"><div class="case-h">(b) v<sub>DS</sub> 變大<small>v<sub>GD</sub> ↓ → 汲極端變薄</small></div><div class="tf-fig" data-k3="stage1"></div><div class="case-r">增量電阻變大 → 斜率漸小（三極管區）</div></div><div class="case"><div class="case-h">(c) v<sub>DS</sub> = v<sub>DS(sat)</sub><small>v<sub>GD</sub> = V<sub>TN</sub></small></div><div class="tf-fig" data-k3="stage2"></div><div class="case-r">汲極端電子密度 = 0 → <b>夾止</b>，斜率 = 0</div></div><div class="case"><div class="case-h">(d) v<sub>DS</sub> &gt; v<sub>DS(sat)</sub><small>夾止點往 S 移</small></div><div class="tf-fig" data-k3="stage3"></div><div class="case-r">電子到夾止點被電場掃進 D → <b>i<sub>D</sub> 不變（飽和區）</b></div></div></div>
+      <div class="fgrid"><div class="fcard"><div class="mx">v<sub>DS</sub> = v<sub>DG</sub> + v<sub>GS</sub> = v<sub>GS</sub> − v<sub>GD</sub></div><div class="fcap">繞一圈 D → G → S</div></div><div class="fcard key"><div class="mx">v<sub>DS(sat)</sub> = v<sub>GS</sub> − V<sub>TN</sub></div><div class="fcap">夾止點：v<sub>GD</sub> = V<sub>TN</sub></div></div></div>
       <div class="derive">
         <h4>從 v<sub>GD</sub> 推出夾止點</h4>
         <ol>
-          <li><span class="d-eq">v<sub>DS</sub> = v<sub>DG</sub> + v<sub>GS</sub> = v<sub>GS</sub> − v<sub>GD</sub></span>
-            <div class="why">繞一圈 D → G → S 把電壓加起來。v<sub>DG</sub> = −v<sub>GD</sub>。</div></li>
+          <li><span class="d-eq">v<sub>DS</sub> = v<sub>GS</sub> − v<sub>GD</sub></span>
+            <div class="why">繞一圈 D → G → S 把電壓加起來。</div></li>
           <li><span class="d-eq">v<sub>GS</sub> 固定、v<sub>DS</sub> ↑ ⇒ v<sub>GD</sub> ↓</span>
-            <div class="why">移項：v<sub>GD</sub> = v<sub>GS</sub> − v<sub>DS</sub>。汲極端「閘極比汲極高多少」越來越少，那裡吸來的電子就越少。</div></li>
+            <div class="why">汲極端「閘極比汲極高多少」變少，那裡吸來的電子就變少。</div></li>
           <li><span class="d-eq">汲極端通道變薄 ⇒ di<sub>D</sub>/dv<sub>DS</sub> 變小</span>
-            <div class="why">增量電阻變大，曲線斜率漸小（Fig 3.9(b)，三極管區）。</div></li>
-          <li><span class="d-eq">v<sub>GD</sub> 降到 V<sub>TN</sub>：汲極端剛好感應不到通道（若有若無）</span>
-            <div class="why">V<sub>TN</sub> 就是「剛好能感應通道的最小電壓」，所以汲極端的電子密度 = 0 → 夾止（pinch off）。</div></li>
-          <li><span class="d-eq hi">v<sub>DS(sat)</sub> = v<sub>GS</sub> − V<sub>TN</sub>（或 v<sub>GS</sub> − v<sub>DS(sat)</sub> = V<sub>TN</sub>）</span>
-            <p>把 v<sub>GD</sub> = V<sub>TN</sub> 代回第一步。這一點的斜率 = 0，是非飽和與飽和的分界點。</p></li>
+            <div class="why">增量電阻變大，曲線開始彎。</div></li>
+          <li><span class="d-eq">v<sub>GD</sub> = V<sub>TN</sub>：汲極端剛好感應不到通道</span>
+            <div class="why">V<sub>TN</sub> 就是剛好能感應通道的最小電壓。</div></li>
+          <li><span class="d-eq hi">v<sub>DS(sat)</sub> = v<sub>GS</sub> − V<sub>TN</sub></span>
+            <p>把 v<sub>GD</sub> = V<sub>TN</sub> 代回第一式；這一點就是非飽和和飽和的分界。</p></li>
         </ol>
       </div>
       <div class="tf">
-        <div class="tf-txt">
-          <p>Fig 3.9(a)：v<sub>GS</sub> &gt; V<sub>TN</sub> 且 v<sub>DS</sub> 甚小 → 通道均勻 → i<sub>D</sub> ∝ v<sub>DS</sub>（線性電阻區）。</p>
-          <p>Fig 3.9(b)：v<sub>DS</sub> 漸增 → v<sub>GD</sub> 漸減 → 靠近<strong>汲極端</strong>的反轉層漸薄 → 此處 di<sub>D</sub>/dv<sub>DS</sub> 減小（增量電阻變大）→ i<sub>D</sub>–v<sub>DS</sub> 斜率漸小（三極管區）。</p>
-        </div>
-        <div class="tf-figs">
-          <figure class="tf-orig"><img src="img/ch3/fig39ab.jpg" alt="Fig 3.9(a)(b)" loading="lazy"><figcaption><b>講義原圖</b> p.25 · Fig 3.9(a) 線性電阻區、(b) 三極管區</figcaption></figure>
-          <div class="tf-fig" data-k3="stage1"></div>
-        </div>
-      </div>
-      <div class="tf">
-        <div class="tf-txt">
-          <p>Fig 3.9(c)：v<sub>DS</sub> = v<sub>DS(sat)</sub> = v<sub>GS</sub> − V<sub>TN</sub> 時，反轉層靠近汲極端的電子密度 = 0（<strong>通道夾止 pinch off</strong>）⇒ 汲極端的增量電導為零（di<sub>D</sub>/dv<sub>DS</sub> = 0，斜率為 0）。</p>
-          <p>v<sub>DS(sat)</sub> 是汲極端產生零反轉電荷時的汲-源極「<strong>飽和電壓</strong>」。v<sub>GD</sub> = V<sub>TN</sub> 代表汲極端剛好在感應通道的邊界——藍色三角形的最右邊。</p>
-        </div>
-        <div class="tf-figs">
-          <figure class="tf-orig"><img src="img/ch3/fig39cd.jpg" alt="Fig 3.9(c)(d)" loading="lazy"><figcaption><b>講義原圖</b> p.27 · Fig 3.9(c) 夾止、(d) 飽和</figcaption></figure>
-          <figure class="tf-orig"><img src="img/ch3/pinch.jpg" alt="Pinch off 與 Saturation 手繪圖" loading="lazy"><figcaption><b>講義原圖</b> p.28 · Pinch off（v<sub>GD</sub> = V<sub>TN</sub>）、Saturation</figcaption></figure>
-          <div class="tf-fig" data-k3="stage2"></div>
-        </div>
-      </div>
-      <div class="tf">
-        <div class="tf-txt">
-          <p>Fig 3.9(d)：v<sub>DS</sub> ≥ v<sub>DS(sat)</sub> → 反轉電荷密度為零的位置<strong>往 S 移</strong>（通道長度縮減）。電子從 S 進入通道、到達夾止點後，再由電場 E（v<sub>DS</sub> 形成）<strong>掃入汲極</strong>。</p>
-          <p>理想 MOSFET：v<sub>DS</sub> ≥ v<sub>DS(sat)</sub> 時 <strong>i<sub>D</sub> 不變</strong>，這一段叫<button class="tm" data-t="飽和區">飽和區</button>。可以這樣想：i<sub>D</sub> = v<sub>DS</sub>/R，v<sub>DS</sub> 變大、通道內縮越多、等效電阻 R 也越大，電流維持固定。</p>
-        </div>
-        <div class="tf-figs">
-          <div class="tf-fig" data-k3="stage3"></div>
-        </div>
-      </div>
-      <div class="tf">
-        <div class="tf-txt">
-          <p><strong>板書 11/24 第 ⑤ 步</strong>：(4) V<sub>DS</sub> 與 i<sub>D</sub> 關係（固定 V<sub>GS</sub>）——應為 (5)，見勘誤。</p>
-          <p>固定 V<sub>GS</sub>（垂直）、調 V<sub>DS</sub>（水平）：</p>
-          <p>非飽和：i<sub>D</sub> = K<sub>n</sub>[2(V<sub>GS</sub> − V<sub>TN</sub>)V<sub>DS</sub> − V<sub>DS</sub><sup>2</sup>]　（到 V<sub>DS(sat)</sub> 為止）</p>
-          <p>飽和區：i<sub>D</sub> = K<sub>n</sub>(V<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup>　（一條水平線）</p>
-        </div>
-        <div class="tf-figs">
-          <figure class="tf-orig board"><img src="img/ch3/bd-iv.jpg" alt="板書：固定 V_GS 調 V_DS 的 i_D 曲線" loading="lazy"><figcaption><b>板書 11/24</b> · ⑤ 固定 V<sub>GS</sub> 下調 V<sub>DS</sub></figcaption></figure>
-          <div class="tf-fig" data-k3="ivN"></div>
-        </div>
+        <div class="tf-txt"><ul class="kp"><li>為什麼飽和後電流不變？可以想成 i<sub>D</sub> = v<sub>DS</sub>/R：v<sub>DS</sub> 變大，但通道內縮、等效電阻 R 也變大，兩個抵消。</li><li>板書 ⑤：非飽和 i<sub>D</sub> = K<sub>n</sub>[2(V<sub>GS</sub> − V<sub>TN</sub>)V<sub>DS</sub> − V<sub>DS</sub><sup>2</sup>]、飽和 i<sub>D</sub> = K<sub>n</sub>(V<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup>。</li></ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="ivN"></div></div>
       </div>
       <div class="bench">
         <div class="bench-head"><h3>把 v<sub>DS</sub> 一路加大，看通道和曲線一起動</h3><span class="spacer"></span><span class="tag">v<sub>GS</sub> = 1.6 V、V<sub>TN</sub> = 0.4 V、K<sub>n</sub> = 1.4 mA/V²</span></div>
         <div id="kb-pinch"></div>
       </div>
       <div class="howto">
-        <h4>畫板書第 ⑤ 步（i<sub>D</sub>–v<sub>DS</sub>，固定 V<sub>GS</sub>）</h4>
+        <h4>畫 i<sub>D</sub>–v<sub>DS</sub>（固定 V<sub>GS</sub>）</h4>
         <ol>
-          <li>橫軸 v<sub>DS</sub>、縱軸 i<sub>D</sub>。</li>
-          <li>標出 V<sub>DS(sat)</sub> = V<sub>GS</sub> − V<sub>TN</sub>。</li>
-          <li>左邊畫往上彎的曲線（非飽和），到 V<sub>DS(sat)</sub> 剛好變平。</li>
-          <li>右邊畫水平線（飽和），旁邊寫兩個公式。</li>
+          <li>原點出發：先一段斜直線（電阻）。</li>
+          <li>慢慢彎下來（汲極端變薄）。</li>
+          <li>到 v<sub>DS(sat)</sub> = v<sub>GS</sub> − V<sub>TN</sub> 變水平。</li>
+          <li>之後水平線 = K<sub>n</sub>(v<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup>。</li>
         </ol>
       </div>
       <div class="pitfall">
         <h4>常見錯誤</h4>
         <ul>
-          <li><span class="x">✗</span> 夾止後通道斷了，電流變 0。<span class="o">✓ 電子到夾止點後被電場掃進汲極，電流維持不變</span>。</li>
-          <li><span class="x">✗</span> 變薄的是源極那端。<span class="o">✓ 汲極端</span>（那裡 v<sub>GD</sub> 最小）。</li>
-          <li><span class="x">✗</span> v<sub>DS(sat)</sub> = v<sub>GS</sub> + V<sub>TN</sub>。<span class="o">✓ v<sub>GS</sub> − V<sub>TN</sub></span>（PMOS 才是 v<sub>SG</sub> + V<sub>TP</sub>）。</li>
+          <li><span class="x">✗</span> 先變薄的是源極端。<span class="o">✓ 汲極端先變薄（v<sub>GD</sub> 最小）</span></li>
+          <li><span class="x">✗</span> 夾止後通道斷掉、電流變 0。<span class="o">✓ 電子被電場掃進汲極，電流維持</span></li>
         </ul>
       </div>
       <div class="cf-wrap" id="cf-pinch">
-        <h3>🧠 觀念填充 02</h3>
+        <h3>🧠 觀念填充 02（不用算，用選的）</h3>
         <div class="hw-list" data-bank="__CH33C" data-sec="pinch"></div>
       </div>
     </section>
 
-    <!-- 03 -->
+    <section class="sec" id="ac">
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 3</span>03 · 投影片 3-28～3-30 · AC Signals and VCCS</div>
+      <h2>交流訊號加在哪裡？電壓控制電流源<span class="h2-en">AC SIGNALS AND VCCS</span></h2>
+      <p class="lede">交流訊號加在哪一隻腳，結果完全不一樣：在飽和區，<b>只有 v<sub>gs</sub> 能產生交流電流</b>。</p>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp"><li>(a) 固定 V<sub>GS</sub>、改變 V<sub>DS</sub>：Δi<sub>D</sub> = g<sub>ds</sub>Δv<sub>DS</sub> = 0 → <b>只有直流電流</b>（汲源電壓雖然變，電流不變）。</li><li>(b) 固定 V<sub>DS</sub>、改變 V<sub>GS</sub>：Δi<sub>D</sub> = g<sub>m</sub>Δv<sub>GS</sub> → <b>直流＋交流電流</b>。</li></ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="acTwo"></div></div>
+      </div>
+      <h3 class="sub-h">D–S 等效電路概念（3-29）</h3>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp"><li>v<sub>gs</sub>(t) 用電場控制通道 → D、S 之間像一顆會變的電阻 R<sub>DS</sub>(t)。</li><li>V<sub>DS</sub> 是固定直流，但 R<sub>DS</sub> 在變 → i<sub>D</sub>(t) = V<sub>DS</sub>/R<sub>DS</sub>(t) 會上下擺。</li><li>這是物理概念模型，不是正式的小訊號等效電路。</li></ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="rds"></div></div>
+      </div>
+      <h3 class="sub-h">飽和區的電流與電阻（3-30）</h3>
+      <div class="tbl-wrap"><table class="lab-tbl v2t"><thead><tr><th>項目</th><th>物理意義</th></tr></thead><tbody><tr><td>直流電流</td><td>V<sub>GS</sub> 形成反轉通道，V<sub>DS</sub> 把電子掃入汲極，所以仍有直流電流；主要由 V<sub>GS</sub> 決定</td></tr><tr><td>直流電阻 R<sub>DC</sub> = V<sub>DS</sub>/I<sub>D</sub></td><td>有限值；固定 V<sub>GS</sub> 時隨 V<sub>DS</sub> 增加而增大</td></tr><tr><td>交流電阻 r<sub>o</sub> = ∂v<sub>DS</sub>/∂i<sub>D</sub></td><td><b>= ∞</b>：汲極電流不隨 V<sub>DS</sub> 改變（相當於開路）</td></tr><tr><td>交流電流</td><td>無法由 v<sub>ds</sub> 產生，只能由 v<sub>gs</sub> 產生：<b>i<sub>d</sub> = g<sub>m</sub>v<sub>gs</sub></b></td></tr></tbody></table></div>
+      <div class="fgrid"><div class="fcard key"><div class="mx">i<sub>d</sub> = g<sub>m</sub>v<sub>gs</sub></div><div class="fcap">飽和區：v<sub>gs</sub> 控制產生 i<sub>d</sub></div></div><div class="fcard"><div class="mx">r<sub>o</sub> = <span class="fr"><span>Δv<sub>DS</sub></span><span>Δi<sub>D</sub></span></span> = ∞</div><div class="fcap">理想飽和區（i<sub>D</sub> 和 v<sub>DS</sub> 無關）</div></div></div>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp"><li>所以理想 MOSFET 在飽和區可以看成<b>電壓控制電流源（VCCS）</b>。（假設理想長通道，忽略通道長度調變——PART 5 會修正）</li></ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="vccs"></div></div>
+      </div>
+      <div class="pitfall">
+        <h4>常見錯誤</h4>
+        <ul>
+          <li><span class="x">✗</span> 在汲極加交流也會有交流電流。<span class="o">✓ 理想飽和區 r<sub>o</sub> = ∞，v<sub>ds</sub> 推不出交流電流</span></li>
+          <li><span class="x">✗</span> 飽和區的直流電阻 = ∞。<span class="o">✓ 直流電阻 V<sub>DS</sub>/I<sub>D</sub> 是有限值；∞ 的是交流電阻 r<sub>o</sub></span></li>
+        </ul>
+      </div>
+      <div class="cf-wrap" id="cf-ac">
+        <h3>🧠 觀念填充 03（不用算，用選的）</h3>
+        <div class="hw-list" data-bank="__CH34C" data-sec="ac"></div>
+      </div>
+    </section>
+
     <section class="sec" id="regions">
-      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 3</span>03 · 投影片 3-30～3-32 · Fig 3.10 Family of Curves</div>
-      <h2>曲線族與三個區<span class="h2-en">THE FAMILY OF CURVES · THREE REGIONS</span></h2>
-      <p class="lede">每一個 v<sub>GS</sub> 畫一條曲線，疊在一起就是 Fig 3.10。虛線把每條的夾止點連起來，切出三個區。</p>
-      <div class="eq">截止：v<em>GS</em> &lt; V<em>TN</em>，i<em>D</em> = 0<br>非飽和：v<em>DS</em> &lt; v<em>DS(sat)</em>，i<em>D</em> = K<em>n</em>[2(v<em>GS</em> − V<em>TN</em>)v<em>DS</em> − v<em>DS</em><sup>2</sup>]<br>飽和：v<em>DS</em> ≥ v<em>DS(sat)</em>，i<em>D</em> = K<em>n</em>(v<em>GS</em> − V<em>TN</em>)<sup>2</sup></div>
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 3</span>04 · 投影片 3-32～3-35 · Fig 3.10 Three Regions</div>
+      <h2>曲線族與三個區<span class="h2-en">FAMILY OF CURVES · THREE REGIONS</span></h2>
+      <p class="lede">把很多個 v<sub>GS</sub> 的曲線畫在一起（Fig 3.10）：虛線 v<sub>DS(sat)</sub> 把圖切成三區。</p>
       <div class="tf">
-        <div class="tf-txt">
-          <p>三個 REGIONS：<strong>cut-off</strong>（無感應通道）、<strong>non-saturation</strong>（V<sub>GS</sub> &gt; V<sub>TN</sub> 且 v<sub>DS</sub> &lt; v<sub>DS(sat)</sub>）、<strong>saturation</strong>（V<sub>GS</sub> &gt; V<sub>TN</sub> 且 v<sub>DS</sub> &gt; v<sub>DS(sat)</sub>）。</p>
-          <p>不同 v<sub>GS</sub> 的 v<sub>DS(sat)</sub> 都不同：v<sub>GS</sub> 越大，夾止點越右邊、越高。</p>
-          <p>針對某個 v<sub>GS</sub>：非飽和區 i<sub>D</sub>–v<sub>DS</sub> 是<strong>二次曲線</strong>；飽和區 i<sub>D</sub> 是<strong>常數</strong>（跟 v<sub>DS</sub> 無關）。</p>
-        </div>
-        <div class="tf-figs">
-          <figure class="tf-orig"><img src="img/ch3/family.jpg" alt="E-NMOSFET i-v 特性曲線 vs 元件動作" loading="lazy"><figcaption><b>講義原圖</b> p.30 · i–v 特性曲線 vs 元件動作</figcaption></figure>
-          <div class="tf-fig" data-k3="family"></div>
-        </div>
+        <div class="tf-txt"><ul class="kp"></ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="family"></div></div>
       </div>
-      <div class="tf">
-        <div class="tf-txt">
-          <p>虛線上的每一點：v<sub>DS</sub> = v<sub>DS(sat)</sub>，把 v<sub>DS(sat)</sub> = v<sub>GS</sub> − V<sub>TN</sub> 代進飽和公式，得到 <strong>i<sub>D</sub> = K<sub>n</sub>v<sub>DS(sat)</sub><sup>2</sup></strong>——所以虛線是一條拋物線。</p>
-          <p>三區操作（p.31 紅字）：<br>1. MOSFET 當<strong>數位邏輯閘（開關）</strong>時，操作在截止區與非飽和區之間。<br>2. MOSFET 當<strong>類比放大器</strong>時，操作在飽和區。</p>
-          <p>飽和區中 i<sub>D</sub> 與 v<sub>DS</sub> 無關，增量（小訊號）電阻 r<sub>o</sub> = Δv<sub>DS</sub>/Δi<sub>D</sub>|<sub>v<sub>GS</sub> 固定</sub> = <strong>∞</strong>（反過來看 1/r<sub>o</sub> = Δi<sub>D</sub>/Δv<sub>DS</sub> = 0）。</p>
-        </div>
-        <div class="tf-figs">
-          <figure class="tf-orig"><img src="img/ch3/fig310.jpg" alt="Fig 3.10 曲線族" loading="lazy"><figcaption><b>講義原圖</b> p.31 · Fig 3.10（i<sub>D</sub> = K<sub>n</sub>v<sub>DS(sat)</sub><sup>2</sup>）</figcaption></figure>
-          <figure class="tf-orig"><img src="img/ch3/kn1.jpg" alt="飽和區與 r_o" loading="lazy"><figcaption><b>講義原圖</b> p.32 · (B) 飽和區、r<sub>o</sub> = ∞</figcaption></figure>
-        </div>
-      </div>
+      <div class="cases"><div class="case"><div class="case-h">截止區<small>v<sub>GS</sub> &lt; V<sub>TN</sub></small></div><div class="tf-fig" data-k3="cutoff"></div><div class="case-r">沒有通道，<b>i<sub>D</sub> = 0</b></div></div><div class="case"><div class="case-h">非飽和區（三極管區）<small>v<sub>DS</sub> &lt; v<sub>DS(sat)</sub></small></div><div class="tf-fig" data-k3="stage1"></div><div class="case-r">i<sub>D</sub> = K<sub>n</sub>[2(v<sub>GS</sub> − V<sub>TN</sub>)v<sub>DS</sub> − v<sub>DS</sub><sup>2</sup>]</div></div><div class="case"><div class="case-h">飽和區<small>v<sub>DS</sub> ≥ v<sub>DS(sat)</sub></small></div><div class="tf-fig" data-k3="stage3"></div><div class="case-r">i<sub>D</sub> = K<sub>n</sub>(v<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup></div></div></div>
+      <ul class="kp"><li>每條曲線的 v<sub>DS(sat)</sub> 都不同，是曲線上的一個點；把夾止點連起來是 i<sub>D</sub> = K<sub>n</sub>v<sub>DS(sat)</sub><sup>2</sup>（拋物線）。</li><li>MOSFET 當<b>數位開關</b> → 在截止區和非飽和區之間切換。</li><li>MOSFET 當<b>類比放大器</b> → 操作在<b>飽和區</b>。</li><li>飽和區 r<sub>o</sub> = Δv<sub>DS</sub>/Δi<sub>D</sub> = ∞（反過來 1/r<sub>o</sub> = 0）。</li></ul>
       <div class="bench">
         <div class="bench-head"><h3>拉 v<sub>GS</sub>、v<sub>DS</sub>，看點落在哪一區</h3><span class="spacer"></span><span class="tag">K<sub>n</sub> = 1.4 mA/V²、V<sub>TN</sub> = 0.4 V</span></div>
         <div id="kb-reg"></div>
       </div>
-      <div id="ex-reg"></div>
       <div class="howto">
-        <h4>判斷在哪一區、算 i<sub>D</sub>（三步）</h4>
+        <h4>判斷區域</h4>
         <ol>
-          <li>v<sub>GS</sub> ≤ V<sub>TN</sub> → 截止，i<sub>D</sub> = 0。</li>
-          <li>算 v<sub>DS(sat)</sub> = v<sub>GS</sub> − V<sub>TN</sub>，跟 v<sub>DS</sub> 比。</li>
-          <li>v<sub>DS</sub> &lt; v<sub>DS(sat)</sub> 用非飽和公式；v<sub>DS</sub> ≥ v<sub>DS(sat)</sub> 用飽和公式。</li>
+          <li>v<sub>GS</sub> ≤ V<sub>TN</sub> → 截止。</li>
+          <li>算 v<sub>DS(sat)</sub> = v<sub>GS</sub> − V<sub>TN</sub>。</li>
+          <li>比 v<sub>DS</sub>：小 → 非飽和、大於等於 → 飽和。</li>
         </ol>
       </div>
       <div class="pitfall">
         <h4>常見錯誤</h4>
         <ul>
-          <li><span class="x">✗</span> 飽和區用非飽和公式（或反過來）。<span class="o">✓ 先比 v<sub>DS</sub> 和 v<sub>DS(sat)</sub> 再選公式</span>。</li>
-          <li><span class="x">✗</span> 放大器操作在非飽和區。<span class="o">✓ 類比放大器在飽和區；開關在截止與非飽和之間</span>。</li>
+          <li><span class="x">✗</span> 所有曲線在同一個 v<sub>DS</sub> 夾止。<span class="o">✓ 每個 v<sub>GS</sub> 的 v<sub>DS(sat)</sub> 不同</span></li>
+          <li><span class="x">✗</span> 放大器操作在非飽和區。<span class="o">✓ 放大器在飽和區</span></li>
         </ul>
       </div>
       <div class="cf-wrap" id="cf-regions">
-        <h3>🧠 觀念填充 03</h3>
+        <h3>🧠 觀念填充 04（不用算，用選的）</h3>
         <div class="hw-list" data-bank="__CH33C" data-sec="regions"></div>
       </div>
     </section>
 
-    <!-- 04 -->
     <section class="sec" id="kn">
-      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 3</span>04 · 投影片 3-20、3-32、3-33 · Conduction Parameter</div>
-      <h2>導電參數 K<sub>n</sub> 與寬長比<span class="h2-en">CONDUCTION PARAMETER K<sub>n</sub></span></h2>
-      <p class="lede"><button class="tm" data-t="導電參數">K<sub>n</sub></button> 把外加電壓量轉成 i<sub>D</sub> 電流量，代表 MOSFET 的電流驅動能力。</p>
-      <div class="eq">K<em>n</em> = W μ<em>n</em> C<em>ox</em> / (2L)　　C<em>ox</em> = ε<em>ox</em> / t<em>ox</em>　　K<em>n</em> = (k′<em>n</em> / 2)(W / L)，k′<em>n</em> = μ<em>n</em>C<em>ox</em></div>
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 3</span>05 · 投影片 3-35、3-36 · Conduction Parameter</div>
+      <h2>導電參數 K<sub>n</sub> 與寬長比<span class="h2-en">CONDUCTION PARAMETER</span></h2>
+      <p class="lede">K<sub>n</sub> 是「把電壓換成電流的能力」。製程固定的部分不能改，IC 設計工程師能改的是<b>寬長比 W/L</b>。</p>
+      <div class="fgrid"><div class="fcard key"><div class="mx">K<sub>n</sub> = <span class="fr"><span>Wμ<sub>n</sub>C<sub>ox</sub></span><span>2L</span></span></div><div class="fcap">導電參數</div></div><div class="fcard"><div class="mx">C<sub>ox</sub> = <span class="fr"><span>ε<sub>ox</sub></span><span>t<sub>ox</sub></span></span></div><div class="fcap">單位面積的氧化層電容</div></div><div class="fcard"><div class="mx">K<sub>n</sub> = <span class="fr"><span>k′<sub>n</sub></span><span>2</span></span>·<span class="fr"><span>W</span><span>L</span></span>，k′<sub>n</sub> = μ<sub>n</sub>C<sub>ox</sub></div><div class="fcap">製程導電參數 k′<sub>n</sub></div></div><div class="fcard"><div class="mx">i<sub>D</sub> ∝ K<sub>n</sub> ∝ <span class="fr"><span>W</span><span>L</span></span></div><div class="fcap">外加電壓固定時</div></div></div>
       <div class="tf">
-        <div class="tf-txt">
-          <p><button class="tm" data-t="氧化層電容">C<sub>ox</sub></button>：<strong>單位面積</strong>的氧化層電容 = ε<sub>ox</sub>/t<sub>ox</sub>。</p>
-          <p>t<sub>ox</sub>：氧化層厚度；ε<sub>ox</sub>：氧化層介電常數 = (3.9)(8.85 × 10<sup>−14</sup>) F/cm。</p>
-          <p><button class="tm" data-t="移動率">μ<sub>n</sub></button>：電子的移動率，例如 650 cm<sup>2</sup>/(V·s)。W：通道寬度，L：通道長度。</p>
-        </div>
-        <div class="tf-figs">
-          <figure class="tf-orig"><img src="img/ch3/kn1.jpg" alt="K_n 公式" loading="lazy"><figcaption><b>講義原圖</b> p.32 · K<sub>n</sub>、C<sub>ox</sub>、ε<sub>ox</sub>、μ<sub>n</sub></figcaption></figure>
-          <div class="tf-fig" data-k3="cap0"></div>
-        </div>
-      </div>
-      <div class="tf">
-        <div class="tf-txt">
-          <p>K<sub>n</sub> 跟電性（電子）、幾何尺寸有關。C<sub>ox</sub>、μ<sub>n</sub> 在製程時已固定（<strong>製程工程師決定</strong>）。</p>
-          <p>⇒ <button class="tm" data-t="寬長比">寬長比</button> W/L（aspect ratio）是 MOSFET 設計時可以改的參數（<strong>IC 設計工程師決定</strong>）。</p>
-          <p>k′<sub>n</sub> = μ<sub>n</sub>C<sub>ox</sub> 叫製程導電參數（process conduction parameter），IC 設計者無法改變。</p>
-          <p>外加電壓固定時：<strong>i<sub>D</sub> ∝ K<sub>n</sub> ∝ W/L</strong>。</p>
-        </div>
-        <div class="tf-figs">
-          <figure class="tf-orig"><img src="img/ch3/kn2.jpg" alt="寬長比與 k'_n" loading="lazy"><figcaption><b>講義原圖</b> p.33 · 寬長比、k′<sub>n</sub></figcaption></figure>
-          <div class="tf-fig" data-k3="kn"></div>
-        </div>
-      </div>
-      <div class="derive">
-        <h4>K<sub>n</sub> 的單位（Example 3.1 開頭）</h4>
-        <ol>
-          <li><span class="d-eq">K<sub>n</sub> = W(cm) · μ<sub>n</sub>(cm²/V·s) · ε<sub>ox</sub>(F/cm) / [2L(cm) · t<sub>ox</sub>(cm)]</span>
-            <div class="why">把 C<sub>ox</sub> = ε<sub>ox</sub>/t<sub>ox</sub> 代進 K<sub>n</sub>。長度全部用 cm。</div></li>
-          <li><span class="d-eq">= F/(V·s) = (C/V)/(V·s) = A/V<sup>2</sup></span>
-            <div class="why">F = C/V，C/s = A。</div></li>
-          <li><span class="d-eq hi">K<sub>n</sub> × (電壓)<sup>2</sup> = 電流</span>
-            <p>所以 i<sub>D</sub> = K<sub>n</sub>(v<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup> 單位對得起來，常寫成 mA/V<sup>2</sup>。</p></li>
-        </ol>
+        <div class="tf-txt"><ul class="kp"><li>t<sub>ox</sub>：氧化層厚度；ε<sub>ox</sub> = (3.9)(8.85 × 10<sup>−14</sup>) F/cm；μ<sub>n</sub>：電子移動率（例 650 cm<sup>2</sup>/V·s）。</li><li>μ<sub>n</sub>、C<sub>ox</sub> 製程時已固定（<b>製程工程師</b>決定）→ k′<sub>n</sub> 是常數。</li><li><b>W/L</b> 由 <b>IC 設計工程師</b>決定：W ↑ 或 L ↓ → K<sub>n</sub> ↑ → i<sub>D</sub> ↑。</li></ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="kn"></div></div>
       </div>
       <div class="bench">
-        <div class="bench-head"><h3>調寬長比 W/L，看電流跟著變</h3><span class="spacer"></span><span class="tag">μ<sub>n</sub>、C<sub>ox</sub> 用 Example 3.1 的值</span></div>
+        <div class="bench-head"><h3>拉 W/L，看曲線一起長高</h3><span class="spacer"></span><span class="tag">Example 3.1 的製程</span></div>
         <div id="kb-kn"></div>
-      </div>
-      <div id="ex-kn"></div>
-      <div class="howto">
-        <h4>算 K<sub>n</sub></h4>
-        <ol>
-          <li>單位全部換 cm：μm × 10<sup>−4</sup>、Å × 10<sup>−8</sup>。</li>
-          <li>先算 C<sub>ox</sub> = ε<sub>ox</sub>/t<sub>ox</sub>。</li>
-          <li>K<sub>n</sub> = Wμ<sub>n</sub>C<sub>ox</sub>/(2L)，得到 A/V<sup>2</sup>，再換 mA/V<sup>2</sup>。</li>
-        </ol>
       </div>
       <div class="pitfall">
         <h4>常見錯誤</h4>
         <ul>
-          <li><span class="x">✗</span> 忘了分母的 2：K<sub>n</sub> = Wμ<sub>n</sub>C<sub>ox</sub>/L。<span class="o">✓ /(2L)</span>。</li>
-          <li><span class="x">✗</span> μm 換成 10<sup>−6</sup>。<span class="o">✓ 公式用 cm：1 μm = 10<sup>−4</sup> cm</span>。</li>
-          <li><span class="x">✗</span> C<sub>ox</sub> 是整顆電容。<span class="o">✓ 單位面積的電容</span>（F/cm<sup>2</sup>）。</li>
+          <li><span class="x">✗</span> K<sub>n</sub> = Wμ<sub>n</sub>C<sub>ox</sub>/L。<span class="o">✓ 分母是 2L</span></li>
+          <li><span class="x">✗</span> IC 設計者可以改 μ<sub>n</sub>。<span class="o">✓ 能改的是 W/L</span></li>
         </ul>
       </div>
       <div class="cf-wrap" id="cf-kn">
-        <h3>🧠 觀念填充 04</h3>
+        <h3>🧠 觀念填充 05（不用算，用選的）</h3>
         <div class="hw-list" data-bank="__CH33C" data-sec="kn"></div>
       </div>
     </section>
 
-    <!-- 05 -->
     <section class="sec" id="ex31">
-      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 3</span>05 · 投影片 3-34、3-35 · Example 3.1、VCCS</div>
-      <h2>Example 3.1 與電壓控制電流源<span class="h2-en">EXAMPLE 3.1 · VCCS</span></h2>
-      <p class="lede">講義唯一的計算例題：先算 K<sub>n</sub>，再用飽和公式算兩個 v<sub>GS</sub> 的電流。</p>
-      <div class="eq">K<em>n</em> = 1.40 mA/V²　(a) v<em>GS</em> = 0.8 V：i<em>D</em> = 0.224 mA　(b) v<em>GS</em> = 1.6 V：i<em>D</em> = 2.02 mA</div>
-      <div class="tf">
-        <div class="tf-txt">
-          <p><strong>EXAMPLE 3.1</strong>：N 通道增強型 MOSFET，V<sub>TN</sub> = 0.4 V、W = 20 μm、L = 0.8 μm、μ<sub>n</sub> = 650 cm<sup>2</sup>/V·s、t<sub>ox</sub> = 200 Å、ε<sub>ox</sub> = (3.9)(8.85 × 10<sup>−14</sup>) F/cm。偏壓在<strong>飽和區</strong>，求 (a) v<sub>GS</sub> = 0.8 V、(b) v<sub>GS</sub> = 1.6 V 的電流。</p>
-          <p class="q-en">Consider an n-channel enhancement-mode MOSFET with V<sub>TN</sub> = 0.4 V, W = 20 μm, L = 0.8 μm, μ<sub>n</sub> = 650 cm<sup>2</sup>/V–s, t<sub>ox</sub> = 200 Å, and ε<sub>ox</sub> = (3.9)(8.85 × 10<sup>−14</sup>) F/cm. Determine the current when the transistor is biased in the saturation region for (a) v<sub>GS</sub> = 0.8 V and (b) v<sub>GS</sub> = 1.6 V.</p>
-          <p>Comment：提高 K<sub>n</sub> 可以提高電流能力；製程固定時，靠改變寬度 W 來調 K<sub>n</sub>。</p>
-        </div>
-        <div class="tf-figs">
-          <figure class="tf-orig"><img src="img/ch3/ex31.jpg" alt="Example 3.1 原題與解答" loading="lazy"><figcaption><b>講義原圖</b> p.34 · Example 3.1</figcaption></figure>
-        </div>
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 3</span>06 · 投影片 3-37、3-38 · Example 3.1 · VCCS</div>
+      <h2>Example 3.1 與 VCCS<span class="h2-en">EXAMPLE 3.1 · VCCS</span></h2>
+      <p class="lede">用講義的數字把 K<sub>n</sub> 算出來，再代飽和區公式。重點：電流和 (v<sub>GS</sub> − V<sub>TN</sub>) 的<b>平方</b>成正比。</p>
+      <div class="wx">
+        <div class="wx-h"><span class="tag">EXAMPLE 3.1</span>求 N 通道 MOSFET 的電流</div>
+        <div class="wx-q has-fig"><div><p>N 通道增強型 MOSFET：V<sub>TN</sub> = 0.4 V、W = 20 μm、L = 0.8 μm、μ<sub>n</sub> = 650 cm<sup>2</sup>/V·s、t<sub>ox</sub> = 200 Å、ε<sub>ox</sub> = (3.9)(8.85 × 10<sup>−14</sup>) F/cm。偏壓在飽和區，求 (a) v<sub>GS</sub> = 0.8 V、(b) v<sub>GS</sub> = 1.6 V 時的電流。</p><p class="q-en">Consider an n-channel enhancement-mode MOSFET with V<sub>TN</sub> = 0.4 V, W = 20 μm, L = 0.8 μm, μ<sub>n</sub> = 650 cm<sup>2</sup>/V–s, t<sub>ox</sub> = 200 Å, and ε<sub>ox</sub> = (3.9)(8.85 × 10<sup>−14</sup>) F/cm. Determine the current when the transistor is biased in the saturation region for (a) v<sub>GS</sub> = 0.8 V and (b) v<sub>GS</sub> = 1.6 V.</p><ul class="wx-gv"><li>V<sub>TN</sub> = 0.4 V</li><li>W = 20 μm</li><li>L = 0.8 μm</li><li>μ<sub>n</sub> = 650</li><li>t<sub>ox</sub> = 200 Å</li><li>飽和區</li></ul></div><div class="tf-fig" data-k3="kn"></div></div>
+        <ol class="wx-steps">
+          <li><div class="wt">單位換成 cm</div><div class="mx">W = 20 × 10<sup>−4</sup>、L = 0.8 × 10<sup>−4</sup>、t<sub>ox</sub> = 200 × 10<sup>−8</sup> cm</div><div class="why">μ<sub>n</sub>、ε<sub>ox</sub> 都是 cm 制。</div></li>
+          <li><div class="wt">算 K<sub>n</sub></div><div class="mx">K<sub>n</sub> = <span class="fr"><span>(20 × 10<sup>−4</sup>)(650)(3.9)(8.85 × 10<sup>−14</sup>)</span><span>2(0.8 × 10<sup>−4</sup>)(200 × 10<sup>−8</sup>)</span></span> = <b>1.40 mA/V<sup>2</sup></b></div><div class="why">單位 F/(V·s) = A/V<sup>2</sup>。</div></li>
+          <li><div class="wt">(a) v<sub>GS</sub> = 0.8 V</div><div class="mx">i<sub>D</sub> = (1.40)(0.8 − 0.4)<sup>2</sup> = <b>0.224 mA</b></div><div class="why">題目說飽和區，直接用飽和公式。</div></li>
+          <li><div class="wt">(b) v<sub>GS</sub> = 1.6 V</div><div class="mx">i<sub>D</sub> = (1.40)(1.6 − 0.4)<sup>2</sup> = <b>2.02 mA</b></div><div class="why">(v<sub>GS</sub> − V<sub>TN</sub>) 從 0.4 變 1.2（3 倍）→ 電流 9 倍。</div></li>
+        </ol>
+        <div class="wx-ans">答案：K<sub>n</sub> = 1.40 mA/V<sup>2</sup>；(a) 0.224 mA；(b) 2.02 mA（程式驗算過）</div>
       </div>
-      <div id="ex-31"></div>
       <div class="tf">
-        <div class="tf-txt">
-          <p><strong>例題物理意義</strong>（p.35）：</p>
-          <p>1. 在飽和區，雖然 D 極端通道夾止，但 V<sub>GS</sub> 增加時，通道反轉電荷量增加，使 i<sub>D</sub> 增加。</p>
-          <p>2. 此時 i<sub>D</sub> 主要由 V<sub>GS</sub> 決定，而非 v<sub>DS</sub>。</p>
-          <p>3. 理想 MOSFET 在飽和區可視為<button class="tm" data-t="VCCS">電壓（V<sub>GS</sub>）控制電流源（i<sub>D</sub>）</button>（VCCS）。</p>
-          <p>本例 i<sub>D</sub> ∝ (v<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup>：v<sub>GS</sub> ↑ → i<sub>D</sub> ↑。</p>
-        </div>
-        <div class="tf-figs">
-          <figure class="tf-orig"><img src="img/ch3/vccs.jpg" alt="例題物理意義" loading="lazy"><figcaption><b>講義原圖</b> p.35 · 例題物理意義、VCCS</figcaption></figure>
-          <div class="tf-fig" data-k3="vccs"></div>
-        </div>
+        <div class="tf-txt"><ul class="kp"><li>Comment：提高 K<sub>n</sub> 可以提高電流能力；製程固定時靠改 <b>W</b> 調 K<sub>n</sub>。</li><li>物理意義（3-38）：飽和區雖然汲極端夾止，但 V<sub>GS</sub> ↑ → 通道反轉電荷 ↑ → i<sub>D</sub> ↑。此時 i<sub>D</sub> 主要由 V<sub>GS</sub> 決定，不是 v<sub>DS</sub> → <b>VCCS</b>。</li></ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="vccs"></div></div>
       </div>
       <div class="bench">
-        <div class="bench-head"><h3>飽和區：v<sub>DS</sub> 管不動電流，v<sub>GS</sub> 才管得動</h3></div>
+        <div class="bench-head"><h3>飽和區：拉 v<sub>DS</sub> 電流不動，拉 v<sub>GS</sub> 才會動</h3><span class="spacer"></span></div>
         <div id="kb-vccs"></div>
       </div>
       <div class="howto">
-        <h4>Example 3.1 型題目</h4>
+        <h4>Example 3.1 這類題</h4>
         <ol>
-          <li>題目說「飽和區」→ 直接用 i<sub>D</sub> = K<sub>n</sub>(v<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup>。</li>
-          <li>K<sub>n</sub> 沒給 → 用 W、L、μ<sub>n</sub>、t<sub>ox</sub>、ε<sub>ox</sub> 算（§04）。</li>
-          <li>v<sub>GS</sub> 變兩倍時電流不是兩倍：(v<sub>GS</sub> − V<sub>TN</sub>) 是平方。</li>
+          <li>全部換成 cm。</li>
+          <li>C<sub>ox</sub> = ε<sub>ox</sub>/t<sub>ox</sub> → K<sub>n</sub> = Wμ<sub>n</sub>C<sub>ox</sub>/(2L)。</li>
+          <li>確認飽和區 → i<sub>D</sub> = K<sub>n</sub>(v<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup>。</li>
         </ol>
       </div>
       <div class="pitfall">
         <h4>常見錯誤</h4>
         <ul>
-          <li><span class="x">✗</span> v<sub>GS</sub> 從 0.8 變 1.6（兩倍），電流也兩倍。<span class="o">✓ (1.2/0.4)<sup>2</sup> = 9 倍</span>。</li>
-          <li><span class="x">✗</span> 平方裡忘了減 V<sub>TN</sub>。<span class="o">✓ 是 (v<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup></span>。</li>
+          <li><span class="x">✗</span> v<sub>GS</sub> 變 2 倍電流也變 2 倍。<span class="o">✓ 看 (v<sub>GS</sub> − V<sub>TN</sub>) 的平方</span></li>
+          <li><span class="x">✗</span> Å 換成 10<sup>−10</sup> cm。<span class="o">✓ 1 Å = 10<sup>−8</sup> cm</span></li>
         </ul>
       </div>
-      <div class="exbook" data-bank="__CH33EX" data-sec="ex31"></div>
+      <div class="exbook" id="pp-ex31" data-bank="__CH33EX" data-sec="ex31" data-title="🧮 計算練習（自編，照講義例題改數字）"></div>
       <div class="cf-wrap" id="cf-ex31">
-        <h3>🧠 觀念填充 05</h3>
+        <h3>🧠 觀念填充 06（不用算，用選的）</h3>
         <div class="hw-list" data-bank="__CH33C" data-sec="ex31"></div>
-      </div>
-    </section>
-
-    <!-- 06 -->
-    <section class="sec" id="pmos">
-      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 3</span>06 · 投影片 3-36～3-38 · 3.1.4 p-Channel MOSFET、Symbols</div>
-      <h2>PMOS 與電路符號<span class="h2-en">PMOS AND CIRCUIT SYMBOLS</span></h2>
-      <p class="lede"><button class="tm" data-t="PMOS">PMOS</button> 是 NMOS 的<strong>互補式</strong>（Complementary）元件：載子是電洞 → P 通道。</p>
-      <div class="eq">PMOS 導通：v<em>GS</em> &lt; V<em>TP</em> &lt; 0（也就是 v<em>SG</em> &gt; |V<em>TP</em>|）、v<em>DS</em> &lt; 0（v<em>SD</em> &gt; 0）；電流 S → D</div>
-      <div class="tf">
-        <div class="tf-txt">
-          <p>Fig 3.11：n 型基板、兩個 p<sup>+</sup>。v<sub>SG</sub> = 0 時截止；W 延伸到紙面裡。</p>
-          <p>PMOS 工作原理（p.38）：</p>
-          <p>1. carrier 是<strong>電洞</strong>。2. V<sub>TP</sub> 是 PMOS 的臨界電壓，V<sub>TP</sub> &lt; 0，v<sub>GS</sub> &lt; V<sub>TP</sub> → PMOS turn on。</p>
-          <p>3. 反轉層（通道建立後）→ PMOS 的源極是電洞的供應者。4. 電流（電洞）從源極 S 流往汲極 D（S 高電位、D 低電位）。</p>
-          <p>5. v<sub>SG</sub> &gt; 0 表示閘極電壓小於源極電壓。</p>
-        </div>
-        <div class="tf-figs">
-          <figure class="tf-orig"><img src="img/ch3/fig311.jpg" alt="Fig 3.11 PMOS 與符號" loading="lazy"><figcaption><b>講義原圖</b> p.36 · Fig 3.11、PMOS 電路符號</figcaption></figure>
-          <div class="tf-fig" data-k3="pmos"></div>
-        </div>
-      </div>
-      <div class="tf">
-        <div class="tf-txt">
-          <p>講義 p.38 角落的板書：E-PMOS，B 接 n-substrate；垂直電場（建通道）V<sub>GS</sub> &lt; V<sub>TP</sub> &lt; 0（V<sub>SG</sub> &gt; |V<sub>TP</sub>|）；水平電場（產生電流）V<sub>DS</sub> &lt; 0（V<sub>SD</sub> &gt; 0）。</p>
-          <p>p.36 紅字：How about NMOS 偏壓與符號？→ 就是 PART 2 的板書 ①～④（<a href="ch3-part2.html#on">回去看</a>）。</p>
-        </div>
-        <div class="tf-figs">
-          <figure class="tf-orig board"><img src="img/ch3/pboard.jpg" alt="E-PMOS 板書" loading="lazy"><figcaption><b>講義原圖</b> p.38 · E-PMOS 板書</figcaption></figure>
-          <div class="tf-fig" data-k3="symP"></div>
-          <div class="tf-fig" data-k3="biasP"></div>
-        </div>
-      </div>
-      <div class="tf">
-        <div class="tf-txt">
-          <p><strong>另一種 MOSFET 符號</strong>（p.37，要會：名稱 ⇄ 電路符號）：</p>
-          <p>(1) <strong>空乏型</strong>一開始有通道，通道<strong>加厚</strong>畫出；增強型一開始沒有通道，通道不加厚。</p>
-          <p>(2) <strong>箭頭為電流方向</strong>：電流從通道流到 S（不是從 S 流出）→ 電子從 S 流到通道 → 一定是 N 通道；電流從 S 流到通道 → 電洞從 S 流到通道 → 一定是 P 通道。</p>
-        </div>
-        <div class="tf-figs">
-          <figure class="tf-orig"><img src="img/ch3/symtab.jpg" alt="另一種 MOSFET 符號" loading="lazy"><figcaption><b>講義原圖</b> p.37 · NOTE：另一種 MOSFET 符號</figcaption></figure>
-          <div class="tf-fig" data-k3="sym4"></div>
-          <div class="tf-fig" data-k3="symAlt"></div>
-        </div>
-      </div>
-      <div class="bench">
-        <div class="bench-head"><h3>點一種 MOSFET，看它的符號</h3></div>
-        <div id="kb-sym"></div>
-      </div>
-      <div class="howto">
-        <h4>看符號說名稱</h4>
-        <ol>
-          <li>通道線：斷開三段（或細線）＝增強型；實線加厚＝空乏型。</li>
-          <li>箭頭：基板箭頭指向通道＝N、從通道出來＝P；畫在 S 上的箭頭＝電流方向（流出 S＝N、流進 S＝P）。</li>
-        </ol>
-      </div>
-      <div class="pitfall">
-        <h4>常見錯誤</h4>
-        <ul>
-          <li><span class="x">✗</span> PMOS 電流 D → S。<span class="o">✓ S → D</span>（電洞從 S 出發）。</li>
-          <li><span class="x">✗</span> PMOS 的 V<sub>TP</sub> &gt; 0。<span class="o">✓ 增強型 PMOS：V<sub>TP</sub> &lt; 0</span>。</li>
-        </ul>
-      </div>
-      <div class="exbook" data-bank="__CH33EX" data-sec="pmos"></div>
-      <div class="cf-wrap" id="cf-pmos">
-        <h3>🧠 觀念填充 06</h3>
-        <div class="hw-list" data-bank="__CH33C" data-sec="pmos"></div>
-      </div>
-    </section>
-
-    <!-- 06+ -->
-    <section class="sec" id="pmosb">
-      <div class="eyebrow"><span class="part-tag">板書 11/18、11/25</span>06+ · 11/25 板書（E-PMOS 五步驟）＋ 11/18 板書（PMOS 剖面）</div>
-      <h2>板書：E-PMOS 的五步驟<span class="h2-en">E-PMOS IN FIVE STEPS</span></h2>
-      <p class="lede">11/24 用 E-NMOS 走過的五步（Device → Symbol → Bias → Bias Circuit → i<sub>D</sub>），11/25 換成 <strong>E-PMOS</strong> 再走一次：所有極性反過來。</p>
-      <div class="eq">垂直電場（建通道）：V<em>GS</em> &lt; V<em>TP</em> &lt; 0 ⇔ V<em>SG</em> &gt; |V<em>TP</em>|　　水平電場（產生電流）：V<em>DS</em> &lt; 0 ⇔ V<em>SD</em> &gt; 0<br>非飽和：i<em>D</em> = K<em>p</em>[2(V<em>SG</em> + V<em>TP</em>)V<em>SD</em> − V<em>SD</em><sup>2</sup>]　　飽和：i<em>D</em> = K<em>p</em>(V<em>SG</em> + V<em>TP</em>)<sup>2</sup>（無 V<em>SD</em> 因素）</div>
-      <div class="tf">
-        <div class="tf-txt">
-          <p><strong>11/18 板書</strong>：PMOS 剖面——n 基板、兩個 p<sup>+</sup>（S、D），G 接負，把電洞 h<sup>+</sup> 吸到表面形成 P 通道。</p>
-          <p>n channel → S 流到 D 的是<strong>電子</strong>；p channel → S 流到 D 的是<strong>電洞</strong> → 決定電晶體電流流向（NMOS 電流 D → S、PMOS 電流 S → D）。</p>
-        </div>
-        <div class="tf-figs">
-          <figure class="tf-orig board"><img src="img/ch3/bd-1118-p.jpg" alt="11/18 板書 PMOS 剖面" loading="lazy"><figcaption><b>板書 11/18</b> · PMOS：p<sup>+</sup> 在 n 基板、G 接負、h<sup>+</sup></figcaption></figure>
-          <figure class="tf-orig board"><img src="img/ch3/bd-1118-c.jpg" alt="11/18 板書 載子方向" loading="lazy"><figcaption><b>板書 11/18</b> · n channel、p channel 從 S 到 D 的載子</figcaption></figure>
-          <div class="tf-fig" data-k3="pmos"></div>
-        </div>
-      </div>
-      <div class="tf">
-        <div class="tf-txt">
-          <p><strong>11/25 板書 (1) Device</strong>：S、G、D，兩個 p<sup>+</sup>、SiO<sub>2</sub>，N-substrate，底下 B。</p>
-          <p><strong>(2) Symbol</strong>：G、D、S、B（箭頭從通道往外指＝P 通道）。</p>
-          <p><strong>(3) Biasing Device</strong>：G 接比 S 更負 → V<sub>GS</sub> &lt; V<sub>TP</sub> &lt; 0（or V<sub>SG</sub> &gt; |V<sub>TP</sub>|）；D 接比 S 更低 → V<sub>DS</sub> &lt; 0（or V<sub>SD</sub> &gt; 0）；電洞 h<sup>+</sup> 從 S 流到 D，I<sub>D</sub> 也是 S → D。</p>
-        </div>
-        <div class="tf-figs">
-          <figure class="tf-orig board"><img src="img/ch3/bd-1125-2.jpg" alt="11/25 板書 Device Symbol Biasing" loading="lazy"><figcaption><b>板書 11/25</b> · (1) Device、(2) Symbol、(3) Biasing Device</figcaption></figure>
-          <div class="tf-fig" data-k3="symP"></div>
-        </div>
-      </div>
-      <div class="tf">
-        <div class="tf-txt">
-          <p><strong>垂直電場</strong>：S、B 接在一起 → V<sub>GB</sub> = V<sub>GS</sub>，V<sub>GS</sub> &lt; V<sub>TP</sub> &lt; 0（板書舉例 −4 &lt; −2 &lt; 0），或 V<sub>SG</sub> &gt; |V<sub>TP</sub>|（4 &gt; 2）。</p>
-          <p><strong>水平電場</strong>：V<sub>DS</sub> &lt; 0，或 V<sub>SD</sub> &gt; 0——後面這種是 <strong>P 型慣用表法</strong>（數字都寫成正的）。</p>
-          <p><strong>(4) Biasing Circuit</strong>：S 接地，G、D 都接負的電源，I<sub>D</sub> 往下（S → D）。</p>
-        </div>
-        <div class="tf-figs">
-          <figure class="tf-orig board"><img src="img/ch3/bd-1125-3.jpg" alt="11/25 板書 垂直水平電場 偏壓電路" loading="lazy"><figcaption><b>板書 11/25</b> · 垂直、水平電場，(4) Biasing Circuit</figcaption></figure>
-          <div class="tf-fig" data-k3="biasP"></div>
-        </div>
-      </div>
-      <div class="tf">
-        <div class="tf-txt">
-          <p><strong>(5) 固定 V<sub>SG</sub>（垂直）調 V<sub>SD</sub>（水平）與 I<sub>D</sub> 關係</strong>：</p>
-          <p>非飽和區：i<sub>D</sub> = K<sub>p</sub>(2(V<sub>SG</sub> + V<sub>TP</sub>)V<sub>SD</sub> − V<sub>SD</sub><sup>2</sup>)</p>
-          <p>飽和區：i<sub>D</sub> = K<sub>p</sub>(V<sub>SG</sub> + V<sub>TP</sub>)<sup>2</sup> → 無 V<sub>SD</sub> 因素。K<sub>p</sub>：導電參數。分界點 V<sub>SD(sat)</sub>。</p>
-          <p class="note">跟 11/24 的 E-NMOS 對照：V<sub>GS</sub> → V<sub>SG</sub>、V<sub>DS</sub> → V<sub>SD</sub>、−V<sub>TN</sub> → +V<sub>TP</sub>（就是 §07 的取代原則）。板書右邊粉筆 y = 5(6x − x<sup>2</sup>) 是拿拋物線比喻非飽和區的形狀（數字請確認）。</p>
-        </div>
-        <div class="tf-figs">
-          <figure class="tf-orig board"><img src="img/ch3/bd-1125-4.jpg" alt="11/25 板書 i_D–V_SD" loading="lazy"><figcaption><b>板書 11/25</b> · (5) i<sub>D</sub>–V<sub>SD</sub></figcaption></figure>
-          <div class="tf-fig" data-k3="ivP"></div>
-        </div>
-      </div>
-      <div class="howto">
-        <h4>給你「E-PMOS」，五步畫下去</h4>
-        <ol>
-          <li>Device：n 基板、兩個 p<sup>+</sup>。</li>
-          <li>Symbol：箭頭從通道往外（P）。</li>
-          <li>Bias：V<sub>SG</sub> &gt; |V<sub>TP</sub>|、V<sub>SD</sub> &gt; 0。</li>
-          <li>Bias Circuit：S 接地，G、D 接負。</li>
-          <li>i<sub>D</sub>–V<sub>SD</sub>：跟 NMOS 同形狀，公式換成 V<sub>SG</sub> + V<sub>TP</sub>。</li>
-        </ol>
-      </div>
-      <div class="pitfall">
-        <h4>常見錯誤</h4>
-        <ul>
-          <li><span class="x">✗</span> PMOS 寫 V<sub>SG</sub> − V<sub>TP</sub>。<span class="o">✓ V<sub>SG</sub> + V<sub>TP</sub></span>（V<sub>TP</sub> 本身是負的）。</li>
-          <li><span class="x">✗</span> PMOS 的 G 接正。<span class="o">✓ G 比 S 更負</span>，才吸得來電洞。</li>
-        </ul>
-      </div>
-      <div class="cf-wrap" id="cf-pmosb">
-        <h3>🧠 觀念填充 06+</h3>
-        <div class="hw-list" data-bank="__CH33C" data-sec="pmosb"></div>
-      </div>
-    </section>
-
-    <!-- 07 -->
-    <section class="sec" id="table">
-      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 3</span>07 · 投影片 3-39、3-40 · 3.1.5（參考）、3.1.8 Table 3.1</div>
-      <h2>PMOS 公式與 Table 3.1<span class="h2-en">PMOS I–V · SUMMARY TABLE</span></h2>
-      <p class="lede">PMOS 不用另外背：把 NMOS 公式<strong>所有電壓下標相反</strong>，<strong>V<sub>TN</sub> 用 −V<sub>TP</sub> 代入</strong>。</p>
-      <div class="eq">NMOS：v<em>DS(sat)</em> = v<em>GS</em> − V<em>TN</em>　→　PMOS：v<em>SD(sat)</em> = v<em>SG</em> + V<em>TP</em><br>PMOS 非飽和：i<em>D</em> = K<em>p</em>[2(v<em>SG</em> + V<em>TP</em>)v<em>SD</em> − v<em>SD</em><sup>2</sup>]　飽和：i<em>D</em> = K<em>p</em>(v<em>SG</em> + V<em>TP</em>)<sup>2</sup></div>
-      <div class="derive">
-        <h4>用取代原則把 NMOS 變成 PMOS（p.39，參考）</h4>
-        <ol>
-          <li><span class="d-eq">NMOS：i<sub>D</sub> = K<sub>n</sub>[2(v<sub>GS</sub> − V<sub>TN</sub>)v<sub>DS</sub> − v<sub>DS</sub><sup>2</sup>]</span>
-            <div class="why">從熟悉的 NMOS 非飽和公式出發。</div></li>
-          <li><span class="d-eq">下標相反：GS → SG、DS → SD</span>
-            <div class="why">PMOS 的電壓都是 S 比較高，反過來寫才是正的數字。</div></li>
-          <li><span class="d-eq">V<sub>TN</sub> → −V<sub>TP</sub>：(v<sub>SG</sub> − (−V<sub>TP</sub>)) = (v<sub>SG</sub> + V<sub>TP</sub>)</span>
-            <div class="why">V<sub>TP</sub> 本身是負的，(v<sub>SG</sub> + V<sub>TP</sub>) 其實是「v<sub>SG</sub> 超過 |V<sub>TP</sub>| 多少」。</div></li>
-          <li><span class="d-eq hi">i<sub>D</sub> = K<sub>p</sub>[2(v<sub>SG</sub> + V<sub>TP</sub>)v<sub>SD</sub> − v<sub>SD</sub><sup>2</sup>]、i<sub>D</sub> = K<sub>p</sub>(v<sub>SG</sub> + V<sub>TP</sub>)<sup>2</sup></span>
-            <p>條件：垂直 v<sub>SG</sub> &gt; |V<sub>TP</sub>|；非飽和 v<sub>SD</sub> &lt; v<sub>SG</sub> + V<sub>TP</sub>、飽和 v<sub>SD</sub> ≥ v<sub>SG</sub> + V<sub>TP</sub>。</p></li>
-        </ol>
-      </div>
-      <div class="tf">
-        <div class="tf-txt">
-          <p>p.39（參考）：PMOS 的電流電壓特性跟 Fig 3.10 類似，不同的是<strong>電流由源極流向汲極</strong>。</p>
-          <p>非飽和區：垂直電場條件 v<sub>SG</sub> &gt; |V<sub>TP</sub>|、水平電場條件 v<sub>SD</sub> &lt; v<sub>SG</sub> + V<sub>TP</sub>。</p>
-          <p>飽和區：垂直電場條件 v<sub>SG</sub> &gt; |V<sub>TP</sub>|、水平電場條件 v<sub>SD</sub> ≥ v<sub>SG</sub> + V<sub>TP</sub>。</p>
-          <p>對照 NMOS：非飽和 v<sub>DS</sub> &lt; v<sub>GS</sub> − V<sub>TN</sub>、飽和 v<sub>DS</sub> ≥ v<sub>GS</sub> − V<sub>TN</sub>。</p>
-        </div>
-        <div class="tf-figs">
-          <figure class="tf-orig"><img src="img/ch3/p315.jpg" alt="3.1.5 理想 PMOS 之電流電壓特性" loading="lazy"><figcaption><b>講義原圖</b> p.39 · 3.1.5 理想 PMOS（參考）</figcaption></figure>
-        </div>
-      </div>
-      <div class="tf">
-        <div class="tf-txt">
-          <p><strong>Table 3.1</strong>（3.1.8 電晶體操作摘要）：</p>
-          <p>NMOS：增強型 V<sub>TN</sub> &gt; 0、空乏型 V<sub>TN</sub> &lt; 0。PMOS：增強型 V<sub>TP</sub> &lt; 0、空乏型 V<sub>TP</sub> &gt; 0。</p>
-          <p>K<sub>n</sub> &gt; 0、K<sub>p</sub> &gt; 0。對 NMOS，i<sub>D</sub> <strong>流入</strong>汲極為正；對 PMOS，i<sub>D</sub> <strong>流出</strong>汲極為正。</p>
-        </div>
-        <div class="tf-figs">
-          <figure class="tf-orig"><img src="img/ch3/table31.jpg" alt="Table 3.1" loading="lazy"><figcaption><b>講義原圖</b> p.40 · Table 3.1 Summary of the MOSFET current–voltage relationships</figcaption></figure>
-        </div>
-      </div>
-      <div class="bench">
-        <div class="bench-head"><h3>PMOS：拉 v<sub>SG</sub>、v<sub>SD</sub>，看在哪一區</h3><span class="spacer"></span><span class="tag">K<sub>p</sub> = 1.0 mA/V²、V<sub>TP</sub> = −0.5 V（自編）</span></div>
-        <div id="kb-pm"></div>
-      </div>
-      <div id="ex-pm"></div>
-      <div class="howto">
-        <h4>PMOS 題目照 NMOS 的三步走</h4>
-        <ol>
-          <li>v<sub>SG</sub> ≤ |V<sub>TP</sub>| → 截止。</li>
-          <li>v<sub>SD(sat)</sub> = v<sub>SG</sub> + V<sub>TP</sub>，跟 v<sub>SD</sub> 比。</li>
-          <li>代對應公式；電流方向 S → D。</li>
-        </ol>
-      </div>
-      <div class="pitfall">
-        <h4>常見錯誤</h4>
-        <ul>
-          <li><span class="x">✗</span> PMOS 飽和：i<sub>D</sub> = K<sub>p</sub>(v<sub>SG</sub> − V<sub>TP</sub>)<sup>2</sup>。<span class="o">✓ (v<sub>SG</sub> + V<sub>TP</sub>)<sup>2</sup></span>（V<sub>TP</sub> 是負的）。</li>
-          <li><span class="x">✗</span> PMOS 的 i<sub>D</sub> 流入汲極為正。<span class="o">✓ 流出汲極為正</span>。</li>
-        </ul>
-      </div>
-      <div class="exbook" data-bank="__CH33EX" data-sec="table"></div>
-      <div class="cf-wrap" id="cf-table">
-        <h3>🧠 觀念填充 07</h3>
-        <div class="hw-list" data-bank="__CH33C" data-sec="table"></div>
       </div>
     </section>
 
     <section class="sec" id="check">
       <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 3</span>Errata · 講義檢查結果</div>
       <h2>講義勘誤（請確認）<span class="h2-en">ERRATA</span></h2>
-      <p class="lede">3-24～3-40 逐頁看過，Example 3.1 用程式驗算過（K<sub>n</sub> = 1.402 mA/V²、0.224 mA、2.016 mA），下面是筆誤。</p>
+      <p class="lede">3-24～3-38 逐頁看過，Example 3.1 程式驗算（K<sub>n</sub> = 1.402 mA/V²、0.224 mA、2.016 mA）。下面是筆誤：</p>
       <div class="pitfall">
-        <h4>① 投影片 3-32：ε<sub>ox</sub> = (3.9)(8.<b>55</b> × 10<sup>−14</sup>)</h4>
-        <ul><li>應為 <span class="o">8.85 × 10<sup>−14</sup> F/cm</span>（真空介電常數 ε<sub>0</sub>）。Example 3.1 用的就是 8.85。</li></ul>
+        <h4>① 投影片 3-36：ε<sub>ox</sub> = (3.9)(8.55 × 10<sup>−1</sup>) F/cm</h4>
+        <ul><li>應為 <span class="o">(3.9)(8.85 × 10<sup>−14</sup>) F/cm</span>（真空介電常數 8.85 × 10<sup>−14</sup>）。Example 3.1 用的就是 8.85 × 10<sup>−14</sup>。</li></ul>
       </div>
       <div class="pitfall">
-        <h4>② 投影片 3-20 括號、3-23 標題</h4>
-        <ul><li>跟 PART 2 同一頁：括號的 V<sub>TP</sub> 應為 V<sub>TN</sub>；3-23 的「v<sub>SG</sub> &lt; V<sub>TP</sub> &lt; 0」應為 v<sub>SG</sub> &gt; |V<sub>TP</sub>|（詳見 <a href="ch3-part2.html#check">PART 2 勘誤</a>）。</li></ul>
+        <h4>② 投影片 3-30 表格：I<sub>D</sub> = (K<sub>n</sub>/2)(V<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup></h4>
+        <ul><li>這張表（標 ChatGPT 出處）的 K<sub>n</sub> 是另一種定義（= k′<sub>n</sub>W/L）。本課程 K<sub>n</sub> = Wμ<sub>n</sub>C<sub>ox</sub>/(2L) 已含 1/2，公式是 <span class="o">I<sub>D</sub> = K<sub>n</sub>(V<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup></span>。考試照講義 3-20、3-35 的寫法，請確認。</li></ul>
       </div>
-      <div class="pitfall">
-        <h4>③ 板書 ⑤ 的編號</h4>
-        <ul><li>「(4) V<sub>DS</sub> 與 i<sub>D</sub> 關係（固定 V<sub>GS</sub>）」是第二個 (4)，應為 <span class="o">(5)</span>。</li></ul>
-      </div>
-      <p class="note src">勘誤僅針對數學、符號與用詞；若與課堂說法不同，以老師為準。3-38、3-39 標「參考」的兩頁也收進來了。</p>
     </section>
 
     <section class="sec" id="glossary">
@@ -631,20 +307,15 @@
         <div class="gl-row"><b>截止區</b><span>cutoff region</span><code>v_GS &lt; V_TN</code></div>
         <div class="gl-row"><b>非飽和區（三極管區）</b><span>nonsaturation (triode) region</span><code>v_DS &lt; v_DS(sat)</code></div>
         <div class="gl-row"><b>飽和區</b><span>saturation region</span><code>v_DS ≥ v_DS(sat)</code></div>
-        <div class="gl-row"><b>線性電阻區</b><span>linear resistance region</span><code>v_DS 很小</code></div>
         <div class="gl-row"><b>夾止</b><span>pinch off</span><code>v_GD = V_TN</code></div>
-        <div class="gl-row"><b>飽和電壓（轉折點）</b><span>saturation voltage / transition point</span><code>v_DS(sat) = v_GS − V_TN</code></div>
-        <div class="gl-row"><b>增量電導、增量電阻</b><span>incremental conductance / resistance</span><code>di_D/dv_DS、r_o</code></div>
-        <div class="gl-row"><b>導電參數</b><span>conduction parameter</span><code>K_n = Wμ_nC_ox/(2L)</code></div>
+        <div class="gl-row"><b>飽和電壓</b><span>saturation voltage</span><code>v_DS(sat) = v_GS − V_TN</code></div>
+        <div class="gl-row"><b>轉導</b><span>transconductance</span><code>g_m</code></div>
+        <div class="gl-row"><b>輸出電阻</b><span>output resistance</span><code>r_o</code></div>
+        <div class="gl-row"><b>電壓控制電流源</b><span>voltage-controlled current source</span><code>VCCS</code></div>
+        <div class="gl-row"><b>導電參數</b><span>conduction parameter</span><code>K_n</code></div>
         <div class="gl-row"><b>製程導電參數</b><span>process conduction parameter</span><code>k′_n = μ_nC_ox</code></div>
         <div class="gl-row"><b>寬長比</b><span>aspect ratio</span><code>W/L</code></div>
-        <div class="gl-row"><b>單位面積氧化層電容</b><span>oxide capacitance per unit area</span><code>C_ox = ε_ox/t_ox</code></div>
-        <div class="gl-row"><b>介電常數</b><span>permittivity</span><code>ε_ox</code></div>
         <div class="gl-row"><b>移動率</b><span>mobility</span><code>μ_n</code></div>
-        <div class="gl-row"><b>電壓控制電流源</b><span>voltage-controlled current source</span><code>VCCS</code></div>
-        <div class="gl-row"><b>互補式</b><span>complementary</span><code>—</code></div>
-        <div class="gl-row"><b>P 通道增強型 MOSFET</b><span>p-channel enhancement-mode MOSFET</span><code>V_TP &lt; 0</code></div>
-        <div class="gl-row"><b>電路符號</b><span>circuit symbol</span><code>—</code></div>
       </div>
     </section>
 
@@ -656,7 +327,7 @@
     </section>
 
     <footer class="foot">
-      <p>教材依據：Donald A. Neamen, <em>Microelectronics: Circuit Analysis and Design</em>, 4th ed.（McGraw-Hill），Chapter 3 §3.1.3～3.1.8；2026 Fall 課程原講義 CH3 PART 3（投影片 3-24～3-40；3-1～3-23 同 PART 2）與 11/24 甲班板書。</p>
+      <p>教材依據：Donald A. Neamen, <em>Microelectronics: Circuit Analysis and Design</em>, 4th ed.（McGraw-Hill），Chapter 3；2026 Fall 課程原講義 CH3 PART 5（投影片 3-1～3-93，涵蓋 PART 1～4）與甲班板書。內容照講義與板書重新整理、重畫。</p>
     </footer>
   </main>
 </div>
@@ -665,8 +336,10 @@
 <script src="../shared/story.js"></script>
 <script src="../shared/tpic.js"></script>
 <script src="assets/ch3-kit.js"></script>
+<script src="assets/ch3-figs2.js"></script>
 <script src="assets/ch3-common.js"></script>
 <script src="assets/ch3-part3-concept.js"></script>
+<script src="assets/ch3-more-concept.js"></script>
 <script src="../shared/hw.js"></script>
 <script src="assets/ch3-part3-ex.js"></script>
 <script src="../shared/exbook.js"></script>
@@ -674,12 +347,10 @@
 __EXB.picker(document.getElementById('sec-pick'), [
   { id: 'small', no: '01', name: '小 v_DS', count: '填 8' },
   { id: 'pinch', no: '02', name: '夾止', count: '填 8' },
-  { id: 'regions', no: '03', name: '三個區', count: '填 8' },
-  { id: 'kn', no: '04', name: 'K_n', count: '填 8' },
-  { id: 'ex31', no: '05', name: 'Ex 3.1', count: '練 5' },
-  { id: 'pmos', no: '06', name: 'PMOS', count: '練 1' },
-  { id: 'pmosb', no: '06+', name: 'E-PMOS 板書', count: '填 8' },
-  { id: 'table', no: '07', name: 'Table 3.1', count: '練 2' }
+  { id: 'ac', no: '03', name: '交流 VCCS', count: '填 8' },
+  { id: 'regions', no: '04', name: '三個區', count: '填 8' },
+  { id: 'kn', no: '05', name: 'K_n', count: '填 8' },
+  { id: 'ex31', no: '06', name: 'Ex 3.1', count: '算 4・填 8' }
 ], { key: 'ch3-part3', alwaysAll: ['check', 'glossary', 'quiz-sec'] });
 </script>
 <script src="assets/ch3-part3.js"></script>

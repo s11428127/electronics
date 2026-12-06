@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PMOS、空乏型與 CMOS</title>
+<meta name="description" content="電子學 CH3 PART 4：PMOS、11/25 板書 E-PMOS 五步驟、取代原則與 Table 3.1、Example 3.2、電路符號、N／P 通道空乏型 MOSFET（12/2 板書）、CMOS、四種 MOSFET 總表。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/app.css">
+<link rel="stylesheet" href="../shared/story.css">
+</head>
+<body data-subject="electronics" data-look="clean">
+<div class="topbar">
+  <div class="topbar-in">
+    <nav class="crumbs" aria-label="所在位置">
+      <a href="../index.html">主頁</a><span>›</span><a href="index.html">電子學</a><span>›</span><b>CH3 PART 4</b>
+    </nav>
+    <span class="spacer"></span>
+    <button class="btn" id="theme-btn" type="button" aria-label="切換明暗主題">明 / 暗</button>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="rail" aria-label="章節導覽">
+    <div class="rail-title">CH3 PART 4</div>
+    <ol>
+      <li><a href="#story-sec"><i>▶</i>故事模式（先看這個）</a></li>
+      <li><a href="#terms-pic"><i>🖼</i>名詞圖鑑</a></li>
+      <li><a href="#pmos"><i>01</i>PMOS</a></li>
+      <li><a href="#pmosb"><i>02</i>板書：E-PMOS 五步驟</a></li>
+      <li><a href="#table"><i>03</i>PMOS 公式、Table 3.1</a></li>
+      <li><a href="#ex32"><i>04</i>Example 3.2</a></li>
+      <li><a href="#sym"><i>05</i>電路符號</a></li>
+      <li><a href="#dmos"><i>06</i>D-NMOS（板書 12/2）</a></li>
+      <li><a href="#dpmos"><i>07</i>D-PMOS（板書 12/2）</a></li>
+      <li><a href="#cmos"><i>08</i>CMOS</a></li>
+      <li><a href="#sum"><i>09</i>四種 MOSFET 一張表</a></li>
+      <li><a href="#check"><i>!</i>講義勘誤</a></li>
+      <li><a href="#glossary"><i>★</i>名詞中英對照</a></li>
+      <li><a href="#quiz-sec"><i>✓</i>觀念小測驗</a></li>
+    </ol>
+  </nav>
+  <main>
+    <div class="hero">
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 4、5</span>Chapter 3 · 3.1.4～3.1.8 · 投影片 3-39～3-68 ＋ 11/25、12/2 板書</div>
+      <h1>PMOS、電路符號、空乏型與 CMOS</h1>
+      <p class="sub">PMOS＝NMOS 的<strong>互補</strong>元件：全部極性反過來。空乏型＝<strong>一開始就有通道</strong>，閘極電壓可以把它變薄或變厚。把 NMOS、PMOS 做在一起就是 <strong>CMOS</strong>。</p>
+      <div class="hero-meta">
+        <span class="chip h">🎯 第 3 次考試範圍</span>
+        <span class="chip">14 個畫面的故事模式</span>
+        <span class="chip">每種情況一張圖</span>
+        <span class="chip">4 個互動模組</span>
+        <span class="chip">Example 3.2 詳解</span>
+        <span class="chip">計算練習 8 題</span>
+        <span class="chip">填充 72 題</span>
+      </div>
+      <div class="lec-links"><a href="ch3-part3.html">⏮ CH3 PART 3：NMOS 電流電壓特性</a><a href="ch3-part5.html">⏭ CH3 PART 5：非理想特性與直流分析</a><a href="ch3-1125.html">📝 11/25 上課筆記（E-PMOS）</a><a href="ch3-1202.html">📝 12/2 上課筆記（空乏型）</a></div>
+      <p class="note">原講義 CH3 PART 4（62 頁）只到 3-62；PART 5 加到 3-93。這頁放 3-39～3-68，後面放 PART 5 頁。</p>
+    </div>
+
+    <section class="sec" id="story-sec">
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 4、5</span>Story mode · 先看這段，再往下讀</div>
+      <h2>14 個畫面看懂這一段<span class="h2-en">THE STORY IN 14 SCENES</span></h2>
+      <p class="lede">點畫面（或往左滑）前進一步，點左邊四分之一退回。</p>
+      <div id="story"></div>
+    </section>
+
+    <section class="sec" id="terms-pic">
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 4、5</span>Picture glossary · 每個名詞一張圖</div>
+      <h2>名詞圖鑑：先看圖認名詞<span class="h2-en">TERMS IN PICTURES</span></h2>
+      <div class="tpic" data-set="e34"></div>
+    </section>
+
+    <div class="sec-pick" id="sec-pick"></div>
+
+    <section class="sec" id="pmos">
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 4、5</span>01 · 投影片 3-39～3-41 · 3.1.4 p-Channel Enhancement-Mode MOSFET</div>
+      <h2>PMOS：NMOS 的互補元件<span class="h2-en">p-CHANNEL ENHANCEMENT MOSFET</span></h2>
+      <p class="lede">PMOS 是 NMOS 的<b>互補式</b>（Complementary）元件：n 型基板、兩個 p<sup>+</sup>，載子是<b>電洞</b> → P 通道。</p>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp"><li>1. PMOS 的 carrier 是電洞。</li><li>2. V<sub>TP</sub> 是 PMOS 的臨界電壓，<b>V<sub>TP</sub> &lt; 0</b>；v<sub>GS</sub> &lt; V<sub>TP</sub> → PMOS turn on。</li><li>3. 通道建立後，PMOS 的<b>源極是電洞的供應者</b>。</li><li>4. 電流（電洞）從源極 S 流往汲極 D：<b>S 要高電位、D 要低電位</b>。</li><li>5. v<sub>SG</sub> &gt; 0 表示閘極電壓小於源極電壓。</li></ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="pmos"></div></div>
+      </div>
+      <div class="cases"><div class="case"><div class="case-h">垂直電場（建通道）<small>G 比 S 更負</small></div><div class="tf-fig" data-k3="biasP"></div><div class="case-r">v<sub>GS</sub> &lt; V<sub>TP</sub> &lt; 0　或　v<sub>SG</sub> &gt; |V<sub>TP</sub>|</div></div><div class="case"><div class="case-h">電路符號<small>S、B 接一起</small></div><div class="tf-fig" data-k3="symP"></div><div class="case-r">基板箭頭<b>從通道出來</b>＝P 通道</div></div></div>
+      <div class="bench">
+        <div class="bench-head"><h3>拉 v<sub>SG</sub>、v<sub>SD</sub>，看 PMOS 在哪一區</h3><span class="spacer"></span><span class="tag">K<sub>p</sub> = 1 mA/V²、V<sub>TP</sub> = −0.5 V</span></div>
+        <div id="kb-pm"></div>
+      </div>
+      <div class="pitfall">
+        <h4>常見錯誤</h4>
+        <ul>
+          <li><span class="x">✗</span> PMOS 電流 D → S。<span class="o">✓ S → D（電洞從 S 出發）</span></li>
+          <li><span class="x">✗</span> 增強型 PMOS 的 V<sub>TP</sub> &gt; 0。<span class="o">✓ 增強型 PMOS：V<sub>TP</sub> &lt; 0</span></li>
+        </ul>
+      </div>
+      <div class="exbook" id="pp-pmos" data-bank="__CH33EX" data-sec="pmos" data-title="🧮 計算練習（自編，照講義例題改數字）"></div>
+      <div class="cf-wrap" id="cf-pmos">
+        <h3>🧠 觀念填充 01（不用算，用選的）</h3>
+        <div class="hw-list" data-bank="__CH33C" data-sec="pmos"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="pmosb">
+      <div class="eyebrow"><span class="part-tag">板書 11/25</span>02 · 11/25 板書 · E-PMOS 五步驟</div>
+      <h2>板書：E-PMOS 的五步驟<span class="h2-en">E-PMOS IN FIVE STEPS</span></h2>
+      <p class="lede">11/24 用 E-NMOS 走過的五步，11/25 換成 <b>E-PMOS</b> 再走一次：全部極性反過來。</p>
+      <div class="cases"><div class="case"><div class="case-h">(1) Device<small>n 基板、兩個 p<sup>+</sup></small></div><div class="tf-fig" data-k3="pmos"></div><div class="case-r">h<sup>+</sup> 從 S 流到 D</div></div><div class="case"><div class="case-h">(2) Symbol<small>G、D、S、B</small></div><div class="tf-fig" data-k3="symP"></div><div class="case-r">箭頭從通道往外＝P</div></div><div class="case"><div class="case-h">(4) Biasing Circuit<small>S 接地</small></div><div class="tf-fig" data-k3="biasP"></div><div class="case-r">G、D 都接負的電源，I<sub>D</sub> 往下（S → D）</div></div></div>
+      <div class="tbl-wrap"><table class="lab-tbl v2t"><thead><tr><th>(3) Biasing Device</th><th>條件</th><th>P 型慣用表法</th></tr></thead><tbody><tr><td>垂直電場（S、B 接一起：V<sub>GB</sub> = V<sub>GS</sub>）</td><td>V<sub>GS</sub> &lt; V<sub>TP</sub> &lt; 0（例：−4 &lt; −2 &lt; 0）</td><td class="hi">V<sub>SG</sub> &gt; |V<sub>TP</sub>|（4 &gt; 2）</td></tr><tr><td>水平電場</td><td>V<sub>DS</sub> &lt; 0</td><td class="hi">V<sub>SD</sub> &gt; 0</td></tr></tbody></table></div>
+      <div class="fgrid"><div class="fcard"><div class="mx">i<sub>D</sub> = K<sub>p</sub>[2(V<sub>SG</sub> + V<sub>TP</sub>)V<sub>SD</sub> − V<sub>SD</sub><sup>2</sup>]</div><div class="fcap">(5) 非飽和區</div></div><div class="fcard key"><div class="mx">i<sub>D</sub> = K<sub>p</sub>(V<sub>SG</sub> + V<sub>TP</sub>)<sup>2</sup></div><div class="fcap">(5) 飽和區：沒有 V<sub>SD</sub> 因素</div></div></div>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp"><li>(5) 固定 V<sub>SG</sub>（垂直）調 V<sub>SD</sub>（水平）：形狀跟 NMOS 一樣，分界點 V<sub>SD(sat)</sub>。K<sub>p</sub>：導電參數。</li></ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="ivP"></div></div>
+      </div>
+      <div class="howto">
+        <h4>給你「E-PMOS」，五步畫下去</h4>
+        <ol>
+          <li>Device：n 基板、兩個 p<sup>+</sup>。</li>
+          <li>Symbol：箭頭從通道往外（P）。</li>
+          <li>Bias：V<sub>SG</sub> &gt; |V<sub>TP</sub>|、V<sub>SD</sub> &gt; 0。</li>
+          <li>Bias Circuit：S 接地，G、D 接負。</li>
+          <li>i<sub>D</sub>–V<sub>SD</sub>：跟 NMOS 同形狀，公式換成 V<sub>SG</sub> + V<sub>TP</sub>。</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>常見錯誤</h4>
+        <ul>
+          <li><span class="x">✗</span> PMOS 寫 V<sub>SG</sub> − V<sub>TP</sub>。<span class="o">✓ V<sub>SG</sub> + V<sub>TP</sub>（V<sub>TP</sub> 本身是負的）</span></li>
+          <li><span class="x">✗</span> PMOS 的 G 接正。<span class="o">✓ G 比 S 更負，才吸得來電洞</span></li>
+        </ul>
+      </div>
+      <div class="cf-wrap" id="cf-pmosb">
+        <h3>🧠 觀念填充 02（不用算，用選的）</h3>
+        <div class="hw-list" data-bank="__CH33C" data-sec="pmosb"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="table">
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 4、5</span>03 · 投影片 3-42～3-48 · 3.1.5（參考）、3.1.8 Table 3.1</div>
+      <h2>PMOS 公式與 Table 3.1<span class="h2-en">PMOS I–V · TABLE 3.1</span></h2>
+      <p class="lede">PMOS 不用另外背：把 NMOS 公式<b>所有電壓下標相反</b>，<b>V<sub>TN</sub> 用 −V<sub>TP</sub> 代入</b>（取代原則）。</p>
+      <div class="derive">
+        <h4>用取代原則把 NMOS 變成 PMOS（3-42，參考）</h4>
+        <ol>
+          <li><span class="d-eq">NMOS：i<sub>D</sub> = K<sub>n</sub>[2(v<sub>GS</sub> − V<sub>TN</sub>)v<sub>DS</sub> − v<sub>DS</sub><sup>2</sup>]</span>
+            <div class="why">從熟悉的 NMOS 非飽和公式出發。</div></li>
+          <li><span class="d-eq">下標相反：GS → SG、DS → SD</span>
+            <div class="why">PMOS 的電壓都是 S 比較高，反過來寫才是正的數字。</div></li>
+          <li><span class="d-eq">V<sub>TN</sub> → −V<sub>TP</sub>：(v<sub>SG</sub> − (−V<sub>TP</sub>)) = (v<sub>SG</sub> + V<sub>TP</sub>)</span>
+            <div class="why">V<sub>TP</sub> 本身是負的，(v<sub>SG</sub> + V<sub>TP</sub>) 就是「v<sub>SG</sub> 超過 |V<sub>TP</sub>| 多少」。</div></li>
+          <li><span class="d-eq hi">PMOS：i<sub>D</sub> = K<sub>p</sub>[2(v<sub>SG</sub> + V<sub>TP</sub>)v<sub>SD</sub> − v<sub>SD</sub><sup>2</sup>]；v<sub>SD(sat)</sub> = v<sub>SG</sub> + V<sub>TP</sub></span>
+            <p>飽和區同理：i<sub>D</sub> = K<sub>p</sub>(v<sub>SG</sub> + V<sub>TP</sub>)<sup>2</sup>。</p></li>
+        </ol>
+      </div>
+      <div class="tbl-wrap"><table class="lab-tbl v2t"><thead><tr><th></th><th>NMOS（Table 3.1）</th><th>PMOS（Table 3.1）</th></tr></thead><tbody><tr><td>非飽和區</td><td>v<sub>DS</sub> &lt; v<sub>DS(sat)</sub>：i<sub>D</sub> = K<sub>n</sub>[2(v<sub>GS</sub> − V<sub>TN</sub>)v<sub>DS</sub> − v<sub>DS</sub><sup>2</sup>]</td><td>v<sub>SD</sub> &lt; v<sub>SD(sat)</sub>：i<sub>D</sub> = K<sub>p</sub>[2(v<sub>SG</sub> + V<sub>TP</sub>)v<sub>SD</sub> − v<sub>SD</sub><sup>2</sup>]</td></tr><tr><td>飽和區</td><td>v<sub>DS</sub> &gt; v<sub>DS(sat)</sub>：i<sub>D</sub> = K<sub>n</sub>(v<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup></td><td>v<sub>SD</sub> &gt; v<sub>SD(sat)</sub>：i<sub>D</sub> = K<sub>p</sub>(v<sub>SG</sub> + V<sub>TP</sub>)<sup>2</sup></td></tr><tr><td>轉折點</td><td>v<sub>DS(sat)</sub> = v<sub>GS</sub> − V<sub>TN</sub></td><td>v<sub>SD(sat)</sub> = v<sub>SG</sub> + V<sub>TP</sub></td></tr><tr><td>增強型</td><td>V<sub>TN</sub> &gt; 0</td><td>V<sub>TP</sub> &lt; 0</td></tr><tr><td>空乏型</td><td>V<sub>TN</sub> &lt; 0</td><td>V<sub>TP</sub> &gt; 0</td></tr><tr><td>i<sub>D</sub> 為正</td><td>流入汲極</td><td>流出汲極</td></tr></tbody></table></div>
+      <div class="fgrid"><div class="fcard"><div class="mx">K<sub>p</sub> = <span class="fr"><span>Wμ<sub>p</sub>C<sub>ox</sub></span><span>2L</span></span> = <span class="fr"><span>k′<sub>p</sub></span><span>2</span></span>·<span class="fr"><span>W</span><span>L</span></span></div><div class="fcap">PMOS 的導電參數，k′<sub>p</sub> = μ<sub>p</sub>C<sub>ox</sub></div></div><div class="fcard"><div class="mx">K<sub>n</sub> &gt; 0、K<sub>p</sub> &gt; 0</div><div class="fcap">Table 3.1 NOTE</div></div></div>
+      <ul class="kp"><li>PMOS 中電流是從汲極<b>流出</b>到外部（電洞由 S 流進）；NMOS 中電流是從外部<b>流入</b>汲極（電子由 S 流進）。</li><li>是否操作在飽和區由 v<sub>GS</sub>（v<sub>SG</sub>）與 v<sub>DS</sub>（v<sub>SD</sub>）<b>共同決定</b>。</li></ul>
+      <div class="howto">
+        <h4>判斷 PMOS 在哪一區</h4>
+        <ol>
+          <li>全部換成 v<sub>SG</sub>、v<sub>SD</sub>（都變正的）。</li>
+          <li>v<sub>SG</sub> &gt; |V<sub>TP</sub>|？不成立 → 截止。</li>
+          <li>v<sub>SD(sat)</sub> = v<sub>SG</sub> + V<sub>TP</sub>，比 v<sub>SD</sub>。</li>
+          <li>代對應公式，電流方向 S → D。</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>常見錯誤</h4>
+        <ul>
+          <li><span class="x">✗</span> V<sub>TN</sub> 直接換成 V<sub>TP</sub>。<span class="o">✓ 換成 −V<sub>TP</sub></span></li>
+          <li><span class="x">✗</span> PMOS 的 i<sub>D</sub> 是流入汲極為正。<span class="o">✓ PMOS 是流出汲極為正</span></li>
+        </ul>
+      </div>
+      <div class="exbook" id="pp-table" data-bank="__CH33EX" data-sec="table" data-title="🧮 計算練習（自編，照講義例題改數字）"></div>
+      <div class="cf-wrap" id="cf-table">
+        <h3>🧠 觀念填充 03（不用算，用選的）</h3>
+        <div class="hw-list" data-bank="__CH33C" data-sec="table"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="ex32">
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 4、5</span>04 · 投影片 3-49 · Example 3.2</div>
+      <h2>Example 3.2：PMOS 飽和區條件<span class="h2-en">EXAMPLE 3.2</span></h2>
+      <p class="lede">PMOS 要偏在飽和區，v<sub>SD</sub> 要多大？先用飽和公式反解 v<sub>SG</sub>，再算 v<sub>SD(sat)</sub>。</p>
+      <div class="wx">
+        <div class="wx-h"><span class="tag">EXAMPLE 3.2</span>讓 PMOS 偏在飽和區要多大的 v<sub>SD</sub></div>
+        <div class="wx-q has-fig"><div><p>P 通道增強型 MOSFET：K<sub>p</sub> = 0.2 mA/V<sup>2</sup>、V<sub>TP</sub> = −0.50 V、i<sub>D</sub> = 0.50 mA。求要偏在飽和區時的 v<sub>SG</sub> 與 v<sub>SD</sub> 條件。</p><p class="q-en">Determine the source-to-drain voltage required to bias a p-channel enhancement-mode MOSFET in the saturation region. Consider an enhancement-mode p-channel MOSFET for which K<sub>p</sub> = 0.2 mA/V<sup>2</sup>, V<sub>TP</sub> = −0.50 V, and i<sub>D</sub> = 0.50 mA.</p><ul class="wx-gv"><li>K<sub>p</sub> = 0.2 mA/V<sup>2</sup></li><li>V<sub>TP</sub> = −0.5 V</li><li>i<sub>D</sub> = 0.5 mA</li><li>飽和區</li></ul></div><div class="tf-fig" data-k3="biasP"></div></div>
+        <ol class="wx-steps">
+          <li><div class="wt">飽和區公式</div><div class="mx">i<sub>D</sub> = K<sub>p</sub>(v<sub>SG</sub> + V<sub>TP</sub>)<sup>2</sup></div><div class="why">飽和區 i<sub>D</sub> 只看 v<sub>SG</sub>。</div></li>
+          <li><div class="wt">代數字</div><div class="mx">0.50 = 0.2(v<sub>SG</sub> − 0.50)<sup>2</sup> ⇒ (v<sub>SG</sub> − 0.5)<sup>2</sup> = 2.5</div></li>
+          <li><div class="wt">開根號</div><div class="mx">v<sub>SG</sub> = 0.5 + <span class="rt">√<span class="sq">2.5</span></span> = <b>2.08 V</b></div><div class="why">取正根，v<sub>SG</sub> 才會大於 |V<sub>TP</sub>|。</div></li>
+          <li><div class="wt">飽和條件</div><div class="mx">v<sub>SD</sub> &gt; v<sub>SD(sat)</sub> = v<sub>SG</sub> + V<sub>TP</sub> = 2.08 − 0.5 = <b>1.58 V</b></div></li>
+        </ol>
+        <div class="wx-ans">答案：v<sub>SG</sub> = 2.08 V；v<sub>SD</sub> &gt; 1.58 V（程式驗算過）</div>
+      </div>
+      <ul class="kp"><li>Comment：偏在飽和或非飽和區，取決於閘源電壓<b>和</b>汲源電壓兩個。</li><li>Remark：v<sub>GS</sub>（v<sub>SG</sub>）決定有沒有反轉通道；v<sub>DS</sub> 和 v<sub>GS</sub> 的相對關係決定汲極端會不會夾止 → 進不進飽和區。</li></ul>
+      <div class="exbook" id="pp-ex32" data-bank="__CH3VEX" data-sec="ex32" data-title="🧮 計算練習（自編，照講義例題改數字）"></div>
+      <div class="cf-wrap" id="cf-ex32">
+        <h3>🧠 觀念填充 04（不用算，用選的）</h3>
+        <div class="hw-list" data-bank="__CH34C" data-sec="ex32"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="sym">
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 4、5</span>05 · 投影片 3-50～3-53 · 3.1.6 Circuit Symbols and Conventions</div>
+      <h2>電路符號與慣用標記法<span class="h2-en">CIRCUIT SYMBOLS</span></h2>
+      <p class="lede">要會：<b>名稱 ⇄ 電路符號</b>。看三件事：通道線斷開還是實線、箭頭方向、有沒有小圓圈。</p>
+      <div class="cases"><div class="case"><div class="case-h">Fig 3.12(a) 慣用符號<small>NMOS 四端</small></div><div class="tf-fig" data-k3="symN"></div><div class="case-r">虛線（斷開）＝增強型；基板箭頭 P → N：<b>由 Body 指向通道</b></div></div><div class="case"><div class="case-h">Fig 3.12(b) 本書用<small>B 和 S 接一起</small></div><div class="tf-fig" data-k3="symAlt"></div><div class="case-r">有箭頭的是 <b>Source</b>，箭頭＝電流方向（NMOS 流出 S）</div></div><div class="case"><div class="case-h">Fig 3.13 E-PMOS<small>多一個「o」</small></div><div class="tf-fig" data-k3="symP"></div><div class="case-r">有一點「o」：PMOS；電流 S（上）→ D（下）</div></div></div>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp"><li>(1) 垂直實線是 Gate；(2) 實線、虛線之間的空白＝絕緣氧化層；(3) 基板與通道之間的 PN 接面用箭頭表示；(4) 圖中 MOSFET 是四端點結構。</li><li>進階教科書常用 Fig 3.12(c)：不標箭頭，電流方向與極別要自己判斷（NMOS：D 電壓高流向 S 電壓低）。</li><li><b>約定俗成</b>：NMOS 畫成上方 D、下方 S；PMOS 上方 S、下方 D。</li></ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="sym4"></div></div>
+      </div>
+      <h3 class="sub-h">根據電路圖標出 D、S（3-53）</h3>
+      <ul class="kp"><li>CMOS NOR、NAND 這類電路：<b>電流都往下流</b>（V<sub>DD</sub> → V<sub>SS</sub>）。</li><li>所以 PMOS（接近 V<sub>DD</sub>）上面是 S、下面是 D；NMOS 上面是 D、下面是 S。</li></ul>
+      <div class="bench">
+        <div class="bench-head"><h3>點一種 MOSFET，看它的符號</h3><span class="spacer"></span></div>
+        <div id="kb-sym"></div>
+      </div>
+      <div class="howto">
+        <h4>看符號說名稱</h4>
+        <ol>
+          <li>通道線：斷開三段＝增強型；實線加厚＝空乏型。</li>
+          <li>箭頭：指向通道＝N、從通道出來＝P；畫在 S 上的箭頭＝電流方向。</li>
+          <li>閘極有小圓圈＝PMOS。</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>常見錯誤</h4>
+        <ul>
+          <li><span class="x">✗</span> 有箭頭的那端是 Drain。<span class="o">✓ 有箭頭的是 Source</span></li>
+          <li><span class="x">✗</span> PMOS 習慣畫 D 在上。<span class="o">✓ PMOS 習慣 S 在上</span></li>
+        </ul>
+      </div>
+      <div class="cf-wrap" id="cf-sym">
+        <h3>🧠 觀念填充 05（不用算，用選的）</h3>
+        <div class="hw-list" data-bank="__CH34C" data-sec="sym"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="dmos">
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 4、5＋板書 12/2</span>06 · 投影片 3-54～3-60 ＋ 12/2 板書 · 3.1.7 (1) n-Channel Depletion-Mode MOSFET</div>
+      <h2>N 通道空乏型 MOSFET（D-NMOS）<span class="h2-en">n-CHANNEL DEPLETION-MODE MOSFET</span></h2>
+      <p class="lede">N 通道空乏型（D-NMOS）製造時就已經有 n 通道，<b>不需要靠 v<sub>GS</sub> 感應</b>。所以 <b>V<sub>TN</sub> &lt; 0</b>：要加負電壓才能把通道關掉。</p>
+      <div class="cases"><div class="case"><div class="case-h">(a) v<sub>GS</sub> = 0<small>N 通道已存在</small></div><div class="tf-fig" data-k3="dnDev"></div><div class="case-r">汲、源極已相連 → <b>可產生電流</b>（I<sub>DSS</sub>）</div></div><div class="case"><div class="case-h">(b) V<sub>TN</sub> &lt; v<sub>GS</sub> &lt; 0：空乏模式<small>負閘極電壓</small></div><div class="tf-fig" data-k3="dnD"></div><div class="case-r">通道變薄 → 導電度變小 → i<sub>D</sub> ↓</div></div><div class="case"><div class="case-h">(c) v<sub>GS</sub> &gt; 0：增強模式<small>正閘極電壓</small></div><div class="tf-fig" data-k3="dnE"></div><div class="case-r">電子累積於通道 → i<sub>D</sub> ↑</div></div><div class="case"><div class="case-h">v<sub>GS</sub> ≤ V<sub>TN</sub>（&lt; 0）：截止<small>空間電荷區與通道完全重疊</small></div><div class="tf-fig" data-k3="dnOff"></div><div class="case-r"><b>i<sub>D</sub> = 0</b></div></div></div>
+      <div class="fgrid"><div class="fcard key"><div class="mx">飽和：i<sub>D</sub> = K<sub>n</sub>(v<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup></div><div class="fcap">跟增強型同一條公式，只是 V<sub>TN</sub> &lt; 0</div></div><div class="fcard"><div class="mx">i<sub>D</sub> = I<sub>DSS</sub>(1 − <span class="fr"><span>v<sub>GS</sub></span><span>V<sub>TN</sub></span></span>)<sup>2</sup></div><div class="fcap">換成 I<sub>DSS</sub> 的寫法</div></div><div class="fcard"><div class="mx">I<sub>DSS</sub> = K<sub>n</sub>V<sub>TN</sub><sup>2</sup></div><div class="fcap">零閘源電壓飽和汲極電流（v<sub>GS</sub> = 0）</div></div><div class="fcard"><div class="mx">非飽和：i<sub>D</sub> = K<sub>n</sub>[2(v<sub>GS</sub> − V<sub>TN</sub>)v<sub>DS</sub> − v<sub>DS</sub><sup>2</sup>]</div><div class="fcap">v<sub>DS(sat)</sub> = v<sub>GS</sub> − V<sub>TN</sub></div></div></div>
+      <div class="derive">
+        <h4>推導 i<sub>D</sub> = I<sub>DSS</sub>(1 − v<sub>GS</sub>/V<sub>TN</sub>)<sup>2</sup>（3-58，參考）</h4>
+        <ol>
+          <li><span class="d-eq">i<sub>D</sub> = K<sub>n</sub>(v<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup>　(1)</span>
+            <div class="why">空乏型 NMOS 飽和區的汲極電流，V<sub>TN</sub> &lt; 0。</div></li>
+          <li><span class="d-eq">v<sub>GS</sub> = 0：I<sub>DSS</sub> = K<sub>n</sub>(0 − V<sub>TN</sub>)<sup>2</sup> = K<sub>n</sub>V<sub>TN</sub><sup>2</sup></span>
+            <div class="why">照定義令閘源電壓為零。</div></li>
+          <li><span class="d-eq">K<sub>n</sub> = <span class="fr"><span>I<sub>DSS</sub></span><span>V<sub>TN</sub><sup>2</sup></span></span>　(2)</span>
+            <div class="why">反解導電參數。</div></li>
+          <li><span class="d-eq">i<sub>D</sub> = <span class="fr"><span>I<sub>DSS</sub></span><span>V<sub>TN</sub><sup>2</sup></span></span>(v<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup> = I<sub>DSS</sub>(<span class="fr"><span>v<sub>GS</sub></span><span>V<sub>TN</sub></span></span> − 1)<sup>2</sup></span>
+            <div class="why">把 (2) 代入 (1)，分子分母都除 V<sub>TN</sub>。</div></li>
+          <li><span class="d-eq hi">i<sub>D</sub> = I<sub>DSS</sub>(1 − <span class="fr"><span>v<sub>GS</sub></span><span>V<sub>TN</sub></span></span>)<sup>2</sup></span>
+            <p>平方項裡交換順序不影響。適用：v<sub>GS</sub> &gt; V<sub>TN</sub>、v<sub>DS</sub> ≥ v<sub>GS</sub> − V<sub>TN</sub>。</p></li>
+        </ol>
+      </div>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp"><li>左：<b>輸入特性</b>（飽和區 i<sub>D</sub>–v<sub>GS</sub>）：v<sub>GS</sub> 往負走 → 空乏模式、往正走 → 增強模式。</li><li>右：<b>輸出特性</b>（i<sub>D</sub>–v<sub>DS</sub>）：v<sub>GS</sub> = 0 那條就是 I<sub>DSS</sub>。</li><li>若於飽和區：v<sub>GS</sub> ↑ → 通道 R ↓ → i<sub>D</sub> ↑；v<sub>GS</sub> ↓ → R ↑ → i<sub>D</sub> ↓。</li></ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="dnCurves"></div></div>
+      </div>
+      <h3 class="sub-h">板書 12/2：D-NMOS FET 五步驟</h3>
+      <div class="cases"><div class="case"><div class="case-h">增強模式（通道變厚）<small>垂直電場 V<sub>GS</sub> &gt; 0</small></div><div class="tf-fig" data-k3="dnBiasE"></div><div class="case-r">水平電場 V<sub>DS</sub> &gt; 0（n 通道：電子由 S 出發 → 電流由 D 出發 → D 接正、S 接地）</div></div><div class="case"><div class="case-h">空乏模式（通道變薄）<small>垂直電場 V<sub>TN</sub> &lt; V<sub>GS</sub> &lt; 0</small></div><div class="tf-fig" data-k3="dnBiasD"></div><div class="case-r">水平電場一樣 V<sub>DS</sub> &gt; 0</div></div></div>
+      <div class="tbl-wrap"><table class="lab-tbl v2t"><thead><tr><th>板書 12/2</th><th>條件</th></tr></thead><tbody><tr><td>飽和區（saturation）</td><td class="hi">V<sub>DS</sub> &gt; V<sub>DS(sat)</sub> = V<sub>GS</sub> − V<sub>TN</sub></td></tr><tr><td>非飽和區（non-saturation）</td><td class="hi">0 &lt; V<sub>DS</sub> &lt; V<sub>DS(sat)</sub> = V<sub>GS</sub> − V<sub>TN</sub></td></tr><tr><td>截止區</td><td class="hi">V<sub>GS</sub> &lt; V<sub>TN</sub> &lt; 0</td></tr></tbody></table></div>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp"><li>(3) Symbol：通道畫成<b>實線（加厚）</b>，代表一開始就有通道；Fig 3.16(b) 簡化符號箭頭在源極、方向＝電流方向。</li></ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="sym4"></div></div>
+      </div>
+      <div class="bench">
+        <div class="bench-head"><h3>拉 v<sub>GS</sub>：通道變薄或變厚、電流跟著變</h3><span class="spacer"></span><span class="tag">K<sub>n</sub> = 0.25 mA/V²、V<sub>TN</sub> = −2 V</span></div>
+        <div id="kb-dmos"></div>
+      </div>
+      <div class="howto">
+        <h4>空乏型 NMOS 題</h4>
+        <ol>
+          <li>先記 V<sub>TN</sub> &lt; 0：v<sub>GS</sub> &gt; V<sub>TN</sub> 就導通（v<sub>GS</sub> = 0 也導通）。</li>
+          <li>分界 v<sub>DS(sat)</sub> = v<sub>GS</sub> − V<sub>TN</sub>（會比 v<sub>GS</sub> 大）。</li>
+          <li>飽和區用 K<sub>n</sub>(v<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup> 或 I<sub>DSS</sub>(1 − v<sub>GS</sub>/V<sub>TN</sub>)<sup>2</sup>。</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>常見錯誤</h4>
+        <ul>
+          <li><span class="x">✗</span> 空乏型 v<sub>GS</sub> = 0 是截止。<span class="o">✓ v<sub>GS</sub> = 0 就有電流 I<sub>DSS</sub></span></li>
+          <li><span class="x">✗</span> 空乏型只能操作在空乏模式。<span class="o">✓ v<sub>GS</sub> &gt; 0 也可以（增強模式）</span></li>
+          <li><span class="x">✗</span> D-NMOS 的 V<sub>TN</sub> &gt; 0。<span class="o">✓ D-NMOS：V<sub>TN</sub> &lt; 0</span></li>
+        </ul>
+      </div>
+      <div class="exbook" id="pp-dmos" data-bank="__CH3VEX" data-sec="dmos" data-title="🧮 計算練習（自編，照講義例題改數字）"></div>
+      <div class="cf-wrap" id="cf-dmos">
+        <h3>🧠 觀念填充 06（不用算，用選的）</h3>
+        <div class="hw-list" data-bank="__CH34C" data-sec="dmos"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="dpmos">
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 4、5＋板書 12/2</span>07 · 投影片 3-61、3-62（參考）＋ 12/2 板書（重要）· 3.1.7 (2) p-Channel Depletion-Mode</div>
+      <h2>P 通道空乏型 MOSFET（D-PMOS）<span class="h2-en">p-CHANNEL DEPLETION-MODE MOSFET</span></h2>
+      <p class="lede">P 通道空乏型（D-PMOS）：v<sub>SG</sub> = 0 時 P 通道已經存在，要關掉要加<b>正</b>閘極電壓 → <b>V<sub>TP</sub> &gt; 0</b>。講義標「參考」，但老師說<b>偏壓操作見板書（重要）</b>。</p>
+      <div class="cases"><div class="case"><div class="case-h">Device<small>n 基板、p<sup>+</sup> 的 S、D</small></div><div class="tf-fig" data-k3="dpDev"></div><div class="case-r">一開始就有 P 通道</div></div><div class="case"><div class="case-h">增強模式（通道變厚）<small>V<sub>GS</sub> &lt; 0 ⇒ V<sub>SG</sub> &gt; 0</small></div><div class="tf-fig" data-k3="dpBiasE"></div><div class="case-r">水平電場 V<sub>DS</sub> &lt; 0 ⇒ V<sub>SD</sub> &gt; 0（S 接 +、D 接地）</div></div><div class="case"><div class="case-h">空乏模式（通道變薄）<small>V<sub>TP</sub> &gt; V<sub>GS</sub> &gt; 0 ⇒ −V<sub>TP</sub> &lt; V<sub>SG</sub> &lt; 0</small></div><div class="tf-fig" data-k3="dpBiasD"></div><div class="case-r">水平電場一樣 V<sub>SD</sub> &gt; 0</div></div></div>
+      <div class="tbl-wrap"><table class="lab-tbl v2t"><thead><tr><th>板書 12/2</th><th>條件</th></tr></thead><tbody><tr><td>飽和區</td><td class="hi">V<sub>SD</sub> &gt; V<sub>SD(sat)</sub> = V<sub>SG</sub> + V<sub>TP</sub></td></tr><tr><td>非飽和區</td><td class="hi">0 &lt; V<sub>SD</sub> &lt; V<sub>SD(sat)</sub> = V<sub>SG</sub> + V<sub>TP</sub></td></tr><tr><td>截止區</td><td class="hi">V<sub>GS</sub> &gt; V<sub>TP</sub> &gt; 0 ⇒ V<sub>SG</sub> &lt; −V<sub>TP</sub> &lt; 0（板書例 −6 &lt; −4）</td></tr></tbody></table></div>
+      <div class="fgrid"><div class="fcard key"><div class="mx">i<sub>D</sub> = K<sub>p</sub>(v<sub>SG</sub> + V<sub>TP</sub>)<sup>2</sup></div><div class="fcap">D-PMOS 飽和區（3-62 更正）</div></div><div class="fcard"><div class="mx">V<sub>SD(sat)</sub> = V<sub>SG</sub> + V<sub>TP</sub></div><div class="fcap">板書：NMOS 的 V<sub>GS</sub> − V<sub>TN</sub> 改寫</div></div></div>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp"><li>板書推法：p 通道 → 載子是電洞 → 電洞由 S 出發 → 電流由 S 出發 → D 接地、S 接 +。</li><li>若於飽和區：v<sub>GS</sub> ↓（v<sub>SG</sub> ↑）→ 通道 R ↓ → i<sub>D</sub> ↑；v<sub>GS</sub> ↑（v<sub>SG</sub> ↓）→ R ↑ → i<sub>D</sub> ↓。</li></ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="dpE"></div><div class="tf-fig" data-k3="dpD"></div></div>
+      </div>
+      <div class="pitfall">
+        <h4>常見錯誤</h4>
+        <ul>
+          <li><span class="x">✗</span> D-PMOS 的 V<sub>TP</sub> &lt; 0。<span class="o">✓ D-PMOS：V<sub>TP</sub> &gt; 0（增強型 PMOS 才是 &lt; 0）</span></li>
+          <li><span class="x">✗</span> D-PMOS 空乏模式 G 接負。<span class="o">✓ 空乏模式 0 &lt; V<sub>GS</sub> &lt; V<sub>TP</sub>，G 接正</span></li>
+        </ul>
+      </div>
+      <div class="cf-wrap" id="cf-dpmos">
+        <h3>🧠 觀念填充 07（不用算，用選的）</h3>
+        <div class="hw-list" data-bank="__CH34C" data-sec="dpmos"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="cmos">
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 4、5</span>08 · 投影片 3-63～3-65 · 3.1.7 (c) Complementary MOSFETs</div>
+      <h2>CMOS：互補式 MOSFET<span class="h2-en">COMPLEMENTARY MOSFETs</span></h2>
+      <p class="lede"><b>CMOS</b>：同一晶片上同時用 n 通道和 p 通道元件（互補式）。現在數位、類比電路都用它，最基本的是 <b>CMOS 反相器</b>。</p>
+      <ul class="kp"><li>Fig 3.19：PMOS 直接做在 <b>n 型基板</b>上，NMOS 做在一個 <b>p 型井（p-well）</b>上，中間用氧化物 SiO<sub>2</sub> 隔離。</li><li>(1) CMOS 的優點遠大於單用 NMOS 或 PMOS。</li><li>(2) 設計時 K<sub>n</sub>、K<sub>p</sub> 要相同，但 μ<sub>p</sub> 與 μ<sub>n</sub> 不同 → 技術上調整電晶體的<b>寬長比</b>，讓 K<sub>n</sub> = K<sub>p</sub>。</li></ul>
+      <div class="cases"><div class="case"><div class="case-h">輸入 0<small>PMOS：v<sub>GS</sub> &lt; V<sub>TP</sub> &lt; 0 → 產生 P 通道</small></div><div class="tf-fig" data-k3="cmos0"></div><div class="case-r">PMOS <b>導通</b>、NMOS 沒有通道 → <b>輸出 1</b>（接 V<sub>DD</sub>）</div></div><div class="case"><div class="case-h">輸入 1（V<sub>in</sub> = V<sub>DD</sub>）<small>NMOS：v<sub>GS</sub> &gt; V<sub>TN</sub> &gt; 0 → 產生 N 通道</small></div><div class="tf-fig" data-k3="cmos1"></div><div class="case-r">NMOS <b>導通</b>、PMOS 沒有通道 → <b>輸出 0</b>（接地）</div></div></div>
+      <div class="bench">
+        <div class="bench-head"><h3>切輸入 0／1，看哪一顆導通</h3><span class="spacer"></span></div>
+        <div id="kb-cmos"></div>
+      </div>
+      <div class="pitfall">
+        <h4>常見錯誤</h4>
+        <ul>
+          <li><span class="x">✗</span> CMOS 的 NMOS 和 PMOS 都做在同一種基板上。<span class="o">✓ PMOS 在 n 基板、NMOS 在 p 井</span></li>
+          <li><span class="x">✗</span> 輸入 1 時 PMOS 導通。<span class="o">✓ 輸入 1 → NMOS 導通 → 輸出 0</span></li>
+        </ul>
+      </div>
+      <div class="cf-wrap" id="cf-cmos">
+        <h3>🧠 觀念填充 08（不用算，用選的）</h3>
+        <div class="hw-list" data-bank="__CH34C" data-sec="cmos"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="sum">
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 4、5</span>09 · 投影片 3-66～3-68（參考）· 3.1.8 Summary of Transistor Operation</div>
+      <h2>四種 MOSFET 一張表<span class="h2-en">SUMMARY OF TRANSISTOR OPERATION</span></h2>
+      <p class="lede">四種 MOSFET 一次比：<b>KEY：把電晶體結構圖畫出來推論</b>（3-66，參考）。</p>
+      <div class="tbl-wrap"><table class="lab-tbl v2t"><thead><tr><th>類型</th><th>臨界電壓</th><th>導通（ON）</th><th>截止</th></tr></thead><tbody><tr><td>n 增強型</td><td class="hi">V<sub>TN</sub> &gt; 0</td><td>v<sub>GS</sub> &gt; V<sub>TN</sub></td><td>v<sub>GS</sub> &lt; V<sub>TN</sub></td></tr><tr><td>n 空乏型</td><td class="hi">V<sub>TN</sub> &lt; 0</td><td>v<sub>GS</sub> &gt; V<sub>TN</sub></td><td>v<sub>GS</sub> &lt; V<sub>TN</sub></td></tr><tr><td>p 增強型</td><td class="hi">V<sub>TP</sub> &lt; 0</td><td>v<sub>SG</sub> &gt; |V<sub>TP</sub>|</td><td>v<sub>SG</sub> &lt; |V<sub>TP</sub>|</td></tr><tr><td>p 空乏型</td><td class="hi">V<sub>TP</sub> &gt; 0</td><td>v<sub>SG</sub> &gt; −V<sub>TP</sub></td><td>v<sub>SG</sub> &lt; −V<sub>TP</sub></td></tr></tbody></table></div>
+      <div class="tbl-wrap"><table class="lab-tbl v2t"><thead><tr><th>導通以後</th><th>飽和區</th><th>非飽和區（Triode）</th></tr></thead><tbody><tr><td>NMOS（增強、空乏）</td><td class="hi">v<sub>DS</sub> &gt; v<sub>GS</sub> − V<sub>TN</sub></td><td>v<sub>DS</sub> &lt; v<sub>GS</sub> − V<sub>TN</sub></td></tr><tr><td>PMOS（增強、空乏）</td><td class="hi">v<sub>SD</sub> &gt; v<sub>SG</sub> + V<sub>TP</sub></td><td>v<sub>SD</sub> &lt; v<sub>SG</sub> + V<sub>TP</sub></td></tr></tbody></table></div>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp"><li>NMOS：V<sub>TN</sub> 增強型 &gt; 0、空乏型 &lt; 0；PMOS：V<sub>TP</sub> 增強型 &lt; 0、空乏型 &gt; 0（正好相反，請注意！）。</li><li>直流等效電路：I<sub>G</sub> = 0、I<sub>S</sub> = I<sub>D</sub>（3-68 表 6-2，參考）。</li></ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="sym4"></div></div>
+      </div>
+      <div class="cf-wrap" id="cf-sum">
+        <h3>🧠 觀念填充 09（不用算，用選的）</h3>
+        <div class="hw-list" data-bank="__CH34C" data-sec="sum"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="check">
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 4、5</span>Errata · 講義檢查結果</div>
+      <h2>講義勘誤（請確認）<span class="h2-en">ERRATA</span></h2>
+      <p class="lede">3-39～3-68、11/25、12/2 板書逐頁看過，Example 3.2 程式驗算（v<sub>SG</sub> = 2.081 V、v<sub>SD(sat)</sub> = 1.581 V）。下面是筆誤：</p>
+      <div class="pitfall">
+        <h4>① 投影片 3-61 紅字「去比較 E-NMOS FET 其 V<sub>PN</sub> &lt; 0」</h4>
+        <ul><li>應為 <span class="o">E-PMOS 的 V<sub>TP</sub> &lt; 0</span>（拿 D-PMOS 的 V<sub>TP</sub> &gt; 0 跟增強型 PMOS 比），請確認。</li></ul>
+      </div>
+      <div class="pitfall">
+        <h4>② 投影片 3-62 原本 i<sub>D</sub> = K<sub>n</sub>(v<sub>SG</sub> + V<sub>TP</sub>)<sup>2</sup></h4>
+        <ul><li>講義已標更正：PMOS 用 <span class="o">K<sub>p</sub></span>。</li></ul>
+      </div>
+      <div class="pitfall">
+        <h4>③ 12/2 板書「(2) Basing Device」「(4) Basing Circuit」</h4>
+        <ul><li>應為 <span class="o">Biasing</span>（偏壓），11/25 板書也有同樣筆誤。</li></ul>
+      </div>
+      <div class="pitfall">
+        <h4>④ 投影片 3-51 標題「NOTE(重要)：(1)給二極體名稱」</h4>
+        <ul><li>應為「給<span class="o">電晶體</span>名稱 ⇔ 畫出電路符號」，請確認。</li></ul>
+      </div>
+      <p class="note src">只針對數學、符號與用詞；跟課堂說法不同以老師為準。</p>
+    </section>
+
+    <section class="sec" id="glossary">
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 4、5</span>Glossary · 中英對照</div>
+      <h2>名詞中英對照表<span class="h2-en">GLOSSARY</span></h2>
+      <div class="glossary">
+        <div class="gl-row"><b>中文</b><span>English</span><code>符號</code></div>
+        <div class="gl-row"><b>互補式</b><span>complementary</span><code>—</code></div>
+        <div class="gl-row"><b>P 通道增強型 MOSFET</b><span>p-channel enhancement-mode MOSFET</span><code>V_TP &lt; 0</code></div>
+        <div class="gl-row"><b>取代原則</b><span>substitution</span><code>V_TN → −V_TP</code></div>
+        <div class="gl-row"><b>電路符號</b><span>circuit symbol</span><code>—</code></div>
+        <div class="gl-row"><b>慣用標記法</b><span>convention</span><code>—</code></div>
+        <div class="gl-row"><b>N 通道空乏型 MOSFET</b><span>n-channel depletion-mode MOSFET</span><code>V_TN &lt; 0</code></div>
+        <div class="gl-row"><b>P 通道空乏型 MOSFET</b><span>p-channel depletion-mode MOSFET</span><code>V_TP &gt; 0</code></div>
+        <div class="gl-row"><b>零閘源電壓飽和汲極電流</b><span>zero-gate-voltage saturation drain current</span><code>I_DSS</code></div>
+        <div class="gl-row"><b>空乏模式、增強模式</b><span>depletion / enhancement mode</span><code>—</code></div>
+        <div class="gl-row"><b>互補式 MOSFET</b><span>complementary MOSFETs</span><code>CMOS</code></div>
+        <div class="gl-row"><b>反相器</b><span>inverter</span><code>—</code></div>
+        <div class="gl-row"><b>p 型井</b><span>p-well</span><code>—</code></div>
+      </div>
+    </section>
+
+    <section class="sec" id="quiz-sec">
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 4、5</span>自我檢查</div>
+      <h2>觀念小測驗<span class="h2-en">QUIZ · 中英對照</span></h2>
+      <p class="lede">10 題，中英對照，選項順序每次打亂。</p>
+      <div class="quiz" id="quiz"></div>
+    </section>
+
+    <footer class="foot">
+      <p>教材依據：Donald A. Neamen, <em>Microelectronics: Circuit Analysis and Design</em>, 4th ed.（McGraw-Hill），Chapter 3；2026 Fall 課程原講義 CH3 PART 5（投影片 3-1～3-93，涵蓋 PART 1～4）與甲班板書。內容照講義與板書重新整理、重畫。</p>
+    </footer>
+  </main>
+</div>
+<script src="../shared/app.js"></script>
+<script src="../shared/terms.js"></script>
+<script src="../shared/story.js"></script>
+<script src="../shared/tpic.js"></script>
+<script src="assets/ch3-kit.js"></script>
+<script src="assets/ch3-figs2.js"></script>
+<script src="assets/ch3-common.js"></script>
+<script src="assets/ch3-part3-concept.js"></script>
+<script src="assets/ch3-more-concept.js"></script>
+<script src="../shared/hw.js"></script>
+<script src="assets/ch3-part3-ex.js"></script>
+<script src="assets/ch3-v2-ex.js"></script>
+<script src="../shared/exbook.js"></script>
+<script>
+__EXB.picker(document.getElementById('sec-pick'), [
+  { id: 'pmos', no: '01', name: 'PMOS', count: '算 1・填 8' },
+  { id: 'pmosb', no: '02', name: 'E-PMOS 板書', count: '填 8' },
+  { id: 'table', no: '03', name: 'Table 3.1', count: '算 2・填 8' },
+  { id: 'ex32', no: '04', name: 'Ex 3.2', count: '算 2・填 8' },
+  { id: 'sym', no: '05', name: '符號', count: '填 8' },
+  { id: 'dmos', no: '06', name: 'D-NMOS', count: '算 3・填 8' },
+  { id: 'dpmos', no: '07', name: 'D-PMOS', count: '填 8' },
+  { id: 'cmos', no: '08', name: 'CMOS', count: '填 8' },
+  { id: 'sum', no: '09', name: '總表', count: '填 8' }
+], { key: 'ch3-part4', alwaysAll: ['check', 'glossary', 'quiz-sec'] });
+</script>
+<script src="assets/ch3-part3.js"></script>
+<script src="assets/ch3-part4.js"></script>
+<script src="assets/ch3-part4-story.js"></script>
+<script src="../shared/sync.js"></script>
+<script src="../shared/annot.js"></script>
+<script src="../shared/track.js"></script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>12/2 上課筆記</title>
+<meta name="description" content="電子學 12/2 甲班板書：E-PMOS／E-NMOS 符號、D-NMOS 與 D-PMOS 五步驟（元件、偏壓、增強／空乏模式、飽和條件、截止區、符號、偏壓電路）。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/app.css">
+<link rel="stylesheet" href="../shared/story.css">
+</head>
+<body data-subject="electronics" data-look="clean" data-trk-sec="0">
+<div class="topbar">
+  <div class="topbar-in">
+    <nav class="crumbs" aria-label="所在位置">
+      <a href="../index.html">主頁</a><span>›</span><a href="index.html">電子學</a><span>›</span><a href="ch3-part2.html">CH3</a><span>›</span><b>12/2 板書</b>
+    </nav>
+    <span class="spacer"></span>
+    <button class="btn" id="theme-btn" type="button" aria-label="切換明暗主題">明 / 暗</button>
+  </div>
+</div>
+<div class="shell">
+  <nav class="rail" aria-label="章節導覽">
+    <div class="rail-title">12/2 板書</div>
+    <ol>
+      <li><a href="#n1"><i>1</i>E-PMOS／E-NMOS 符號</a></li>
+      <li><a href="#n2"><i>2</i>D-NMOS 元件</a></li>
+      <li><a href="#n3"><i>3</i>D-NMOS 增強模式</a></li>
+      <li><a href="#n4"><i>4</i>D-NMOS 空乏模式</a></li>
+      <li><a href="#n5"><i>5</i>D-NMOS 符號、偏壓電路</a></li>
+      <li><a href="#n6"><i>6</i>D-PMOS 元件</a></li>
+      <li><a href="#n7"><i>7</i>D-PMOS 增強模式</a></li>
+      <li><a href="#n8"><i>8</i>D-PMOS 空乏模式</a></li>
+      <li><a href="#n9"><i>9</i>D-PMOS 符號、偏壓電路</a></li>
+    </ol>
+  </nav>
+  <main>
+    <div class="hero">
+      <div class="eyebrow">電子學 · CH3 場效電晶體 · 上課筆記</div>
+      <h1>12/2 上課筆記</h1>
+      <p class="sub">老師板書照順序整理，圖是照板書重畫的。<button class="fix" type="button" data-was="（示範）">更正</button> 是寫錯、已改成正確的地方，點一下看原本寫什麼；<span class="add">補</span> 是板書沒寫、我補上的。重點講解與故事在 <a href="ch3-part4.html#dmos">CH3 PART 4 §06</a>、<a href="ch3-part4.html#dpmos">§07</a>。</p>
+    </div>
+
+    <section class="sec" id="n1">
+      <h2>1. E-PMOS 和 E-NMOS 的符號<span class="h2-en">E-PMOS VS E-NMOS</span></h2>
+      <div class="tf">
+        <div class="tf-txt">
+          <div class="board">
+        <span class="bl tx">⇒ E-PMOS FET：P-channel</span>
+        <span class="bl tx in">S 在上（h<sup>+</sup> 從 S 進），G 在左，D 在下；i<sub>D</sub> 由 S 往下流到 D</span>
+        <span class="bl tx">→ E-NMOS FET：Ⓝ-channel</span>
+        <span class="bl tx in">D 在上，S 在下；e<sup>−</sup> 由 S 往上跑到 D；i<sub>D</sub> 由 D 往下流到 S</span>
+      </div>
+        </div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="bdSym"></div></div>
+      </div>
+    </section>
+
+    <section class="sec" id="n2">
+      <h2>2. D-NMOS FET（Depletion）<span class="h2-en">D-NMOS · DEVICE</span></h2>
+      <div class="tf">
+        <div class="tf-txt">
+          <div class="board">
+        <span class="bl tx">Ⓓ-Ⓝ MOS FET　（D：Depletion）</span>
+        <h3>(1) Device</h3>
+        <span class="bl tx in">S　G　D</span>
+        <span class="bl tx in">n<sup>+</sup> ─ n ─ n<sup>+</sup>（G 下面本來就有一條 n 通道）</span>
+        <span class="bl tx in">P 基板，B</span>
+        <h3>(2) Biasing<button class="fix" type="button" data-was="Basing">更正</button> Device</h3>
+        <span class="bl tx in">G–S 之間接 V<sub>GS</sub>，D 接電源，S、B 接地；電流 I<sub>D</sub></span>
+      </div>
+        </div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="dnDev"></div></div>
+      </div>
+    </section>
+
+    <section class="sec" id="n3">
+      <h2>3. D-NMOS 增強模式（通道變厚）<span class="h2-en">D-NMOS · ENHANCEMENT</span></h2>
+      <div class="tf">
+        <div class="tf-txt">
+          <div class="board">
+        <span class="bl tx">垂直電場 → V<sub>GS</sub> > 0</span>
+        <span class="bl tx">水平電場 → n-channel → 傳電子 → 電子由 S 出發 → 電流由 D 出發 → D 要接正，S 接地 → V<sub>DS</sub> > 0</span>
+        <span class="bl tx in">saturation：V<sub>DS</sub> > V<sub>DS(sat)</sub> = V<sub>GS</sub> − V<sub>TN</sub></span>
+        <span class="bl tx in">non-saturation：<span class="add">補</span> 0 < V<sub>DS</sub> < V<sub>DS(sat)</sub> = V<sub>GS</sub> − V<sub>TN</sub></span>
+        <span class="bl tx in">i<sub>D</sub>–V<sub>DS</sub>：左邊 non-sat，過了 V<sub>DS(sat)</sub> 是 sat</span>
+      </div>
+        </div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="dnE"></div><div class="tf-fig" data-k3="dnCurves"></div></div>
+      </div>
+    </section>
+
+    <section class="sec" id="n4">
+      <h2>4. D-NMOS 空乏模式（通道變薄）<span class="h2-en">D-NMOS · DEPLETION</span></h2>
+      <div class="tf">
+        <div class="tf-txt">
+          <div class="board">
+        <span class="bl tx">垂直電場 → V<sub>TN</sub> < V<sub>GS</sub> < 0　（V<sub>TN</sub> < 0）</span>
+        <span class="bl tx">水平電場 → 同上（電子由 S 出發）→ V<sub>DS</sub> > 0</span>
+        <span class="bl tx in">saturation：V<sub>DS</sub> > V<sub>DS(sat)</sub> = V<sub>GS</sub> − V<sub>TN</sub></span>
+        <span class="bl tx in">non-saturation：0 < V<sub>DS</sub> < V<sub>DS(sat)</sub> = V<sub>GS</sub> − V<sub>TN</sub></span>
+        <span class="bl tx">截止區：V<sub>GS</sub> < V<sub>TN</sub> < 0　（例：−6 < −4）</span>
+      </div>
+        </div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="dnD"></div><div class="tf-fig" data-k3="dnOff"></div></div>
+      </div>
+    </section>
+
+    <section class="sec" id="n5">
+      <h2>5. D-NMOS 符號與偏壓電路<span class="h2-en">D-NMOS · SYMBOL &amp; CIRCUIT</span></h2>
+      <div class="tf">
+        <div class="tf-txt">
+          <div class="board">
+        <h3>(3) Symbol</h3>
+        <span class="bl tx in">D 上、S 下、G 左；B 箭頭指向通道；通道畫成實線（本來就有通道）</span>
+        <h3>(4) Biasing<button class="fix" type="button" data-was="Basing">更正</button> Circuit</h3>
+        <span class="bl tx in">增強 Mode：V<sub>GS</sub> > 0，V<sub>DS</sub> > 0</span>
+        <span class="bl tx in">空乏 Mode：V<sub>TN</sub> < V<sub>GS</sub> < 0（G 接電池負端），V<sub>DS</sub> > 0</span>
+      </div>
+        </div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="sym4"></div><div class="tf-fig" data-k3="dnBiasE"></div><div class="tf-fig" data-k3="dnBiasD"></div></div>
+      </div>
+    </section>
+
+    <section class="sec" id="n6">
+      <h2>6. D-PMOS FET（Depletion）<span class="h2-en">D-PMOS · DEVICE</span></h2>
+      <div class="tf">
+        <div class="tf-txt">
+          <div class="board">
+        <span class="bl tx">Ⓓ-PMOS FET</span>
+        <h3>(1) Device</h3>
+        <span class="bl tx in">S　G　D</span>
+        <span class="bl tx in">p<sup>+</sup> ─ p ─ p<sup>+</sup>（G 下面本來就有一條 p 通道）</span>
+        <span class="bl tx in">n-基板，B</span>
+        <h3>(2) Biasing<button class="fix" type="button" data-was="Basing">更正</button> Device</h3>
+      </div>
+        </div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="dpDev"></div></div>
+      </div>
+    </section>
+
+    <section class="sec" id="n7">
+      <h2>7. D-PMOS 增強模式（通道變厚）<span class="h2-en">D-PMOS · ENHANCEMENT</span></h2>
+      <div class="tf">
+        <div class="tf-txt">
+          <div class="board">
+        <span class="bl tx">垂直電場 → V<sub>GS</sub> < 0 ⇒ V<sub>SG</sub> > 0</span>
+        <span class="bl tx">水平電場 → P-channel → 傳電洞 → 電洞由 S 出發 → 電流由 S 出發 → D 要接地，S 接 + → V<sub>DS</sub> < 0 ⇒ V<sub>SD</sub> > 0</span>
+        <span class="bl tx in">saturation：V<sub>SD</sub> > V<sub>SD(sat)</sub> = V<sub>SG</sub> + V<sub>TP</sub></span>
+        <span class="bl tx in">non-saturation：0 < V<sub>SD</sub> < V<sub>SD(sat)</sub> = V<sub>SG</sub> + V<sub>TP</sub></span>
+        <span class="bl tx in">旁註：n 的 V<sub>GS</sub> − V<sub>TN</sub> 改寫 → V<sub>SG</sub>、−V<sub>TP</sub>（下標反過來、V<sub>TN</sub> 換 −V<sub>TP</sub>）</span>
+        <span class="bl tx in">i<sub>D</sub>–V<sub>SD</sub> 曲線：固定 V<sub>SG</sub></span>
+      </div>
+        </div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="dpE"></div></div>
+      </div>
+    </section>
+
+    <section class="sec" id="n8">
+      <h2>8. D-PMOS 空乏模式（通道變薄）<span class="h2-en">D-PMOS · DEPLETION</span></h2>
+      <div class="tf">
+        <div class="tf-txt">
+          <div class="board">
+        <span class="bl tx">垂直電場 → V<sub>TP</sub> > V<sub>GS</sub> > 0 ⇒ −V<sub>TP</sub> < V<sub>SG</sub> < 0　（其中 V<sub>TP</sub> > 0；例：4 > 2 > 0 ⇒ −4 < −2 < 0）</span>
+        <span class="bl tx">水平電場 → 同上 → V<sub>DS</sub> < 0 ⇒ V<sub>SD</sub> > 0</span>
+        <span class="bl tx in">saturation：V<sub>SD</sub> > V<sub>SD(sat)</sub> = V<sub>SG</sub> + V<sub>TP</sub></span>
+        <span class="bl tx in">non-saturation：0 < V<sub>SD</sub> < V<sub>SD(sat)</sub> = V<sub>SG</sub> + V<sub>TP</sub></span>
+        <span class="bl tx">截止區：V<sub>GS</sub> > V<sub>TP</sub> > 0 ⇒ V<sub>SG</sub> < −V<sub>TP</sub> < 0　（例：6 > 4 ⇒ −6 < −4）</span>
+      </div>
+        </div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="dpD"></div></div>
+      </div>
+    </section>
+
+    <section class="sec" id="n9">
+      <h2>9. D-PMOS 符號與偏壓電路<span class="h2-en">D-PMOS · SYMBOL &amp; CIRCUIT</span></h2>
+      <div class="tf">
+        <div class="tf-txt">
+          <div class="board">
+        <h3>(3) Symbol</h3>
+        <span class="bl tx in">D 上、S 下、G 左；B 箭頭從通道指出來（n 基板）；通道畫成實線</span>
+        <h3>(4) Biasing<button class="fix" type="button" data-was="Basing">更正</button> Circuit</h3>
+        <span class="bl tx in">增強模式：V<sub>GS</sub> < 0，V<sub>DS</sub> < 0</span>
+        <span class="bl tx in">空乏模式：V<sub>TP</sub> > V<sub>GS</sub> > 0，V<sub>DS</sub> < 0</span>
+      </div>
+        </div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="dpBiasE"></div><div class="tf-fig" data-k3="dpBiasD"></div></div>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="../shared/app.js"></script>
+<script src="../shared/terms.js"></script>
+<script src="../shared/story.js"></script>
+<script src="assets/ch3-kit.js"></script>
+<script src="assets/ch3-figs2.js"></script>
+<script src="assets/ch3-common.js"></script>
+<script src="../shared/sync.js"></script>
+<script src="../shared/annot.js"></script>
+<script src="../shared/track.js"></script>
+</body>
+</html>

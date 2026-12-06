@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MOSFET 構造與導通條件</title>
-<meta name="description" content="電子學 CH3 PART 2 互動講義：MOSFET 結構、基板效應、FET 分類（空乏型與增強型）、垂直與水平電場、兩端點 MOS 電容（累積、空乏、反轉）、NMOS 與臨界電壓、NMOS／PMOS 導通條件與偏壓接法（含 11/24 板書）。">
+<title>MOSFET 的構造與導通條件</title>
+<meta name="description" content="電子學 CH3 PART 1～2：場效電晶體、結構與基板效應、空乏型與增強型、垂直與水平電場、MOS 電容、NMOS 與導通條件、11/24 板書五步驟。">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,656 +29,336 @@
     <ol>
       <li><a href="#story-sec"><i>▶</i>故事模式（先看這個）</a></li>
       <li><a href="#terms-pic"><i>🖼</i>名詞圖鑑</a></li>
-      <li><a href="#fet"><i>01</i>MOSFET 是什麼</a></li>
+      <li><a href="#fet"><i>01</i>場效電晶體是什麼</a></li>
       <li><a href="#struct"><i>02</i>結構與基板效應</a></li>
       <li><a href="#type"><i>03</i>空乏型與增強型</a></li>
-      <li><a href="#field"><i>04</i>垂直電場與水平電場</a></li>
-      <li><a href="#moscap"><i>05</i>MOS 電容：累積、空乏、反轉</a></li>
-      <li><a href="#nmos"><i>06</i>NMOS 與臨界電壓</a></li>
-      <li><a href="#on"><i>07</i>導通條件與偏壓（板書）</a></li>
+      <li><a href="#field"><i>04</i>垂直與水平電場</a></li>
+      <li><a href="#moscap"><i>05</i>MOS 電容</a></li>
+      <li><a href="#nmos"><i>06</i>N 通道增強型</a></li>
+      <li><a href="#on"><i>07</i>導通條件總整理</a></li>
       <li><a href="#check"><i>!</i>講義勘誤</a></li>
       <li><a href="#glossary"><i>★</i>名詞中英對照</a></li>
       <li><a href="#quiz-sec"><i>✓</i>觀念小測驗</a></li>
     </ol>
   </nav>
-
   <main>
     <div class="hero">
-      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 2</span>Chapter 3 · 3.1～3.1.3 · 投影片 3-1～3-23</div>
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 1、2</span>Chapter 3 · 3.1～3.1.3 · 投影片 3-1～3-23 ＋ 11/24 板書</div>
       <h1>MOSFET 的構造與導通條件</h1>
-      <p class="sub">電晶體就是<strong>用第三隻腳（閘極）去控制另外兩隻腳（源極、汲極）的電流</strong>。MOSFET 靠閘極電壓在半導體表面「感應」出一條通道。這頁講三件事：長什麼樣、通道怎麼來、偏壓怎麼接才會導通。</p>
+      <p class="sub">電晶體＝<strong>用第三隻腳（閘極 G）控制另外兩隻腳（S、D）的電流</strong>。MOSFET 靠閘極電壓的<strong>電場</strong>，在半導體表面感應出一條通道。</p>
       <div class="hero-meta">
         <span class="chip h">🎯 第 3 次考試範圍</span>
         <span class="chip">18 個畫面的故事模式</span>
-        <span class="chip">講義原圖＋重畫圖對照</span>
-        <span class="chip">7 個互動模組</span>
-        <span class="chip">1 個可改數字例題</span>
+        <span class="chip">每種情況一張圖</span>
+        <span class="chip">3 個互動模組</span>
         <span class="chip">56 題觀念填充</span>
-        <span class="chip">10 題中英對照測驗</span>
       </div>
-      <div class="lec-links"><a href="ch3-1124.html">📝 11/24 上課筆記（純板書）</a><a href="ch3-part3.html">⏭ CH3 PART 3：電流電壓特性</a></div>
-      <p class="note"><b>原講義 CH3 PART 1（3-1～3-14）就是這頁的 01～05 節</b>（跟 PART 2 前 14 頁幾乎一樣，只差幾個字），標「原講義 CH3 PART 1、2」。原圖可以點一下放大。<b>每一段文字旁邊都有對應的圖</b>：上面是講義或板書原圖，下面是重畫的版本。</p>
+      <div class="lec-links"><a href="ch3-part3.html">⏭ CH3 PART 3：NMOS 電流電壓特性</a><a href="ch3-1124.html">📝 11/24 上課筆記（純板書）</a></div>
+      <p class="note">原講義 CH3 PART 1（3-1～3-14）就是這頁的 01～05 節；之後的 PART 2～5 都是同一份講義越加越長，網站照主題分成 PART 2～5 四頁。</p>
     </div>
 
     <section class="sec" id="story-sec">
-      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 2</span>Story mode · 先看這段，再往下讀</div>
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 1、2</span>Story mode · 先看這段，再往下讀</div>
       <h2>18 個畫面看懂這一段<span class="h2-en">THE STORY IN 18 SCENES</span></h2>
       <p class="lede">點畫面（或往左滑）前進一步，點左邊四分之一退回。</p>
       <div id="story"></div>
     </section>
 
     <section class="sec" id="terms-pic">
-      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 2</span>Picture glossary · 每個名詞一張圖</div>
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 1、2</span>Picture glossary · 每個名詞一張圖</div>
       <h2>名詞圖鑑：先看圖認名詞<span class="h2-en">TERMS IN PICTURES</span></h2>
-      <p class="lede">內文裡的名詞按鈕點開，也會附上同一張圖。</p>
       <div class="tpic" data-set="e32"></div>
     </section>
 
     <div class="sec-pick" id="sec-pick"></div>
 
-    <!-- 01 -->
     <section class="sec" id="fet">
-      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 1、2</span>01 · 投影片 3-2、3-3、3-8 · The Field Effect Transistor</div>
-      <h2>MOSFET 是什麼<span class="h2-en">THE FIELD EFFECT TRANSISTOR</span></h2>
-      <p class="lede">現在 IC 裡幾乎都是 MOSFET：比 BJT <strong>小、快、省電</strong>。它靠閘極電壓決定通道開多大。</p>
-      <div class="eq">控制電壓 v<em>GS</em> → 通道高度 → 通道導電度 → 通道電流 i<em>D</em></div>
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 1、2</span>01 · 投影片 3-2、3-3、3-8、3-10 · The Field Effect Transistor</div>
+      <h2>場效電晶體是什麼<span class="h2-en">THE FIELD EFFECT TRANSISTOR</span></h2>
+      <p class="lede">電晶體的意思：用第三端（Gate）去控制另外兩端（Source、Drain）的 v–i 特性。MOSFET 用的是<b>垂直電場</b>，所以叫場效電晶體。</p>
       <div class="tf">
-        <div class="tf-txt">
-          <p><button class="tm" data-t="MOSFET">MOSFET</button>＝metal–oxide–semiconductor field-effect transistor，金屬氧化物半導體場效電晶體。</p>
-          <p>1970～1980 年的 MOSFET 技術是電子工業的<strong>第二次革命</strong>（第一次是真空管 → BJT 電晶體）。</p>
-          <p>它可以做得非常小 → <strong>VLSI</strong>（very large scale integration）→ 微處理器、計算機、iPod……</p>
-        </div>
-        <div class="tf-figs">
-          <figure class="tf-orig"><img src="img/ch3/struct.jpg" alt="E-MOSFET 立體圖與剖面圖" loading="lazy"><figcaption><b>講義原圖</b> p.3 · The Structure of E-MOSFET</figcaption></figure>
-          <div class="tf-fig" data-k3="struct"></div>
-        </div>
-      </div>
-      <div class="tf">
-        <div class="tf-txt">
-          <p>名字就是結構：上面<strong>金屬</strong>（閘極）、中間<strong>氧化層</strong>、下面<strong>半導體</strong>。閘極被氧化層隔開——<strong>G 極與通道是隔絕的</strong>。</p>
-          <p>閘極電壓決定元件的導電度，所以能<strong>放大</strong>訊號，也能當<strong>開關</strong>。數位電路主要把 MOSFET 當開關，類比電路主要當放大器。</p>
-          <p>1970 年成為實用技術，在 IC 上佔的面積比 BJT 小很多 → 適合高密度積體電路 → VLSI 的主要技術。</p>
-        </div>
+        <div class="tf-txt"><ul class="kp"><li>MOSFET（金屬氧化物半導體場效電晶體）是現在的主流電晶體：<b>體積小、速度快、功耗低</b>，可以做到 VLSI（微處理器、計算機…）。</li><li>1970～1980 年 MOSFET 技術＝電子工業第二次革命（第一次是真空管 → BJT）。</li><li>用途：<b>放大</b>（類比電路）與<b>開關</b>（數位電路）。</li><li><b>單載子元件</b>：N 通道只靠電子、P 通道只靠電洞（像一條排水管只流一種水）。</li></ul></div>
         <div class="tf-figs"><div class="tf-fig" data-k3="struct-n"></div></div>
       </div>
-      <div class="tf">
-        <div class="tf-txt">
-          <p>原理：電流由兩個電場控制——<strong>垂直</strong>於半導體表面的電場（v<sub>GS</sub>）和<strong>沿電流方向</strong>的水平電場（v<sub>DS</sub>）。用垂直電場控制導電度或電流，叫<button class="tm" data-t="場效應">場效應</button>（field effect）。</p>
-          <p>電晶體（transistor）：用第三端（Gate）控制另外兩端（Source、Drain）的 v–i 特性。</p>
-          <p>MOSFET 是<button class="tm" data-t="單載子元件">單載子元件</button>：只用電子（N 通道）或只用電洞（P 通道）其中一種導通。</p>
-        </div>
-        <div class="tf-figs"><div class="tf-fig" data-k3="fields"></div></div>
-      </div>
-      <div class="derive">
-        <h4>四句話記住 MOSFET</h4>
-        <ol>
-          <li><span class="d-eq">M–O–S：金屬（閘極）／氧化層 SiO<sub>2</sub>／半導體</span>
-            <div class="why">名字就是三層結構。閘極跟通道中間隔著氧化層，所以閘極幾乎沒有電流。</div></li>
-          <li><span class="d-eq">控制電壓 → 通道高度 → 導電度 → 電流</span>
-            <div class="why">這條鏈是整章的骨架（投影片 3-3 紅字）。閘極電壓大，通道厚，電流大。</div></li>
-          <li><span class="d-eq">垂直電場 v<sub>GS</sub>＋水平電場 v<sub>DS</sub></span>
-            <div class="why">兩個電場一起決定電流，用垂直電場控制叫「場效應」（投影片 3-8）。</div></li>
-          <li><span class="d-eq hi">單載子：N 通道靠電子、P 通道靠電洞</span>
-            <p>跟二極體（電子、電洞都參與）不一樣。</p></li>
-        </ol>
-      </div>
-      <div class="bench">
-        <div class="bench-head"><h3>轉動「控制電壓」，看整條鏈跟著動</h3><span class="spacer"></span><span class="tag">v<sub>DS</sub> 固定</span></div>
-        <div id="kb-fet"></div>
-      </div>
+      <div class="fgrid"><div class="fcard key"><div class="mx">控制電壓 → 通道高度 → 導電度 → 電流</div><div class="fcap">講義 3-3：MOSFET 控制電流的一條鏈</div></div><div class="fcard"><div class="mx">電流由 D、S 之間的通道流過</div><div class="fcap">G 與通道隔著氧化層（隔絕的）</div></div></div>
       <div class="howto">
-        <h4>問答題「說明 MOSFET 原理」這樣寫</h4>
+        <h4>被問「MOSFET 怎麼控制電流」</h4>
         <ol>
-          <li>結構：金屬閘極、氧化層、半導體；閘極與通道隔絕。</li>
-          <li>垂直電場（v<sub>GS</sub>）感應通道、決定通道電阻；水平電場（v<sub>DS</sub>）推動載子產生電流。</li>
-          <li>控制鏈：電壓 → 通道高度 → 導電度 → 電流；可當放大器或開關。</li>
-          <li>單載子元件。</li>
+          <li>G 加電壓 → 產生垂直電場。</li>
+          <li>電場把載子吸到表面 → 感應出通道（反轉層）。</li>
+          <li>電壓越大 → 通道越厚 → 電阻越小 → 電流越大。</li>
         </ol>
       </div>
       <div class="pitfall">
         <h4>常見錯誤</h4>
         <ul>
-          <li><span class="x">✗</span> 閘極的電流流進通道。<span class="o">✓ 閘極被氧化層隔開，i<sub>G</sub> ≈ 0</span>，閘極只用「電壓」管通道。</li>
-          <li><span class="x">✗</span> MOSFET 靠電子和電洞一起導電。<span class="o">✓ 單載子</span>：NMOS 只靠電子、PMOS 只靠電洞。</li>
+          <li><span class="x">✗</span> 電流從閘極流進去控制。<span class="o">✓ G 與通道是隔絕的，靠電場控制</span></li>
+          <li><span class="x">✗</span> MOSFET 同時靠電子和電洞導電。<span class="o">✓ 單載子：N 通道電子、P 通道電洞</span></li>
         </ul>
       </div>
       <div class="cf-wrap" id="cf-fet">
         <h3>🧠 觀念填充 01（不用算，用選的）</h3>
-        <p>每格從下拉選單挑一個，按「對答案」看解釋。</p>
         <div class="hw-list" data-bank="__CH32C" data-sec="fet"></div>
       </div>
     </section>
 
-    <!-- 02 -->
     <section class="sec" id="struct">
       <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 1、2</span>02 · 投影片 3-3、3-4、3-16 · Structure &amp; Body Effect</div>
-      <h2>結構：S、G、D、B 與基板效應<span class="h2-en">STRUCTURE AND BODY EFFECT</span></h2>
-      <p class="lede">四隻腳：<button class="tm" data-t="源極">源極</button> S、<button class="tm" data-t="閘極">閘極</button> G、<button class="tm" data-t="汲極">汲極</button> D、<button class="tm" data-t="基板極">基板極</button> B。</p>
-      <div class="eq">L：通道長度（&lt; 1 μm）　W：通道寬度（≈ 10 μm）　t<em>ox</em>：氧化層厚度（≤ 400 Å，1 Å = 10<sup>−8</sup> cm）</div>
+      <h2>結構與基板效應<span class="h2-en">STRUCTURE AND BODY EFFECT</span></h2>
+      <p class="lede">四個極：源極 S、閘極 G、汲極 D、基板 B。G 底下隔著一層氧化層，所以<b>G 極與通道是隔絕的</b>。</p>
       <div class="tf">
-        <div class="tf-txt">
-          <p>Fig 3.5(a)：p 型基板上做兩個 n<sup>+</sup> 區。<strong>源極 S</strong> 提供載子流向通道，<strong>汲極 D</strong> 從通道汲取載子。</p>
-          <p>中間上方是<strong>閘極 G</strong>（下面墊著氧化層），基板底下拉出<strong>基板極 B</strong>。</p>
-          <p>MOSFET 的電流就是反轉層電荷流動形成的，所以反轉層又叫<strong>通道區</strong>（channel region），靠近氧化層和半導體的界面。</p>
-        </div>
-        <div class="tf-figs">
-          <figure class="tf-orig"><img src="img/ch3/fig35.jpg" alt="Fig 3.5 N 通道增強型 MOSFET 示意圖與截面" loading="lazy"><figcaption><b>講義原圖</b> p.16 · Fig 3.5（a）示意圖（b）真實截面</figcaption></figure>
-          <div class="tf-fig" data-k3="struct"></div>
-        </div>
+        <div class="tf-txt"><ul class="kp"><li><b>S</b>：提供載子；<b>D</b>：把載子汲走；<b>G</b>：隔著氧化層管通道；<b>B</b>：底下的基板。</li><li>通道長度 <b>L</b>（&lt; 1 μm）、通道寬度 <b>W</b>（≈ 10 μm）、氧化層厚度 <b>t<sub>ox</sub></b>（≤ 400 Å）。</li><li>幾奈米製程（7、5、3 nm）指的就是最小特徵尺寸，和通道長度 L 有關；L 越短 → 效能越高、功耗越低。</li><li>閘極材料多半是高摻雜的<b>多晶矽</b>（耐高溫、和 SiO<sub>2</sub> 介面好），符號還是寫 M。</li></ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="struct"></div></div>
       </div>
+      <h3 class="sub-h">基板效應（Body Effect）</h3>
       <div class="tf">
-        <div class="tf-txt">
-          <p>Fig 3.5(b) 的真實截面：電晶體外圍長一層厚的<strong>場氧化層</strong>（field oxide）。</p>
-          <p>閘極可以是金屬，通常是<strong>高摻雜的多晶矽</strong>（poly gate）。</p>
-          <p>製程「幾奈米」（7、5、3 nm）指的就是<strong>通道長度 L</strong>。L 縮小 → 效能更高、功耗更低。</p>
-        </div>
-        <div class="tf-figs"><figure class="tf-orig"><img src="img/ch3/fig35b.jpg" alt="Fig 3.5(b) 場氧化層與多晶矽閘極" loading="lazy"><figcaption><b>講義原圖</b> p.16 · 右邊 (b)：Field oxide、Poly gate</figcaption></figure></div>
-      </div>
-      <div class="tf">
-        <div class="tf-txt">
-          <p>B 跟 S 的電壓差會影響閘極控制開關的行為，叫<button class="tm" data-t="基板效應">基板效應</button>（body effect）。</p>
-          <p>對 NMOS：V<sub>SB</sub> 增加（源極電位高於基板）→ 空乏區變寬 → V<sub>th</sub> 上升 → <strong>更難導通</strong> → 汲極電流減少。</p>
-          <p>所以大多數情況把 <strong>B 跟 S 接在一起</strong>，減少基板效應；特殊設計才去調 B 的電壓來改 V<sub>th</sub>。</p>
-        </div>
-        <div class="tf-figs">
-          <figure class="tf-orig"><img src="img/ch3/body.jpg" alt="講義 p.4 基板效應" loading="lazy"><figcaption><b>講義原圖</b> p.4 · 基板效應：V<sub>SB</sub> ↑ ⇒ V<sub>th</sub> ↑</figcaption></figure>
-          <div class="tf-fig" data-k3="body"></div>
-        </div>
-      </div>
-      <div class="derive">
-        <h4>由上往下、由左往右認一遍</h4>
-        <ol>
-          <li><span class="d-eq">S、D：兩個 n<sup>+</sup> 區</span>
-            <div class="why">S 提供載子、D 汲取載子。NMOS 的井是 n<sup>+</sup>，基板是 p。</div></li>
-          <li><span class="d-eq">G：金屬（或多晶矽）＋底下一層 SiO<sub>2</sub>（厚 t<sub>ox</sub>）</span>
-            <div class="why">氧化層把閘極跟通道隔開。</div></li>
-          <li><span class="d-eq">L、W：通道的長和寬</span>
-            <div class="why">L 是 S 到 D 的距離（製程幾奈米），W 是垂直紙面的寬度（看立體圖）。</div></li>
-          <li><span class="d-eq hi">B：基板極，大多接 S</span>
-            <p>V<sub>SB</sub> ↑ ⇒ V<sub>th</sub> ↑（基板效應，後面章節說明）。</p></li>
-        </ol>
+        <div class="tf-txt"><ul class="kp"><li>B 和 S 的電壓差會影響閘極的控制：NMOS 的 <b>V<sub>SB</sub> ↑</b>（S 比 B 高）→ 空乏區變寬 → <b>V<sub>th</sub> ↑</b> → 更難導通。</li><li>大多數情況 <b>B 和 S 接在一起</b>，減少基板效應。</li><li>特殊設計會故意調 B 的電壓，用來改 V<sub>th</sub>。（PART 5 會再詳細講）</li></ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="body"></div></div>
       </div>
       <div class="bench">
-        <div class="bench-head"><h3>點一個部位，看它在哪</h3></div>
+        <div class="bench-head"><h3>點一個部位，看它是什麼</h3><span class="spacer"></span></div>
         <div id="kb-struct"></div>
-      </div>
-      <div class="howto">
-        <h4>畫元件（板書第 ① 步）的檢查清單</h4>
-        <ol>
-          <li>p 型基板（NMOS）畫一個大方塊，底下拉 B。</li>
-          <li>左右兩個 n<sup>+</sup>，各拉出 S、D。</li>
-          <li>中間上方：一層 SiO<sub>2</sub>，上面是閘極 G。</li>
-          <li>標 L（S 到 D）、t<sub>ox</sub>（氧化層厚度）。</li>
-        </ol>
       </div>
       <div class="pitfall">
         <h4>常見錯誤</h4>
         <ul>
-          <li><span class="x">✗</span> 製程幾奈米指的是通道寬度 W。<span class="o">✓ 指通道長度 L</span>。</li>
-          <li><span class="x">✗</span> V<sub>SB</sub> 增加會讓 MOSFET 更好導通。<span class="o">✓ V<sub>th</sub> 上升，更難導通</span>。</li>
+          <li><span class="x">✗</span> G 和通道之間有導線連著。<span class="o">✓ 隔著氧化層 SiO<sub>2</sub>，是絕緣的</span></li>
+          <li><span class="x">✗</span> V<sub>SB</sub> 越大越好導通。<span class="o">✓ V<sub>SB</sub> ↑ → V<sub>th</sub> ↑ → 更難導通</span></li>
         </ul>
       </div>
       <div class="cf-wrap" id="cf-struct">
-        <h3>🧠 觀念填充 02</h3>
+        <h3>🧠 觀念填充 02（不用算，用選的）</h3>
         <div class="hw-list" data-bank="__CH32C" data-sec="struct"></div>
       </div>
     </section>
 
-    <!-- 03 -->
     <section class="sec" id="type">
-      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 1、2</span>03 · 投影片 3-5～3-7 · Depletion vs Enhancement</div>
-      <h2>FET 家族：空乏型與增強型<span class="h2-en">DEPLETION VS ENHANCEMENT MODE</span></h2>
-      <p class="lede">分辨的關鍵只有一句：<strong>一開始有沒有通道</strong>。</p>
-      <div class="eq"><button class="tm" data-t="增強型">增強型</button>：一開始沒有通道，靠閘極電壓感應出來　<button class="tm" data-t="空乏型">空乏型</button>：一開始就有通道</div>
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 1、2</span>03 · 投影片 3-5～3-7、3-15 · Depletion vs Enhancement</div>
+      <h2>空乏型與增強型<span class="h2-en">DEPLETION VS ENHANCEMENT</span></h2>
+      <p class="lede">MOSFET 分兩型：<b>空乏型</b>一開始就有通道；<b>增強型</b>一開始沒有，要靠閘極電壓「感應」出來。</p>
+      <div class="fgrid"><div class="fcard"><div class="mx">空乏型（D）</div><div class="fcap">一開始有通道：可以被閘極電壓變薄（空乏模式）或加厚（增強模式）</div></div><div class="fcard key"><div class="mx">增強型（E）</div><div class="fcap">一開始沒通道：要夠大的 v<sub>GS</sub> 才感應出反轉層</div></div></div>
       <div class="tf">
-        <div class="tf-txt">
-          <p>FET 分 JFET（接面型）和 MOSFET。MOSFET 再分<strong>空乏型</strong>、<strong>增強型</strong>，各有 N 通道、P 通道。</p>
-          <p><strong>空乏型</strong>：可以「從有通道 → 被閘極電壓逐漸消除（空乏）通道」（空乏模式），也可以「被閘極電壓加厚通道」（增強模式）。</p>
-          <p><strong>增強型</strong>：通道原本不存在，必須靠閘極電壓「增強」導通能力，誘導出通道。</p>
-          <p>符號裡 S 和 B 的線連在一起，代表 S 與 B 接在一起了。</p>
-        </div>
-        <div class="tf-figs">
-          <figure class="tf-orig"><img src="img/ch3/chart.jpg" alt="FET 分類圖" loading="lazy"><figcaption><b>講義原圖</b> p.5 · The Field Effect Transistor Chart</figcaption></figure>
-          <div class="tf-fig" data-k3="chart"></div>
-        </div>
+        <div class="tf-txt"><ul class="kp"></ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="chart"></div></div>
       </div>
+      <h3 class="sub-h">增強型 NMOS：v<sub>GS</sub> = 0 和 v<sub>GS</sub> &gt; 0（3-7、3-17）</h3>
+      <div class="cases"><div class="case"><div class="case-h">v<sub>GS</sub> = 0：截止<small>S、D 中間被 p 型隔開</small></div><div class="tf-fig" data-k3="cutoff"></div><div class="case-r">像背對背兩顆二極體 → <b>電流 = 0</b></div></div><div class="case"><div class="case-h">v<sub>GS</sub> &gt; 0（夠大）：導通<small>感應出電子反轉層</small></div><div class="tf-fig" data-k3="inv"></div><div class="case-r">S 和 D 被通道「連接」→ 可以有電流</div></div></div>
+      <h3 class="sub-h">空乏型 NMOS：三種 v<sub>GS</sub>（3-6、Fig 3.14）</h3>
       <div class="tf">
-        <div class="tf-txt">
-          <p><strong>N 通道空乏型</strong>（Fig 3.14）：</p>
-          <p>(a) v<sub>GS</sub> = 0：N 通道已存在 ⇒ 汲、源極已相連 ⇒ 可產生電流。</p>
-          <p>(b) v<sub>GS</sub> &lt; 0：通道厚度減小 ⇒ 導電度減小。要關掉通道得加負閘電壓（V<sub>TN</sub> &lt; 0）；v<sub>GS</sub> = V<sub>TN</sub> 時空間電荷區與通道完全重疊 ⇒ i<sub>D</sub> = 0。</p>
-          <p>(c) v<sub>GS</sub> &gt; 0：正閘極電壓 ⇒ 電子累積於通道 ⇒ i<sub>D</sub> 增加。</p>
-        </div>
-        <div class="tf-figs">
-          <figure class="tf-orig"><img src="img/ch3/dmos.jpg" alt="Fig 3.14 N 通道空乏型 MOSFET" loading="lazy"><figcaption><b>講義原圖</b> p.6 · Fig 3.14（a）0（b）負（c）正</figcaption></figure>
-          <div class="tf-fig" data-k3="dmos"></div>
-        </div>
+        <div class="tf-txt"><ul class="kp"><li>(a) v<sub>GS</sub> = 0：N 通道已經存在，汲、源極已相連 → 可產生電流。</li><li>(b) v<sub>GS</sub> &lt; 0：通道變薄、導電度變小（空乏模式）；v<sub>GS</sub> = V<sub>TN</sub>（&lt; 0）時通道完全被空乏 → i<sub>D</sub> = 0。</li><li>(c) v<sub>GS</sub> &gt; 0：電子累積到通道 → i<sub>D</sub> 增加（增強模式）。</li></ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="dmos"></div></div>
       </div>
-      <div class="tf">
-        <div class="tf-txt">
-          <p><strong>N 通道增強型</strong>（Fig 3.6）：</p>
-          <p>v<sub>G</sub> = 0：源極和汲極之間被 p 隔開，如同<strong>背對背的兩顆二極體</strong> ⇒ 電流 = 0。</p>
-          <p>v<sub>G</sub> &gt; 0（夠大）：形成<button class="tm" data-t="反轉層">電子反轉層</button> ⇒ Source 與 Drain「連接」⇒ 可形成電流。</p>
-        </div>
-        <div class="tf-figs">
-          <figure class="tf-orig"><img src="img/ch3/fig36.jpg" alt="Fig 3.6 N 通道增強型 MOSFET" loading="lazy"><figcaption><b>講義原圖</b> p.7 · Fig 3.6（a）截面（b）背對背二極體（c）反轉層</figcaption></figure>
-          <div class="tf-fig" data-k3="cutoff"></div>
-        </div>
-      </div>
+      <h3 class="sub-h">增強型的概念（3-15）</h3>
+      <ul class="kp"><li>要有<b>夠大的 v<sub>GS</sub></b> 才能產生反轉層。</li><li>NMOS：p 型基板要產生<b>電子</b>反轉層 → 需要<b>正</b>閘極（v<sub>GS</sub> &gt; 0）。</li><li>PMOS：n 型基板要產生<b>電洞</b>反轉層 → 需要<b>負</b>閘極（v<sub>GS</sub> &lt; 0）。</li></ul>
       <div class="bench">
-        <div class="bench-head"><h3>選一種，再調閘極電壓</h3></div>
+        <div class="bench-head"><h3>切類型、切閘極電壓，看通道</h3><span class="spacer"></span></div>
         <div id="kb-type"></div>
-      </div>
-      <div class="howto">
-        <h4>看到名稱，先判斷有沒有通道</h4>
-        <ol>
-          <li>E（Enhancement）→ 一開始沒有通道 → 要加電壓感應。</li>
-          <li>D（Depletion）→ 一開始就有通道 → 加反向電壓才關得掉。</li>
-          <li>N／P 決定載子：N 通道是電子、P 通道是電洞。</li>
-        </ol>
       </div>
       <div class="pitfall">
         <h4>常見錯誤</h4>
         <ul>
-          <li><span class="x">✗</span> 空乏型 v<sub>GS</sub> = 0 時沒有電流。<span class="o">✓ 通道已存在，可以有電流</span>。</li>
-          <li><span class="x">✗</span> 增強型 v<sub>GS</sub> = 0 時 S、D 是通的。<span class="o">✓ 被 p 隔開，像背對背二極體，電流 = 0</span>。</li>
+          <li><span class="x">✗</span> 增強型 v<sub>GS</sub> = 0 就有電流。<span class="o">✓ 增強型一開始沒有通道，v<sub>GS</sub> = 0 是截止</span></li>
+          <li><span class="x">✗</span> 空乏型只能把通道變薄。<span class="o">✓ 空乏型加正電壓也能把通道加厚（增強模式）</span></li>
         </ul>
       </div>
       <div class="cf-wrap" id="cf-type">
-        <h3>🧠 觀念填充 03</h3>
+        <h3>🧠 觀念填充 03（不用算，用選的）</h3>
         <div class="hw-list" data-bank="__CH32C" data-sec="type"></div>
       </div>
     </section>
 
-    <!-- 04 -->
     <section class="sec" id="field">
       <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 1、2</span>04 · 投影片 3-8～3-10 · Current Control of E-NMOS</div>
-      <h2>垂直電場與水平電場：誰管什麼<span class="h2-en">VERTICAL VS HORIZONTAL FIELD</span></h2>
-      <p class="lede">導通電流 i<sub>D</sub> 由兩個因素控制：垂直電場管<strong>通道電阻</strong>，水平電場管<strong>電流</strong>。</p>
-      <div class="eq">垂直電場（v<em>GS</em>）→ 通道高度 → 通道電阻 R　　水平電場（v<em>DS</em>）→ i<em>D</em> = v<em>DS</em> / R</div>
+      <h2>垂直電場與水平電場<span class="h2-en">VERTICAL AND HORIZONTAL FIELDS</span></h2>
+      <p class="lede">兩個電場分工：<b>垂直電場（v<sub>GS</sub>）建通道、控制通道電阻</b>；<b>水平電場（v<sub>DS</sub>）推載子、產生電流</b>。</p>
       <div class="tf">
-        <div class="tf-txt">
-          <p><strong>垂直偏壓接法</strong>：要感應 N 通道，G 要接正電位吸引電子形成通道；一般 S 接地，故 <strong>v<sub>GS</sub> &gt; 0</strong>。要感應 P 通道，G 要負電位吸引電洞，故 v<sub>GS</sub> &lt; 0。</p>
-          <p><strong>水平偏壓接法</strong>：N 通道的電子要由 S 流向 D ⇒ 電流由 D 流向 S ⇒ <strong>D 要高電位</strong>。P 通道的電洞要由 S 流向 D ⇒ <strong>S 要高電位</strong>。</p>
-        </div>
-        <div class="tf-figs">
-          <figure class="tf-orig"><img src="img/ch3/field.jpg" alt="E-NMOS 電流之控制" loading="lazy"><figcaption><b>講義原圖</b> p.9 · E-NMOS 電流之控制（紅：e<sup>−</sup> S → D，藍：i<sub>D</sub>）</figcaption></figure>
-          <div class="tf-fig" data-k3="fields"></div>
-        </div>
+        <div class="tf-txt"><ul class="kp"><li><b>垂直偏壓</b>：要感應 N 通道 → G 接正（S 接地 → v<sub>GS</sub> &gt; 0）；要感應 P 通道 → G 接負（v<sub>GS</sub> &lt; 0）。</li><li><b>水平偏壓</b>：N 通道的電子要 S → D，所以電流 D → S，<b>D 要高電位</b>；P 通道的電洞要 S → D，所以 <b>S 要高電位</b>。</li><li>固定 v<sub>DS</sub>、調 v<sub>GS</sub> → 通道高度變 → 通道電阻 R 變。</li><li>固定 v<sub>GS</sub>、調 v<sub>DS</sub> → 通道高度不變（R 固定）→ 電流跟著變。</li></ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="fields"></div></div>
       </div>
-      <div class="tf">
-        <div class="tf-txt">
-          <p><strong>固定水平電場（固定 v<sub>DS</sub>）</strong>，調 v<sub>GS</sub>（調垂直電場）→ 通道高度 ↑ → 通道電阻 R ↓ → i<sub>D</sub> = v<sub>DS</sub>/R ↑。</p>
-          <p><strong>固定垂直電場（固定 v<sub>GS</sub>）</strong>，調 v<sub>DS</sub>（調水平電場）→ 通道高度固定 → R 固定 → i<sub>D</sub> = v<sub>DS</sub>/R 跟著 v<sub>DS</sub> 變。</p>
-          <p>一句話：<strong>垂直電場控制通道電阻；水平電場控制電流。</strong></p>
-        </div>
-        <div class="tf-figs"><div class="tf-fig" data-k3="small"></div></div>
-      </div>
-      <div class="tf">
-        <div class="tf-txt">
-          <p><strong>水管比喻</strong>：Source 是水的來源，Gate 是水龍頭，Drain 是排水管。</p>
-          <p>水裡流的是載子：N 通道是<strong>電子</strong>、P 通道是<strong>電洞</strong>。一般設計都是由 S 流到 D 的<strong>單載子流</strong>。</p>
-        </div>
-        <div class="tf-figs"><figure class="tf-orig"><img src="img/ch3/water.jpg" alt="FET 水管比喻" loading="lazy"><figcaption><b>講義原圖</b> p.10 · Water Analogy for Understanding FET</figcaption></figure></div>
-      </div>
+      <div class="fgrid"><div class="fcard"><div class="mx">垂直電場（v<sub>GS</sub>）</div><div class="fcap">控制通道電阻</div></div><div class="fcard key"><div class="mx">水平電場（v<sub>DS</sub>）</div><div class="fcap">控制電流</div></div></div>
       <div class="bench">
-        <div class="bench-head"><h3>固定一個、調另一個</h3><span class="spacer"></span><span class="tag">v<sub>DS</sub> 小（通道還沒變形）</span></div>
+        <div class="bench-head"><h3>固定一個、調另一個</h3><span class="spacer"></span></div>
         <div id="kb-field"></div>
       </div>
       <div class="howto">
-        <h4>判斷偏壓方向</h4>
+        <h4>判斷偏壓要怎麼接</h4>
         <ol>
-          <li>先看通道型：N 通道載子是電子，P 通道是電洞。</li>
-          <li>垂直：N 要 G 正（v<sub>GS</sub> &gt; 0）、P 要 G 負（v<sub>GS</sub> &lt; 0）。</li>
-          <li>水平：載子一定從 S 跑到 D。電子 S → D ⇒ 電流 D → S ⇒ D 高電位；電洞 S → D ⇒ S 高電位。</li>
+          <li>先看通道是 N 還是 P。</li>
+          <li>N：G 正、D 正（v<sub>GS</sub> &gt; 0、v<sub>DS</sub> &gt; 0）。</li>
+          <li>P：G 負、D 負（v<sub>GS</sub> &lt; 0、v<sub>DS</sub> &lt; 0）。</li>
         </ol>
       </div>
       <div class="pitfall">
         <h4>常見錯誤</h4>
         <ul>
-          <li><span class="x">✗</span> NMOS 的電流從 S 流到 D。<span class="o">✓ 電子 S → D，所以電流 D → S</span>。</li>
-          <li><span class="x">✗</span> v<sub>DS</sub> 決定通道厚度。<span class="o">✓ 通道高度由垂直電場（v<sub>GS</sub>）決定</span>；v<sub>DS</sub> 推電流。</li>
+          <li><span class="x">✗</span> NMOS 的電流也是 S → D。<span class="o">✓ NMOS 是電子 S → D，所以電流 D → S</span></li>
+          <li><span class="x">✗</span> v<sub>DS</sub> 決定通道厚度。<span class="o">✓ 通道厚度看 v<sub>GS</sub>（垂直電場）</span></li>
         </ul>
       </div>
       <div class="cf-wrap" id="cf-field">
-        <h3>🧠 觀念填充 04</h3>
+        <h3>🧠 觀念填充 04（不用算，用選的）</h3>
         <div class="hw-list" data-bank="__CH32C" data-sec="field"></div>
       </div>
     </section>
 
-    <!-- 05 -->
     <section class="sec" id="moscap">
-      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 1、2</span>05 · 投影片 3-11～3-15 · 3.1.1 Two-Terminal MOS Structure</div>
-      <h2>兩端點 MOS 結構：累積、空乏、反轉<span class="h2-en">ACCUMULATION · DEPLETION · INVERSION</span></h2>
-      <p class="lede">先拿掉 S、D，只看閘極和基板：它就是一顆<strong>電容</strong>。閘極電壓從負到正，半導體表面會出現三種狀態。</p>
-      <div class="eq">p 基板：v<em>G</em> &lt; 0 電洞累積層　v<em>G</em> &gt; 0 空乏區（負離子）　v<em>G</em> 夠大 電子反轉層</div>
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 1、2</span>05 · 投影片 3-11～3-14 · 3.1.1 Two-Terminal MOS Structure</div>
+      <h2>MOS 電容：累積、空乏、反轉<span class="h2-en">TWO-TERMINAL MOS STRUCTURE</span></h2>
+      <p class="lede">先拿掉 S、D，只看「閘極—氧化層—半導體」這顆電容（Fig 3.1）：閘極電壓從負到正，表面會依序出現<b>累積、空乏、反轉</b>。</p>
       <div class="tf">
-        <div class="tf-txt">
-          <p>Fig 3.1 基本 MOS 電容結構：金屬可以是鋁或其他金屬，現在多半用<strong>高導電度的多晶矽</strong>取代（成長在 SiO<sub>2</sub> 上，但仍以 M 代表）。</p>
-          <p>多晶矽可承受高溫製程，而且跟 SiO<sub>2</sub> 的介面結合品質極佳。</p>
-          <p>絕緣層：t<sub>ox</sub> 是氧化層厚度、ε<sub>ox</sub> 是氧化層的介電常數（permittivity）。</p>
-        </div>
-        <div class="tf-figs">
-          <figure class="tf-orig"><img src="img/ch3/fig31.jpg" alt="Fig 3.1 MOS 電容結構" loading="lazy"><figcaption><b>講義原圖</b> p.11 · Fig 3.1 The basic MOS capacitor structure</figcaption></figure>
-          <div class="tf-fig" data-k3="cap0"></div>
-        </div>
+        <div class="tf-txt"><ul class="kp"><li>MOS 結構就是一顆<b>平行板電容</b>（C = ε/d）：上板是閘極，下板是半導體。</li><li>氧化層厚度 t<sub>ox</sub>、介電常數 ε<sub>ox</sub>。</li></ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="cap0"></div></div>
       </div>
+      <h3 class="sub-h">p 型基板（NMOS 用）：三種情況</h3>
       <div class="tf">
-        <div class="tf-txt">
-          <p>物理原理用<strong>平行板電容</strong> C = εA/d 說明：上負下正 → 中間有電場 E，上下極板有負、正電荷。</p>
-          <p>Fig 3.2(b)：p 型基板、閘極加<strong>負</strong>電壓 → 金屬板上有負電荷 → E 穿進半導體 → 電洞被吸到介面。</p>
-          <p>Fig 3.2(c)：介面處帶電的<strong>電洞累積</strong>，就像平行板的下極板。<button class="tm" data-t="累積層">累積</button>＝形成一層載子濃度比原本更高的區域。</p>
-        </div>
-        <div class="tf-figs">
-          <figure class="tf-orig"><img src="img/ch3/fig32.jpg" alt="Fig 3.2 平行板與 MOS 電容（負閘極）" loading="lazy"><figcaption><b>講義原圖</b> p.12 · Fig 3.2 v<sub>G</sub> &lt; 0：電洞累積層</figcaption></figure>
-          <div class="tf-fig" data-k3="cap-plate"></div>
-        </div>
+        <div class="tf-txt"><ul class="kp"><li><b>v<sub>G</sub> &lt; 0：累積</b>——電洞被吸到氧化層下面，濃度比原本更高。</li><li><b>v<sub>G</sub> &gt; 0：空乏</b>——電洞被推走，只剩不能動的<b>負離子</b>（空乏區）。</li><li><b>v<sub>G</sub> 夠大：反轉</b>——少數載子電子被吸到界面，P 型變成 N 型 → <b>電子反轉層</b>（電子數量正比 v<sub>G</sub>）。</li></ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="capP"></div></div>
       </div>
+      <h3 class="sub-h">n 型基板（PMOS 用）：全部反過來</h3>
       <div class="tf">
-        <div class="tf-txt">
-          <p>Fig 3.3(a)：同一顆電容，閘極改加<strong>正</strong>電壓 → 電場由上而下 → p 型裡的電洞被斥力推離介面。</p>
-          <p>Fig 3.3(b)：電洞離開後留下<strong>帶負電的空乏區</strong>（空間電荷區），裡面只有<strong>不動的負離子</strong>——它就是 MOS 電容下極板的負電荷。</p>
-          <p>Fig 3.3(c)：正電壓再加大 → p 型裡的<strong>少數載子（電子）</strong>被吸到界面 → <strong>電子反轉層</strong>。電子數量正比於 v<sub>G</sub>；「反轉」＝原本 p type 變成 n type。</p>
-        </div>
-        <div class="tf-figs">
-          <figure class="tf-orig"><img src="img/ch3/fig33.jpg" alt="Fig 3.3 p 型基板 MOS 電容加正電壓" loading="lazy"><figcaption><b>講義原圖</b> p.13 · Fig 3.3（a）（b）空乏（c）反轉</figcaption></figure>
-          <div class="tf-fig" data-k3="capP"></div>
-        </div>
-      </div>
-      <div class="tf">
-        <div class="tf-txt">
-          <p><strong>n 型基板</strong>全部反過來（Fig 3.4）：</p>
-          <p>(a) v<sub>G</sub> &gt; 0：閘極有正電荷 → 靠近界面有<strong>電子累積層</strong>。</p>
-          <p>(b) v<sub>G</sub> &lt; 0：界面附近感應出<strong>正空間電荷區</strong>。</p>
-          <p>(c) v<sub>G</sub> 更負：界面出現正電荷（電洞）區域 → <strong>電洞反轉層</strong>（n 型 → p 型）。</p>
-        </div>
-        <div class="tf-figs">
-          <figure class="tf-orig"><img src="img/ch3/fig34.jpg" alt="Fig 3.4 n 型基板 MOS 電容" loading="lazy"><figcaption><b>講義原圖</b> p.14 · Fig 3.4 n 型基板</figcaption></figure>
-          <div class="tf-fig" data-k3="capN"></div>
-        </div>
-      </div>
-      <div class="tf">
-        <div class="tf-txt">
-          <p><strong>增強型（enhancement mode）的概念</strong>（p.15）：</p>
-          <p>1. 要有<strong>足夠大的 |v<sub>G</sub>|</strong> → 產生反轉層。</p>
-          <p>2. NMOS：p 型基板要產生「電子」反轉層 → 需要正閘極（v<sub>G</sub> &gt; 0）。</p>
-          <p>3. PMOS：n 型基板要產生「電洞」反轉層 → 需要負閘極（v<sub>G</sub> &lt; 0）。</p>
-        </div>
-        <div class="tf-figs"><div class="tf-fig" data-k3="inv"></div><div class="tf-fig" data-k3="pmos"></div></div>
+        <div class="tf-txt"><ul class="kp"><li>v<sub>G</sub> &gt; 0：電子累積層。</li><li>v<sub>G</sub> &lt; 0：正離子空乏區。</li><li>v<sub>G</sub> 更負：<b>電洞反轉層</b>（N 型 → P 型）。</li></ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="capN"></div></div>
       </div>
       <div class="bench">
-        <div class="bench-head"><h3>選基板、調閘極電壓，看表面變成什麼</h3></div>
+        <div class="bench-head"><h3>切基板、拉閘極電壓</h3><span class="spacer"></span></div>
         <div id="kb-cap"></div>
       </div>
       <div class="howto">
-        <h4>判斷 MOS 電容的狀態</h4>
+        <h4>判斷 MOS 電容在哪個狀態</h4>
         <ol>
-          <li>看基板型：p 型多數載子是電洞、n 型是電子。</li>
-          <li>閘極電荷吸引「同號的多數載子」嗎？吸過來 → 累積。</li>
-          <li>把多數載子趕走 → 空乏（只剩不動離子）；再加大，把少數載子吸過來 → 反轉。</li>
+          <li>看基板：p 型還是 n 型。</li>
+          <li>閘極把「多數載子」吸過來 → 累積；推走 → 空乏。</li>
+          <li>推走後再加大 → 少數載子被吸來 → 反轉。</li>
         </ol>
       </div>
       <div class="pitfall">
         <h4>常見錯誤</h4>
         <ul>
-          <li><span class="x">✗</span> 累積層和反轉層是同一件事。<span class="o">✓ 累積＝多數載子變多；反轉＝少數載子聚過來，型態反轉</span>。</li>
-          <li><span class="x">✗</span> 空乏區裡有可以動的載子。<span class="o">✓ 只有不移動的離子</span>（p 基板是負離子）。</li>
+          <li><span class="x">✗</span> 空乏區裡有很多可以導電的載子。<span class="o">✓ 空乏區只剩不動的離子</span></li>
+          <li><span class="x">✗</span> 反轉層的載子是多數載子。<span class="o">✓ 反轉層是少數載子（p 基板的電子）</span></li>
         </ul>
       </div>
       <div class="cf-wrap" id="cf-moscap">
-        <h3>🧠 觀念填充 05</h3>
+        <h3>🧠 觀念填充 05（不用算，用選的）</h3>
         <div class="hw-list" data-bank="__CH32C" data-sec="moscap"></div>
       </div>
     </section>
 
-    <!-- 06 -->
     <section class="sec" id="nmos">
-      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 2</span>06 · 投影片 3-16～3-19 · 3.1.2 NMOS、3.1.3 Threshold Voltage</div>
-      <h2>N 通道增強型 MOSFET 與臨界電壓<span class="h2-en">NMOS AND THRESHOLD VOLTAGE</span></h2>
-      <p class="lede">把 S、D 加回 MOS 電容：反轉層一出現，就把兩個 n<sup>+</sup> 接起來。出現的那個門檻電壓叫 <button class="tm" data-t="臨界電壓">V<sub>TN</sub></button>。</p>
-      <div class="eq">v<em>GS</em> &lt; V<em>TN</em> ⇒ i<em>D</em> = 0　　v<em>GS</em> &gt; V<em>TN</em> 且 v<em>DS</em> &gt; 0 ⇒ i<em>D</em> &gt; 0　　NMOS：V<em>TN</em> &gt; 0</div>
-      <div class="tf">
-        <div class="tf-txt">
-          <p>v<sub>G</sub> = 0：源極和汲極間被 p 阻隔，如同<strong>背對背的兩顆二極體</strong> → 電流 = 0（Cut-off）。</p>
-          <p>v<sub>G</sub> &gt; 0：形成電子反轉層 → Source 與 Drain「連接」→ 源、汲極間可形成電流。</p>
-        </div>
-        <div class="tf-figs">
-          <figure class="tf-orig"><img src="img/ch3/fig36.jpg" alt="Fig 3.6 基本工作原理" loading="lazy"><figcaption><b>講義原圖</b> p.17 · 基本工作原理（Cut-off → 反轉層）</figcaption></figure>
-          <div class="tf-fig" data-k3="cutoff"></div>
-        </div>
-      </div>
-      <div class="tf">
-        <div class="tf-txt">
-          <p>Remark（p.17）：</p>
-          <p>1. 要加 v<sub>G</sub> &gt; 0 才有電子反轉層 → 叫<strong>增強型</strong> MOSFET。</p>
-          <p>2. 反轉層的載子是電子 → 叫 <strong>N 通道</strong> MOSFET（NMOS）。</p>
-          <p>3. 電子由源極 S 流往汲極 D；故<strong>電流 Drain → Source</strong>。</p>
-          <p>4. 電流大小跟 v<sub>G</sub> 有關，也跟 v<sub>DS</sub> 有關：i<sub>D</sub> = K<sub>n</sub>[2(v<sub>GS</sub> − V<sub>TN</sub>)v<sub>DS</sub> − v<sub>DS</sub><sup>2</sup>]，K<sub>n</sub> 是 W、L 的函數。</p>
-        </div>
-        <div class="tf-figs"><div class="tf-fig" data-k3="inv"></div></div>
-      </div>
-      <div class="tf">
-        <div class="tf-txt">
-          <p><strong>臨界（門檻）電壓 V<sub>TN</sub></strong>（threshold voltage）：在絕緣層下要產生與原主要載子濃度相同的反轉電荷所需的<strong>最小外加閘極電壓</strong>（或：能感應通道的最小電壓），也就是電晶體導通（turn on）的閘極電壓。</p>
-          <p>NMOS：<strong>V<sub>TN</sub> &gt; 0</strong>（只有正閘極電壓才能從 p 中吸取電子形成反轉層）。</p>
-          <p>Fig 3.7(a)：源極、基板接地，v<sub>GS</sub> &lt; V<sub>TN</sub>、v<sub>DS</sub> &gt; 0 ⇒ 無反轉層 ⇒ i<sub>DS</sub> = 0；同時<strong>汲極與基板的 pn 接面是反偏</strong>。</p>
-          <p>Fig 3.7(b)：v<sub>GS</sub> &gt; V<sub>TN</sub> ⇒ 有通道；v<sub>DS</sub> &gt; 0（不太大）⇒ 電流由汲極流到源極。D、B 仍保持反偏，<strong>電流只存在於通道</strong>。</p>
-        </div>
-        <div class="tf-figs">
-          <figure class="tf-orig"><img src="img/ch3/fig37.jpg" alt="Fig 3.7 v_GS 小於與大於 V_TN" loading="lazy"><figcaption><b>講義原圖</b> p.19 · Fig 3.7（a）v<sub>GS</sub> &lt; V<sub>TN</sub>（b）v<sub>GS</sub> &gt; V<sub>TN</sub></figcaption></figure>
-          <div class="tf-fig" data-k3="struct-n"></div>
-        </div>
-      </div>
-      <div class="derive">
-        <h4>從 MOS 電容到 NMOS</h4>
-        <ol>
-          <li><span class="d-eq">MOS 電容＋兩個 n<sup>+</sup>（S、D）＝ NMOS</span>
-            <div class="why">p 基板上兩個 n<sup>+</sup>，中間是 MOS 電容。</div></li>
-          <li><span class="d-eq">v<sub>GS</sub> &lt; V<sub>TN</sub>：沒有反轉層 → 背對背二極體 → i<sub>D</sub> = 0</span>
-            <div class="why">S–p–D 兩個 pn 接面方向相反，哪個方向都有一個反偏。</div></li>
-          <li><span class="d-eq">v<sub>GS</sub> &gt; V<sub>TN</sub>：電子反轉層 → S、D 被通道接起來</span>
-            <div class="why">反轉層的電子跟 n<sup>+</sup> 同型，S、D 之間變成一條 n 型通道。</div></li>
-          <li><span class="d-eq hi">再加 v<sub>DS</sub> &gt; 0：電子 S → D，電流 D → S</span>
-            <p>D–B 接面仍反偏，所以電流只走通道。</p></li>
-        </ol>
-      </div>
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 1、2</span>06 · 投影片 3-16～3-19 · 3.1.2 NMOS、3.1.3 Threshold Voltage</div>
+      <h2>N 通道增強型 MOSFET<span class="h2-en">N-CHANNEL ENHANCEMENT-MODE MOSFET</span></h2>
+      <p class="lede">MOS 電容加上兩個 n<sup>+</sup>（S、D）就是 NMOS。電流是<b>反轉層電荷流動</b>形成的，所以反轉層又叫<b>通道</b>。</p>
+      <div class="cases"><div class="case"><div class="case-h">v<sub>GS</sub> &lt; V<sub>TN</sub>：截止<small>Fig 3.7(a)</small></div><div class="tf-fig" data-k3="cutoff"></div><div class="case-r">沒有反轉層 → <b>i<sub>D</sub> = 0</b>；D–B 的 pn 接面逆偏</div></div><div class="case"><div class="case-h">v<sub>GS</sub> &gt; V<sub>TN</sub>、v<sub>DS</sub> &gt; 0：導通<small>Fig 3.7(b)</small></div><div class="tf-fig" data-k3="biasDev"></div><div class="case-r">電子 S → D、<b>電流 D → S</b>；D–B 仍逆偏，電流只走通道</div></div></div>
+      <div class="fgrid"><div class="fcard key"><div class="mx">V<sub>TN</sub>：臨界（門檻）電壓</div><div class="fcap">能感應出通道的最小閘極電壓</div></div><div class="fcard"><div class="mx">NMOS：V<sub>TN</sub> &gt; 0</div><div class="fcap">只有正閘極電壓才能從 p 吸出電子</div></div></div>
+      <ul class="kp"><li>要加 v<sub>GS</sub> &gt; 0 才有電子反轉層 → 叫<b>增強型</b>；反轉層載子是電子 → 叫 <b>N 通道</b>（NMOS）。</li><li>源極 S：提供載子流向通道；汲極 D：從通道汲取載子。</li><li>電流大小也和 v<sub>DS</sub> 有關（之後的公式）。</li></ul>
       <div class="bench">
-        <div class="bench-head"><h3>拉 v<sub>GS</sub> 跨過 V<sub>TN</sub></h3><span class="spacer"></span><span class="tag">V<sub>TN</sub> = 0.4 V（Example 3.1 的值）</span></div>
+        <div class="bench-head"><h3>拉 v<sub>GS</sub>，看反轉層出現</h3><span class="spacer"></span></div>
         <div id="kb-nmos"></div>
       </div>
+      <div class="pitfall">
+        <h4>常見錯誤</h4>
+        <ul>
+          <li><span class="x">✗</span> v<sub>GS</sub> &gt; 0 就一定導通。<span class="o">✓ 要 v<sub>GS</sub> &gt; V<sub>TN</sub></span></li>
+          <li><span class="x">✗</span> 導通後電流也會流進基板。<span class="o">✓ D–B 接面逆偏，電流只在通道</span></li>
+        </ul>
+      </div>
+      <div class="cf-wrap" id="cf-nmos">
+        <h3>🧠 觀念填充 06（不用算，用選的）</h3>
+        <div class="hw-list" data-bank="__CH32C" data-sec="nmos"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="on">
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 1、2＋板書 11/24</span>07 · 投影片 3-20～3-23 ＋ 11/24 板書 · In Summary</div>
+      <h2>導通條件總整理（NMOS／PMOS）<span class="h2-en">TURN-ON CONDITIONS</span></h2>
+      <p class="lede">導通要兩個條件同時成立：<b>垂直電場</b>（建通道）＋<b>水平電場</b>（推電流）。導通後再看 v<sub>DS</sub> 分成非飽和區和飽和區。</p>
+      <div class="tbl-wrap"><table class="lab-tbl v2t"><thead><tr><th></th><th>E-NMOS</th><th>E-PMOS</th></tr></thead><tbody><tr><td>垂直電場（建通道）</td><td class="hi">v<sub>GS</sub> &gt; V<sub>TN</sub> &gt; 0</td><td class="hi">v<sub>GS</sub> &lt; V<sub>TP</sub> &lt; 0（v<sub>SG</sub> &gt; |V<sub>TP</sub>|）</td></tr><tr><td>水平電場（推電流）</td><td class="hi">v<sub>DS</sub> &gt; 0</td><td class="hi">v<sub>DS</sub> &lt; 0（v<sub>SD</sub> &gt; 0）</td></tr><tr><td>電流方向</td><td class="hi">D → S</td><td class="hi">S → D</td></tr><tr><td>非飽和區</td><td class="hi">v<sub>DS</sub> &lt; v<sub>DS(sat)</sub></td><td class="hi">v<sub>SD</sub> &lt; v<sub>SD(sat)</sub></td></tr><tr><td>飽和區</td><td class="hi">v<sub>DS</sub> ≥ v<sub>DS(sat)</sub></td><td class="hi">v<sub>SD</sub> ≥ v<sub>SD(sat)</sub></td></tr></tbody></table></div>
+      <div class="fgrid"><div class="fcard"><div class="mx">i<sub>D</sub> = K<sub>n</sub>[2(v<sub>GS</sub> − V<sub>TN</sub>)v<sub>DS</sub> − v<sub>DS</sub><sup>2</sup>]</div><div class="fcap">NMOS 非飽和區</div></div><div class="fcard key"><div class="mx">i<sub>D</sub> = K<sub>n</sub>(v<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup></div><div class="fcap">NMOS 飽和區（和 v<sub>DS</sub> 無關）</div></div><div class="fcard"><div class="mx">i<sub>D</sub> = K<sub>p</sub>[2(v<sub>SG</sub> + V<sub>TP</sub>)v<sub>SD</sub> − v<sub>SD</sub><sup>2</sup>]</div><div class="fcap">PMOS 非飽和區</div></div><div class="fcard key"><div class="mx">i<sub>D</sub> = K<sub>p</sub>(v<sub>SG</sub> + V<sub>TP</sub>)<sup>2</sup></div><div class="fcap">PMOS 飽和區</div></div></div>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp"><li>K<sub>n</sub>（K<sub>p</sub>）＝<b>導電參數</b>：把外加電壓量轉成 i<sub>D</sub> 電流量，代表電流驅動能力。</li><li>曲線為什麼長這樣 → 下一頁 PART 3。</li></ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="ivN"></div></div>
+      </div>
+      <h3 class="sub-h">板書 11/24：給名稱，五步畫下去</h3>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp"><li>① 畫元件（Device）② 畫符號（Symbol，S、B 接一起）③ 由元件推偏壓 ④ 畫偏壓電路 ⑤ 固定 V<sub>GS</sub> 調 V<sub>DS</sub> 看 i<sub>D</sub>。</li></ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="steps5"></div></div>
+      </div>
+      <div class="cases"><div class="case"><div class="case-h">② 符號<small>E-NMOS</small></div><div class="tf-fig" data-k3="symN"></div><div class="case-r">箭頭指向通道＝N 通道</div></div><div class="case"><div class="case-h">③ 偏壓（元件上看）<small>垂直＋水平電場</small></div><div class="tf-fig" data-k3="biasDev"></div><div class="case-r">G 接正、D 接正；e<sup>−</sup> S → D、I<sub>D</sub> D → S</div></div><div class="case"><div class="case-h">④ 偏壓電路<small>S 接地</small></div><div class="tf-fig" data-k3="biasN"></div><div class="case-r">v<sub>GS</sub> &gt; V<sub>TN</sub>、v<sub>DS</sub> &gt; 0</div></div></div>
+      <div class="bench">
+        <div class="bench-head"><h3>切 NMOS／PMOS，拉電壓看導不導通</h3><span class="spacer"></span></div>
+        <div id="kb-on"></div>
+      </div>
       <div class="howto">
-        <h4>判斷 NMOS 有沒有通道</h4>
+        <h4>判斷 MOSFET 在哪一區</h4>
         <ol>
-          <li>算 v<sub>GS</sub>（閘極電壓減源極電壓）。</li>
-          <li>v<sub>GS</sub> ≤ V<sub>TN</sub> → 截止，i<sub>D</sub> = 0。</li>
-          <li>v<sub>GS</sub> &gt; V<sub>TN</sub> → 有通道；再看 v<sub>DS</sub> &gt; 0 → 電流 D → S。</li>
+          <li>先看垂直電場：NMOS v<sub>GS</sub> &gt; V<sub>TN</sub>？（PMOS v<sub>SG</sub> &gt; |V<sub>TP</sub>|？）不成立 → 截止。</li>
+          <li>算分界點：v<sub>DS(sat)</sub> = v<sub>GS</sub> − V<sub>TN</sub>（PMOS：v<sub>SD(sat)</sub> = v<sub>SG</sub> + V<sub>TP</sub>）。</li>
+          <li>v<sub>DS</sub> 比分界點小 → 非飽和；大於等於 → 飽和。</li>
+          <li>代對應公式。</li>
         </ol>
       </div>
       <div class="pitfall">
         <h4>常見錯誤</h4>
         <ul>
-          <li><span class="x">✗</span> 閘極只要加一點正電壓就導通。<span class="o">✓ 要超過 V<sub>TN</sub></span> 才有足夠的反轉電荷。</li>
-          <li><span class="x">✗</span> 導通後電流也會從 D 流進基板。<span class="o">✓ D–B 接面反偏，電流只在通道</span>。</li>
+          <li><span class="x">✗</span> PMOS 寫 v<sub>GS</sub> &gt; V<sub>TP</sub>。<span class="o">✓ PMOS 是 v<sub>GS</sub> &lt; V<sub>TP</sub> &lt; 0</span></li>
+          <li><span class="x">✗</span> 飽和區電流跟 v<sub>DS</sub> 有關。<span class="o">✓ 理想飽和區只看 v<sub>GS</sub></span></li>
         </ul>
       </div>
-      <div class="cf-wrap" id="cf-nmos">
-        <h3>🧠 觀念填充 06</h3>
-        <div class="hw-list" data-bank="__CH32C" data-sec="nmos"></div>
-      </div>
-    </section>
-
-    <!-- 07 -->
-    <section class="sec" id="on">
-      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 2</span>07 · 投影片 3-20～3-23 ＋ 11/24 板書 · In Summary</div>
-      <h2>導通條件與偏壓接法（板書五步驟）<span class="h2-en">TURN-ON CONDITIONS AND BIASING</span></h2>
-      <p class="lede">講義 p.20 寫著「記得參考板書」。考題給你一個名稱（E-NMOS），照板書五步一路畫下去。</p>
-      <div class="eq">NMOS：v<em>GS</em> &gt; V<em>TN</em> &gt; 0（垂直）、v<em>DS</em> &gt; 0（水平）⇒ i<em>D</em> &gt; 0（D → S）<br>PMOS：v<em>GS</em> &lt; V<em>TP</em> &lt; 0（垂直）、v<em>DS</em> &lt; 0（水平）⇒ i<em>D</em> &gt; 0（S → D）</div>
-      <div class="tf">
-        <div class="tf-txt">
-          <p><strong>板書 11/24</strong>：拿到一個名稱 <strong>E-NMOS FET</strong>——E 是增強型、N 是通道（channel）。</p>
-          <p>Name → <strong>Device</strong> → Bias；Name → <strong>Symbol</strong> → Bias Circuit。</p>
-          <p>(1) 畫出 Device　(2) 畫出 Symbol（S、B 接一起）　(3) 由 Device 推出偏壓　(4) 畫出偏壓電路　(5) v<sub>DS</sub> 與 i<sub>D</sub> 關係（固定 V<sub>GS</sub>）→ <a href="ch3-part3.html#pinch">PART 3</a>。</p>
-        </div>
-        <div class="tf-figs">
-          <figure class="tf-orig board"><img src="img/ch3/bd-steps.jpg" alt="板書：E-NMOS 五步驟" loading="lazy"><figcaption><b>板書 11/24</b> · E-NMOS FET 解題步驟</figcaption></figure>
-          <div class="tf-fig" data-k3="steps5"></div>
-        </div>
-      </div>
-      <div class="tf">
-        <div class="tf-txt">
-          <p><strong>① 畫出 Device</strong>：上面 S、G、D（G 下面是 SiO<sub>2</sub>），兩個 n<sup>+</sup>，底下 P-substrate，最下面拉出 B。</p>
-        </div>
-        <div class="tf-figs">
-          <figure class="tf-orig board"><img src="img/ch3/bd-device.jpg" alt="板書：畫元件" loading="lazy"><figcaption><b>板書 11/24</b> · (1) Device</figcaption></figure>
-          <div class="tf-fig" data-k3="struct"></div>
-        </div>
-      </div>
-      <div class="tf">
-        <div class="tf-txt">
-          <p><strong>② 畫出 Symbol</strong>（S、B 接一起）：閘極是一塊隔開的板子；通道畫成<strong>斷開的三段</strong>（增強型，一開始沒通道）；中間那段的箭頭<strong>指向通道</strong>（N 通道），而且接到 S。</p>
-        </div>
-        <div class="tf-figs">
-          <figure class="tf-orig board"><img src="img/ch3/bd-symbol.jpg" alt="板書：E-NMOS 符號" loading="lazy"><figcaption><b>板書 11/24</b> · (2) Symbol</figcaption></figure>
-          <div class="tf-fig" data-k3="symN"></div>
-        </div>
-      </div>
-      <div class="tf">
-        <div class="tf-txt">
-          <p><strong>③ 由 Device 推出偏壓</strong>：</p>
-          <p><strong>垂直電場（建立通道）</strong>：V<sub>GB</sub> = V<sub>GS</sub>（S、B 接一起）&gt; V<sub>TN</sub> &gt; 0。</p>
-          <p><strong>水平電場（產生電流）</strong>：電子 e：S → D，所以電流 D → S。故 <strong>D 要接高電位、S 接低電位</strong> ⇒ <strong>V<sub>DS</sub> &gt; 0</strong>。電流從 D 流進、從 S 流出：I<sub>S</sub> = I<sub>D</sub>。</p>
-          <p class="note">板書這裡寫「h<sup>+</sup>：D → S」，NMOS 通道裡跑的是電子，應該是指<strong>電流方向</strong>，請確認。</p>
-        </div>
-        <div class="tf-figs">
-          <figure class="tf-orig board"><img src="img/ch3/bd-bias.jpg" alt="板書：從元件推偏壓" loading="lazy"><figcaption><b>板書 11/24</b> · (3) Bias</figcaption></figure>
-          <figure class="tf-orig board"><img src="img/ch3/bd-field.jpg" alt="板書：垂直電場與水平電場" loading="lazy"><figcaption><b>板書 11/24</b> · 垂直電場建通道、水平電場產生電流</figcaption></figure>
-          <div class="tf-fig" data-k3="biasDev"></div>
-        </div>
-      </div>
-      <div class="tf">
-        <div class="tf-txt">
-          <p><strong>④ 畫出偏壓電路</strong>：G 接一顆電池的正端（v<sub>GS</sub>），D 接另一顆電池的正端（v<sub>DS</sub>），S 接地。</p>
-          <p>⑤ 固定 V<sub>GS</sub>、調 V<sub>DS</sub>，看 i<sub>D</sub> 怎麼變 → 下一份講義 <a href="ch3-part3.html#pinch">PART 3</a>。</p>
-        </div>
-        <div class="tf-figs">
-          <figure class="tf-orig board"><img src="img/ch3/bd-circuit.jpg" alt="板書：偏壓電路" loading="lazy"><figcaption><b>板書 11/24</b> · (4) 偏壓電路</figcaption></figure>
-          <div class="tf-fig" data-k3="biasN"></div>
-        </div>
-      </div>
-      <div class="tf">
-        <div class="tf-txt">
-          <p><strong>增強型 NMOS 之導通條件</strong>（In Summary，p.20、p.21）：</p>
-          <p>垂直電場條件：v<sub>GS</sub> &gt; V<sub>TN</sub> &gt; 0；水平電場條件：v<sub>DS</sub> &gt; 0（電子 S → D）。符合兩條件 ⇒ i<sub>D</sub> &gt; 0（電流 D → S）。</p>
-          <p>導通後又分兩區（原理在 PART 3）：<br>飽和區 v<sub>DS</sub> ≥ v<sub>DS(sat)</sub>：i<sub>D</sub> = K<sub>n</sub>(v<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup>（i<sub>D</sub> 與 v<sub>DS</sub> 無關）<br>非飽和區 v<sub>DS</sub> &lt; v<sub>DS(sat)</sub>：i<sub>D</sub> = K<sub>n</sub>[2(v<sub>GS</sub> − V<sub>TN</sub>)v<sub>DS</sub> − v<sub>DS</sub><sup>2</sup>]（v<sub>GS</sub> 固定時是二次曲線）</p>
-        </div>
-        <div class="tf-figs">
-          <figure class="tf-orig"><img src="img/ch3/sumn.jpg" alt="增強型 NMOS 導通條件" loading="lazy"><figcaption><b>講義原圖</b> p.20 · 增強型 NMOS 之導通條件</figcaption></figure>
-          <figure class="tf-orig"><img src="img/ch3/biasn.jpg" alt="Biasing of an NMOS" loading="lazy"><figcaption><b>講義原圖</b> p.21 · (b) Schematic、(c)(d) Symbol、(a) Biasing of an NMOS</figcaption></figure>
-          <div class="tf-fig" data-k3="ivN"></div>
-        </div>
-      </div>
-      <div class="tf">
-        <div class="tf-txt">
-          <p><strong>增強型 PMOS 之導通條件</strong>（p.22、p.23）：</p>
-          <p>垂直電場條件：v<sub>GS</sub> &lt; V<sub>TP</sub> &lt; 0（要感應 P 通道）；水平電場條件：v<sub>DS</sub> &lt; 0（電洞 S → D）。符合兩條件 ⇒ i<sub>D</sub> &gt; 0（電流 S → D）。</p>
-          <p>飽和區 v<sub>SD</sub> ≥ v<sub>SD(sat)</sub>：i<sub>D</sub> = K<sub>p</sub>(v<sub>SG</sub> + V<sub>TP</sub>)<sup>2</sup><br>非飽和區 v<sub>SD</sub> &lt; v<sub>SD(sat)</sub>：i<sub>D</sub> = K<sub>p</sub>[2(v<sub>SG</sub> + V<sub>TP</sub>)v<sub>SD</sub> − v<sub>SD</sub><sup>2</sup>]</p>
-        </div>
-        <div class="tf-figs">
-          <figure class="tf-orig"><img src="img/ch3/sump.jpg" alt="增強型 PMOS 導通條件" loading="lazy"><figcaption><b>講義原圖</b> p.22 · 增強型 PMOS（h<sup>+</sup> S → D）</figcaption></figure>
-          <figure class="tf-orig"><img src="img/ch3/biasp.jpg" alt="Biasing of a PMOS" loading="lazy"><figcaption><b>講義原圖</b> p.23 · Biasing of a PMOS</figcaption></figure>
-          <div class="tf-fig" data-k3="biasP"></div>
-        </div>
-      </div>
-      <div class="bench">
-        <div class="bench-head"><h3>自己接偏壓：兩個條件都打勾才導通</h3></div>
-        <div id="kb-on"></div>
-      </div>
-      <div id="ex-on"></div>
-      <div class="howto">
-        <h4>板書五步驟（考試照這個寫）</h4>
-        <ol>
-          <li>名稱拆開：E／D（有沒有通道）、N／P（載子）。</li>
-          <li>① 畫元件：基板、兩個井、氧化層、閘極、S G D B。</li>
-          <li>② 畫符號：S、B 接一起；箭頭 N 指向通道、P 從通道出來。</li>
-          <li>③ 推偏壓：垂直電場建通道（NMOS v<sub>GS</sub> &gt; V<sub>TN</sub> &gt; 0）、水平電場產生電流（NMOS v<sub>DS</sub> &gt; 0）。</li>
-          <li>④ 畫偏壓電路：兩顆電池＋接地；⑤ 畫 i<sub>D</sub>–v<sub>DS</sub>（PART 3）。</li>
-        </ol>
-      </div>
-      <div class="pitfall">
-        <h4>常見錯誤（含講義筆誤）</h4>
-        <ul>
-          <li><span class="x">✗</span> 要感應 N 通道需加 v<sub>GS</sub> &gt; V<sub>TP</sub> &gt; 0（p.20 括號）。<span class="o">✓ v<sub>GS</sub> &gt; V<sub>TN</sub> &gt; 0</span>。</li>
-          <li><span class="x">✗</span> PMOS：v<sub>SG</sub> &lt; V<sub>TP</sub> &lt; 0（p.23 標題）。<span class="o">✓ v<sub>SG</sub> &gt; |V<sub>TP</sub>|</span>（也就是 v<sub>GS</sub> &lt; V<sub>TP</sub> &lt; 0）。</li>
-          <li><span class="x">✗</span> NMOS 的 S 要接高電位。<span class="o">✓ D 高、S 低</span>（v<sub>DS</sub> &gt; 0）；PMOS 才是 S 高。</li>
-        </ul>
-      </div>
+      <div class="exbook" id="pp-on" data-bank="__CH3VEX" data-sec="on" data-title="🧮 計算練習（自編，照講義例題改數字）"></div>
       <div class="cf-wrap" id="cf-on">
-        <h3>🧠 觀念填充 07</h3>
+        <h3>🧠 觀念填充 07（不用算，用選的）</h3>
         <div class="hw-list" data-bank="__CH32C" data-sec="on"></div>
       </div>
     </section>
 
     <section class="sec" id="check">
-      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 2</span>Errata · 講義檢查結果</div>
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 1、2</span>Errata · 講義檢查結果</div>
       <h2>講義勘誤（請確認）<span class="h2-en">ERRATA</span></h2>
-      <p class="lede">3-1～3-23 與 11/24 板書逐頁看過，公式都對，下面幾個是筆誤或要確認的地方。</p>
+      <p class="lede">3-1～3-23 與 11/24 板書逐頁看過，下面是筆誤：</p>
       <div class="pitfall">
-        <h4>① 投影片 3-20 括號：V<sub>TP</sub> → V<sub>TN</sub></h4>
-        <ul><li>寫成 <span class="x">（要感應 N Chanel 需加 v<sub>GS</sub> &gt; V<sub>TP</sub> &gt; 0）</span>，應為 <span class="o">v<sub>GS</sub> &gt; V<sub>TN</sub> &gt; 0</span>（同一頁主條件就是這樣寫）。</li></ul>
+        <h4>① 投影片 3-20 括號「需加 v<sub>GS</sub> &gt; V<sub>TP</sub> &gt; 0」</h4>
+        <ul><li>NMOS 這裡應為 <span class="o">v<sub>GS</sub> &gt; V<sub>TN</sub> &gt; 0</span>（下標寫成 TP）。</li></ul>
       </div>
       <div class="pitfall">
-        <h4>② 投影片 3-23 標題：v<sub>SG</sub> &lt; V<sub>TP</sub> &lt; 0</h4>
-        <ul><li>v<sub>SG</sub> 是正的，不可能小於負的 V<sub>TP</sub>。應為 <span class="o">v<sub>SG</sub> &gt; |V<sub>TP</sub>|</span>（或寫成 v<sub>GS</sub> &lt; V<sub>TP</sub> &lt; 0）。PART 3 投影片 3-38 就寫對了。</li></ul>
+        <h4>② 板書 11/24「h<sup>+</sup>：D → S」</h4>
+        <ul><li>NMOS 通道裡跑的是電子，這裡應該是指<span class="o">電流方向 D → S</span>，請確認。</li></ul>
       </div>
       <div class="pitfall">
-        <h4>③ 板書「h<sup>+</sup>：D → S」</h4>
-        <ul><li>NMOS 通道裡的載子是電子（e：S → D）。這一行應該是指<span class="o">電流方向 D → S</span>，不是電洞在跑。請確認老師的意思。</li></ul>
+        <h4>③ 板書 11/24 編號</h4>
+        <ul><li>有兩個 (4)，第二個「V<sub>DS</sub> 與 i<sub>D</sub> 關係」應為 <span class="o">(5)</span>。</li></ul>
       </div>
-      <div class="pitfall">
-        <h4>④ 板書步驟編號</h4>
-        <ul><li>板書有兩個「(4)」，第二個「V<sub>DS</sub> 與 i<sub>D</sub> 關係（固定 V<sub>GS</sub>）」應為 <span class="o">(5)</span>。</li></ul>
-      </div>
-      <p class="note src">勘誤僅針對數學、符號與用詞；若與課堂說法不同，以老師為準。投影片 3-7、3-17 寫「v<sub>G</sub> &gt; 0 時形成反轉層」是簡化說法，精確條件是 v<sub>GS</sub> &gt; V<sub>TN</sub>（3-18 才定義）。</p>
+      <p class="note src">只針對數學、符號與用詞；跟課堂說法不同以老師為準。</p>
     </section>
 
     <section class="sec" id="glossary">
-      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 2</span>Glossary · 中英對照</div>
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 1、2</span>Glossary · 中英對照</div>
       <h2>名詞中英對照表<span class="h2-en">GLOSSARY</span></h2>
-      <p class="lede">考卷上會出現的是右邊那欄。</p>
       <div class="glossary">
         <div class="gl-row"><b>中文</b><span>English</span><code>符號</code></div>
-        <div class="gl-row"><b>場效電晶體</b><span>field-effect transistor (FET)</span><code>—</code></div>
+        <div class="gl-row"><b>場效電晶體</b><span>field-effect transistor</span><code>FET</code></div>
         <div class="gl-row"><b>金屬氧化物半導體場效電晶體</b><span>MOSFET</span><code>—</code></div>
-        <div class="gl-row"><b>源極／閘極／汲極／基板極</b><span>source / gate / drain / body (substrate)</span><code>S / G / D / B</code></div>
-        <div class="gl-row"><b>氧化層</b><span>oxide (SiO<sub>2</sub>)</span><code>t_ox, ε_ox</code></div>
-        <div class="gl-row"><b>多晶矽閘極</b><span>polysilicon gate</span><code>—</code></div>
-        <div class="gl-row"><b>場氧化層</b><span>field oxide</span><code>—</code></div>
-        <div class="gl-row"><b>通道長度／寬度</b><span>channel length / width</span><code>L / W</code></div>
-        <div class="gl-row"><b>基板效應</b><span>body effect</span><code>V_SB↑ ⇒ V_th↑</code></div>
-        <div class="gl-row"><b>增強型／空乏型</b><span>enhancement / depletion mode</span><code>E / D</code></div>
-        <div class="gl-row"><b>接面型場效電晶體</b><span>junction FET (JFET)</span><code>—</code></div>
-        <div class="gl-row"><b>場效應</b><span>field effect</span><code>—</code></div>
-        <div class="gl-row"><b>單載子元件</b><span>unipolar (single-carrier) device</span><code>—</code></div>
-        <div class="gl-row"><b>累積層</b><span>accumulation layer</span><code>—</code></div>
-        <div class="gl-row"><b>空乏區（空間電荷區）</b><span>depletion (space-charge) region</span><code>—</code></div>
-        <div class="gl-row"><b>反轉層</b><span>inversion layer</span><code>—</code></div>
-        <div class="gl-row"><b>通道區</b><span>channel region</span><code>—</code></div>
-        <div class="gl-row"><b>臨界（門檻）電壓</b><span>threshold voltage</span><code>V_TN, V_TP</code></div>
-        <div class="gl-row"><b>截止</b><span>cutoff</span><code>i_D = 0</code></div>
-        <div class="gl-row"><b>偏壓／偏壓電路</b><span>bias / bias circuit</span><code>—</code></div>
-        <div class="gl-row"><b>導電參數</b><span>conduction parameter</span><code>K_n, K_p</code></div>
+        <div class="gl-row"><b>源極、閘極、汲極、基板</b><span>source / gate / drain / body</span><code>S、G、D、B</code></div>
+        <div class="gl-row"><b>通道長度、寬度</b><span>channel length / width</span><code>L、W</code></div>
+        <div class="gl-row"><b>氧化層厚度</b><span>oxide thickness</span><code>t_ox</code></div>
+        <div class="gl-row"><b>基板效應</b><span>body effect</span><code>V_SB</code></div>
+        <div class="gl-row"><b>空乏型、增強型</b><span>depletion / enhancement mode</span><code>D、E</code></div>
+        <div class="gl-row"><b>累積、空乏、反轉</b><span>accumulation / depletion / inversion</span><code>—</code></div>
+        <div class="gl-row"><b>反轉層（通道）</b><span>inversion layer (channel)</span><code>—</code></div>
+        <div class="gl-row"><b>臨界電壓</b><span>threshold voltage</span><code>V_TN、V_TP</code></div>
+        <div class="gl-row"><b>導電參數</b><span>conduction parameter</span><code>K_n、K_p</code></div>
+        <div class="gl-row"><b>單載子元件</b><span>unipolar device</span><code>—</code></div>
       </div>
     </section>
 
     <section class="sec" id="quiz-sec">
-      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 2</span>自我檢查</div>
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 1、2</span>自我檢查</div>
       <h2>觀念小測驗<span class="h2-en">QUIZ · 中英對照</span></h2>
       <p class="lede">10 題，中英對照，選項順序每次打亂。</p>
       <div class="quiz" id="quiz"></div>
     </section>
 
     <footer class="foot">
-      <p>教材依據：Donald A. Neamen, <em>Microelectronics: Circuit Analysis and Design</em>, 4th ed.（McGraw-Hill），Chapter 3 §3.1～3.1.3；2026 Fall 課程原講義 CH3 PART 2（投影片 3-1～3-23）與 11/24 甲班板書。</p>
+      <p>教材依據：Donald A. Neamen, <em>Microelectronics: Circuit Analysis and Design</em>, 4th ed.（McGraw-Hill），Chapter 3；2026 Fall 課程原講義 CH3 PART 5（投影片 3-1～3-93，涵蓋 PART 1～4）與甲班板書。內容照講義與板書重新整理、重畫。</p>
     </footer>
   </main>
 </div>
@@ -687,19 +367,21 @@
 <script src="../shared/story.js"></script>
 <script src="../shared/tpic.js"></script>
 <script src="assets/ch3-kit.js"></script>
+<script src="assets/ch3-figs2.js"></script>
 <script src="assets/ch3-common.js"></script>
 <script src="assets/ch3-part2-concept.js"></script>
 <script src="../shared/hw.js"></script>
+<script src="assets/ch3-v2-ex.js"></script>
 <script src="../shared/exbook.js"></script>
 <script>
 __EXB.picker(document.getElementById('sec-pick'), [
-  { id: 'fet', no: '01', name: 'MOSFET', count: '填 8' },
+  { id: 'fet', no: '01', name: 'FET', count: '填 8' },
   { id: 'struct', no: '02', name: '結構', count: '填 8' },
   { id: 'type', no: '03', name: '空乏／增強', count: '填 8' },
   { id: 'field', no: '04', name: '兩個電場', count: '填 8' },
   { id: 'moscap', no: '05', name: 'MOS 電容', count: '填 8' },
-  { id: 'nmos', no: '06', name: 'V_TN', count: '填 8' },
-  { id: 'on', no: '07', name: '導通條件', count: '填 8' }
+  { id: 'nmos', no: '06', name: 'NMOS', count: '填 8' },
+  { id: 'on', no: '07', name: '導通條件', count: '算 2・填 8' }
 ], { key: 'ch3-part2', alwaysAll: ['check', 'glossary', 'quiz-sec'] });
 </script>
 <script src="assets/ch3-part2.js"></script>

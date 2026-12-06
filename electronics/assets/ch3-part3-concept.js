@@ -7,10 +7,10 @@
   const P = 'ch3-part3.html';
   const S = o => ({ o, a: 0 });
   const items = [];
-  const NO = { small: '01', pinch: '02', regions: '03', kn: '04', ex31: '05', pmos: '06', pmosb: '06+', table: '07' };
+  const NO = { small: '01', pinch: '02', regions: '04', kn: '05', ex31: '06', pmos: '01', pmosb: '02', table: '03' };
   const sub = s => s.replace(/(^|[^A-Za-z])([A-Za-zγμεk′])_([A-Za-z0-9()]+)/g, '$1$2<sub>$3</sub>');
   const C = (sec, n, title, q, en, b, ex) =>
-    items.push({ id: 'c33' + sec + '-' + n, kind: 'cf', sec, no: NO[sec] + '-' + n, link: P + '#' + sec, title, q: sub(q), en: sub(en), b, ex });
+    items.push({ id: 'c33' + sec + '-' + n, kind: 'cf', sec, no: NO[sec] + '-' + n, link: (['pmos', 'pmosb', 'table'].indexOf(sec) >= 0 ? 'ch3-part4.html' : P) + '#' + sec, title, q: sub(q), en: sub(en), b, ex });
 
   /* 01 小 v_DS */
   C('small', 1, '截止', 'Fig 3.8 中 vGS < V_TN 時，iD {0}，電晶體在 {1}。', 'In Fig 3.8, when vGS < V_TN, iD ___ and the transistor is in ___.',

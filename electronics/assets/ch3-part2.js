@@ -122,56 +122,6 @@
   });
 })();
 
-/* 可改數字例題 */
-(function () {
-  'use strict';
-  const E = window.__EE; if (!E || !E.liveExample) return;
-  const { C, labelCJK } = E;
-  const f2 = x => x.toFixed(2), f3 = x => x.toFixed(3);
-  E.liveExample('#ex-on', {
-    title: '例題 · 先判斷導通，再判斷哪一區（自編，數字取自 Example 3.1）',
-    ratio: 0.42, minH: 180, maxH: 260,
-    givens: [
-      { id: 'xo-g', label: 'v<sub>GS</sub>', min: 0, max: 2, step: 0.05, value: 1.2, fmt: v => v.toFixed(2) + ' V' },
-      { id: 'xo-d', label: 'v<sub>DS</sub>', min: -0.5, max: 2, step: 0.05, value: 0.5, fmt: v => v.toFixed(2) + ' V' },
-      { id: 'xo-k', label: 'K<sub>n</sub>', min: 0.5, max: 3, step: 0.1, value: 1.4, fmt: v => v.toFixed(1) + ' mA/V²' },
-      { id: 'xo-t', label: 'V<sub>TN</sub>', min: 0.2, max: 1, step: 0.05, value: 0.4, fmt: v => v.toFixed(2) + ' V' }
-    ],
-    compute: g => {
-      const vg = g['xo-g'], vd = g['xo-d'], K = g['xo-k'], VT = g['xo-t'], vert = vg > VT, hor = vd > 0, vs = vg - VT;
-      const reg = !vert ? 'cut' : !hor ? 'noh' : vd < vs ? 'non' : 'sat';
-      const id = reg === 'non' ? K * (2 * vs * vd - vd * vd) : reg === 'sat' ? K * vs * vs : 0;
-      return { vg, vd, K, VT, vert, hor, vs, reg, id };
-    },
-    question: (g, r) => 'E-NMOS：K<sub>n</sub> = ' + r.K.toFixed(1) + ' mA/V²、V<sub>TN</sub> = ' + f2(r.VT) + ' V，S、B 接地，加 v<sub>GS</sub> = <b>' + f2(r.vg) + ' V</b>、v<sub>DS</sub> = <b>' + f2(r.vd) + ' V</b>。電晶體導通嗎？在哪一區？i<sub>D</sub> = ？',
-    questionEn: (g, r) => 'An E-NMOS has K<sub>n</sub> = ' + r.K.toFixed(1) + ' mA/V² and V<sub>TN</sub> = ' + f2(r.VT) + ' V, with v<sub>GS</sub> = ' + f2(r.vg) + ' V and v<sub>DS</sub> = ' + f2(r.vd) + ' V. Is it on? Which region? Find i<sub>D</sub>.',
-    steps: (g, r) => {
-      const s = [{ t: 'Step 1　垂直電場：有沒有通道？', note: '要 v<sub>GS</sub> &gt; V<sub>TN</sub> &gt; 0 才感應得出電子反轉層。', eq: f2(r.vg) + ' V ' + (r.vert ? '&gt;' : '≤') + ' ' + f2(r.VT) + ' V ⇒ ' + (r.vert ? '有通道 ✓' : '沒有通道 ✗（截止）') }];
-      if (!r.vert) return s;
-      s.push({ t: 'Step 2　水平電場：電流推得動嗎？', note: '電子 S → D，電流 D → S，所以 D 要高電位。', eq: 'v<sub>DS</sub> = ' + f2(r.vd) + ' V ' + (r.hor ? '&gt; 0 ✓' : '≤ 0 ✗') });
-      if (!r.hor) return s;
-      s.push({ t: 'Step 3　分區：跟 v<sub>DS(sat)</sub> 比。', note: '夾止點 v<sub>DS(sat)</sub> = v<sub>GS</sub> − V<sub>TN</sub>（PART 3 推導）。', eq: 'v<sub>DS(sat)</sub> = ' + f2(r.vg) + ' − ' + f2(r.VT) + ' = ' + f2(r.vs) + ' V；v<sub>DS</sub> ' + (r.reg === 'non' ? '&lt;' : '≥') + ' ' + f2(r.vs) + ' ⇒ ' + (r.reg === 'non' ? '非飽和區' : '飽和區') });
-      s.push(r.reg === 'non' ? { t: 'Step 4　非飽和區公式。', note: 'v<sub>GS</sub> 固定時 i<sub>D</sub> 跟 v<sub>DS</sub> 是二次曲線。', eq: 'i<sub>D</sub> = ' + r.K.toFixed(1) + '[2(' + f2(r.vs) + ')(' + f2(r.vd) + ') − ' + f2(r.vd) + '²] = ' + f3(r.id) + ' mA' }
-        : { t: 'Step 4　飽和區公式。', note: '飽和區 i<sub>D</sub> 跟 v<sub>DS</sub> 無關。', eq: 'i<sub>D</sub> = ' + r.K.toFixed(1) + '(' + f2(r.vs) + ')² = ' + f3(r.id) + ' mA' });
-      return s;
-    },
-    answer: (g, r) => r.reg === 'cut' ? '截止，i<sub>D</sub> = 0' : r.reg === 'noh' ? '有通道但 v<sub>DS</sub> ≤ 0，沒有 D → S 的電流（i<sub>D</sub> ≤ 0）' : (r.reg === 'non' ? '非飽和區' : '飽和區') + '，i<sub>D</sub> = ' + f3(r.id) + ' mA',
-    draw: (ctx, w, h, g, r) => {
-      const x0 = Math.max(46, w * 0.12), x1 = w - 70, y0 = 16, y1 = h - 26, vmax = 2, K = r.K, VT = r.VT, vg = Math.max(r.vg, VT + 0.01);
-      const imax = Math.max(0.2, K * (2 - VT) * (2 - VT)) * 1.05;
-      const X = v => x0 + (v / vmax) * (x1 - x0), Y = i => y1 - (i / imax) * (y1 - y0);
-      ctx.strokeStyle = C.ink; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0, y1); ctx.lineTo(x1 + 10, y1); ctx.stroke();
-      labelCJK(ctx, x1 + 12, y1 - 6, 'v<sub>DS</sub>', C['ink-3'], 11, 'left'); labelCJK(ctx, x0 + 6, y0 + 2, 'i<sub>D</sub>', C['ink-3'], 11, 'left');
-      const f = v => (r.vert ? (v < vg - VT ? K * (2 * (vg - VT) * v - v * v) : K * (vg - VT) ** 2) : 0);
-      ctx.strokeStyle = C.accent; ctx.lineWidth = 2.4; ctx.beginPath();
-      for (let n = 0; n <= 80; n++) { const v = vmax * n / 80; n ? ctx.lineTo(X(v), Y(f(v))) : ctx.moveTo(X(v), Y(f(v))); }
-      ctx.stroke();
-      if (r.vert) { ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = C['ink-3']; ctx.beginPath(); ctx.moveTo(X(r.vs), y1); ctx.lineTo(X(r.vs), Y(f(r.vs))); ctx.stroke(); ctx.restore(); labelCJK(ctx, X(r.vs), y1 + 14, 'v<sub>DS(sat)</sub>', C['ink-3'], 10.5, 'center'); }
-      if (r.vd > 0) { ctx.fillStyle = C.accent; ctx.beginPath(); ctx.arc(X(Math.min(vmax, r.vd)), Y(f(r.vd)), 6, 0, 6.283); ctx.fill(); }
-      labelCJK(ctx, x1 - 4, y0 + 10, r.reg === 'cut' ? '截止' : r.reg === 'non' ? '非飽和區' : r.reg === 'sat' ? '飽和區' : '—', C.accent, 13, 'right', '700');
-    }
-  });
-})();
 
 /* 小測驗 */
 (function () {

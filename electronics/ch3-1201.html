@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>12/1 上課筆記</title>
+<meta name="description" content="電子學 12/1 甲班板書：通道長度調變的交流模型（輸出電阻 ro）、理想 ro 無限大、飽和／非飽和條件。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/app.css">
+<link rel="stylesheet" href="../shared/story.css">
+</head>
+<body data-subject="electronics" data-look="clean" data-trk-sec="0">
+<div class="topbar">
+  <div class="topbar-in">
+    <nav class="crumbs" aria-label="所在位置">
+      <a href="../index.html">主頁</a><span>›</span><a href="index.html">電子學</a><span>›</span><a href="ch3-part2.html">CH3</a><span>›</span><b>12/1 板書</b>
+    </nav>
+    <span class="spacer"></span>
+    <button class="btn" id="theme-btn" type="button" aria-label="切換明暗主題">明 / 暗</button>
+  </div>
+</div>
+<div class="shell">
+  <nav class="rail" aria-label="章節導覽">
+    <div class="rail-title">12/1 板書</div>
+    <ol>
+      <li><a href="#n1"><i>1</i>交流 Model</a></li>
+      <li><a href="#n2"><i>2</i>i<sub>D</sub> 為什麼是定值</a></li>
+      <li><a href="#n3"><i>3</i>理想 r<sub>o</sub> → ∞</a></li>
+      <li><a href="#n4"><i>4</i>飽和／非飽和條件</a></li>
+    </ol>
+  </nav>
+  <main>
+    <div class="hero">
+      <div class="eyebrow">電子學 · CH3 場效電晶體 · 上課筆記</div>
+      <h1>12/1 上課筆記</h1>
+      <p class="sub">老師板書照順序整理，圖是照板書重畫的。<button class="fix" type="button" data-was="（示範）">更正</button> 是寫錯、已改成正確的地方，點一下看原本寫什麼；<span class="add">補</span> 是板書沒寫、我補上的。重點講解與故事在 <a href="ch3-part5.html#clm">CH3 PART 5 §01</a>。</p>
+    </div>
+
+    <section class="sec" id="n1">
+      <h2>1. 交流 Model（通道長度調變）<span class="h2-en">SMALL-SIGNAL MODEL</span></h2>
+      <div class="tf">
+        <div class="tf-txt">
+          <div class="board">
+        <span class="bl tx">i<sub>D</sub>–v<sub>DS</sub> 曲線上疊一個交流：v<sub>ds</sub> 在橫軸擺動 → i<sub>d</sub> 跟著擺</span>
+        <span class="bl tx">飽和區不是平的，往上翹 ← 通道調變造成</span>
+        <span class="bl tx in">斜率：di<sub>D</sub> / dv<sub>DS</sub> = 1/r<sub>o</sub> ≠ 0</span>
+        <span class="bl tx in">r<sub>o</sub>：通道交流電阻，有限</span>
+        <h3>交流模型</h3>
+        <span class="bl tx">G ─ +v<sub>gs</sub>− ─ S；D–S 之間：相依電流源 g<sub>m</sub> v<sub>gs</sub> ∥ r<sub>o</sub>（有限值）</span>
+        <span class="bl tx in">i<sub>d</sub> = g<sub>m</sub> v<sub>gs</sub> + v<sub>ds</sub> / r<sub>o</sub></span>
+      </div>
+        </div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="clm"></div><div class="tf-fig" data-k3="roFin"></div></div>
+      </div>
+    </section>
+
+    <section class="sec" id="n2">
+      <h2>2. 為什麼飽和區 i<sub>D</sub> 是定值<span class="h2-en">WHY i<sub>D</sub> LEVELS OFF</span></h2>
+      <div class="tf">
+        <div class="tf-txt">
+          <div class="board">
+        <span class="bl tx">V<sub>DS</sub> ↑ → E<sub>ds</sub> ↑ → 掃電子到 D 極（正）</span>
+        <span class="bl tx">V<sub>DS</sub> ↑ → V<sub>SD</sub> 變小 → 通道內縮（R）</span>
+        <span class="bl tx in">⇒ i<sub>D</sub> 定值</span>
+        <span class="bl tx in"><span class="add">補</span> 兩件事一起發生：電場變強（電流想變大）、D 端通道變窄（電阻變大），互相抵消 → 理想飽和區 i<sub>D</sub> 幾乎不變。</span>
+        <span class="bl tx in"><span class="add">補</span> 請確認：「V<sub>SD</sub> 變小」照通道內縮的意思應該是 V<sub>GD</sub> = V<sub>GS</sub> − V<sub>DS</sub> 變小（D 端閘極電壓不夠 → 通道變窄）。</span>
+      </div>
+        </div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="clmDev"></div></div>
+      </div>
+    </section>
+
+    <section class="sec" id="n3">
+      <h2>3. 理想情況：r<sub>o</sub> → ∞<span class="h2-en">IDEAL · r<sub>o</sub> → ∞</span></h2>
+      <div class="tf">
+        <div class="tf-txt">
+          <div class="board">
+        <span class="bl tx">理想曲線：飽和區是平的 → v<sub>ds</sub> 怎麼擺，i<sub>d</sub> = 0</span>
+        <span class="bl tx in">(di<sub>D</sub> / dv<sub>DS</sub>) = 1/r<sub>o</sub> → 0</span>
+        <span class="bl tx in">⇒ r<sub>o</sub> → ∞（開路）</span>
+        <span class="bl tx in">i<sub>d</sub> = g<sub>m</sub> v<sub>gs</sub> + v<sub>ds</sub> / r<sub>o</sub>，後面那項 → 0</span>
+        <span class="bl tx in">⇒ i<sub>d</sub> = g<sub>m</sub> v<sub>gs</sub></span>
+      </div>
+        </div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="clmFlat"></div><div class="tf-fig" data-k3="roInf"></div></div>
+      </div>
+    </section>
+
+    <section class="sec" id="n4">
+      <h2>4. 飽和、非飽和的條件（圈起來的那段）<span class="h2-en">SAT / NON-SAT</span></h2>
+      <div class="tf">
+        <div class="tf-txt">
+          <div class="board">
+        <span class="bl tx">飽和區<button class="fix" type="button" data-was="非飽和區">更正</button>：V<sub>DS</sub> > V<sub>DS(sat)</sub> > 0</span>
+        <span class="bl tx">非飽和區<button class="fix" type="button" data-was="飽和區">更正</button>：0 < V<sub>DS</sub> < V<sub>DS(sat)</sub></span>
+        <span class="bl tx in"><span class="add">補</span> 板書兩行的名稱寫反了（請確認）：V<sub>DS</sub> 超過 V<sub>DS(sat)</sub> 才是飽和區（夾止後電流平了）。</span>
+      </div>
+        </div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="family"></div></div>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="../shared/app.js"></script>
+<script src="../shared/terms.js"></script>
+<script src="../shared/story.js"></script>
+<script src="assets/ch3-kit.js"></script>
+<script src="assets/ch3-figs2.js"></script>
+<script src="assets/ch3-common.js"></script>
+<script src="../shared/sync.js"></script>
+<script src="../shared/annot.js"></script>
+<script src="../shared/track.js"></script>
+</body>
+</html>

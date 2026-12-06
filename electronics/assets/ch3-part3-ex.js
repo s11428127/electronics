@@ -8,7 +8,7 @@
   const K = window.__K3, fig = n => (K ? K.fig(n) : '');
   const st = (t, eq, why) => ({ t, eq, why });
   const items = [
-    { id: 'c33-ex31', sec: 'ex31', kind: 'ex', no: '3.1', tag: 'Example 3.1', title: 'Calculate the current in an n-channel MOSFET',
+    { id: 'c33-ex31', sec: 'ex31-wx', kind: 'ex', no: '3.1', tag: 'Example 3.1', title: 'Calculate the current in an n-channel MOSFET',
       q: 'N 通道增強型 MOSFET：V<sub>TN</sub> = 0.4 V、W = 20 μm、L = 0.8 μm、μ<sub>n</sub> = 650 cm<sup>2</sup>/V·s、t<sub>ox</sub> = 200 Å、ε<sub>ox</sub> = (3.9)(8.85 × 10<sup>−14</sup>) F/cm。偏壓在飽和區，求 (a) v<sub>GS</sub> = 0.8 V、(b) v<sub>GS</sub> = 1.6 V 時的電流。',
       en: 'Consider an n-channel enhancement-mode MOSFET with V<sub>TN</sub> = 0.4 V, W = 20 μm, L = 0.8 μm, μ<sub>n</sub> = 650 cm<sup>2</sup>/V–s, t<sub>ox</sub> = 200 Å, and ε<sub>ox</sub> = (3.9)(8.85 × 10<sup>−14</sup>) F/cm. Determine the current when the transistor is biased in the saturation region for (a) v<sub>GS</sub> = 0.8 V and (b) v<sub>GS</sub> = 1.6 V.',
       fig: fig('kn'), cap: 'K<sub>n</sub> = Wμ<sub>n</sub>C<sub>ox</sub>/(2L)，C<sub>ox</sub> = ε<sub>ox</sub>/t<sub>ox</sub>',
