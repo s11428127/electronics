@@ -176,17 +176,48 @@
   /* 13 箝位器電路＋第一次正半週 */
   S.push(sc('第一次正半週：C 充電', 'CLAMPER · FIRST POSITIVE HALF',
     g('ck', embed('clamp', 20, 110, 0.95)) +
-    rows(320, 104, 300, [['v<sub>S</sub> &lt; V<sub>B</sub>+V<sub>γ</sub>：D 不通，v<sub>O</sub> = v<sub>S</sub>', 'a', 't', 13], ['D 通：v<sub>O</sub> = V<sub>B</sub>+V<sub>γ</sub>，C 充', 'b', 't', 13], ['v<sub>S</sub> = V<sub>M</sub>：C 充到最滿', 'c', 't', 13], ['v<sub>C</sub> = V<sub>M</sub> − (V<sub>B</sub>+V<sub>γ</sub>)', 'd', 'ta', 15]], 'K', '初始條件 v<sub>C</sub>(0) = 0'),
+    rows(320, 104, 300, [['v<sub>S</sub> &lt; V<sub>B</sub>+V<sub>γ</sub>：D 不通，v<sub>O</sub> = v<sub>S</sub>', 'a', 't', 13], ['D 通：v<sub>O</sub> = V<sub>B</sub>+V<sub>γ</sub>，C 充', 'b', 't', 13], ['v<sub>S</sub> = V<sub>M</sub>：C 充到最滿', 'c', 't', 13], ['v<sub>C</sub> = V<sub>M</sub> − (V<sub>B</sub>+V<sub>γ</sub>)', 'd', 'ta', 15]], 'K', '初始條件 v<sub>C</sub>(0) = 0') +
+    rows(320, 104, 300, [['D 通 ⇔ v<sub>O</sub> ≥ V<sub>B</sub>+V<sub>γ</sub>', 'e', 'ta', 14.5], ['v<sub>O</sub> = v<sub>S</sub> − v<sub>C</sub>（看輸出點）', 'f', 't', 13.5], ['C 充滿：v<sub>C</sub> = V<sub>M</sub> − (V<sub>B</sub>+V<sub>γ</sub>)', 'g', 't', 13], ['⇒ v<sub>S</sub> ≥ V<sub>M</sub> 才再通：只有峰值', 'h', 'ta', 14]], 'K2', 'D 什麼時候通？'),
     [{ sub: '電容<b>串聯</b>在路上，二極體加電池 V<sub>B</sub> 並在輸出。一開始 v<sub>C</sub> = 0。', on: 'ck K' },
      { sub: 'v<sub>S</sub> 還沒超過 V<sub>B</sub> + V<sub>γ</sub>：D 不通、C 不充，輸出就是輸入。', on: 'a' },
      { sub: '超過以後 D 通，輸出被卡在 V<sub>B</sub> + V<sub>γ</sub>，多的電壓都充進 C。', on: 'b' },
-     { sub: '到峰值 V<sub>M</sub>，C 充滿：<b>v<sub>C</sub> = V<sub>M</sub> − (V<sub>B</sub> + V<sub>γ</sub>)</b>。', on: 'c d' }]));
-  /* 14 hold 住 */
+     { sub: '到峰值 V<sub>M</sub>，C 充滿：<b>v<sub>C</sub> = V<sub>M</sub> − (V<sub>B</sub> + V<sub>γ</sub>)</b>。', on: 'c d' },
+     { sub: '二極體看的是<b>輸出點 v<sub>O</sub></b>，不是 v<sub>S</sub>：v<sub>O</sub> ≥ V<sub>B</sub> + V<sub>γ</sub> 才通。', on: 'K2 e', off: 'K' },
+     { sub: 'v<sub>O</sub> = v<sub>S</sub> − v<sub>C</sub>。一開始 v<sub>C</sub> = 0，所以 v<sub>S</sub> 超過門檻就通。', on: 'f' },
+     { sub: 'C 充滿後 v<sub>S</sub> 要升到 V<sub>M</sub> 才再通，只剩峰值那一瞬間。', on: 'g h' }]));
+  /* 14 hold 住：波形分三段標號，一步一步亮（12/6 使用者問：藍線為什麼先升、再平、再掉？） */
+  const clampWave = () => {
+    const VM = 5, VBg = 1.7, x0 = 150, x1 = 600, Y = v => 108 + (VM - v) * 13.3, X = t => x0 + t / 1.25 * (x1 - x0), TW = 2 * Math.PI;
+    const t1 = Math.asin(VBg / VM) / TW, N = 500, vs = [], vo = [], vc = [];
+    let c = 0;
+    for (let i = 0; i <= N; i++) { const t = i / N * 1.25, v = VM * Math.sin(TW * t); if (v - c > VBg) c = v - VBg; vs.push([t, v]); vo.push([t, v - c]); vc.push([t, c]); }
+    const seg = (arr, a, b) => arr.filter(p => p[0] >= a - 1e-9 && p[0] <= b + 1e-9);
+    const lvl = [[VM, 'V<sub>M</sub>', 'tm'], [VM - VBg, 'V<sub>M</sub> − (V<sub>B</sub>+V<sub>γ</sub>)', 'tm'], [VBg, 'V<sub>B</sub> + V<sub>γ</sub>', 'ta'], [-2 * VM + VBg, '−2V<sub>M</sub> + (V<sub>B</sub>+V<sub>γ</sub>)', 'ta']];
+    let o = A(x0 - 4, Y(0), x1 + 8, Y(0), 'ln') + A(x0, Y(-2 * VM + VBg) + 14, x0, Y(VM) - 8, 'ln') + T(x1 + 6, Y(0) + 18, 't', { cls: 'tm', fs: 12, a: 'end' });
+    lvl.forEach(([v, l, cl]) => { o += L(x0 - 4, Y(v), x1, Y(v), 'ln2', 'stroke-dasharray:2 4;opacity:.7') + T(x0 - 8, Y(v) + 4, l, { cls: cl, fs: 11, a: 'end' }); });
+    [t1, 0.25].forEach(t => { o += L(X(t), Y(VM), X(t), Y(-2 * VM + VBg), 'ln2', 'stroke-dasharray:2 4;opacity:.45'); });
+    o += L(X(0.25), Y(0) - 4, X(0.25), Y(0) + 4, 'ln') + T(X(0.25), Y(0) + 16, 'T/4', { cls: 'ts', fs: 11 });
+    o += poly(vs, X, Y, 'ln2', 'stroke-dasharray:5 4', 'vs');
+    o += poly(seg(vo, 0, t1), X, Y, 'lna', 'stroke-width:3', 'o1') + poly(seg(vo, t1, 0.25), X, Y, 'lna', 'stroke-width:3', 'o2') + poly(seg(vo, 0.25, 1.25), X, Y, 'lna', 'stroke-width:3', 'o3');
+    o += poly(seg(vc, t1, 0.25), X, Y, 'ln', 'stroke-width:2;opacity:.65', 'vc1') + g('vc2', poly(seg(vc, 0.25, 1.25), X, Y, 'ln', 'stroke-width:2;opacity:.65') + T(X(0.45), Y(VM - VBg) - 8, 'v<sub>C</sub>（充滿後不動）', { cls: 't', fs: 12 }));
+    const badge = (x, y, n, k) => g(k, '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="8.5" class="card" style="stroke:var(--s-ink);stroke-width:1.5"/>' + T(x, y + 4, n, { cls: 'ta', fs: 11.5 }));
+    o += badge(X(0.02) + 8, Y(0) + 15, '①', 'p1') + badge(X(0.15), Y(VBg) - 13, '②', 'p2') + badge(X(0.5) + 16, Y(-VM + VBg) + 6, '③', 'p3');
+    o += g('pk', '<circle class="acc" cx="' + X(0.25).toFixed(1) + '" cy="' + Y(VM).toFixed(1) + '" r="4.5"/>' + T(X(0.25) + 8, Y(VM) - 4, 'v<sub>S</sub> = V<sub>M</sub>', { cls: 'ta', fs: 11.5, a: 'start' }));
+    o += g('sh', A(X(0.75), Y(-VM) + 2, X(0.75), Y(-2 * VM + VBg) - 2, 'lna') + T(X(0.75) - 8, (Y(-VM) + Y(-2 * VM + VBg)) / 2 + 4, '搬了 v<sub>C</sub>', { cls: 'ta', fs: 12, a: 'end' }));
+    o += g('mk', '<circle class="acc" cx="' + X(0.15).toFixed(1) + '" cy="' + Y(VBg).toFixed(1) + '" r="4.5"/><circle class="acc" cx="' + X(0.75).toFixed(1) + '" cy="' + Y(-2 * VM + VBg).toFixed(1) + '" r="4.5"/>');
+    o += T(X(0.92), Y(-VM) - 8, 'v<sub>S</sub>', { cls: 'tm', fs: 12, k: 'vs' }) + T(X(1.0) + 6, Y(-6.2), 'v<sub>O</sub>', { cls: 'ta', fs: 14, a: 'start', k: 'o3' });
+    return o;
+  };
+  const cw = (title, sub, k) => chip(448, 142, title, sub, k, { fs: 13, acc: true });
   S.push(sc('之後：C hold 住，整個往下移', 'CLAMPER · STEADY STATE',
-    g('f', '<g transform="translate(78,94) scale(0.76)">' + K.F.w_clamp() + '</g>'),
-    [{ sub: '過了峰值 D 就不通了，C 沒地方放電，<b>hold 住</b>。', on: 'f' },
-     { sub: '從此 v<sub>O</sub> = v<sub>S</sub> − v<sub>C</sub>：最高 V<sub>B</sub> + V<sub>γ</sub>。' },
-     { sub: '最低 −2V<sub>M</sub> + (V<sub>B</sub> + V<sub>γ</sub>)。形狀完全沒變。' }]));
+    clampWave() + cw('D 不通', 'v<sub>O</sub> = v<sub>S</sub>', 'c1') + cw('D 通：被釘住', '多的電壓存進 C', 'c2') + cw('C 充滿', 'v<sub>C</sub> 停在這', 'c2b') + cw('v<sub>S</sub> 往下掉 → D 關', 'v<sub>O</sub> 低於 V<sub>B</sub>+V<sub>γ</sub>', 'c3') + cw('D 關 → v<sub>C</sub> 固定', 'v<sub>O</sub> = v<sub>S</sub> − v<sub>C</sub>', 'c4'),
+    [{ sub: '虛線是輸入 v<sub>S</sub>。輸出 v<sub>O</sub> = v<sub>S</sub> − v<sub>C</sub>。', on: 'vs' },
+     { sub: '① v<sub>S</sub> 還沒到 V<sub>B</sub> + V<sub>γ</sub>：D 不通、C 沒充電，v<sub>O</sub> = v<sub>S</sub>。', on: 'o1 p1 c1' },
+     { sub: '② D 通：v<sub>O</sub> 被釘在 V<sub>B</sub> + V<sub>γ</sub>，多出來的電壓全存進 C。', on: 'o2 p2 vc1 c2', off: 'c1' },
+     { sub: '到 T/4 峰值 V<sub>M</sub>，C 充滿：v<sub>C</sub> = V<sub>M</sub> − (V<sub>B</sub> + V<sub>γ</sub>)。', on: 'vc2 pk c2b', off: 'c2' },
+     { sub: '③ 過了峰值 v<sub>S</sub> 往下掉，v<sub>O</sub> 跟著掉，低於門檻，D 關。', on: 'o3 p3 c3', off: 'c2b' },
+     { sub: 'D 關了，C 沒地方放電，<b>hold 住</b>。v<sub>O</sub> 是 v<sub>S</sub> 整條往下搬 v<sub>C</sub>。', on: 'sh c4', off: 'c3' },
+     { sub: '最高 V<sub>B</sub> + V<sub>γ</sub>，最低 −2V<sub>M</sub> + (V<sub>B</sub> + V<sub>γ</sub>)，形狀沒變。', on: 'mk', off: 'c4' }]));
   /* 15 多二極體：先猜 */
   S.push(sc('好幾顆二極體：先猜，再檢查', 'MULTIPLE DIODES · GUESS AND CHECK',
     rows(80, 104, 480, [['Step 1　假設每顆 ON 或 OFF', 'a'], ['Step 2　用 KVL、KCL 算', 'b'], ['ON：檢查電流方向對不對（I<sub>D</sub> &gt; 0）', 'c', 'ta'], ['OFF：檢查電壓夠不夠讓它導通（V<sub>D</sub> &lt; V<sub>γ</sub>）', 'd', 'ta'], ['錯了就換一組假設，再算', 'e']], 'K', '多二極體電路解題技巧'),
