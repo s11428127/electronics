@@ -94,7 +94,8 @@
     const bank = window[host.dataset.bank]; if (!bank) return;
     const items = bank.items.filter(it => it.sec === host.dataset.sec);
     const nEx = items.filter(i => i.kind === 'ex').length, nPp = items.length - nEx;
-    host.innerHTML = '<div class="xb-title"><span>📘 課本例題與練習</span><small>Example ' + nEx + ' 題 · Practice Problem ' + nPp + ' 題</small></div>';
+    host.innerHTML = host.dataset.title ? '<div class="xb-title"><span>' + host.dataset.title + '</span><small>' + items.length + ' 題</small></div>'
+      : '<div class="xb-title"><span>📘 課本例題與練習</span><small>Example ' + nEx + ' 題 · Practice Problem ' + nPp + ' 題</small></div>';
     items.forEach(it => host.appendChild(card(it, bank.enFirst || host.dataset.enFirst === '1')));
     if (window.__EE && window.__EE.wireTerms) window.__EE.wireTerms();
   }

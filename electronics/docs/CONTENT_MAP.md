@@ -341,3 +341,11 @@ item 有 `zh` → `shared/hw.js` 以英文題幹為主，中文收在「中文�
 - 驗算：Ex 2.3 C = 41.7 μF；Design 2.4 R = 100 Ω、v<sub>S,rms</sub> 9.48 V、N<sub>1</sub>/N<sub>2</sub> 12.7、C 1667 μF、i<sub>D,peak</sub> 2.504 A、i<sub>D(avg)</sub> 132.1 mA、PIV 12.7 V；Ex 2.9 v<sub>I</sub>=0：0.62 mA、1.9 V、1.2 V；v<sub>I</sub>=4：0.83／0.2／0.63 mA、4 V、3.3 V；Ex 2.11 全 ON 時 I<sub>D2</sub> = −0.86 → D2 OFF：1.43、0.86 mA、V<sub>A</sub> −2.15 V、V<sub>B</sub> −0.7 V；OR 0.43／0.215 mA；Smith 2.3 mA、3.3 mA。箝位例題（自編，同 PART 3）V<sub>M</sub> 5、V<sub>B</sub> 1、V<sub>γ</sub> 0.7 → v<sub>C</sub> 3.3、v<sub>O</sub> 1.7～−8.3 V。
 - 勘誤（請確認）：2-18「V<sub>r</sub> ≜ −V<sub>L</sub>」少 V<sub>M</sub>；11/17 板書②「V<sub>M</sub> &lt; v<sub>S</sub> &lt; V<sub>B</sub>+V<sub>γ</sub>」寫反；2-29、2-30 的 V<sub>r</sub> 應為 V<sub>γ</sub>；2-40 圖上紅字「1.0k」應為 10 k；11/25 板書「Basing」→ Biasing、「substract」→ substrate；11/25 粉筆 y = 5(6x − x²) 數字看不清。
 - 首頁：第 3 次考試範圍改成「段考後的 CH2 後半＋CH3」，`#ex3` 段多一組「Chapter 2 · 二極體電路（段考後）」放 CH2 PART 4 卡。
+
+## 12/6：CH2 PART 4 改版（版型 v2）
+
+使用者：不要講義截圖、整理成好看的；每種情況畫圖；公式不要左右滑；Example 不要滑桿；每節填充前加計算題。
+- 小節重排成 7 節：01 filter（含 #ripple）02 dcur 03 design 04 clamp 05 multi 06 ex211 07 logic ＋ 📎 ref。
+- 新圖（`ch2-figs.js`）：`filtOn filtOff bridgeC clA clB clC ex29a ex29b ex211a ex211b or00 or50 or55 and00 smORp smANDp`；波形 `w_fh`（`ch2-part4.js`）。
+- 計算練習 `assets/ch2-part4-ex.js`（`__CH24EX`，13 題）：半波 V<sub>r</sub> 1.0 V；全波 C 833 μF；Ex 2.3 電容改半波 0.40 V；二極體電流 0.2 rad／0.53 ms／324／167／10.6 mA；設計 9 V 90 mA 4%：100 Ω、16.3、2083 μF、2.09 A、98 mA、9.7 V；箝位 8 sin、2 V、0.7：5.3、2.7、−13.3；理想箝位 5、0、−10；Ex 2.9 v<sub>I</sub> = 1：1.9／1.2 V、v<sub>I</sub> = 3：0.73／0.4／0.33 mA；Fig 2.40 R<sub>2</sub>→−5 V 全 ON 0.86／0.14／0.72；R<sub>3</sub>→−10 V：1.43／1.86 mA、−2.15 V；OR 3、5 → 4.3 V 0.43 mA；AND 2、5 → 2.7 V 0.23 mA。
+- 拿掉：講義截圖（`img/ch2/s2-*.jpg` 刪除）、6 個 liveExample、二極體電流與 Ex 2.9 的模組。

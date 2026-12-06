@@ -88,6 +88,17 @@
     s += T(430, 210, '二極體只在峰值前一小段 Δt 導通，', { cls: 't', fs: 12.5 }) + T(430, 228, '把電容放掉的電荷一口氣補回來 → 很尖的電流', { cls: 't', fs: 12.5 });
     return s;
   });
+  /* 投影片 2-19：全波、半波的放電時間 T_p 對照 */
+  def('w_fh', 230, () => {
+    let s = '';
+    [['f', 20, '全波：每 T/2 補一次電', 'T<sub>p</sub> = T/2'], ['h', 330, '半波：每 T 才補一次電', 'T<sub>p</sub> = T']].forEach(([k, x0, t, tp]) => {
+      const d = sim(k, 10, 4, 2.1, 700).filter(p => p[0] >= 0.1), w = 280, X = t => x0 + (t - 0.1) / 2 * w, Y = v => 170 - v * 12.5;
+      s += A(x0 - 4, 170, x0 + w + 8, 170, 'ln') + poly(d.map(p => [p[0], p[4]]), X, Y, 'ln2', 'stroke-dasharray:5 4') + poly(d.map(p => [p[0], p[2]]), X, Y, 'lna', 'stroke-width:3');
+      const pk = k === 'f' ? [0.25, 0.75] : [0.25, 1.25];
+      s += A(X(pk[0]), 190, X(pk[1]), 190, 'ln') + A(X(pk[1]), 190, X(pk[0]), 190, 'ln') + T((X(pk[0]) + X(pk[1])) / 2, 208, tp, { cls: 'ta', fs: 13 }) + T(x0 + w / 2, 30, t, { cls: 't', fs: 13.5 });
+    });
+    return s + T(320, 226, '放電時間差 2 倍 → 半波漣波 ≈ 全波的 2 倍', { cls: 'tm', fs: 12.5 });
+  });
   /* 箝位器：穩態波形（符號版，照 11/18 板書） */
   const CL = { VM: 5, VBg: 1.7 };
   def('w_clamp', 300, () => {
@@ -141,37 +152,6 @@
           (fm / 10 < 0.1 ? '漣波小，公式很準（T′ ≪ RC 的假設成立）。' : '漣波大了，「T′ ≪ RC」不成立，公式開始偏離（只是近似）。') + (st.k === 'h' ? ' 半波一個週期只補一次電，漣波約全波的 2 倍。' : '');
       }
     });
-    /* 03 二極體電流 */
-    B('#kb-cur', {
-      h: 300,
-      ctrls: [{ id: 'vr', label: 'V<sub>r</sub>', min: 0.1, max: 3, step: 0.05, value: 0.6, fmt: v => v.toFixed(2) + ' V' }],
-      art: st => {
-        const VM = 12, RR = 100, vr = st.vr, wdt = Math.sqrt(2 * vr / VM), ir = VM / RR, icp = Math.PI * ir * Math.sqrt(2 * VM / vr), idp = ir + icp;
-        const x0 = 70, x1 = 600, a0 = -Math.PI - 0.2, a1 = 0.7, X = a => x0 + (a - a0) / (a1 - a0) * (x1 - x0);
-        const lo = VM - 1.7 * vr, Y = v => 130 - (v - lo) / (1.9 * vr) * 112;
-        const dis = a => VM - vr * a / (Math.PI - wdt);   /* 峰值後線性放電 */
-        let s = A(x0 - 4, 136, x1 + 8, 136, 'ln') + T(x1 + 6, 154, 'ωt', { cls: 'tm', fs: 12, a: 'end' });
-        let vs = []; for (let i = 0; i <= 160; i++) { const a = a0 + (a1 - a0) * i / 160, v = VM * Math.abs(Math.cos(a)); if (v >= lo) vs.push([a, v]); else if (vs.length && vs[vs.length - 1] !== null) vs.push(null); }
-        const segs = []; let cur = []; vs.forEach(p => { if (p) cur.push(p); else { if (cur.length > 1) segs.push(cur); cur = []; } }); if (cur.length > 1) segs.push(cur);
-        segs.forEach(g => { s += poly(g, X, Y, 'ln2', 'stroke-dasharray:5 4'); });
-        let vo = []; for (let i = 0; i <= 30; i++) { const a = -Math.PI + (Math.PI - wdt) * i / 30; vo.push([a, dis(a + Math.PI)]); }
-        for (let i = 1; i <= 20; i++) { const a = -wdt + wdt * i / 20; vo.push([a, VM * Math.cos(a)]); }
-        vo.push([a1, dis(a1)]);
-        s += R(X(-wdt), 18, X(0) - X(-wdt), 118, 'accw', 'opacity:.7') + poly(vo, X, Y, 'lna', 'stroke-width:3');
-        s += L(x0, Y(VM), x1, Y(VM), 'ln2', 'stroke-dasharray:3 3') + T(x0 - 6, Y(VM) + 4, 'V<sub>M</sub>', { cls: 't', fs: 12, a: 'end' }) + L(x0, Y(VM - vr), x1, Y(VM - vr), 'ln2', 'stroke-dasharray:3 3') + T(x0 - 6, Y(VM - vr) + 4, 'V<sub>L</sub>', { cls: 't', fs: 12, a: 'end' });
-        s += T((X(-wdt) + X(0)) / 2, 14, 'Δt（ωΔt = ' + f1(wdt * 180 / Math.PI) + '°）', { cls: 'ta', fs: 12 });
-        const imax = idp * 1.12, IY = i => 286 - i / imax * 100;
-        s += A(x0 - 4, 286, x1 + 8, 286, 'ln') + A(x0, 290, x0, 176, 'ln') + T(x0 + 8, 182, 'i<sub>D</sub>', { cls: 'tm', fs: 12, a: 'start' });
-        s += P('M' + X(a0) + ' 286 L' + X(-wdt) + ' 286 L' + X(-wdt) + ' ' + IY(idp).toFixed(1) + ' L' + X(0) + ' ' + IY(ir).toFixed(1) + ' L' + X(0) + ' 286 L' + X(a1) + ' 286', 'lna', 'stroke-width:2.6');
-        s += L(X(0), IY(ir), x1, IY(ir), 'ln2', 'stroke-dasharray:3 3') + T(x1, IY(ir) - 6, 'i<sub>R</sub> = ' + f2(ir) + ' A', { cls: 'ts', fs: 11, a: 'end' });
-        s += T(X(-wdt) - 8, IY(idp) + 10, 'i<sub>D,peak</sub> = ' + f2(idp) + ' A', { cls: 'ta', fs: 13, a: 'end' });
-        return s;
-      },
-      msg: st => {
-        const VM = 12, RR = 100, r = Math.sqrt(2 * VM / st.vr), idp = VM / RR * (1 + Math.PI * r), iavg = (1 / Math.PI) * Math.sqrt(2 * st.vr / VM) * VM / RR * (1 + Math.PI / 2 * r);
-        return 'V<sub>M</sub> = 12 V、R = 100 Ω（Design Example 2.4 的數字）。V<sub>r</sub> 越小 → Δt 越短 → 電流越尖：i<sub>D,peak</sub> = <b>' + f2(idp) + ' A</b>（負載電流才 0.12 A 的 ' + f1(idp / 0.12) + ' 倍），整個週期平均 i<sub>D(avg)</sub> = ' + f3(iavg) + ' A。';
-      }
-    });
     /* 05 箝位器 */
     B('#kb-clamp', {
       h: 280,
@@ -197,21 +177,6 @@
           : ['過了峰值（v<sub>S</sub> &lt; V<sub>M</sub>）', 'D 不通／C 不放電（hold 住）', 'v<sub>C</sub> = V<sub>M</sub> − (V<sub>B</sub> + V<sub>γ</sub>)，v<sub>O</sub> = v<sub>S</sub> − (V<sub>M</sub> − (V<sub>B</sub> + V<sub>γ</sub>))'];
         return 'v<sub>S</sub> = ' + f2(v) + ' V、v<sub>C</sub> = ' + f2(c) + ' V、v<sub>O</sub> = <b>' + f2(v - c) + ' V</b>　｜　' + ph[0] + ' → <b>' + ph[1] + '</b>：' + ph[2] + (t > 0.25 ? '（' + (t > 1 ? '穩態' : '暫態結束後就是穩態') + '）' : '（暫態）');
       }
-    });
-    /* 06 Example 2.9：拉 v_I 看哪顆通 */
-    B('#kb-multi', {
-      h: 280,
-      ctrls: [{ id: 'v', label: 'v<sub>I</sub>', min: -2, max: 7, step: 0.1, value: 0, fmt: v => v.toFixed(1) + ' V' }],
-      art: st => {
-        const r = ex29(st.v);
-        let s = embed('ex29', 20, 30, 1.05);
-        const tag = (x, y, on) => '<g><rect x="' + (x - 26) + '" y="' + (y - 13) + '" width="52" height="22" rx="11" class="' + (on ? 'acc' : 'card') + '" style="stroke:var(--s-acc);stroke-width:1.4"/>' + T(x, y + 3, on ? 'ON' : 'OFF', { cls: on ? 'at' : 'ta', fs: 12 }) + '</g>';
-        s += tag(97, 154, r.d1) + tag(240, 154, r.d2);
-        s += T(500, 70, 'v<sub>O</sub> = ' + f2(r.vo) + ' V', { cls: 'ta', fs: 16 }) + T(500, 100, 'v′ = ' + f2(r.vp) + ' V', { cls: 't', fs: 15 }) +
-          T(500, 130, 'i<sub>D1</sub> = ' + f2(r.i1) + ' mA', { cls: 't', fs: 15 }) + T(500, 160, 'i<sub>D2</sub> = ' + f2(r.i2) + ' mA', { cls: 't', fs: 15 }) + T(500, 190, 'i<sub>R1</sub> = ' + f2(r.iR1) + '、i<sub>R2</sub> = ' + f2(r.iR2), { cls: 'tm', fs: 13 });
-        return s;
-      },
-      msg: st => { const r = ex29(st.v); return r.d1 && r.d2 ? '兩顆都通：v′ = v<sub>I</sub> − 0.7、v<sub>O</sub> = v′ + 0.7 = v<sub>I</sub>。（v<sub>I</sub> = 4 V 就是講義第二題）' : r.d2 ? 'D<sub>1</sub> 不通：v′ = ' + f2(r.vp) + ' V 比 v<sub>I</sub> 還高，D<sub>1</sub> 逆偏。電流只走 +5 → R<sub>1</sub> → D<sub>2</sub> → R<sub>2</sub> → −5（v<sub>I</sub> = 0 就是講義第一題）。' : 'D<sub>2</sub> 不通：v<sub>I</sub> 太高（≥ 5 V），R<sub>1</sub> 沒電流，v<sub>O</sub> = +5 V。'; }
     });
     /* 07 Example 2.11：自己猜哪幾顆通，看檢查結果 */
     const g3 = { d1: 1, d2: 1, d3: 1 };
@@ -291,196 +256,6 @@
   function orG(a, b) { const vo = Math.max(0, Math.max(a, b) - VG), I = vo / 10; const on1 = a - vo >= VG - 1e-9, on2 = b - vo >= VG - 1e-9, n = (on1 ? 1 : 0) + (on2 ? 1 : 0); return { vo, I, i1: on1 ? I / n : 0, i2: on2 ? I / n : 0 }; }
   function andG(a, b) { const vo = Math.min(5, Math.min(a, b) + VG), I = (5 - vo) / 10; const on1 = vo - a >= VG - 1e-9, on2 = vo - b >= VG - 1e-9, n = (on1 ? 1 : 0) + (on2 ? 1 : 0); return { vo, I, i1: n && on1 ? I / n : 0, i2: n && on2 ? I / n : 0 }; }
   window.__c24.solve = { ex29, solve211, orG, andG, sim };
-})();
-
-/* ── 可改數字例題 ── */
-(function () {
-  'use strict';
-  const E = window.__EE, SV = window.__c24 && window.__c24.solve;
-  if (!E || !E.liveExample || !SV) return;
-  const { C, labelCJK } = E;
-  const f1 = x => x.toFixed(1), f2 = x => x.toFixed(2), f3 = x => x.toFixed(3), sg = x => (Math.abs(x) >= 100 ? x.toFixed(0) : Math.abs(x) >= 10 ? x.toFixed(1) : x.toFixed(2));
-  /* 畫 v_S（虛線）與 v_O 波形 */
-  function wave(ctx, w, h, pts, opt) {
-    const x0 = Math.max(40, w * 0.08), x1 = w - 16, y0 = 12, y1 = h - 14, v0 = opt.v0, v1 = opt.v1, t1 = pts[pts.length - 1][0];
-    const X = t => x0 + t / t1 * (x1 - x0), Y = v => y1 - (v - v0) / (v1 - v0) * (y1 - y0);
-    ctx.strokeStyle = C.ink; ctx.lineWidth = 1.1; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0, y1); ctx.moveTo(x0, Y(0)); ctx.lineTo(x1, Y(0)); ctx.stroke();
-    ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = C['ink-3']; ctx.lineWidth = 1.2; ctx.beginPath(); pts.forEach((p, i) => (i ? ctx.lineTo(X(p[0]), Y(p[1])) : ctx.moveTo(X(p[0]), Y(p[1])))); ctx.stroke(); ctx.restore();
-    ctx.strokeStyle = C.accent; ctx.lineWidth = 2.4; ctx.beginPath(); pts.forEach((p, i) => (i ? ctx.lineTo(X(p[0]), Y(p[2])) : ctx.moveTo(X(p[0]), Y(p[2])))); ctx.stroke();
-    (opt.lv || []).forEach(([v, l]) => { ctx.save(); ctx.setLineDash([2, 4]); ctx.strokeStyle = C['ink-3']; ctx.beginPath(); ctx.moveTo(x0, Y(v)); ctx.lineTo(x1, Y(v)); ctx.stroke(); ctx.restore(); labelCJK(ctx, x0 - 4, Y(v) + 4, l, C['ink-3'], 10.5, 'right'); });
-  }
-
-  /* 02 Example 2.3 */
-  E.liveExample('#ex-23', {
-    title: 'Example 2.3 · 要多大的濾波電容？',
-    ratio: 0.32, minH: 150, maxH: 220,
-    givens: [
-      { id: 'x23-k', label: '整流', min: 1, max: 2, step: 1, value: 2, fmt: v => (v === 2 ? '全波' : '半波') },
-      { id: 'x23-vm', label: 'V<sub>M</sub>', min: 5, max: 30, step: 1, value: 10, fmt: v => v + ' V' },
-      { id: 'x23-f', label: 'f', min: 50, max: 400, step: 10, value: 60, fmt: v => v + ' Hz' },
-      { id: 'x23-r', label: 'R', min: 0.5, max: 20, step: 0.5, value: 10, fmt: v => v + ' kΩ' },
-      { id: 'x23-vr', label: 'V<sub>r</sub>', min: 0.05, max: 3, step: 0.05, value: 0.2, fmt: v => v.toFixed(2) + ' V' }
-    ],
-    compute: g => { const k = g['x23-k'], VM = g['x23-vm'], f = g['x23-f'], R = g['x23-r'] * 1e3, Vr = g['x23-vr']; const C = VM / (k * f * R * Vr); return { k, VM, f, R, Vr, C, pct: Vr / VM * 100 }; },
-    question: (g, r) => (r.k === 2 ? '全波' : '半波') + '整流器，輸入 ' + r.f + ' Hz，輸出峰值 V<sub>M</sub> = <b>' + r.VM + ' V</b>，負載 R = <b>' + r.R / 1e3 + ' kΩ</b>，漣波要限制在 V<sub>r</sub> = <b>' + f2(r.Vr) + ' V</b>。濾波電容 C 要多大？',
-    questionEn: (g, r) => 'Consider a ' + (r.k === 2 ? 'full' : 'half') + '-wave rectifier circuit with a ' + r.f + ' Hz input signal and a peak output voltage of V<sub>M</sub> = ' + r.VM + ' V. Assume the output load resistance is R = ' + r.R / 1e3 + ' kΩ and the ripple voltage is to be limited to V<sub>r</sub> = ' + f2(r.Vr) + ' V. Determine the capacitance required.',
-    steps: (g, r) => [
-      { t: 'Step 1　選公式。', note: r.k === 2 ? '全波：一個輸入週期補電兩次，放電時間 ≈ T/2。' : '半波：一個輸入週期只補電一次，放電時間 ≈ T，所以分母少一個 2。', eq: r.k === 2 ? 'V<sub>r</sub> ≈ V<sub>M</sub> / (2fRC)　(2.9)' : 'V<sub>r</sub> ≈ V<sub>M</sub> / (fRC)' },
-      { t: 'Step 2　把 C 和 V<sub>r</sub> 交換位置（Exchange）。', note: '要求的是 C，所以移項。', eq: 'C = V<sub>M</sub> / (' + (r.k === 2 ? '2' : '') + 'fRV<sub>r</sub>)' },
-      { t: 'Step 3　代數字。', note: 'R 用 Ω。', eq: 'C = ' + r.VM + ' / [' + (r.k === 2 ? '2(' : '(') + r.f + ')(' + r.R + ')(' + f2(r.Vr) + ')] = ' + sg(r.C * 1e6) + ' μF' },
-      { t: 'Step 4　看假設成不成立。', note: r.pct <= 10 ? '漣波只有 V<sub>M</sub> 的 ' + f1(r.pct) + '%，T′ ≪ RC 成立，公式可信。' : '漣波是 V<sub>M</sub> 的 ' + f1(r.pct) + '%，已經不小，T′ ≪ RC 不太成立，這個 C 只是估計值。', eq: 'V<sub>r</sub> / V<sub>M</sub> = ' + f1(r.pct) + '%' }
-    ],
-    answer: (g, r) => 'C ≈ ' + sg(r.C * 1e6) + ' μF' + (r.k === 2 && r.VM === 10 && r.f === 60 && r.R === 1e4 && Math.abs(r.Vr - 0.2) < 1e-9 ? '（＝課本 41.7 μF）' : '') + '。V<sub>r</sub> 要更小 → C 要更大。',
-    draw: (ctx, w, h, g, r) => {
-      const T = 1 / r.f, rc = r.R * r.C / T, d = SV.sim(r.k === 2 ? 'f' : 'h', r.VM, rc, 2.5, 900);
-      wave(ctx, w, h, d.map(p => [p[0], p[4], p[2]]), { v0: -0.05 * r.VM, v1: r.VM * 1.08, lv: [[r.VM, 'V<sub>M</sub>']] });
-    }
-  });
-
-  /* 04 Design Example 2.4 */
-  E.liveExample('#ex-24', {
-    title: 'Design Example 2.4 · 設計一個全波（橋式）整流器',
-    ratio: 0.3, minH: 140, maxH: 210,
-    givens: [
-      { id: 'x24-vo', label: '輸出峰值 v<sub>O</sub>(max)', min: 5, max: 24, step: 1, value: 12, fmt: v => v + ' V' },
-      { id: 'x24-il', label: '負載電流 I<sub>L</sub>', min: 20, max: 500, step: 10, value: 120, fmt: v => v + ' mA' },
-      { id: 'x24-p', label: '漣波上限', min: 1, max: 10, step: 0.5, value: 5, fmt: v => v + ' %' },
-      { id: 'x24-vi', label: '市電', min: 100, max: 240, step: 10, value: 120, fmt: v => v + ' V(rms)' }
-    ],
-    compute: g => {
-      const VO = g['x24-vo'], IL = g['x24-il'] / 1e3, p = g['x24-p'] / 100, Vi = g['x24-vi'], f = 60;
-      const R = VO / IL, vsm = VO + 2 * 0.7, vsr = vsm / Math.SQRT2, n = Vi / vsr, Vr = p * VO, C = VO / (2 * f * R * Vr), q = Math.sqrt(2 * VO / Vr);
-      return { VO, IL, p, Vi, R, vsm, vsr, n, Vr, C, idp: VO / R * (1 + Math.PI * q), ida: (1 / Math.PI) * Math.sqrt(2 * Vr / VO) * VO / R * (1 + Math.PI / 2 * q), piv: vsm - 0.7 };
-    },
-    question: (g, r) => '設計全波整流器：輸出峰值 <b>' + r.VO + ' V</b>、供給負載 <b>' + r.IL * 1e3 + ' mA</b>、漣波不超過 <b>' + r.p * 100 + '%</b>，輸入市電 ' + r.Vi + ' V(rms)、60 Hz。求 R、匝數比、C、i<sub>D,peak</sub>、i<sub>D(avg)</sub>、PIV。（橋式，V<sub>γ</sub> = 0.7 V）',
-    questionEn: (g, r) => 'A full-wave rectifier is to be designed to produce a peak output voltage of ' + r.VO + ' V, deliver ' + r.IL * 1e3 + ' mA to the load, and produce an output with a ripple of not more than ' + r.p * 100 + ' percent. An input line voltage of ' + r.Vi + ' V (rms), 60 Hz is available.',
-    steps: (g, r) => [
-      { t: 'Step 1　等效負載電阻。', note: '輸出 ' + r.VO + ' V 要推 ' + r.IL * 1e3 + ' mA。', eq: 'R = V<sub>O</sub>/I<sub>L</sub> = ' + r.VO + '/' + r.IL + ' = ' + sg(r.R) + ' Ω' },
-      { t: 'Step 2　v<sub>S</sub> 峰值與匝數比。', note: '橋式一次有兩顆二極體導通，要多 2V<sub>γ</sub>。', eq: 'v<sub>S</sub>(max) = ' + r.VO + ' + 2(0.7) = ' + f1(r.vsm) + ' V；v<sub>S,rms</sub> = ' + f1(r.vsm) + '/√2 = ' + f2(r.vsr) + ' V；N<sub>1</sub>/N<sub>2</sub> = ' + r.Vi + '/' + f2(r.vsr) + ' = ' + f1(r.n) },
-      { t: 'Step 3　漣波電壓。', note: '', eq: 'V<sub>r</sub> = (' + r.p + ')(' + r.VO + ') = ' + f2(r.Vr) + ' V' },
-      { t: 'Step 4　濾波電容（全波）。', note: r.R < 200 ? 'R 小 → C 要夠大（講義紅字）。' : '', eq: 'C = V<sub>M</sub>/(2fRV<sub>r</sub>) = ' + r.VO + '/[2(60)(' + sg(r.R) + ')(' + f2(r.Vr) + ')] = ' + sg(r.C * 1e6) + ' μF' },
-      { t: 'Step 5　二極體峰值電流（2.21）。', note: '', eq: 'i<sub>D,peak</sub> = (V<sub>M</sub>/R)[1 + π√(2V<sub>M</sub>/V<sub>r</sub>)] = ' + f3(r.VO / r.R) + '[1 + π√(' + f1(2 * r.VO / r.Vr) + ')] = ' + f2(r.idp) + ' A' },
-      { t: 'Step 6　整個週期的平均二極體電流（2.25）。', note: '', eq: 'i<sub>D(avg)</sub> = (1/π)√(2V<sub>r</sub>/V<sub>M</sub>)(V<sub>M</sub>/R)[1 + (π/2)√(2V<sub>M</sub>/V<sub>r</sub>)] = ' + sg(r.ida * 1e3) + ' mA' },
-      { t: 'Step 7　PIV。', note: '橋式：逆偏那顆承受 v<sub>S</sub>(max) − V<sub>γ</sub>。', eq: 'PIV = ' + f1(r.vsm) + ' − 0.7 = ' + f1(r.piv) + ' V' }
-    ],
-    answer: (g, r) => 'R = ' + sg(r.R) + ' Ω、N<sub>1</sub>/N<sub>2</sub> = ' + f1(r.n) + '、C = ' + sg(r.C * 1e6) + ' μF、i<sub>D,peak</sub> = ' + f2(r.idp) + ' A、i<sub>D(avg)</sub> = ' + sg(r.ida * 1e3) + ' mA、PIV = ' + f1(r.piv) + ' V'
-  });
-
-  /* 05 箝位器 */
-  E.liveExample('#ex-cl', {
-    title: '例題 · 箝位器的輸出最高、最低是多少？（數字跟 PART 3 同一組）',
-    ratio: 0.36, minH: 160, maxH: 240,
-    givens: [
-      { id: 'xc-vm', label: 'V<sub>M</sub>', min: 1, max: 10, step: 0.5, value: 5, fmt: v => v + ' V' },
-      { id: 'xc-vb', label: 'V<sub>B</sub>', min: 0, max: 4, step: 0.1, value: 1, fmt: v => v.toFixed(1) + ' V' },
-      { id: 'xc-vg', label: 'V<sub>γ</sub>', min: 0, max: 0.8, step: 0.1, value: 0.7, fmt: v => v.toFixed(1) + ' V' }
-    ],
-    compute: g => { const VM = g['xc-vm'], VB = g['xc-vb'], Vg = g['xc-vg'], k = VB + Vg, on = VM > k; return { VM, VB, Vg, k, on, vc: on ? VM - k : 0, mx: on ? k : VM, mn: on ? -2 * VM + k : -VM }; },
-    question: (g, r) => '箝位器（C 串聯，D 與 V<sub>B</sub> 並在輸出，接法同板書），v<sub>S</sub> = <b>' + r.VM + '</b> sin ωt V，V<sub>B</sub> = <b>' + f1(r.VB) + ' V</b>，V<sub>γ</sub> = <b>' + f1(r.Vg) + ' V</b>，v<sub>C</sub>(0) = 0。求穩態 v<sub>C</sub>、v<sub>O</sub> 的最大值與最小值。',
-    questionEn: (g, r) => 'For the clamper with v<sub>S</sub> = ' + r.VM + ' sin ωt V, V<sub>B</sub> = ' + f1(r.VB) + ' V, V<sub>γ</sub> = ' + f1(r.Vg) + ' V and v<sub>C</sub>(0) = 0, find the steady-state v<sub>C</sub> and the maximum and minimum of v<sub>O</sub>.',
-    steps: (g, r) => r.on ? [
-      { t: 'Step 1　找 D 剛要通的點。', note: 'KVL：v<sub>S</sub> − v<sub>C</sub> − v<sub>D</sub> − V<sub>B</sub> = 0，D 剛要通時 v<sub>C</sub> = 0、v<sub>D</sub> = V<sub>γ</sub>。', eq: 'v<sub>S</sub> = V<sub>B</sub> + V<sub>γ</sub> = ' + f1(r.k) + ' V' },
-      { t: 'Step 2　第一次正半週：D 通、C 充到峰值。', note: 'V<sub>M</sub> = ' + r.VM + ' &gt; ' + f1(r.k) + '，D 會通。v<sub>S</sub> 到 V<sub>M</sub> 時 C 充最多。', eq: 'v<sub>C</sub> = V<sub>M</sub> − (V<sub>B</sub> + V<sub>γ</sub>) = ' + r.VM + ' − ' + f1(r.k) + ' = ' + f1(r.vc) + ' V' },
-      { t: 'Step 3　之後 D 不通、C hold 住。', note: '輸出 = 輸入往下平移 v<sub>C</sub>。', eq: 'v<sub>O</sub> = v<sub>S</sub> − ' + f1(r.vc) },
-      { t: 'Step 4　代 v<sub>S</sub> = ±V<sub>M</sub>。', note: '最高被「箝」在 V<sub>B</sub> + V<sub>γ</sub>。', eq: 'v<sub>O,max</sub> = ' + r.VM + ' − ' + f1(r.vc) + ' = ' + f1(r.mx) + ' V；v<sub>O,min</sub> = −' + r.VM + ' − ' + f1(r.vc) + ' = ' + f1(r.mn) + ' V' }
-    ] : [
-      { t: 'Step 1　D 會不會通？', note: 'v<sub>S</sub> 最大只到 V<sub>M</sub>，但要超過 V<sub>B</sub> + V<sub>γ</sub> D 才會通。', eq: 'V<sub>M</sub> = ' + r.VM + ' ≤ V<sub>B</sub> + V<sub>γ</sub> = ' + f1(r.k) + ' ⇒ D 永遠不通' },
-      { t: 'Step 2　C 不充電。', note: 'v<sub>C</sub> 一直是 0，輸出就是輸入。', eq: 'v<sub>O</sub> = v<sub>S</sub>' }
-    ],
-    answer: (g, r) => 'v<sub>C</sub> = ' + f1(r.vc) + ' V；v<sub>O</sub> 最高 ' + f1(r.mx) + ' V、最低 ' + f1(r.mn) + ' V' + (r.on ? '（峰對峰值還是 ' + 2 * r.VM + ' V，只是整個往下移）' : ''),
-    draw: (ctx, w, h, g, r) => {
-      const pts = []; let c = 0;
-      for (let i = 0; i <= 500; i++) { const t = i / 500 * 2.25, v = r.VM * Math.sin(2 * Math.PI * t); if (v - c > r.k) c = v - r.k; pts.push([t, v, v - c]); }
-      wave(ctx, w, h, pts, { v0: Math.min(-r.VM, r.mn) * 1.08, v1: r.VM * 1.1, lv: r.on ? [[r.mx, f1(r.mx)], [r.mn, f1(r.mn)]] : [] });
-    }
-  });
-
-  /* 06 Example 2.9 */
-  E.liveExample('#ex-29', {
-    title: 'Example 2.9 (Modified) · 兩顆二極體，v<sub>I</sub> 可以改',
-    ratio: 0.3, minH: 120, maxH: 180,
-    givens: [{ id: 'x29-v', label: 'v<sub>I</sub>', min: -2, max: 7, step: 0.1, value: 0, fmt: v => v.toFixed(1) + ' V' }],
-    compute: g => Object.assign({ vI: g['x29-v'] }, SV.ex29(g['x29-v'])),
-    question: (g, r) => 'Fig 2.35：R<sub>1</sub> = 5 kΩ、R<sub>2</sub> = 10 kΩ、V<sub>γ</sub> = 0.7 V、V<sup>+</sup> = +5 V、V<sup>−</sup> = −5 V。v<sub>I</sub> = <b>' + f1(r.vI) + ' V</b> 時，求 i<sub>R1</sub>、i<sub>R2</sub>、v<sub>O</sub>、v′（講義兩題：v<sub>I</sub> = 0、4 V）。',
-    questionEn: (g, r) => 'Assume R<sub>1</sub> = 5 kΩ, R<sub>2</sub> = 10 kΩ, V<sub>γ</sub> = 0.7 V, V<sup>+</sup> = +5 V and V<sup>−</sup> = −5 V. Determine v<sub>O</sub>, i<sub>D1</sub> and i<sub>D2</sub> for v<sub>I</sub> = ' + f1(r.vI) + ' V.',
-    steps: (g, r) => {
-      const s = [];
-      if (r.d1 && r.d2) {
-        s.push({ t: 'Step 1　假設 D<sub>1</sub>、D<sub>2</sub> 都 ON。', note: 'v<sub>I</sub> 夠大，猜兩顆都通。兩個 KVL 迴路、兩個未知數 i<sub>R1</sub>、i<sub>R2</sub>。', eq: '(*) v<sub>I</sub> − V<sub>γ</sub> − i<sub>R2</sub>R<sub>2</sub> = V<sup>−</sup>；(**) V<sup>+</sup> − i<sub>R1</sub>R<sub>1</sub> − V<sub>γ</sub> − i<sub>R2</sub>R<sub>2</sub> = V<sup>−</sup>' });
-        s.push({ t: 'Step 2　解 (*)。', note: 'i<sub>R2</sub> 包含 i<sub>R1</sub>（i<sub>R2</sub> = i<sub>D1</sub> + i<sub>D2</sub>）。', eq: 'i<sub>R2</sub> = (' + f1(r.vI) + ' − 0.7 + 5)/10k = ' + f2(r.iR2) + ' mA' });
-        s.push({ t: 'Step 3　解 (**)，再求電壓。', note: '', eq: 'i<sub>R1</sub> = ' + f2(r.iR1) + ' mA；v<sub>O</sub> = 5 − (' + f2(r.iR1) + ')(5) = ' + f2(r.vo) + ' V；v′ = v<sub>O</sub> − 0.7 = ' + f2(r.vp) + ' V' });
-        s.push({ t: 'Step 4　檢查電流方向。', note: '假設 ON 就檢查電流方向對不對。', eq: 'i<sub>D2</sub> = i<sub>R1</sub> = ' + f2(r.i2) + ' &gt; 0 ✓；KCL：i<sub>D1</sub> = i<sub>R2</sub> − i<sub>R1</sub> = ' + f2(r.i1) + ' &gt; 0 ✓' });
-      } else if (r.d2) {
-        s.push({ t: 'Step 1　假設 D<sub>1</sub> OFF、D<sub>2</sub> ON。', note: 'v<sub>I</sub> 小，猜 D<sub>1</sub> 不通，只剩一條迴路 +5 → R<sub>1</sub> → D<sub>2</sub> → R<sub>2</sub> → −5。', eq: 'V<sup>+</sup> − i<sub>R1</sub>R<sub>1</sub> − V<sub>γ</sub> − i<sub>R2</sub>R<sub>2</sub> − V<sup>−</sup> = 0，i<sub>R1</sub> = i<sub>R2</sub>' });
-        s.push({ t: 'Step 2　解電流。', note: '', eq: 'i<sub>R1</sub> = i<sub>D2</sub> = i<sub>R2</sub> = (5 − 0.7 − (−5))/(5 + 10) = ' + f2(r.i2) + ' mA' });
-        s.push({ t: 'Step 3　求電壓。', note: '', eq: 'v<sub>O</sub> = V<sup>+</sup> − i<sub>R1</sub>R<sub>1</sub> = 5 − (' + f2(r.i2) + ')(5) = ' + f2(r.vo) + ' V；v′ = v<sub>O</sub> − V<sub>γ</sub> = ' + f2(r.vp) + ' V' });
-        s.push({ t: 'Step 4　檢查。', note: 'ON 檢查電流方向；OFF 檢查電壓夠不夠讓它導通。', eq: 'i<sub>D2</sub> = ' + f2(r.i2) + ' &gt; 0 ✓；D<sub>1</sub>：v<sub>I</sub> − v′ = ' + f1(r.vI) + ' − ' + f2(r.vp) + ' = ' + f2(r.vI - r.vp) + ' V &lt; 0.7 ✓ 不通' });
-      } else {
-        s.push({ t: 'Step 1　假設兩顆都 ON 試試。', note: '', eq: 'i<sub>R1</sub> = (5 − 0.7 − v′)/5k，v′ = v<sub>I</sub> − 0.7 = ' + f2(r.vp) + ' V' });
-        s.push({ t: 'Step 2　算出 i<sub>D2</sub> ≤ 0 → D<sub>2</sub> 其實不通。', note: 'v<sub>I</sub> ≥ 5 V 時 v′ ≥ 4.3 V，R<sub>1</sub> 推不出電流。', eq: 'D<sub>2</sub> OFF：v<sub>O</sub> = V<sup>+</sup> = 5 V' });
-        s.push({ t: 'Step 3　只剩 D<sub>1</sub> 那條。', note: '', eq: 'i<sub>D1</sub> = i<sub>R2</sub> = (' + f1(r.vI) + ' − 0.7 + 5)/10k = ' + f2(r.i1) + ' mA' });
-      }
-      return s;
-    },
-    answer: (g, r) => 'D<sub>1</sub> ' + (r.d1 ? 'ON' : 'OFF') + '、D<sub>2</sub> ' + (r.d2 ? 'ON' : 'OFF') + '：v<sub>O</sub> = ' + f2(r.vo) + ' V、v′ = ' + f2(r.vp) + ' V、i<sub>D1</sub> = ' + f2(r.i1) + ' mA、i<sub>D2</sub> = ' + f2(r.i2) + ' mA'
-  });
-
-  /* 07 Example 2.11 */
-  E.liveExample('#ex-211', {
-    title: 'Example 2.11 · 三顆二極體（電源可以改）',
-    ratio: 0.3, minH: 120, maxH: 180,
-    givens: [
-      { id: 'x211-p', label: 'R<sub>1</sub> 上端', min: 2, max: 12, step: 1, value: 5, fmt: v => '+' + v + ' V' },
-      { id: 'x211-a', label: 'R<sub>2</sub> 下端', min: -15, max: -2, step: 1, value: -10, fmt: v => v + ' V' },
-      { id: 'x211-b', label: 'R<sub>3</sub> 下端', min: -12, max: -1, step: 1, value: -5, fmt: v => v + ' V' }
-    ],
-    compute: g => {
-      const P = g['x211-p'], V1 = g['x211-a'], V2 = g['x211-b'];
-      const all = SV.solve211([1, 1, 1], P, V1, V2);
-      let fin = null;
-      for (let m = 7; m >= 0 && !fin; m--) { const st = [(m >> 2) & 1, (m >> 1) & 1, m & 1], r = SV.solve211(st, P, V1, V2); if (r && r.ok) fin = Object.assign({ st }, r); }
-      return { P, V1, V2, all, fin };
-    },
-    question: (g, r) => 'Fig 2.40：R<sub>1</sub> = R<sub>2</sub> = R<sub>3</sub> = 5 kΩ，上面接 <b>+' + r.P + ' V</b>，R<sub>2</sub> 下端 <b>' + r.V1 + ' V</b>、R<sub>3</sub> 下端 <b>' + r.V2 + ' V</b>，V<sub>γ</sub> = 0.7 V。求 I<sub>D1</sub>、I<sub>D2</sub>、I<sub>D3</sub>、V<sub>A</sub>、V<sub>B</sub>。',
-    questionEn: (g, r) => 'Determine the current in each diode and the voltages V<sub>A</sub> and V<sub>B</sub> in the multidiode circuit shown in Figure 2.40 (supplies +' + r.P + ' V, ' + r.V1 + ' V, ' + r.V2 + ' V). Let V<sub>γ</sub> = 0.7 V for each diode.',
-    steps: (g, r) => {
-      const a = r.all, F = r.fin, s = [];
-      s.push({ t: 'Step 1　先假設三顆都 ON（講義的起手式）。', note: 'D<sub>3</sub> 通 → V<sub>B</sub> = 0 − 0.7；D<sub>2</sub> 通 → V<sub>A</sub> = V<sub>B</sub> + 0.7 = 0。', eq: 'V<sub>B</sub> = −0.7 V、V<sub>A</sub> = 0 V' });
-      if (a) s.push({ t: 'Step 2　在 V<sub>A</sub> 節點做 KCL。', note: 'I<sub>R1</sub> = I<sub>D2</sub> + I<sub>D1</sub>。', eq: 'I<sub>D1</sub> = (0 − 0.7 − (' + r.V1 + '))/5 = ' + f2(a.I[0]) + ' mA；I<sub>R1</sub> = (' + r.P + ' − 0)/5 = ' + f2(a.IR1) + ' mA ⇒ I<sub>D2</sub> = ' + f2(a.I[1]) + ' mA' });
-      if (a && a.ok) { s.push({ t: 'Step 3　全部符合。', note: '', eq: 'I<sub>D3</sub> = ' + f2(a.I[2]) + ' mA &gt; 0' }); return s; }
-      s.push({ t: 'Step 3　有電流是負的 → 那顆其實不通，重新假設。', note: '「假設 ON 就檢查電流方向」。', eq: '新假設：' + ['D<sub>1</sub>', 'D<sub>2</sub>', 'D<sub>3</sub>'].map((n, i) => n + (F.st[i] ? ' ON' : ' OFF')).join('、') });
-      s.push({ t: 'Step 4　照新假設重算。', note: F.st[0] && !F.st[1] ? 'D<sub>2</sub> 斷開後，左邊變成 +' + r.P + ' → R<sub>1</sub> → D<sub>1</sub> → R<sub>2</sub> → ' + r.V1 + ' 一條串聯；右邊 0 → D<sub>3</sub> → R<sub>3</sub> → ' + r.V2 + '。' : '', eq: 'I<sub>D1</sub> = ' + f2(F.I[0]) + ' mA、I<sub>D2</sub> = ' + f2(F.I[1]) + ' mA、I<sub>D3</sub> = ' + f2(F.I[2]) + ' mA；V<sub>A</sub> = ' + f2(F.VA) + ' V、V<sub>B</sub> = ' + f2(F.VB) + ' V' });
-      s.push({ t: 'Step 5　檢查每一顆。', note: F.chk.map(c => c[0]).join('；'), eq: '✓ 符合假設' });
-      return s;
-    },
-    answer: (g, r) => r.fin ? 'I<sub>D1</sub> = ' + f2(r.fin.I[0]) + ' mA、I<sub>D2</sub> = ' + f2(r.fin.I[1]) + ' mA、I<sub>D3</sub> = ' + f2(r.fin.I[2]) + ' mA、V<sub>A</sub> = ' + f2(r.fin.VA) + ' V、V<sub>B</sub> = ' + f2(r.fin.VB) + ' V' : '—'
-  });
-
-  /* 08 OR／AND 閘 */
-  E.liveExample('#ex-or', {
-    title: '例題 · 二極體 OR／AND 閘（Table 2.1、2.2 的那張電路）',
-    ratio: 0.3, minH: 120, maxH: 180,
-    givens: [
-      { id: 'xo-g', label: '閘', min: 1, max: 2, step: 1, value: 1, fmt: v => (v === 1 ? 'OR' : 'AND') },
-      { id: 'xo-a', label: 'V<sub>1</sub>', min: 0, max: 5, step: 0.5, value: 5, fmt: v => v.toFixed(1) + ' V' },
-      { id: 'xo-b', label: 'V<sub>2</sub>', min: 0, max: 5, step: 0.5, value: 0, fmt: v => v.toFixed(1) + ' V' }
-    ],
-    compute: g => { const or = g['xo-g'] === 1, a = g['xo-a'], b = g['xo-b']; return Object.assign({ or, a, b }, or ? SV.orG(a, b) : SV.andG(a, b)); },
-    question: (g, r) => (r.or ? 'OR 閘（D 由輸入指向輸出，R = 10 kΩ 接地）' : 'AND 閘（D 由輸出指向輸入，R = 10 kΩ 接 +5 V）') + '，V<sub>1</sub> = <b>' + f1(r.a) + ' V</b>、V<sub>2</sub> = <b>' + f1(r.b) + ' V</b>，V<sub>γ</sub> = 0.7 V。求 I<sub>D1</sub>、I<sub>D2</sub>、V<sub>O</sub>、I。',
-    questionEn: (g, r) => 'For the two-input diode ' + (r.or ? 'OR' : 'AND') + ' gate with V<sub>1</sub> = ' + f1(r.a) + ' V and V<sub>2</sub> = ' + f1(r.b) + ' V (V<sub>γ</sub> = 0.7 V, R = 10 kΩ), find I<sub>D1</sub>, I<sub>D2</sub>, V<sub>O</sub> and I.',
-    steps: (g, r) => {
-      const hi = Math.max(r.a, r.b), lo = Math.min(r.a, r.b);
-      if (r.or) return hi <= 0.7 ? [{ t: 'Step 1　輸入都不夠 0.7 V。', note: '兩顆都推不動。', eq: 'D<sub>1</sub>、D<sub>2</sub> 不通 ⇒ I = 0、V<sub>O</sub> = 0' }] : [
-        { t: 'Step 1　哪顆會通？', note: '輸入比較高的那顆先通，把 V<sub>O</sub> 拉上去；另一顆兩端電壓不夠就不通。', eq: (r.a === r.b ? '兩個一樣高 → D<sub>1</sub>、D<sub>2</sub> 都通' : (r.a > r.b ? 'D<sub>1</sub> 通、D<sub>2</sub> 不通' : 'D<sub>2</sub> 通、D<sub>1</sub> 不通')) },
-        { t: 'Step 2　KVL（V<sub>i</sub> − V<sub>γ</sub> − IR = 0）。', note: '', eq: f1(hi) + ' − 0.7 − I(10k) = 0 ⇒ I = ' + f2(r.I) + ' mA' },
-        { t: 'Step 3　輸出與各二極體電流。', note: r.a === r.b ? '兩顆一樣，電流平分。' : '', eq: 'V<sub>O</sub> = ' + f1(hi) + ' − 0.7 = ' + f1(r.vo) + ' V；I<sub>D1</sub> = ' + f3(r.i1) + '、I<sub>D2</sub> = ' + f3(r.i2) + ' mA' }];
-      return lo >= 4.3 ? [{ t: 'Step 1　兩個輸入都夠高。', note: 'V<sub>O</sub> 被 R 拉到 +5 V，兩顆二極體兩端都不到 0.7 V。', eq: 'D<sub>1</sub>、D<sub>2</sub> 不通 ⇒ I = 0、V<sub>O</sub> = 5 V' }] : [
-        { t: 'Step 1　哪顆會通？', note: '輸入比較低的那顆通，把 V<sub>O</sub> 拉下來。', eq: (r.a === r.b ? 'D<sub>1</sub>、D<sub>2</sub> 都通' : (r.a < r.b ? 'D<sub>1</sub> 通、D<sub>2</sub> 不通' : 'D<sub>2</sub> 通、D<sub>1</sub> 不通')) },
-        { t: 'Step 2　V<sub>O</sub> = 最低輸入 + V<sub>γ</sub>。', note: '', eq: 'V<sub>O</sub> = ' + f1(lo) + ' + 0.7 = ' + f1(r.vo) + ' V' },
-        { t: 'Step 3　電流。', note: '', eq: 'I = (5 − ' + f1(r.vo) + ')/10k = ' + f2(r.I) + ' mA；I<sub>D1</sub> = ' + f3(r.i1) + '、I<sub>D2</sub> = ' + f3(r.i2) + ' mA' }];
-    },
-    answer: (g, r) => 'V<sub>O</sub> = ' + f1(r.vo) + ' V（邏輯 ' + (r.vo > 2.5 ? '1' : '0') + '）、I = ' + f2(r.I) + ' mA、I<sub>D1</sub> = ' + f3(r.i1) + ' mA、I<sub>D2</sub> = ' + f3(r.i2) + ' mA'
-  });
 })();
 
 /* ── 小測驗 ── */

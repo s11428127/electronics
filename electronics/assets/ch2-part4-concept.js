@@ -7,7 +7,7 @@
   const P = 'ch2-part4.html';
   const S = o => ({ o, a: 0 });
   const items = [];
-  const NO = { filter: '01', ripple: '02', dcur: '03', design: '04', clamp: '05', multi: '06', ex211: '07', logic: '08' };
+  const NO = { filter: '01', ripple: '01', dcur: '02', design: '03', clamp: '04', multi: '05', ex211: '06', logic: '07' };
   const sub = s => s.replace(/(^|[^A-Za-z])([A-Za-zγ])_([A-Za-z0-9γ]+)/g, '$1$2<sub>$3</sub>');
   const C = (sec, n, title, q, en, b, ex) =>
     items.push({ id: 'c24' + sec + '-' + n, kind: 'cf', sec, no: NO[sec] + '-' + n, link: P + '#' + sec, title, q: sub(q), en: sub(en), b, ex });

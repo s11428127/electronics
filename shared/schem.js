@@ -10,7 +10,7 @@
   const BODY = 40;
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   /* 'Z_L' → Z 加下標 L；其他字照抄 */
-  const lab = s => esc(s).replace(/_([A-Za-z0-9]+)/g, '<tspan font-size="9.5" dy="3">$1</tspan><tspan dy="-3">​</tspan>');
+  const lab = s => esc(s).replace(/_([A-Za-z0-9γ]+)/g, '<tspan font-size="9.5" dy="3">$1</tspan><tspan dy="-3">​</tspan>');
   const text = (x, y, s, a, extra) => '<text x="' + x + '" y="' + y + '" text-anchor="' + (a || 'middle') + '" fill="currentColor" stroke="none" font-size="12"' + (extra || '') + '>' + lab(s) + '</text>';
   const line = (x1, y1, x2, y2, extra) => '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"' + (extra || '') + '/>';
 
