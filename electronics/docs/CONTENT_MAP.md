@@ -349,3 +349,5 @@ item 有 `zh` → `shared/hw.js` 以英文題幹為主，中文收在「中文�
 - 新圖（`ch2-figs.js`）：`filtOn filtOff bridgeC clA clB clC ex29a ex29b ex211a ex211b or00 or50 or55 and00 smORp smANDp`；波形 `w_fh`（`ch2-part4.js`）。
 - 計算練習 `assets/ch2-part4-ex.js`（`__CH24EX`，13 題）：半波 V<sub>r</sub> 1.0 V；全波 C 833 μF；Ex 2.3 電容改半波 0.40 V；二極體電流 0.2 rad／0.53 ms／324／167／10.6 mA；設計 9 V 90 mA 4%：100 Ω、16.3、2083 μF、2.09 A、98 mA、9.7 V；箝位 8 sin、2 V、0.7：5.3、2.7、−13.3；理想箝位 5、0、−10；Ex 2.9 v<sub>I</sub> = 1：1.9／1.2 V、v<sub>I</sub> = 3：0.73／0.4／0.33 mA；Fig 2.40 R<sub>2</sub>→−5 V 全 ON 0.86／0.14／0.72；R<sub>3</sub>→−10 V：1.43／1.86 mA、−2.15 V；OR 3、5 → 4.3 V 0.43 mA；AND 2、5 → 2.7 V 0.23 mA。
 - 拿掉：講義截圖（`img/ch2/s2-*.jpg` 刪除）、6 個 liveExample、二極體電流與 Ex 2.9 的模組。
+
+- 12/6：使用者問 CH3 PART 1 是不是不見了 → 首頁加「CH3 PART 1」卡片連到 `ch3-part2.html#fet`，PART 2 頁 01～05 節 part-tag 改「原講義 CH3 PART 1、2」。
