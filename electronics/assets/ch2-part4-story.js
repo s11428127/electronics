@@ -1,5 +1,5 @@
 /* ============================================================
-   電子學 CH2 PART 4（原講義 2-15～2-48＋11/17、11/18 板書）—— 故事模式，18 幕
+   電子學 CH2 PART 4（原講義 2-15～2-48＋11/17、11/18 板書）—— 故事模式，25 幕（含先補課 7 幕）
    謎題（Example 2.3）：整流後的 10 V 一包一包，只准抖 0.2 V，要多大的電容？→ 41.7 μF
    後半：箝位器（波形整個往下搬）、多二極體（先猜再檢查）、邏輯閘
    需要：story.js、ch3-kit.js（__K3）、ch2-part4.js（__c24）
@@ -104,9 +104,65 @@
      { sub: '代 V<sub>M</sub> = 10 V、f = 60 Hz、R = 10 kΩ、V<sub>r</sub> = 0.2 V。', on: 'b' },
      { sub: '<b>C ≈ 41.7 μF</b>。', on: 'c' },
      { sub: '想抖得更少，就要更大的電容。', on: 'd' }]));
+  /* ── 先補課（12/6 使用者問：為什麼二極體只在峰值前導通？）K1～K7 ── */
+  /* 穩態波形：從 ta 畫到 tb；band＝把 v_S > v_O（二極體 ON）的區間塗藍 */
+  function ww(x0, y0, w, h, rc, ta, tb, kIn, kOut, kBand) {
+    const d = sim('f', 10, rc, tb, 900).filter(p => p[0] >= ta), X = t => x0 + (t - ta) / (tb - ta) * w, Y = v => y0 + h - v / 10.6 * h;
+    let s = '', segs = [], cur = null;
+    d.forEach(p => { if (p[3]) { if (!cur) { cur = [p[0], p[0]]; segs.push(cur); } cur[1] = p[0]; } else cur = null; });
+    if (kBand) s += g(kBand, segs.filter(q => q[1] - q[0] > 0.003).map(q => R(X(q[0]), y0, X(q[1]) - X(q[0]), h, 'acc', 'opacity:.18')).join(''));
+    s += A(x0 - 4, y0 + h, x0 + w + 8, y0 + h, 'ln') + A(x0, y0 + h + 4, x0, y0 - 6, 'ln');
+    s += poly(d.map(p => [p[0], p[4]]), X, Y, 'ln2', 'stroke-dasharray:5 4', kIn);
+    if (kOut !== undefined) s += poly(d.map(p => [p[0], p[2]]), X, Y, 'lna', 'stroke-width:3', kOut);
+    return s;
+  }
+  S.push(sc('先補課：二極體什麼時候開門？', 'EXTRA LESSON · A ONE-WAY DOOR',
+    g('p', R(60, 150, 110, 100, 'card', 'stroke:var(--s-ink);stroke-width:1.6') + T(115, 192, '抽水機', { cls: 't', fs: 15 }) + T(115, 216, '壓力一下大一下小', { cls: 'tm', fs: 12 })) +
+    g('v', L(170, 230, 300, 230, 'ln', 'stroke-width:6') + '<path class="accw" style="stroke:var(--s-ink);stroke-width:1.8" d="M223 214 L245 230 L223 246 Z"/>' + L(245, 214, 245, 246, 'ln', 'stroke-width:2.6') + T(235, 270, '單向門', { cls: 'ta', fs: 13 })) +
+    g('t', R(300, 120, 120, 160, 'card', 'stroke:var(--s-ink);stroke-width:1.6') + R(301, 150, 118, 129, 'acc', 'opacity:.25') + T(360, 142, '水塔：水很滿', { cls: 't', fs: 13 })) +
+    chip(530, 160, '左推 &gt; 右壓', '門打開，水流進去', 'a', { fs: 13, acc: true }) + chip(530, 240, '左推 &lt; 右壓', '門關著', 'b', { fs: 13 }),
+    [{ sub: '先想像一台抽水機，往水塔打水，中間有一扇<b>單向門</b>。', on: 'p v t' },
+     { sub: '抽水機推得比水塔的水壓大，門才打開。', on: 'a' },
+     { sub: '水塔本來就很滿，壓力很大 → 抽水機只有<b>推到最用力</b>那一下才贏。', on: 'b' }]));
+  S.push(sc('電路上：左邊 v<sub>S</sub>，右邊 v<sub>O</sub>', 'THE DIODE SEES BOTH SIDES',
+    g('c', embed('filt', 20, 130, 1.0)) +
+    g('l', A(80, 112, 80, 150, 'lna') + T(80, 106, '左邊（陽極）＝v<sub>S</sub>', { cls: 'ta', fs: 13 })) +
+    g('r', A(190, 112, 190, 150, 'lna') + T(222, 106, '右邊（陰極）＝v<sub>O</sub>', { cls: 'ta', fs: 13, a: 'start' })) +
+    rows(380, 120, 230, [['v<sub>S</sub> &gt; v<sub>O</sub>', 'a', 'ta'], ['→ 順偏 → ON', 'a'], ['v<sub>S</sub> &lt; v<sub>O</sub>', 'b', 'ta'], ['→ 逆偏 → OFF', 'b']], 'K', '二極體只看兩端'),
+    [{ sub: '回到電路：二極體就是那扇單向門。', on: 'c' },
+     { sub: '左邊接 v<sub>S</sub>（抽水機）。', on: 'l' },
+     { sub: '右邊接電容，電壓就是輸出 v<sub>O</sub>（水塔）。', on: 'r' },
+     { sub: '左邊比右邊高才導通，不是看 v<sub>S</sub> 是不是正的。', on: 'K a b' }]));
+  S.push(sc('右邊被電容撐住', 'THE CAPACITOR HOLDS v<sub>O</sub> HIGH',
+    ww(70, 110, 500, 160, 3, 0.3, 1.5, 'i', 'o') +
+    chip(320, 296, 'v<sub>O</sub> 一直在 V<sub>M</sub> 附近', '只掉一點點（漣波）', 'c', { fs: 13, acc: true }),
+    [{ sub: '虛線是 v<sub>S</sub>：從 0 爬到 V<sub>M</sub> 又掉回 0。', on: 'i' },
+     { sub: '藍線是 v<sub>O</sub>：電容充飽後放得很慢，一直被撐在高處。', on: 'o' },
+     { sub: '所以右邊的「水壓」一直很大。', on: 'c' }]));
+  S.push(sc('左邊什麼時候贏？', 'ONLY JUST BEFORE THE PEAK',
+    ww(70, 110, 500, 160, 3, 0.3, 1.5, 'i', 'o', 'w') +
+    chip(320, 296, '藍底＝v<sub>S</sub> &gt; v<sub>O</sub>', '二極體 ON 的時間 Δt', 'c', { fs: 13, acc: true }),
+    [{ sub: 'v<sub>S</sub> 大部分時間都比 v<sub>O</sub> 低 → 門關著。', on: 'i o' },
+     { sub: '只有峰值前這一小段，v<sub>S</sub> 爬得比 v<sub>O</sub> 高 → <b>門打開</b>。', on: 'w c' },
+     { sub: '一過峰值，v<sub>S</sub> 掉得比電容快 → 又輸了 → 關門。' }]));
+  S.push(sc('漣波越小，窗口越窄', 'SMALLER RIPPLE → SHORTER Δt',
+    ww(50, 120, 250, 140, 0.8, 0.3, 1.3, 'i1', 'o1', 'w1') + T(175, 290, 'RC 小：漣波大、窗口寬', { cls: 't', fs: 13, k: 'i1' }) +
+    ww(350, 120, 250, 140, 5, 0.3, 1.3, 'i2', 'o2', 'w2') + T(475, 290, 'RC 大：漣波小、窗口窄', { cls: 'ta', fs: 13, k: 'i2' }),
+    [{ sub: '電容放得多，v<sub>O</sub> 掉得低 → v<sub>S</sub> 早一點就贏 → 開比較久。', on: 'i1 o1 w1' },
+     { sub: '電容很大、幾乎不掉 → v<sub>S</sub> 要等到快峰值才贏 → 窗口很窄。', on: 'i2 o2 w2' }]));
+  S.push(sc('窗口短，電流就尖', 'SHORT Δt → SPIKY CURRENT',
+    rows(140, 116, 360, [['整個 T/2：電容一直在漏電', 'a'], ['只能在 Δt 內補回來', 'b'], ['Δt 越短 → i<sub>D</sub> 越大、越尖', 'c', 'ta']], 'K', '像水塔一樣'),
+    [{ sub: '電容整段時間都在供電給 R，電荷一直漏。', on: 'K a' },
+     { sub: '但只有窗口 Δt 那一下能補。', on: 'b' },
+     { sub: '一整天的水要在一分鐘灌回去，水管水流一定超大。', on: 'c' }]));
+  S.push(sc('先整理一下', 'LET’S RECAP',
+    rows(120, 108, 400, [['二極體 ON ⇔ v<sub>S</sub> &gt; v<sub>O</sub>', 'a'], ['v<sub>O</sub> 被電容撐在 V<sub>M</sub> 附近', 'b'], ['只有峰值前 Δt，v<sub>S</sub> 才贏', 'c', 'ta'], ['Δt 短 → 電流又尖又大', 'd']], 'K', '為什麼只在峰值前導通'),
+    [{ sub: '跟電路有關：右邊接電容。', on: 'K a b' },
+     { sub: '所以只有峰值前那一小段導通。', on: 'c' },
+     { sub: '接回剛剛的圖：這就是 Fig 2.10。', on: 'd' }]));
   /* 11 代價：尖電流 */
   S.push(sc('代價：二極體電流很尖', 'FIG 2.10 · DIODE CURRENT',
-    g('f', '<g transform="translate(72,92) scale(0.78)">' + K.F.w_cur() + '</g>'),
+    g('f', '<g transform="translate(115,96) scale(0.64)">' + K.F.w_cur() + '</g>'),
     [{ sub: '二極體只在峰值前一小段 Δt 導通。', on: 'f' },
      { sub: '這麼短的時間要補回放掉的電 → 電流又尖又大。' },
      { sub: 'Design Example 2.4：負載才 0.12 A，二極體峰值 2.5 A。' }]));

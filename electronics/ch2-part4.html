@@ -30,6 +30,7 @@
       <li><a href="#story-sec"><i>▶</i>故事模式（先看這個）</a></li>
       <li><a href="#terms-pic"><i>🖼</i>名詞圖鑑</a></li>
       <li><a href="#filter"><i>01</i>濾波電容與漣波</a></li>
+      <li><a href="#whyon"><i>補</i>為什麼只在峰值前導通</a></li>
       <li><a href="#dcur"><i>02</i>二極體電流</a></li>
       <li><a href="#design"><i>03</i>Design Example 2.4</a></li>
       <li><a href="#clamp"><i>04</i>箝位器</a></li>
@@ -49,11 +50,11 @@
       <p class="sub">電容<strong>並在負載旁</strong>：把一包一包的電壓變平。電容<strong>串在路上</strong>：把整個波形往下搬（箝位器）。好幾顆二極體：<strong>先猜 ON／OFF，再檢查</strong>。</p>
       <div class="hero-meta">
         <span class="chip h">🎯 第 3 次考試範圍（段考後教的）</span>
-        <span class="chip">18 個畫面的故事模式</span>
+        <span class="chip">25 個畫面的故事模式</span>
         <span class="chip">每種情況一張圖</span>
-        <span class="chip">5 個互動模組</span>
+        <span class="chip">6 個互動模組</span>
         <span class="chip">13 題計算練習</span>
-        <span class="chip">64 題觀念填充</span>
+        <span class="chip">72 題觀念填充</span>
       </div>
       <div class="lec-links"><a href="ch2-1117.html">📝 11/17 上課筆記（箝位器，純板書）</a><a href="ch2-1118.html">📝 11/18 上課筆記（純板書）</a><a href="ch2-part3.html">⏮ CH2 PART 3：截波與箝位</a></div>
       <p class="note">講義 2-1～2-14（半波、全波、橋式）段考前就教了，在 <a href="ch2-part1.html">PART 1</a>、<a href="ch2-part2.html">PART 2</a>；這頁從 2-15 開始。內容全部照講義和板書重新整理、重畫。</p>
@@ -61,7 +62,7 @@
 
     <section class="sec" id="story-sec">
       <div class="eyebrow"><span class="part-tag">原講義 Chapter 2（FINAL）</span>Story mode · 先看這段，再往下讀</div>
-      <h2>18 個畫面看懂這一段<span class="h2-en">THE STORY IN 18 SCENES</span></h2>
+      <h2>25 個畫面看懂這一段<span class="h2-en">THE STORY IN 25 SCENES</span></h2>
       <p class="lede">點畫面（或往左滑）前進一步，點左邊四分之一退回。</p>
       <div id="story"></div>
     </section>
@@ -157,6 +158,56 @@
       <div class="cf-wrap" id="cf-ripple">
         <h3>🧠 觀念填充 01-2（不用算，用選的）</h3>
         <div class="hw-list" data-bank="__CH24C" data-sec="ripple"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="whyon">
+      <div class="eyebrow"><span class="part-tag">補課（Fig 2.10 的原因）</span>02 前 · 為什麼二極體只在峰值前導通</div>
+      <h2>補課：為什麼二極體只在峰值前導通？<span class="h2-en">WHY ONLY NEAR THE PEAK</span></h2>
+      <p class="lede">跟電路圖有關：二極體右邊接著電容，電容把右邊撐在 V<sub>M</sub> 附近。左邊的 v<sub>S</sub> 只有在峰值前那一小段比它高，所以只有那段導通。</p>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp"><li>二極體像<b>單向門</b>：左邊（陽極）比右邊（陰極）高才開門。</li><li>左邊＝v<sub>S</sub>；右邊＝電容電壓 v<sub>O</sub>。</li><li>電容充飽後 v<sub>O</sub> 只在 V<sub>L</sub>～V<sub>M</sub> 之間小小抖動。</li><li>v<sub>S</sub> 要爬過 V<sub>L</sub> 才贏 → 只剩<b>峰值前 Δt</b> 這一段。</li><li>過了峰值，正弦掉得比電容放電快 → 馬上又輸 → 關門。</li></ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="w_win"></div><div class="tf-fig" data-c2f="filt"></div></div>
+      </div>
+      <div class="fgrid"><div class="fcard key"><div class="mx">二極體 ON ⇔ v<sub>S</sub> &gt; v<sub>O</sub></div><div class="fcap">理想二極體：陽極比陰極高才導通</div></div><div class="fcard"><div class="mx">V<sub>L</sub> &lt; v<sub>S</sub> ≤ V<sub>M</sub></div><div class="fcap">能贏的只有這一段（峰值前 Δt）</div></div></div>
+      <div class="derive">
+        <h4>一步一步推：為什麼只剩峰值前那一小段</h4>
+        <ol>
+          <li><span class="d-eq">ON ⇔ v<sub>S</sub> &gt; v<sub>O</sub></span>
+            <div class="why">二極體只看兩端誰高。陽極接 v<sub>S</sub>，陰極接電容（也就是輸出 v<sub>O</sub>）。</div></li>
+          <li><span class="d-eq">V<sub>L</sub> ≤ v<sub>O</sub> ≤ V<sub>M</sub></span>
+            <div class="why">電容充飽後放電很慢（RC 大），v<sub>O</sub> 一直被撐在高處，只掉漣波 V<sub>r</sub> 那麼一點。</div></li>
+          <li><span class="d-eq">v<sub>S</sub> &lt; V<sub>L</sub> ⇒ 一定 OFF</span>
+            <div class="why">v<sub>S</sub> 從 0 爬上來的大部分時間都低於 V<sub>L</sub>，連最低的 v<sub>O</sub> 都贏不了。</div></li>
+          <li><span class="d-eq">v<sub>S</sub> 追上 v<sub>O</sub> → ON，到峰值為止</span>
+            <div class="why">v<sub>S</sub> 爬過電容電壓的那一刻開門，二極體一路把電容充到 V<sub>M</sub>。</div></li>
+          <li><span class="d-eq hi">過了峰值：v<sub>S</sub> 掉得比 v<sub>O</sub> 快 ⇒ OFF</span>
+            <p>正弦過了峰值往下掉很快，電容只能經 R 慢慢放電，於是 v<sub>S</sub> &lt; v<sub>O</sub>，逆偏關門。導通時間就是 V<sub>L</sub> 爬到 V<sub>M</sub> 的 Δt；下一節的 ωΔt = √(2V<sub>r</sub>/V<sub>M</sub>) 就是在算它。</p></li>
+        </ol>
+      </div>
+      <div class="bench">
+        <div class="bench-head"><h3>拉時間：左邊 v<sub>S</sub> vs 右邊 v<sub>O</sub>，誰高？</h3><span class="spacer"></span><span class="tag">補課</span></div>
+        <div id="kb-why"></div>
+      </div>
+      <div class="howto">
+        <h4>判斷濾波電路的二極體 ON／OFF</h4>
+        <ol>
+          <li>找二極體兩端：陽極接誰（v<sub>S</sub>）、陰極接誰（電容 v<sub>O</sub>）。</li>
+          <li>比大小：v<sub>S</sub> &gt; v<sub>O</sub> 才 ON，不是看 v<sub>S</sub> 是不是正的。</li>
+          <li>穩態時 v<sub>O</sub> ≈ V<sub>M</sub>，所以只有峰值前 Δt 會 ON。</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>常見錯誤</h4>
+        <ul>
+          <li><span class="x">✗</span> v<sub>S</sub> 是正的，二極體就導通。<span class="o">✓ 要比的是陰極的電容電壓 v<sub>O</sub>，不是 0</span></li>
+          <li><span class="x">✗</span> 二極體整個正半週都導通。<span class="o">✓ 只有 v<sub>S</sub> 爬過 v<sub>O</sub> 到峰值那一小段 Δt</span></li>
+          <li><span class="x">✗</span> 過了峰值二極體還會導通一下。<span class="o">✓ 一過峰值 v<sub>S</sub> 掉得比電容快，馬上逆偏</span></li>
+        </ul>
+      </div>
+      <div class="cf-wrap" id="cf-whyon">
+        <h3>🧠 觀念填充（補課，不用算，用選的）</h3>
+        <div class="hw-list" data-bank="__CH24C" data-sec="whyon"></div>
       </div>
     </section>
 
@@ -542,6 +593,7 @@
 <script>
 __EXB.picker(document.getElementById('sec-pick'), [
   { id: 'filter', no: '01', name: '濾波與漣波', count: '算 3・填 16' },
+  { id: 'whyon', no: '補', name: '為什麼峰值前導通', count: '填 8' },
   { id: 'dcur', no: '02', name: '二極體電流', count: '算 1・填 8' },
   { id: 'design', no: '03', name: 'Design 2.4', count: '算 1・填 8' },
   { id: 'clamp', no: '04', name: '箝位器', count: '算 2・填 8' },

@@ -7,10 +7,28 @@
   const P = 'ch2-part4.html';
   const S = o => ({ o, a: 0 });
   const items = [];
-  const NO = { filter: '01', ripple: '01', dcur: '02', design: '03', clamp: '04', multi: '05', ex211: '06', logic: '07' };
+  const NO = { filter: '01', ripple: '01', whyon: '補', dcur: '02', design: '03', clamp: '04', multi: '05', ex211: '06', logic: '07' };
   const sub = s => s.replace(/(^|[^A-Za-z])([A-Za-zγ])_([A-Za-z0-9γ]+)/g, '$1$2<sub>$3</sub>');
   const C = (sec, n, title, q, en, b, ex) =>
     items.push({ id: 'c24' + sec + '-' + n, kind: 'cf', sec, no: NO[sec] + '-' + n, link: P + '#' + sec, title, q: sub(q), en: sub(en), b, ex });
+
+  /* 補課：為什麼只在峰值前導通（12/6 使用者問） */
+  C('whyon', 1, '導通條件', '濾波電路的理想二極體，只有在陽極的 v_S {0} 陰極的電容電壓 v_O 時才導通。', 'The ideal diode in the filter circuit conducts only when v_S at the anode is ___ the capacitor voltage v_O at the cathode.',
+    [S(['大於', '小於', '等於', '無關於'])], '補課：二極體像單向門，左邊比右邊高才開門。');
+  C('whyon', 2, '要比誰', '判斷二極體 ON／OFF 時，v_S 要比較的對象是 {0}。', 'To decide ON/OFF, v_S should be compared with ___.',
+    [S(['電容電壓 v_O', '0 V', '負載電流', '輸入頻率'])], '補課：陰極接電容，不是接地。');
+  C('whyon', 3, '電容撐住', '電容充飽後，v_O 只在 {0} 之間小小抖動。', 'After the capacitor is charged, v_O only varies slightly between ___.',
+    [S(['V_L 和 V_M', '0 和 V_M', '−V_M 和 V_M', '0 和 V_L'])], '補課：漣波 V_r = V_M − V_L 很小。');
+  C('whyon', 4, '一定 OFF', '當 v_S 低於 {0} 時，二極體一定不導通。', 'When v_S is below ___, the diode is certainly OFF.',
+    [S(['V_L', 'V_M', '0', '2V_M'])], '補課：連最低的 v_O 都贏不了。');
+  C('whyon', 5, '導通區間', '穩態時，二極體只在 {0} 這一小段 Δt 導通。', 'In steady state, the diode conducts only during the short interval Δt ___.',
+    [S(['峰值前', '峰值後', '過零點附近', '整個正半週'])], 'Fig 2.10：v_S 從 V_L 爬到 V_M 那段。');
+  C('whyon', 6, '過了峰值', '過了峰值，v_S 掉得比電容放電 {0}，所以二極體馬上 {1}。', 'After the peak, v_S falls ___ than the capacitor discharges, so the diode immediately turns ___.',
+    [S(['快', '慢', '一樣快', '不一定']), S(['逆偏 OFF', '順偏 ON', '崩潰', '短路'])], '補課：正弦掉得快，電容經 R 放得慢。');
+  C('whyon', 7, 'RC 與窗口', 'RC 越大、漣波越小，二極體導通的時間 Δt 就越 {0}。', 'The larger RC (smaller ripple), the ___ the conduction time Δt.',
+    [S(['短', '長', '不變', '接近半個週期'])], '補課互動模組；ωΔt = √(2V_r/V_M)。');
+  C('whyon', 8, '窗口與電流', '導通時間 Δt 越短，要補回同樣的電荷，二極體電流就越 {0}。', 'The shorter Δt, the ___ the diode current needed to restore the same charge.',
+    [S(['大（越尖）', '小', '平', '接近 0'])], '補課：整段放掉的電要在 Δt 內補回來。');
 
   /* 01 濾波電容 */
   C('filter', 1, '濾波電容', '半波或全波整流中，於電阻旁 {0} 一個電容，就形成整流濾波電路。', 'A capacitor connected ___ with the load resistor forms a rectifier filter.',

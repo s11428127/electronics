@@ -69,9 +69,10 @@
     return s;
   });
   /* Fig 2.10：二極體只在峰值前 Δt 導通 */
-  def('w_cur', 290, () => {
-    const d = sim('f', 10, 2.2, 1.35, 1200), x0 = 50, x1 = 600, X = t => x0 + (t - 0.1) / 1.25 * (x1 - x0), Y = v => 140 - v / 10.5 * 120;
-    const dd = d.filter(p => p[0] >= 0.1);
+  def('w_cur', 330, () => {
+    /* 從 t = 0.3 開始畫：跳過剛開機那段（0～T/4 第一次充電），只畫穩態 */
+    const d = sim('f', 10, 2.2, 1.6, 1400), x0 = 50, x1 = 600, X = t => x0 + (t - 0.3) / 1.25 * (x1 - x0), Y = v => 140 - v / 10.5 * 120;
+    const dd = d.filter(p => p[0] >= 0.3);
     let s = A(x0 - 4, 140, x1 + 8, 140, 'ln') + A(x0, 144, x0, 14, 'ln') + T(x0 + 8, 18, 'v', { cls: 'tm', fs: 12, a: 'start' });
     s += poly(dd.map(p => [p[0], Math.abs(p[1])]), X, Y, 'ln2', 'stroke-dasharray:5 4') + poly(dd.map(p => [p[0], p[2]]), X, Y, 'lna', 'stroke-width:3');
     /* i_D：導通區間畫三角形 */
@@ -85,7 +86,28 @@
     });
     const g = segs.find(q => q[1] - q[0] > 0.005);
     if (g) s += T((X(g[0]) + X(g[1])) / 2, yb + 16, 'Δt', { cls: 'ta', fs: 12 }) + T(X(g[0]) - 6, IY(1) + 4, 'i<sub>D,max</sub>', { cls: 'ta', fs: 11.5, a: 'end' });
-    s += T(430, 210, '二極體只在峰值前一小段 Δt 導通，', { cls: 't', fs: 12.5 }) + T(430, 228, '把電容放掉的電荷一口氣補回來 → 很尖的電流', { cls: 't', fs: 12.5 });
+    s += T(320, 304, '二極體只在峰值前一小段 Δt 導通，', { cls: 't', fs: 12.5 }) + T(320, 322, '把電容放掉的電荷一口氣補回來 → 很尖的電流', { cls: 't', fs: 12.5 });
+    return s;
+  });
+  /* 補課：導通窗口（v_S 比 v_O 高的那一小段）——跟 w_cur 同一組參數 */
+  def('w_win', 250, () => {
+    const d = sim('f', 10, 2.2, 1.6, 1400), x0 = 50, x1 = 600, X = t => x0 + (t - 0.3) / 1.25 * (x1 - x0), Y = v => 200 - v / 10.5 * 170;
+    const dd = d.filter(p => p[0] >= 0.3);
+    let s = '';
+    let segs = [], cur = null;
+    dd.forEach(p => { if (p[3]) { if (!cur) { cur = [p[0], p[0]]; segs.push(cur); } cur[1] = p[0]; } else cur = null; });
+    segs = segs.filter(q => q[1] - q[0] > 0.005);
+    segs.forEach(q => { s += R(X(q[0]), 22, X(q[1]) - X(q[0]), 178, 'acc', 'opacity:.16'); });
+    s += A(x0 - 4, 200, x1 + 8, 200, 'ln') + A(x0, 204, x0, 14, 'ln') + T(x1 + 6, 218, 't', { cls: 'tm', fs: 12, a: 'end' });
+    s += poly(dd.map(p => [p[0], p[4]]), X, Y, 'ln2', 'stroke-dasharray:5 4') + poly(dd.map(p => [p[0], p[2]]), X, Y, 'lna', 'stroke-width:3');
+    const lo = Math.min.apply(null, dd.filter(p => p[0] > 0.5).map(p => p[2]));
+    s += L(x0, Y(10), x1, Y(10), 'ln2', 'stroke-dasharray:3 3') + L(x0, Y(lo), x1, Y(lo), 'ln2', 'stroke-dasharray:3 3') +
+      T(x0 - 6, Y(10) + 4, 'V<sub>M</sub>', { cls: 't', fs: 12, a: 'end' }) + T(x0 - 6, Y(lo) + 4, 'V<sub>L</sub>', { cls: 't', fs: 12, a: 'end' });
+    const q = segs[0];
+    if (q) s += T((X(q[0]) + X(q[1])) / 2, 16, 'ON', { cls: 'ta', fs: 12 }) + T((X(q[0]) + X(q[1])) / 2, 216, 'Δt', { cls: 'ta', fs: 12 });
+    const q2 = segs[1];
+    if (q && q2) s += T((X(q[1]) + X(q2[0])) / 2, Y(lo) + 26, 'OFF：v<sub>S</sub> &lt; v<sub>O</sub>', { cls: 't', fs: 12.5 });
+    s += T(X(0.5), 120, 'v<sub>S</sub>（虛線）', { cls: 'tm', fs: 12 }) + T(320, 244, '藍底＝v<sub>S</sub> 比電容電壓 v<sub>O</sub> 高的時候 → 二極體才導通', { cls: 't', fs: 12.5 });
     return s;
   });
   /* 投影片 2-19：全波、半波的放電時間 T_p 對照 */
@@ -150,6 +172,44 @@
         const d = sim(st.k, 10, st.rc, 3, 1500), lo = Math.min.apply(null, d.filter(p => p[0] > 2).map(p => p[2])), vr = 10 - lo, fm = st.k === 'f' ? 10 / (2 * st.rc) : 10 / st.rc;
         return '模擬 V<sub>r</sub> = <b>' + f2(vr) + ' V</b>；公式 V<sub>r</sub> ≈ V<sub>M</sub>/(' + (st.k === 'f' ? '2' : '') + 'fRC) = <b>' + f2(fm) + ' V</b>。' +
           (fm / 10 < 0.1 ? '漣波小，公式很準（T′ ≪ RC 的假設成立）。' : '漣波大了，「T′ ≪ RC」不成立，公式開始偏離（只是近似）。') + (st.k === 'h' ? ' 半波一個週期只補一次電，漣波約全波的 2 倍。' : '');
+      }
+    });
+    /* 補課：拉時間，比較陽極 v_S 和陰極 v_O */
+    B('#kb-why', {
+      h: 340,
+      ctrls: [{ id: 't', label: '時間 t', min: 0.3, max: 1.5, step: 0.005, value: 0.66, fmt: v => v.toFixed(2) + ' T' },
+              { id: 'rc', label: 'RC（漣波大小）', min: 0.6, max: 6, step: 0.2, value: 2.2, fmt: v => v.toFixed(1) + ' T' }],
+      art: st => {
+        const d = sim('f', 10, st.rc, 1.5, 1500), x0 = 50, x1 = 600, X = t => x0 + (t - 0.3) / 1.2 * (x1 - x0), Y = v => 170 - v / 10.5 * 150;
+        const dd = d.filter(p => p[0] >= 0.3);
+        let s = '', segs = [], cur = null;
+        dd.forEach(p => { if (p[3]) { if (!cur) { cur = [p[0], p[0]]; segs.push(cur); } cur[1] = p[0]; } else cur = null; });
+        segs.filter(q => q[1] - q[0] > 0.003).forEach(q => { s += R(X(q[0]), 14, X(q[1]) - X(q[0]), 156, 'acc', 'opacity:.14'); });
+        s += A(x0 - 4, 170, x1 + 8, 170, 'ln') + A(x0, 174, x0, 8, 'ln') + T(x1 + 6, 186, 't', { cls: 'tm', fs: 12, a: 'end' });
+        s += poly(dd.map(p => [p[0], p[4]]), X, Y, 'ln2', 'stroke-dasharray:5 4') + poly(dd.map(p => [p[0], p[2]]), X, Y, 'lna', 'stroke-width:3');
+        const p = dd.reduce((a, q) => (Math.abs(q[0] - st.t) < Math.abs(a[0] - st.t) ? q : a));
+        s += L(X(p[0]), 14, X(p[0]), 170, 'ln2', 'stroke-dasharray:2 3');
+        s += '<circle class="bgw" cx="' + X(p[0]).toFixed(1) + '" cy="' + Y(p[4]).toFixed(1) + '" r="6" style="stroke:var(--s-ink);stroke-width:2"/>';
+        s += '<circle class="acc" cx="' + X(p[0]).toFixed(1) + '" cy="' + Y(p[2]).toFixed(1) + '" r="6" style="stroke:var(--s-card);stroke-width:2"/>';
+        s += embed(p[3] ? 'filtOn' : 'filtOff', 14, 188, 0.92);
+        const on = p[3], vs = p[4], vo = p[2];
+        s += T(470, 214, '陽極（左）v<sub>S</sub> = ' + f2(vs) + ' V', { cls: 't', fs: 14 }) +
+          T(470, 242, '陰極（右）v<sub>O</sub> = ' + f2(vo) + ' V', { cls: 'ta', fs: 14 }) +
+          T(470, 278, on ? 'v<sub>S</sub> ≥ v<sub>O</sub> → 順偏 → ON' : 'v<sub>S</sub> &lt; v<sub>O</sub> → 逆偏 → OFF', { cls: on ? 'ta' : 't', fs: 16 }) +
+          T(470, 304, on ? '電流從 v<sub>S</sub> 流進來：給 R，也補電容' : '電容自己經 R 放電', { cls: 'tm', fs: 12.5 });
+        return s;
+      },
+      msg: st => {
+        const d = sim('f', 10, st.rc, 1.5, 1500), dd = d.filter(p => p[0] >= 0.3);
+        const p = dd.reduce((a, q) => (Math.abs(q[0] - st.t) < Math.abs(a[0] - st.t) ? q : a));
+        const ph = (p[0] % 0.5), rising = ph < 0.25;
+        let segs = [], cur = null;
+        dd.forEach(q => { if (q[3]) { if (!cur) { cur = [q[0], q[0]]; segs.push(cur); } cur[1] = q[0]; } else cur = null; });
+        const w = segs.filter(q => q[1] - q[0] > 0.003 && q[0] > 0.5).map(q => q[1] - q[0])[0] || 0, pct = Math.round(w / 0.5 * 100);
+        const head = p[3] ? '<b>ON</b>：v<sub>S</sub> 已經爬過電容電壓 v<sub>O</sub>，二極體順偏，一路導通到峰值。'
+          : rising ? '<b>OFF</b>：v<sub>S</sub> 正在往上爬，但還沒追上被電容撐住的 v<sub>O</sub>（陽極比陰極低）。'
+          : '<b>OFF</b>：過了峰值，v<sub>S</sub>（正弦）掉得比電容放電快 → v<sub>S</sub> &lt; v<sub>O</sub>，逆偏關門。';
+        return head + ' 這個 RC 下，每半個週期只有約 <b>' + pct + '%</b> 的時間導通' + (pct < 20 ? '（RC 大、漣波小 → 窗口很窄）。' : '（RC 小、漣波大 → 窗口比較寬）。');
       }
     });
     /* 05 箝位器 */

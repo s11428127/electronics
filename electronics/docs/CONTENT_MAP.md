@@ -370,3 +370,11 @@ item 有 `zh` → `shared/hw.js` 以英文題幹為主，中文收在「中文�
 - 互動：PART 4 `#kb-dmos`（拉 v<sub>GS</sub> 看通道＋轉移曲線）、`#kb-cmos`（切輸入）；PART 5 `#kb-clm`（λ）、`#kb-q`（Q 點＋振幅）。名詞圖鑑 e34、e35。故事 `ch3-part4-story.js`（14 幕）、`ch3-part5-story.js`（13 幕）。
 - 程式驗算：Example 3.2 v<sub>SG</sub> = 2.08 V、v<sub>SD</sub> &gt; 1.58 V；Example 3.3 V<sub>GS</sub> = 2 V、I<sub>D</sub> = 0.1 mA、V<sub>DS</sub> = 3 V、P = 0.3 mW；仿題：D-NMOS I<sub>DSS</sub> = 1 mA；CLM V<sub>A</sub> = 50 V → r<sub>o</sub> = 100 kΩ；基板效應 V<sub>TN</sub> = 0.903 V；R<sub>D</sub> = 45 kΩ → 非飽和 V<sub>DS</sub> = 0.760 V、I<sub>D</sub> = 0.0942 mA。
 - 勘誤（頁面 `#check`，請使用者確認）：3-36 ε<sub>ox</sub> 的 8.55 應為 8.85×10<sup>−14</sup>；3-30 表格 I<sub>D</sub> = (K<sub>n</sub>/2)(…)<sup>2</sup> 是另一套 K<sub>n</sub> 定義；3-61「E-NMOS V<sub>PN</sub> &lt; 0」應為 E-PMOS V<sub>TP</sub> &lt; 0；3-51「二極體名稱」應為電晶體；3-20 V<sub>TP</sub> 應為 V<sub>TN</sub>；3-78 φ 下標不一致；板書「Basing」＝Biasing；12/1 板書飽和／非飽和兩行名稱寫反；12/1「V<sub>SD</sub> 變小」應指 V<sub>GD</sub>（請確認）。講義沒回答「如果含有 R<sub>S</sub>」。
+
+## 12/6：CH2 PART 4 補課「為什麼二極體只在峰值前導通？」
+
+使用者看故事「代價：二極體電流很尖」問：為什麼只在峰值前導通？跟電路圖有關嗎？→ 照「某一步之後聽不懂」規則：
+- 故事在「代價」前插 7 幕先補課（單向門＋水塔比喻 → 電路上左 v<sub>S</sub>、右 v<sub>O</sub> → 電容撐住 v<sub>O</sub> → 藍底窗口 v<sub>S</sub> &gt; v<sub>O</sub> → RC 大窗口窄 → 窗口短電流尖 → 先整理一下），共 25 幕。
+- 頁面在 `#dcur` 前加 `#whyon`（kp＋導通窗口圖 `w_win`＋推理 derive＋互動 `#kb-why`（拉時間看陽極 v<sub>S</sub>、陰極 v<sub>O</sub> 誰高，電路跟著切 filtOn／filtOff；RC 滑桿看窗口寬窄）＋8 題填充 sec `whyon`）。
+- 順便修 Fig 2.10 圖 `w_cur`：從穩態開始畫（原本第一個脈衝是開機充電那段，很寬），說明字移到圖下面不再蓋到脈衝。
+- 同日稍早修故事「漣波有多大？」V<sub>M</sub>、V<sub>L</sub> 虛線位置（原本寫死，V<sub>L</sub> 比最低點還低）。
