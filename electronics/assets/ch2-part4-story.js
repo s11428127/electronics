@@ -107,7 +107,7 @@
   /* ── 先補課（12/6 使用者問：為什麼二極體只在峰值前導通？）K1～K7 ── */
   /* 穩態波形：從 ta 畫到 tb；band＝把 v_S > v_O（二極體 ON）的區間塗藍 */
   function ww(x0, y0, w, h, rc, ta, tb, kIn, kOut, kBand) {
-    const d = sim('f', 10, rc, tb, 900).filter(p => p[0] >= ta), X = t => x0 + (t - ta) / (tb - ta) * w, Y = v => y0 + h - v / 10.6 * h;
+    const d = sim('h', 10, rc, tb, 1800).filter(p => p[0] >= ta), X = t => x0 + (t - ta) / (tb - ta) * w, Y = v => y0 + h - v / 10.6 * h;
     let s = '', segs = [], cur = null;
     d.forEach(p => { if (p[3]) { if (!cur) { cur = [p[0], p[0]]; segs.push(cur); } cur[1] = p[0]; } else cur = null; });
     if (kBand) s += g(kBand, segs.filter(q => q[1] - q[0] > 0.003).map(q => R(X(q[0]), y0, X(q[1]) - X(q[0]), h, 'acc', 'opacity:.18')).join(''));
@@ -134,24 +134,24 @@
      { sub: '右邊接電容，電壓就是輸出 v<sub>O</sub>（水塔）。', on: 'r' },
      { sub: '左邊比右邊高才導通，不是看 v<sub>S</sub> 是不是正的。', on: 'K a b' }]));
   S.push(sc('右邊被電容撐住', 'THE CAPACITOR HOLDS v<sub>O</sub> HIGH',
-    ww(70, 110, 500, 160, 3, 0.3, 1.5, 'i', 'o') +
+    ww(70, 110, 500, 160, 8, 0.55, 2.55, 'i', 'o') +
     chip(320, 296, 'v<sub>O</sub> 一直在 V<sub>M</sub> 附近', '只掉一點點（漣波）', 'c', { fs: 13, acc: true }),
-    [{ sub: '虛線是 v<sub>S</sub>：從 0 爬到 V<sub>M</sub> 又掉回 0。', on: 'i' },
+    [{ sub: '虛線是 v<sub>S</sub> 的正半週：爬到 V<sub>M</sub> 又掉回 0。', on: 'i' },
      { sub: '藍線是 v<sub>O</sub>：電容充飽後放得很慢，一直被撐在高處。', on: 'o' },
      { sub: '所以右邊的「水壓」一直很大。', on: 'c' }]));
   S.push(sc('左邊什麼時候贏？', 'ONLY JUST BEFORE THE PEAK',
-    ww(70, 110, 500, 160, 3, 0.3, 1.5, 'i', 'o', 'w') +
+    ww(70, 110, 500, 160, 8, 0.55, 2.55, 'i', 'o', 'w') +
     chip(320, 296, '藍底＝v<sub>S</sub> &gt; v<sub>O</sub>', '二極體 ON 的時間 Δt', 'c', { fs: 13, acc: true }),
     [{ sub: 'v<sub>S</sub> 大部分時間都比 v<sub>O</sub> 低 → 門關著。', on: 'i o' },
      { sub: '只有峰值前這一小段，v<sub>S</sub> 爬得比 v<sub>O</sub> 高 → <b>門打開</b>。', on: 'w c' },
      { sub: '一過峰值，v<sub>S</sub> 掉得比電容快 → 又輸了 → 關門。' }]));
   S.push(sc('漣波越小，窗口越窄', 'SMALLER RIPPLE → SHORTER Δt',
-    ww(50, 120, 250, 140, 0.8, 0.3, 1.3, 'i1', 'o1', 'w1') + T(175, 290, 'RC 小：漣波大、窗口寬', { cls: 't', fs: 13, k: 'i1' }) +
-    ww(350, 120, 250, 140, 5, 0.3, 1.3, 'i2', 'o2', 'w2') + T(475, 290, 'RC 大：漣波小、窗口窄', { cls: 'ta', fs: 13, k: 'i2' }),
+    ww(50, 120, 250, 140, 2, 0.55, 2.55, 'i1', 'o1', 'w1') + T(175, 290, 'RC 小：漣波大、窗口寬', { cls: 't', fs: 13, k: 'i1' }) +
+    ww(350, 120, 250, 140, 15, 0.55, 2.55, 'i2', 'o2', 'w2') + T(475, 290, 'RC 大：漣波小、窗口窄', { cls: 'ta', fs: 13, k: 'i2' }),
     [{ sub: '電容放得多，v<sub>O</sub> 掉得低 → v<sub>S</sub> 早一點就贏 → 開比較久。', on: 'i1 o1 w1' },
      { sub: '電容很大、幾乎不掉 → v<sub>S</sub> 要等到快峰值才贏 → 窗口很窄。', on: 'i2 o2 w2' }]));
   S.push(sc('窗口短，電流就尖', 'SHORT Δt → SPIKY CURRENT',
-    rows(140, 116, 360, [['整個 T/2：電容一直在漏電', 'a'], ['只能在 Δt 內補回來', 'b'], ['Δt 越短 → i<sub>D</sub> 越大、越尖', 'c', 'ta']], 'K', '像水塔一樣'),
+    rows(140, 116, 360, [['整個週期：電容一直在漏電', 'a'], ['只能在 Δt 內補回來', 'b'], ['Δt 越短 → i<sub>D</sub> 越大、越尖', 'c', 'ta']], 'K', '像水塔一樣'),
     [{ sub: '電容整段時間都在供電給 R，電荷一直漏。', on: 'K a' },
      { sub: '但只有窗口 Δt 那一下能補。', on: 'b' },
      { sub: '一整天的水要在一分鐘灌回去，水管水流一定超大。', on: 'c' }]));
@@ -159,7 +159,7 @@
     rows(120, 108, 400, [['二極體 ON ⇔ v<sub>S</sub> &gt; v<sub>O</sub>', 'a'], ['v<sub>O</sub> 被電容撐在 V<sub>M</sub> 附近', 'b'], ['只有峰值前 Δt，v<sub>S</sub> 才贏', 'c', 'ta'], ['Δt 短 → 電流又尖又大', 'd']], 'K', '為什麼只在峰值前導通'),
     [{ sub: '跟電路有關：右邊接電容。', on: 'K a b' },
      { sub: '所以只有峰值前那一小段導通。', on: 'c' },
-     { sub: '接回剛剛的圖：這就是 Fig 2.10。', on: 'd' }]));
+     { sub: '這裡用半波電路講；Fig 2.10 是全波，每個峰前都開一次，道理一樣。', on: 'd' }]));
   /* 11 代價：尖電流 */
   S.push(sc('代價：二極體電流很尖', 'FIG 2.10 · DIODE CURRENT',
     g('f', '<g transform="translate(115,96) scale(0.64)">' + K.F.w_cur() + '</g>'),
