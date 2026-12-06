@@ -67,8 +67,17 @@
      { sub: '於是輸出變成小小的鋸齒，這個抖動叫<b>漣波</b>。', on: 'c' }]));
   /* 7 漣波定義 */
   S.push(sc('漣波有多大？', 'FIG 2.9 · V<sub>r</sub> = V<sub>M</sub> − V<sub>L</sub>',
-    wv(70, 110, 330, 150, 'f', 3, 1.2, 'i', 'o') +
-    g('l', L(70, 128, 400, 128, 'ln2', 'stroke-dasharray:3 3') + T(62, 132, 'V<sub>M</sub>', { cls: 't', fs: 12, a: 'end' }) + L(70, 162, 400, 162, 'ln2', 'stroke-dasharray:3 3') + T(62, 166, 'V<sub>L</sub>', { cls: 't', fs: 12, a: 'end' })) +
+    wv(70, 110, 330, 150, 'f', 1.5, 1.2, 'i', 'o') +
+    (() => {
+      /* 跟 wv(70, 110, 330, 150, 'f', 1.5, 1.2) 同一組座標：V_M 對到波峰、V_L 對到放電最低點（下一個波峰追上的地方） */
+      const d = sim('f', 10, 1.5, 1.2, 700), X = t => 70 + t / 1.2 * 330, Y = v => 110 + 150 - v / 10.6 * 150;
+      const pk = d.filter(p => p[0] < 0.5).reduce((a, p) => (p[2] > a[2] ? p : a)), lo = d.filter(p => p[0] > pk[0] && p[0] < 0.8).reduce((a, p) => (p[2] < a[2] ? p : a));
+      const yM = Y(pk[2]), yL = Y(lo[2]);
+      return g('l', L(70, yM, X(pk[0]), yM, 'ln2', 'stroke-dasharray:3 3') + T(62, yM + 4, 'V<sub>M</sub>', { cls: 't', fs: 12, a: 'end' }) +
+        L(70, yL, X(lo[0]), yL, 'ln2', 'stroke-dasharray:3 3') + T(62, yL + 4, 'V<sub>L</sub>', { cls: 't', fs: 12, a: 'end' }) +
+        '<circle class="acc" cx="' + X(lo[0]).toFixed(1) + '" cy="' + yL.toFixed(1) + '" r="4.5"/>' +
+        T(X(lo[0]) + 8, yL + 18, '最低點 V<sub>L</sub>', { cls: 'ta', fs: 12, a: 'start' }));
+    })() +
     rows(420, 116, 190, [['V<sub>r</sub> = V<sub>M</sub> − V<sub>L</sub>', 'r1', 'ta'], ['放電時間 T′', 'r2'], ['全波 T′ ≈ T<sub>p</sub> = T/2', 'r3', 'tm', 13]], 'R'),
     [{ sub: '最高是 V<sub>M</sub>，放到最低是 V<sub>L</sub>。', on: 'i o l' },
      { sub: '<b>漣波電壓 V<sub>r</sub> = V<sub>M</sub> − V<sub>L</sub></b>。', on: 'R r1' },
