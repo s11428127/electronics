@@ -75,6 +75,7 @@
 
   /* ---------------- 雲端 ---------------- */
   const cloud = { col: null, status: 'local', why: '', timers: {}, busy: {}, again: {} };
+  const TO = (p, ms, label) => (window.__SYNC && window.__SYNC.to ? window.__SYNC.to(p, ms, label) : p);
   const docId = k => 'trk_' + k.replace(/[^A-Za-z0-9_-]/g, '_');
   function setStatus(s) { cloud.status = s; emit(); }
   function push(k) {
@@ -87,7 +88,7 @@
     cloud.busy[k] = 1;
     try {
       const d = docs[k];
-      await cloud.col.doc(docId(k)).set({ kind: 'trk', ch: k, recs: d.recs, tot: d.tot, seed: d.seed, updated: NOW() });
+      await TO(cloud.col.doc(docId(k)).set({ kind: 'trk', ch: k, recs: d.recs, tot: d.tot, seed: d.seed, updated: NOW() }), 12000, '寫入');
       cloud.last = NOW(); if (window.__SYNC && window.__SYNC.ok) window.__SYNC.ok('學習紀錄'); if (cloud.status !== 'on') setStatus('on');
     } catch (e) { cloud.why = (e && (e.code || e.message)) || 'write'; if (window.__SYNC && window.__SYNC.fail) window.__SYNC.fail('學習紀錄', cloud.why); setStatus('error'); clearTimeout(cloud.timers[k]); cloud.timers[k] = setTimeout(() => send(k), 15000); }
     cloud.busy[k] = 0;
@@ -95,7 +96,7 @@
   }
   async function pull(k) {
     try {
-      const snap = await cloud.col.doc(docId(k)).get();
+      const snap = await TO(cloud.col.doc(docId(k)).get(), 12000, '讀取');
       const before = JSON.stringify(docs[k] || null);
       const m = snap.exists ? merge(doc(k), snap.data()) : doc(k);
       docs[k] = m; lsSet(k, m);
@@ -109,9 +110,9 @@
     try {
       if (!window.claude || typeof window.claude.use !== 'function') { cloud.why = 'no-claude'; return false; }
       if (window.__SYNC && window.__SYNC.grant && (await window.__SYNC.grant()) === 'denied') { cloud.why = 'denied'; setStatus('error'); return true; }
-      const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+      const [db, user] = await Promise.all([TO(window.claude.use('db'), 14000, '取資料庫'), TO(window.claude.use('user'), 14000, '取使用者')]);
       if (!db) { cloud.why = 'no-db'; return false; }
-      const id = user ? await user.id() : null;
+      const id = user ? await TO(user.id(), 8000, '取使用者id') : null;
       if (!id) { cloud.why = 'no-user'; return false; }
       cloud.col = db.collection('data/users/' + id);
       cloud.why = ''; setStatus('on');
@@ -419,11 +420,12 @@
     const WHY = { denied: '你按了「不允許」（重新整理會再問一次）', 'no-user': '沒有登入 claude.ai', 'no-db': '沒拿到雲端授權', 'no-claude': '不是在 claude.ai 裡打開' };
     const why = cloud.why ? '：' + (WHY[cloud.why] || cloud.why) : '';
     const st = cloud.status === 'on' ? '☁ 已同步到你的帳號' : '⚠ 沒存到雲端' + why + '。只存在這個視窗，關掉會不見';
+    const ver = window.__SYNC && window.__SYNC.ver ? '（同步程式 ' + window.__SYNC.ver + '）' : '（同步程式：舊版，請重新整理）';
     setH(sum, '<b>📈 學習紀錄</b>' +
       (c.secT ? '<span>講義 ' + c.sec + '/' + c.secT + '</span>' : '') +
       (c.scT ? '<span>故事 ' + c.sc + '/' + c.scT + ' 畫面</span>' : '') +
       (c.qT ? '<span>題目 ' + c.q + '/' + c.qT + (c.ng ? ' <b class="trk-b ng">✗ 答錯 ' + c.ng + '</b>' : '') + (c.fix ? ' <b class="trk-b fix">已訂正 ' + c.fix + '</b>' : '') + '</span>' : '') +
-      '<small>' + st + '</small><span class="trk-clears">' + (c.q ? '<button type="button" class="trk-clear" data-clear="q">清除題目紀錄</button>' : '') +
+      '<small>' + st + ver + '</small><span class="trk-clears">' + (c.q ? '<button type="button" class="trk-clear" data-clear="q">清除題目紀錄</button>' : '') +
       '<button type="button" class="trk-clear" data-clear="all">清除這一頁的紀錄</button></span>');
     /* 小節 */
     secs.forEach(s => {

@@ -13,6 +13,8 @@
   const cloud = { col: null, status: 'local', why: '', trace: [] };
   const errTxt = e => (e && (e.code || e.message)) ? String(e.code || e.message).slice(0, 60) : String(e).slice(0, 60);
   const fails = {};
+  /* 呼叫雲端卡住不回應也不報錯（iPad 切 App 後最常見）→ 逾時當失敗，才看得到、也才會重試 */
+  const withTO = (p, ms, label) => Promise.race([Promise.resolve(p), new Promise((_, rej) => setTimeout(() => rej({ code: '逾時:' + label }), ms))]);
   const tr = t => { if (cloud.trace[cloud.trace.length - 1] === t) return; cloud.trace.push(t); if (cloud.trace.length > 7) cloud.trace.shift(); statusFns.forEach(f => { try { f(cloud.status); } catch (e) {} }); };
   const enc = window.TextEncoder ? new TextEncoder() : null;
   const bytes = s => enc ? enc.encode(s).length : s.length * 3;
@@ -55,7 +57,7 @@
         for (let i = 0; i < Math.max(n, parts); i++) {
           const body = JSON.stringify(chunks[i] || {}) + '|' + n;
           if (sent[i] === body) continue;   /* 沒變的那幾份不用重寫 */
-          await cloud.col.doc(docId(i)).set({ kind: 'sync', name, part: i, parts: n, items: chunks[i] || {}, updated: Date.now() });
+          await withTO(cloud.col.doc(docId(i)).set({ kind: 'sync', name, part: i, parts: n, items: chunks[i] || {}, updated: Date.now() }), 12000, '寫入');
           sent[i] = body;
         }
         sent.length = n;
@@ -66,10 +68,10 @@
     }
     async function pull() {
       try {
-        const first = await cloud.col.doc(docId(0)).get(), remote = {};
+        const first = await withTO(cloud.col.doc(docId(0)).get(), 12000, '讀取'), remote = {};
         if (first.exists) {
           const d = first.data() || {}; parts = Math.max(1, d.parts || 1); Object.assign(remote, d.items || {});
-          for (let i = 1; i < parts; i++) { const s = await cloud.col.doc(docId(i)).get(); if (s.exists) Object.assign(remote, (s.data() || {}).items || {}); }
+          for (let i = 1; i < parts; i++) { const s = await withTO(cloud.col.doc(docId(i)).get(), 12000, '讀取'); if (s.exists) Object.assign(remote, (s.data() || {}).items || {}); }
         }
         let changed = false, needPush = !first.exists && Object.keys(items).length > 0;
         Object.keys(remote).forEach(id => { const a = items[id], b = remote[id]; if (b && (!a || (b.t || 0) > (a.t || 0))) { items[id] = b; changed = true; } });
@@ -98,12 +100,12 @@
     if (window.__EE_GRANT) return window.__EE_GRANT;
     return (window.__EE_GRANT = (async () => {
       try {
-        const perm = window.claude && typeof window.claude.use === 'function' ? await window.claude.use('permissions') : null;
+        const perm = window.claude && typeof window.claude.use === 'function' ? await withTO(window.claude.use('permissions'), 12000, '授權') : null;
         if (!perm) return 'ok';
-        const st = await perm.state(), need = ['db', 'user'].filter(n => st[n] === 'prompt');
+        const st = await withTO(perm.state(), 8000, '授權狀態'), need = ['db', 'user'].filter(n => st[n] === 'prompt');
         tr('授權：db=' + st.db + ' user=' + st.user);
-        if (need.length) await perm.request(need);
-        const st2 = await perm.state();
+        if (need.length) await withTO(perm.request(need), 120000, '等你按允許');
+        const st2 = await withTO(perm.state(), 8000, '授權狀態');
         if (need.length) tr('問過之後：db=' + st2.db + ' user=' + st2.user);
         return st2.db === 'denied' || st2.user === 'denied' ? 'denied' : 'ok';
       } catch (e) { tr('授權檢查出錯：' + errTxt(e)); return 'ok'; }
@@ -115,9 +117,9 @@
     try {
       if (!window.claude || typeof window.claude.use !== 'function') { cloud.why = 'no-claude'; tr('找不到 claude 連線（不是在 claude.ai 裡）'); return false; }
       if ((await grant()) === 'denied') { cloud.why = 'denied'; setStatus('error'); return true; }   /* 這次載入使用者按了不允許：不再重試 */
-      const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+      const [db, user] = await Promise.all([withTO(window.claude.use('db'), 14000, '取資料庫'), withTO(window.claude.use('user'), 14000, '取使用者')]);
       if (!db) { cloud.why = 'no-db'; tr('取不到資料庫（use db = null）'); return false; }
-      const id = user ? await user.id() : null;
+      const id = user ? await withTO(user.id(), 8000, '取使用者id') : null;
       if (!id) { cloud.why = 'no-user'; tr(user ? '取不到使用者 id' : '取不到使用者（use user = null）'); return false; }
       tr('連上資料庫，使用者 ' + String(id).slice(0, 6) + '…');
       cloud.col = db.collection('data/users/' + id);
@@ -140,7 +142,7 @@
   window.addEventListener('online', again);
   window.addEventListener('pageshow', again);
 
-  window.__SYNC = { open, grant, tr, trace: () => cloud.trace.slice(), fail: (k, why) => { fails[k] = why || 'error'; tr(k + ' 寫入失敗：' + (why || 'error')); }, ok: k => { if (fails[k]) { delete fails[k]; tr(k + ' 寫入恢復'); } }, failed: () => Object.keys(fails).map(k => fails[k])[0] || '', status: () => cloud.status, why: () => cloud.why, last: () => cloud.last || 0, reconnect: () => { connecting = false; cloud.col = null; tryConnect(0); }, onStatus: fn => statusFns.push(fn), safe };
+  window.__SYNC = { ver: '12/8-c', to: withTO, open, grant, tr, trace: () => cloud.trace.slice(), fail: (k, why) => { fails[k] = why || 'error'; tr(k + ' 寫入失敗：' + (why || 'error')); }, ok: k => { if (fails[k]) { delete fails[k]; tr(k + ' 寫入恢復'); } }, failed: () => Object.keys(fails).map(k => fails[k])[0] || '', status: () => cloud.status, why: () => cloud.why, last: () => cloud.last || 0, reconnect: () => { connecting = false; cloud.col = null; tryConnect(0); }, onStatus: fn => statusFns.push(fn), safe };
 })();
 
 
