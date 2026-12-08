@@ -88,8 +88,8 @@
     try {
       const d = docs[k];
       await cloud.col.doc(docId(k)).set({ kind: 'trk', ch: k, recs: d.recs, tot: d.tot, seed: d.seed, updated: NOW() });
-      cloud.last = NOW(); if (cloud.status !== 'on') setStatus('on');
-    } catch (e) { cloud.why = (e && (e.code || e.message)) || 'write'; setStatus('error'); clearTimeout(cloud.timers[k]); cloud.timers[k] = setTimeout(() => send(k), 15000); }
+      cloud.last = NOW(); if (window.__SYNC && window.__SYNC.ok) window.__SYNC.ok('學習紀錄'); if (cloud.status !== 'on') setStatus('on');
+    } catch (e) { cloud.why = (e && (e.code || e.message)) || 'write'; if (window.__SYNC && window.__SYNC.fail) window.__SYNC.fail('學習紀錄', cloud.why); setStatus('error'); clearTimeout(cloud.timers[k]); cloud.timers[k] = setTimeout(() => send(k), 15000); }
     cloud.busy[k] = 0;
     if (cloud.again[k]) { cloud.again[k] = 0; send(k); }
   }

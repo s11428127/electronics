@@ -10,7 +10,10 @@
   'use strict';
   const LIMIT = 200000, TOMB = 45 * 864e5;
   const stores = {}, statusFns = [];
-  const cloud = { col: null, status: 'local', why: '' };
+  const cloud = { col: null, status: 'local', why: '', trace: [] };
+  const errTxt = e => (e && (e.code || e.message)) ? String(e.code || e.message).slice(0, 60) : String(e).slice(0, 60);
+  const fails = {};
+  const tr = t => { if (cloud.trace[cloud.trace.length - 1] === t) return; cloud.trace.push(t); if (cloud.trace.length > 7) cloud.trace.shift(); statusFns.forEach(f => { try { f(cloud.status); } catch (e) {} }); };
   const enc = window.TextEncoder ? new TextEncoder() : null;
   const bytes = s => enc ? enc.encode(s).length : s.length * 3;
   const safe = s => s.replace(/[^A-Za-z0-9_-]/g, '_');
@@ -56,8 +59,8 @@
           sent[i] = body;
         }
         sent.length = n;
-        parts = n; cloud.last = Date.now(); setStatus('on', '');
-      } catch (e) { setStatus('error', (e && (e.code || e.message)) || 'write'); clearTimeout(timer); timer = setTimeout(send, 15000); }
+        parts = n; cloud.last = Date.now(); delete fails.sync; tr('寫入成功'); setStatus('on', '');
+      } catch (e) { fails.sync = errTxt(e); tr('手寫／作答寫入失敗：' + errTxt(e)); setStatus('error', errTxt(e)); clearTimeout(timer); timer = setTimeout(send, 15000); }
       busy = false;
       if (again) { again = false; send(); }
     }
@@ -73,7 +76,7 @@
         Object.keys(items).forEach(id => { const b = remote[id]; if (!b || (items[id].t || 0) > (b.t || 0)) needPush = true; });
         if (changed) { keep(); emit(true); }
         if (needPush) send();
-      } catch (e) { setStatus('error', (e && (e.code || e.message)) || 'read'); }
+      } catch (e) { tr('讀取失敗：' + errTxt(e)); setStatus('error', errTxt(e)); }
     }
     const api = {
       name,
@@ -98,27 +101,30 @@
         const perm = window.claude && typeof window.claude.use === 'function' ? await window.claude.use('permissions') : null;
         if (!perm) return 'ok';
         const st = await perm.state(), need = ['db', 'user'].filter(n => st[n] === 'prompt');
+        tr('授權：db=' + st.db + ' user=' + st.user);
         if (need.length) await perm.request(need);
         const st2 = await perm.state();
+        if (need.length) tr('問過之後：db=' + st2.db + ' user=' + st2.user);
         return st2.db === 'denied' || st2.user === 'denied' ? 'denied' : 'ok';
-      } catch (e) { return 'ok'; }
+      } catch (e) { tr('授權檢查出錯：' + errTxt(e)); return 'ok'; }
     })());
   }
   /* 連雲端：拿不到授權／沒登入／出錯都會再試（iPad 切回前景、網路回來時也會重新連），不再「一次沒成功就整頁只存本機」 */
   let connecting = false;
   async function connect() {
     try {
-      if (!window.claude || typeof window.claude.use !== 'function') { cloud.why = 'no-claude'; return false; }
+      if (!window.claude || typeof window.claude.use !== 'function') { cloud.why = 'no-claude'; tr('找不到 claude 連線（不是在 claude.ai 裡）'); return false; }
       if ((await grant()) === 'denied') { cloud.why = 'denied'; setStatus('error'); return true; }   /* 這次載入使用者按了不允許：不再重試 */
       const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
-      if (!db) { cloud.why = 'no-db'; return false; }
+      if (!db) { cloud.why = 'no-db'; tr('取不到資料庫（use db = null）'); return false; }
       const id = user ? await user.id() : null;
-      if (!id) { cloud.why = 'no-user'; return false; }
+      if (!id) { cloud.why = 'no-user'; tr(user ? '取不到使用者 id' : '取不到使用者（use user = null）'); return false; }
+      tr('連上資料庫，使用者 ' + String(id).slice(0, 6) + '…');
       cloud.col = db.collection('data/users/' + id);
       setStatus('on', '');
       await Promise.all(Object.keys(stores).map(k => stores[k]._pull()));
       return true;
-    } catch (e) { cloud.why = (e && (e.code || e.message)) || 'error'; setStatus('error'); return false; }
+    } catch (e) { cloud.why = errTxt(e); tr('連線出錯：' + errTxt(e)); setStatus('error'); return false; }
   }
   function tryConnect(n) {
     if (cloud.col) return;
@@ -134,6 +140,39 @@
   window.addEventListener('online', again);
   window.addEventListener('pageshow', again);
 
-  window.__SYNC = { open, grant, status: () => cloud.status, why: () => cloud.why, last: () => cloud.last || 0, reconnect: () => { connecting = false; cloud.col = null; tryConnect(0); }, onStatus: fn => statusFns.push(fn), safe };
+  window.__SYNC = { open, grant, tr, trace: () => cloud.trace.slice(), fail: (k, why) => { fails[k] = why || 'error'; tr(k + ' 寫入失敗：' + (why || 'error')); }, ok: k => { if (fails[k]) { delete fails[k]; tr(k + ' 寫入恢復'); } }, failed: () => Object.keys(fails).map(k => fails[k])[0] || '', status: () => cloud.status, why: () => cloud.why, last: () => cloud.last || 0, reconnect: () => { connecting = false; cloud.col = null; tryConnect(0); }, onStatus: fn => statusFns.push(fn), safe };
 })();
 
+
+/* ============================================================
+   連不上雲端時，在畫面下方跳一條警示（連上了就不顯示）。寫明原因與每一步的結果，方便回報。
+   ============================================================ */
+(function () {
+  'use strict';
+  if (window.__EE_WARN || !document.body || !window.__SYNC) return;
+  window.__EE_WARN = 1;
+  const S = window.__SYNC, WHY = { denied: '你按了「不允許」', 'no-user': '沒有登入 claude.ai', 'no-db': '沒拿到雲端授權', 'no-claude': '這個畫面不是在 claude.ai 裡打開' };
+  let framed = false; try { framed = window.top !== window.self; } catch (e) { framed = true; }
+  const css = document.createElement('style');
+  css.textContent = '.ee-warn{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:68;max-width:min(520px,calc(100vw - 120px));padding:8px 30px 8px 12px;border-radius:12px;background:#fff4f1;color:#7a1f10;border:1px solid #e8b4a8;font:12.5px/1.5 var(--font-sans,system-ui,sans-serif);box-shadow:0 2px 10px rgba(0,0,0,.12)}' +
+    '.ee-warn b{font-weight:700}.ee-warn small{display:block;margin-top:3px;font:11px/1.45 var(--font-mono,monospace);color:#9a4a3a;opacity:.9;word-break:break-all}' +
+    '.ee-warn button{position:absolute;top:2px;right:6px;border:0;background:none;color:inherit;font-size:18px;line-height:1;cursor:pointer}' +
+    ':root[data-theme="dark"] .ee-warn{background:#3a1d17;color:#ffd9d0;border-color:#7a3a2c}:root[data-theme="dark"] .ee-warn small{color:#e9a898}' +
+    '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ee-warn{background:#3a1d17;color:#ffd9d0;border-color:#7a3a2c}:root:not([data-theme="light"]) .ee-warn small{color:#e9a898}}@media print{.ee-warn{display:none}}';
+  document.head.appendChild(css);
+  const box = document.createElement('div'); box.className = 'ee-warn dv-ui'; box.hidden = true;
+  box.innerHTML = '<b></b><small></small><button type="button" aria-label="關閉">×</button>';
+  document.body.appendChild(box);
+  const head = box.querySelector('b'), det = box.querySelector('small');
+  let closed = false, t0 = Date.now();
+  box.querySelector('button').addEventListener('click', () => { closed = true; box.hidden = true; });
+  function update() {
+    const st = S.status(), why = S.why() || S.failed(), bad = st !== 'on' || !!(S.failed() || Object.keys({}).length);
+    const quiet = Date.now() - t0 < 9000 || !bad || (why === 'no-claude' && !framed);   /* 剛開頁面還在連線；或不是在 claude.ai 裡的一般瀏覽（電腦直接開）就不吵 */
+    if (quiet || closed) { box.hidden = true; if (!bad) closed = false; return; }
+    head.textContent = '⚠ 紀錄沒存到雲端，關掉視窗會不見' + (why ? '：' + (WHY[why] || why) : '');
+    det.textContent = S.trace().join(' → ') || '（還沒有連線紀錄）';
+    box.hidden = false;
+  }
+  S.onStatus(update); setInterval(update, 2000); setTimeout(update, 9200);
+})();
