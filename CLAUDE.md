@@ -250,6 +250,11 @@
 - 預設已讀放在 `SEED`（套一次就記在 `seed.v1`，使用者刪掉不會補回）。
 - 儲存：localStorage `ee-trk:<科目/檔名>` + 雲端 `data/users/<id>/trk_<科目_檔名>`；每筆帶時間，合併取新的，刪除是墓碑 `{t, x:1}`。
 
+## 備份／還原（12/8，iPad 紀錄會消失）
+
+- 使用者用 iPad 在 claude.ai 看，網頁是**內嵌**的，WebKit 關視窗就清掉 localStorage（作答、手寫都不見）。`shared/sync.js` 最後有「💾 備份」浮動鈕（左下）：存成 `ee-backup-….json` 到「檔案」、從備份檔還原（合併，新的贏）。**新增用 localStorage 存資料的功能時，key 一律用 `ee-` 開頭**才會被備份到。
+- `ee-sync:*`（手寫、作答）、`ee-trk:*`（學習紀錄）有時間戳合併；其他 `ee-*`（設定）還原時只補不蓋。
+
 ## 錯題本
 
 - 每科 `<subject>/mistakes.html`（`#mk-book` 的 `data-chs` 列出 `[[科目/檔名, 名稱]…]`，作業那份放最後）；

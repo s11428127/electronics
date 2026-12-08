@@ -106,3 +106,121 @@
 
   window.__SYNC = { open, status: () => cloud.status, onStatus: fn => statusFns.push(fn), safe };
 })();
+
+/* ============================================================
+   備份／還原（12/8）：iPad 把「嵌在 claude.ai 裡的網頁」存的資料當暫存，關掉視窗就清掉
+   → 左下角 💾：把所有紀錄（作答、手寫、學習紀錄、設定）存成一個 .json 備份檔放進「檔案」App，
+     下次回來從備份檔還原（合併：每一筆比時間，新的贏；不會蓋掉你現在已經寫的）。
+   備份範圍＝這個網站在這個瀏覽器裡 ee- 開頭的全部資料（所有科目共用一份）。
+   ============================================================ */
+(function () {
+  'use strict';
+  if (window.__EE_BACKUP || !document.body) return;
+  const LASTK = 'ee-backup-last', pad2 = n => String(n).padStart(2, '0');
+  const ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } } };
+  const keys = () => { const out = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.indexOf('ee-') === 0 && k !== LASTK) out.push(k); } } catch (e) {} return out; };
+  const ua = navigator.userAgent || '';
+  const ios = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  let framed = false; try { framed = window.top !== window.self; } catch (e) { framed = true; }
+  const risky = ios && framed;
+  const sig = () => keys().reduce((a, k) => a + k.length + (ls.get(k) || '').length, 0);
+  const count = () => { let n = 0; keys().forEach(k => { try { const v = JSON.parse(ls.get(k) || 'null'); if (!v || typeof v !== 'object') return; if (k.indexOf('ee-sync:') === 0) n += Object.keys(v).filter(i => v[i] && !v[i].x).length; else if (k.indexOf('ee-trk:') === 0) n += Object.keys(v.recs || {}).filter(i => v.recs[i] && !v.recs[i].x).length; } catch (e) {} }); return n; };
+  let base = sig();
+
+  /* ---------- 介面 ---------- */
+  const css = document.createElement('style');
+  css.textContent = '.ee-bk{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:69;font:13px/1.5 var(--font-sans,system-ui,sans-serif);color:var(--ink,#1b1f2e)}' +
+    '.ee-bk-fab{display:flex;align-items:center;gap:6px;padding:9px 13px;border-radius:999px;border:1px solid var(--line,#d6dae5);background:var(--surface,#fff);color:inherit;font:inherit;font-weight:600;box-shadow:0 2px 10px rgba(0,0,0,.14);cursor:pointer;position:relative}' +
+    '.ee-bk-fab.warn{border-color:var(--accent,#2a55e0)}.ee-bk-dot{position:absolute;top:-3px;right:-3px;width:11px;height:11px;border-radius:50%;background:#e0452a;border:2px solid var(--surface,#fff);display:none}.ee-bk-fab.dirty .ee-bk-dot{display:block}' +
+    '.ee-bk-panel{display:none;position:absolute;left:0;bottom:calc(100% + 8px);width:min(330px,calc(100vw - 24px));padding:14px;border-radius:14px;border:1px solid var(--line,#d6dae5);background:var(--surface,#fff);box-shadow:0 8px 30px rgba(0,0,0,.22)}' +
+    '.ee-bk.open .ee-bk-panel{display:block}.ee-bk-panel b{font-size:14px}.ee-bk-panel p{margin:6px 0;color:var(--ink-2,#444b63)}.ee-bk-panel .k{color:var(--accent,#2a55e0);font-weight:600}' +
+    '.ee-bk-row{display:flex;gap:8px;margin-top:10px}.ee-bk-row button{flex:1;padding:10px 8px;border-radius:10px;border:1px solid var(--line,#d6dae5);background:var(--surface-2,#eaecf3);color:inherit;font:inherit;font-weight:600;cursor:pointer}' +
+    '.ee-bk-row button.main{background:var(--accent,#2a55e0);color:#fff;border-color:transparent}.ee-bk-msg{min-height:20px;margin-top:8px;font-size:12.5px}.ee-bk-x{position:absolute;top:6px;right:8px;border:0;background:none;color:inherit;font-size:18px;cursor:pointer}' +
+    '.ee-bk-toast{position:absolute;left:0;bottom:calc(100% + 8px);width:min(300px,calc(100vw - 24px));padding:10px 12px;border-radius:12px;background:#1f2433;color:#fff;font-size:12.5px;box-shadow:0 6px 20px rgba(0,0,0,.3)}' +
+    '@media print{.ee-bk{display:none}}';
+  document.head.appendChild(css);
+  const box = document.createElement('div');
+  box.className = 'ee-bk dv-ui';
+  box.innerHTML = '<button type="button" class="ee-bk-fab' + (risky ? ' warn' : '') + '" aria-label="備份與還原紀錄">💾 備份<span class="ee-bk-dot"></span></button>' +
+    '<div class="ee-bk-panel" role="dialog" aria-label="備份與還原"><button type="button" class="ee-bk-x" aria-label="關閉">×</button>' +
+    '<b>💾 備份你的紀錄</b>' +
+    (risky ? '<p>iPad 會把嵌在 claude.ai 裡的網頁資料<span class="k">關掉視窗就清掉</span>。所以請按「存成備份檔」，存進『檔案』App；下次回來按「從備份檔還原」就全部回來。</p>' : '<p>作答、手寫、學習紀錄只存在這個瀏覽器裡。換裝置、清除網站資料前，先存成備份檔，之後可以還原。</p>') +
+    '<p class="ee-bk-stat"></p><div class="ee-bk-row"><button type="button" class="main" data-a="save">存成備份檔</button><button type="button" data-a="load">從備份檔還原</button></div>' +
+    '<div class="ee-bk-msg" aria-live="polite"></div><input type="file" accept=".json,application/json" hidden></div>';
+  document.body.appendChild(box);
+  const fab = box.querySelector('.ee-bk-fab'), msg = box.querySelector('.ee-bk-msg'), stat = box.querySelector('.ee-bk-stat'), file = box.querySelector('input[type=file]');
+  const say = (t, bad) => { msg.textContent = t; msg.style.color = bad ? '#c4321c' : ''; };
+  const fmt = t => { const d = new Date(t); return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); };
+  function refresh() {
+    const last = +ls.get(LASTK) || 0;
+    stat.textContent = '目前有 ' + count() + ' 筆紀錄；' + (last ? '上次備份 ' + fmt(last) : '還沒備份過') + '。';
+    fab.classList.toggle('dirty', count() > 0 && sig() !== base);
+  }
+  fab.addEventListener('click', () => { box.classList.toggle('open'); say(''); refresh(); const t = box.querySelector('.ee-bk-toast'); if (t) t.remove(); });
+  box.querySelector('.ee-bk-x').addEventListener('click', () => box.classList.remove('open'));
+  setTimeout(() => { base = sig(); refresh(); }, 2500);   /* 頁面自己建立的空紀錄不算「還沒備份」 */
+  setInterval(refresh, 3000); refresh();
+
+  /* ---------- 存成備份檔 ---------- */
+  async function exportAll() {
+    const data = {}; keys().forEach(k => { data[k] = ls.get(k); });
+    if (!Object.keys(data).length) { say('目前沒有任何紀錄可以備份。', true); return; }
+    const d = new Date(), name = 'ee-backup-' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '-' + pad2(d.getHours()) + pad2(d.getMinutes()) + '.json';
+    const text = JSON.stringify({ app: 'ee-backup', v: 1, saved: d.toISOString(), origin: location.host, keys: data });
+    try {
+      const dl = window.claude && typeof window.claude.use === 'function' ? await window.claude.use('downloads') : null;
+      if (dl) await dl.save({ filename: name, data: text });
+      else {
+        const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = name;
+        document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+      }
+      ls.set(LASTK, String(Date.now())); base = sig(); refresh();
+      say('已送出備份檔（' + name + '）。記得選「存到檔案」。');
+    } catch (e) {
+      say(e && e.code === 'declined' ? '已取消，沒有存。' : '存檔失敗' + (e && e.code ? '（' + e.code + '）' : '') + '，請再按一次。', true);
+    }
+  }
+
+  /* ---------- 從備份檔還原（合併，新的贏） ---------- */
+  function mergeInto(k, incoming) {
+    const cur = ls.get(k);
+    if (cur == null) return ls.set(k, incoming) ? 'new' : 'fail';
+    let a, b; try { a = JSON.parse(cur); b = JSON.parse(incoming); } catch (e) { return 'keep'; }
+    if (!a || !b || typeof a !== 'object' || typeof b !== 'object') return 'keep';
+    let out = a, changed = false;
+    if (k.indexOf('ee-sync:') === 0) {
+      Object.keys(b).forEach(id => { const x = a[id], y = b[id]; if (y && (!x || (y.t || 0) > (x.t || 0))) { out[id] = y; changed = true; } });
+    } else if (k.indexOf('ee-trk:') === 0) {
+      out.recs = out.recs || {}; out.seed = out.seed || {}; out.tot = out.tot || {};
+      Object.keys(b.recs || {}).forEach(id => { const x = out.recs[id], y = b.recs[id]; if (y && (!x || (y.t || 0) > (x.t || 0))) { out.recs[id] = y; changed = true; } });
+      Object.keys(b.seed || {}).forEach(id => { if (!out.seed[id]) { out.seed[id] = b.seed[id]; changed = true; } });
+      Object.keys(b.tot || {}).forEach(id => { if (!(id in out.tot)) { out.tot[id] = b.tot[id]; changed = true; } });
+    } else return 'keep';     /* 設定類（筆、主題、進度…）：這台已經有就不動 */
+    if (!changed) return 'same';
+    return ls.set(k, JSON.stringify(out)) ? 'merged' : 'fail';
+  }
+  async function importFrom(f) {
+    try {
+      const j = JSON.parse(await f.text());
+      if (!j || j.app !== 'ee-backup' || !j.keys) { say('這不是備份檔（要選 ee-backup-…json）。', true); return; }
+      let n = { new: 0, merged: 0, same: 0, keep: 0, fail: 0 };
+      Object.keys(j.keys).forEach(k => { if (k.indexOf('ee-') === 0 && k !== LASTK && typeof j.keys[k] === 'string') n[mergeInto(k, j.keys[k])]++; });
+      if (n.fail) { say('有 ' + n.fail + ' 項寫不進這個瀏覽器（儲存空間被擋住），請改用 Safari 直接開網頁再試。', true); return; }
+      say('還原完成：新增 ' + n.new + ' 項、合併 ' + n.merged + ' 項。重新載入中…');
+      setTimeout(() => location.reload(), 900);
+    } catch (e) { say('讀不了這個檔案，請確認選的是備份檔。', true); }
+  }
+  box.addEventListener('click', e => {
+    const b = e.target.closest('button[data-a]'); if (!b) return;
+    if (b.dataset.a === 'save') exportAll(); else file.click();
+  });
+  file.addEventListener('change', () => { const f = file.files && file.files[0]; file.value = ''; if (f) importFrom(f); });
+
+  /* ---------- 提醒（iPad 內嵌時，每次打開提醒一下） ---------- */
+  if (risky) {
+    const t = document.createElement('div'); t.className = 'ee-bk-toast';
+    t.textContent = 'iPad 關掉視窗會清掉紀錄。按這個 💾 可以備份到「檔案」，回來再還原。';
+    box.appendChild(t); setTimeout(() => t.remove(), 9000);
+  }
+  window.__EE_BACKUP = { export: exportAll, sig, count };
+})();
