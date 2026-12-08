@@ -216,7 +216,7 @@
       <h2>二極體電流：短時間、大電流<span class="h2-en">DIODE CURRENT</span></h2>
       <p class="lede">漣波越小，二極體開門的時間越短；短時間內要補足電荷，所以峰值電流很大。</p>
       <div class="tf">
-        <div class="tf-txt"><ul class="kp"><li>二極體只在峰值前一小段 <b>Δt</b> 導通（Fig 2.10）。</li><li>要在 Δt 內補回整段放掉的電 → 電流<b>又尖又大</b>。</li><li>導通時：i<sub>D</sub> = i<sub>C</sub> + i<sub>R</sub>（Fig 2.11）。</li><li>i<sub>C</sub> 是一個三角形 → 平均 = 峰值的一半。</li></ul></div>
+        <div class="tf-txt"><ul class="kp"><li>二極體只在峰值前一小段 <b>Δt</b> 導通（Fig 2.10）。</li><li>要在 Δt 內補回整段放掉的電 → 電流<b>又尖又大</b>。</li><li>V<sub>r</sub> 很小 → Δt 很短 → ωt 很小，cos ωt 可以用<b>泰勒展開</b>：cos ωt ≅ 1 − (ωt)<sup>2</sup>/2（2-21）。</li><li>導通時：i<sub>D</sub> = i<sub>C</sub> + i<sub>R</sub>（Fig 2.11）。</li><li>i<sub>C</sub> 是一個三角形 → 平均 = 峰值的一半。</li></ul></div>
         <div class="tf-figs"><div class="tf-fig" data-k3="w_cur"></div><div class="tf-fig" data-c2f="filt"></div></div>
       </div>
       <div class="fgrid"><div class="fcard"><div class="mx">ωΔt = <span class="rt">√<span class="sq"><span class="fr"><span>2V<sub>r</sub></span><span>V<sub>M</sub></span></span></span></span></div><div class="fcap">導通角（2.16）</div></div><div class="fcard key"><div class="mx">i<sub>D,peak</sub> ≅ <span class="fr"><span>V<sub>M</sub></span><span>R</span></span>(1 + π<span class="rt">√<span class="sq"><span class="fr"><span>2V<sub>M</sub></span><span>V<sub>r</sub></span></span></span></span>)</div><div class="fcap">二極體峰值電流</div></div><div class="fcard"><div class="mx">i<sub>D,avg</sub> ≅ <span class="fr"><span>V<sub>M</sub></span><span>R</span></span>(1 + <span class="fr"><span>π</span><span>2</span></span><span class="rt">√<span class="sq"><span class="fr"><span>2V<sub>M</sub></span><span>V<sub>r</sub></span></span></span></span>)</div><div class="fcap">導通期間的平均</div></div><div class="fcard"><div class="mx">i<sub>D(avg)</sub> = i<sub>D,avg</sub> × <span class="fr"><span>Δt</span><span>T<sub>p</sub></span></span><br><span class="fr"><span>Δt</span><span>T<sub>p</sub></span></span> = <span class="fr"><span>1</span><span>π</span></span><span class="rt">√<span class="sq"><span class="fr"><span>2V<sub>r</sub></span><span>V<sub>M</sub></span></span></span></span></div><div class="fcap">整個週期的平均（全波）</div></div></div>
@@ -226,7 +226,7 @@
           <li><span class="d-eq">i<sub>D</sub> = C<span class="fr"><span>dv<sub>O</sub></span><span>dt</span></span> + <span class="fr"><span>v<sub>O</sub></span><span>R</span></span></span>
             <div class="why">導通時電流一部分充電容、一部分給負載（KCL）。</div></li>
           <li><span class="d-eq">v<sub>O</sub> = V<sub>M</sub>cos ωt ≅ V<sub>M</sub>[1 − <span class="fr"><span>1</span><span>2</span></span>(ωt)<sup>2</sup>]</span>
-            <div class="why">把峰值放在 t = 0。Δt 很短，cos 用泰勒展開。</div></li>
+            <div class="why">V<sub>r</sub> 很小 → ON 時間很短，ωt 很小，所以 cos 可以用泰勒展開。把峰值放在 t = 0（投影片 2-21）。</div></li>
           <li><span class="d-eq">i<sub>C</sub> = −ωCV<sub>M</sub> · ωt</span>
             <div class="why">對時間微分。一條往下的直線，t = 0 時為 0。</div></li>
           <li><span class="d-eq">i<sub>C,peak</sub> = ωCV<sub>M</sub> · ωΔt</span>

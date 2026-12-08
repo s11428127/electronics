@@ -10,7 +10,7 @@
   const NO = { filter: '01', ripple: '01', whyon: '補', dcur: '02', design: '03', clamp: '04', multi: '05', ex211: '06', logic: '07' };
   const sub = s => s.replace(/(^|[^A-Za-z])([A-Za-zγ])_([A-Za-z0-9γ]+)/g, '$1$2<sub>$3</sub>');
   const C = (sec, n, title, q, en, b, ex) =>
-    items.push({ id: 'c24' + sec + '-' + n, kind: 'cf', sec, no: NO[sec] + '-' + n, link: P + '#' + sec, title, q: sub(q), en: sub(en), b, ex });
+    items.push({ id: 'c24' + sec + '-' + n, kind: 'cf', sec, no: NO[sec] + '-' + n, link: P + '#' + sec, title, q: sub(q), en: sub(en), b, ex: sub(ex) });
 
   /* 補課：為什麼只在峰值前導通（12/6 使用者問） */
   C('whyon', 1, '導通條件', '濾波電路的理想二極體，只有在陽極的 v_S {0} 陰極的電容電壓 v_O 時才導通。', 'The ideal diode in the filter circuit conducts only when v_S at the anode is ___ the capacitor voltage v_O at the cathode.',
@@ -74,7 +74,7 @@
   C('dcur', 3, 'KCL', '充電期間：i_D = {0} + i_R。', 'During charging, i_D = ___ + i_R.',
     [S(['i_C', 'i_L', 'i_S', '0'])], '投影片 2-21：i_D = C dv_O/dt + v_O/R。');
   C('dcur', 4, '泰勒展開', 'V_ripple 甚小 → ON 時間甚短，可以用泰勒展開 cos ωt ≅ {0}。', 'For short conduction, cos ωt ≅ ___.',
-    [S(['1 − (ωt)²/2', '1 + ωt', 'ωt', '1'])], '投影片 2-21、2-22。');
+    [S(['1 − (ωt)²/2', '1 + ωt', 'ωt', '1'])], '投影片 2-21：V_r 甚小 → Diode ON 的時間甚短，才可以用泰勒展開 cos ωt ≅ 1 − (ωt)²/2。本頁「02 二極體電流」推導第 2 步。');
   C('dcur', 5, '電容電流', 'i_C = −ωCV_M·ωt，對時間是 {0}。', 'i_C = −ωCV_M·ωt is a ___ in time.',
     [S(['遞減直線', '遞增指數', '正弦波', '常數'])], '投影片 2-22：類似 −kt。');
   C('dcur', 6, '三角形', '二極體充電期間，電容電流可以近似成 {0}，所以平均值是峰值的 {1}。', 'During charging, i_C is approximately a ___, so its average is ___ of the peak.',
