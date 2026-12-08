@@ -177,7 +177,7 @@
 
   let on = false, finger = false, penSeen = false, prevTool = 'pen', tT = 0;
   function toast(t, ms) { tst.textContent = t; tst.hidden = false; clearTimeout(tT); tT = setTimeout(() => { tst.hidden = true; }, ms || 2200); }
-  const statusTxt = () => (__SYNC.status() === 'on' ? '☁ 自動存到你的帳號' : __SYNC.status() === 'error' ? '⚠ 雲端同步失敗，先存在這台裝置' : '自動存在這台裝置');
+  const statusTxt = () => (__SYNC.status() === 'on' ? '☁ 自動存到你的帳號' : '⚠ 沒存到雲端' + (__SYNC.why() ? '（' + ({ denied: '你按了不允許', 'no-user': '沒登入', 'no-db': '沒授權', 'no-claude': '不是在 claude.ai 裡' }[__SYNC.why()] || __SYNC.why()) + '）' : '') + '，關掉視窗會不見');
   function setOn(v) {
     on = v; document.body.classList.toggle('ann-on', on); bar.hidden = !on; fab.hidden = on; pop.hidden = true;
     if (on) { paintBar(); toast('Pencil 直接寫，手指捲動；兩指點一下切換橡皮擦。' + statusTxt(), 3500); }

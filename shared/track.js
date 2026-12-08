@@ -108,6 +108,7 @@
   async function connect() {
     try {
       if (!window.claude || typeof window.claude.use !== 'function') { cloud.why = 'no-claude'; return false; }
+      if (window.__SYNC && window.__SYNC.grant && (await window.__SYNC.grant()) === 'denied') { cloud.why = 'denied'; setStatus('error'); return true; }
       const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
       if (!db) { cloud.why = 'no-db'; return false; }
       const id = user ? await user.id() : null;
@@ -415,7 +416,9 @@
     const c = counts(), d = doc(PAGE);
     const tot = { sec: c.secT, sc: c.scT, q: c.qT, hw: c.hw };
     if (JSON.stringify(d.tot) !== JSON.stringify(tot)) { d.tot = tot; save(PAGE); }
-    const st = cloud.status === 'on' ? '☁ 已同步到你的帳號' : cloud.status === 'error' ? '⚠ 雲端同步失敗，先存在這台裝置' : '只存在這台裝置';
+    const WHY = { denied: '你按了「不允許」（重新整理會再問一次）', 'no-user': '沒有登入 claude.ai', 'no-db': '沒拿到雲端授權', 'no-claude': '不是在 claude.ai 裡打開' };
+    const why = cloud.why ? '：' + (WHY[cloud.why] || cloud.why) : '';
+    const st = cloud.status === 'on' ? '☁ 已同步到你的帳號' : '⚠ 沒存到雲端' + why + '。只存在這個視窗，關掉會不見';
     setH(sum, '<b>📈 學習紀錄</b>' +
       (c.secT ? '<span>講義 ' + c.sec + '/' + c.secT + '</span>' : '') +
       (c.scT ? '<span>故事 ' + c.sc + '/' + c.scT + ' 畫面</span>' : '') +
