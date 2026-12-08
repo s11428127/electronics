@@ -74,7 +74,7 @@
   function save(k) { lsSet(k, docs[k]); push(k); }
 
   /* ---------------- 雲端 ---------------- */
-  const cloud = { col: null, status: 'local', timers: {}, busy: {}, again: {} };
+  const cloud = { col: null, status: 'local', why: '', timers: {}, busy: {}, again: {} };
   const docId = k => 'trk_' + k.replace(/[^A-Za-z0-9_-]/g, '_');
   function setStatus(s) { cloud.status = s; emit(); }
   function push(k) {
@@ -88,8 +88,8 @@
     try {
       const d = docs[k];
       await cloud.col.doc(docId(k)).set({ kind: 'trk', ch: k, recs: d.recs, tot: d.tot, seed: d.seed, updated: NOW() });
-      if (cloud.status !== 'on') setStatus('on');
-    } catch (e) { setStatus('error'); }
+      cloud.last = NOW(); if (cloud.status !== 'on') setStatus('on');
+    } catch (e) { cloud.why = (e && (e.code || e.message)) || 'write'; setStatus('error'); clearTimeout(cloud.timers[k]); cloud.timers[k] = setTimeout(() => send(k), 15000); }
     cloud.busy[k] = 0;
     if (cloud.again[k]) { cloud.again[k] = 0; send(k); }
   }
@@ -103,21 +103,36 @@
       if (before !== JSON.stringify(m)) emit();
     } catch (e) { setStatus('error'); }
   }
+  /* 連雲端：拿不到授權／沒登入／出錯都會再試；iPad 切回前景、網路回來時也重新連 */
+  let connecting = false;
   async function connect() {
     try {
-      if (!window.claude || typeof window.claude.use !== 'function') return false;
+      if (!window.claude || typeof window.claude.use !== 'function') { cloud.why = 'no-claude'; return false; }
       const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+      if (!db) { cloud.why = 'no-db'; return false; }
       const id = user ? await user.id() : null;
-      if (!db || !id) return true;
+      if (!id) { cloud.why = 'no-user'; return false; }
       cloud.col = db.collection('data/users/' + id);
-      setStatus('on');
+      cloud.why = ''; setStatus('on');
       await Promise.all(Object.keys(docs).map(pull));
-    } catch (e) { setStatus('error'); }
-    return true;
+      return true;
+    } catch (e) { cloud.why = (e && (e.code || e.message)) || 'error'; setStatus('error'); return false; }
   }
   /* 第一次用到某一份紀錄（例：首頁才知道要看 hw1）→ 已連上雲端就順便拉一次 */
   function ensure(k) { if (!docs[k]) { doc(k); if (cloud.col) pull(k); } return docs[k]; }
-  (function tryConnect(n) { connect().then(ok => { if (!ok && n < 5) setTimeout(() => tryConnect(n + 1), 800 * (n + 1)); }); })(0);
+  function tryConnect(n) {
+    if (cloud.col) return;
+    if (n === 0) { if (connecting) return; connecting = true; }
+    connect().then(ok => {
+      if (ok || n >= 14) { connecting = false; return; }
+      setTimeout(() => tryConnect(n + 1), Math.min(1500 * (n + 1), 15000));
+    });
+  }
+  tryConnect(0);
+  const again = () => { if (!cloud.col && !connecting) tryConnect(0); else if (cloud.col) Object.keys(docs).forEach(pull); };
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') again(); });
+  window.addEventListener('online', again);
+  window.addEventListener('pageshow', again);
 
   /* ---------------- 小元件 ---------------- */
   const xBtn = (k, key) => '<button type="button" class="trk-x" data-doc="' + k + '" data-key="' + key + '" title="刪除這筆紀錄" aria-label="刪除這筆紀錄">✕</button>';
@@ -441,5 +456,5 @@
   if (storyRoot && !storyRoot.__story) storyRoot.addEventListener('story:ready', render);
   render();
   setTimeout(render, 600);
-  window.__TRK = { get, set, del, docs, PAGE };
+  window.__TRK = { get, set, del, docs, PAGE, last: () => cloud.last || 0, reconnect: () => { connecting = false; cloud.col = null; tryConnect(0); } };
 })();

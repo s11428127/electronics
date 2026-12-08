@@ -387,3 +387,4 @@ item 有 `zh` → `shared/hw.js` 以英文題幹為主，中文收在「中文�
 - 原因：站在 claude.ai 裡是**內嵌網頁**，iPad（WebKit）把嵌入網頁的 localStorage 當暫存（依網路上 WebKit 回報：分割、關掉就清）；`sync.js`／`track.js` 存失敗還會悄悄吞掉錯誤。純網頁沒辦法在 iPad 上「靜悄悄」存到本機檔案。
 - 做法：`shared/sync.js` 最後加「💾 備份」浮動鈕（左下，所有載入 sync.js 的頁面都有）：存成 `ee-backup-YYYYMMDD-HHmm.json`（用 `downloads` capability → iPad App 的分享選單可存到「檔案」）、從備份檔還原（合併：`ee-sync:*`、`ee-trk:*` 每筆比 t 新的贏，設定類本機有就不動；還原完自動重新載入）。有新紀錄還沒備份時按鈕右上紅點。iPad 內嵌時每次開頁提醒一次。
 - 備份範圍＝這個瀏覽器 `ee-` 開頭全部資料（所有科目共用一份）。
+- 12/8 後續：使用者說「之前寫完都會自己儲存」→ 查雲端 `data/users/<id>`：最後一次寫入是 12/6 23:28（台灣），之後 iPad 上的紀錄完全沒進雲端；手寫 `sync_ann_*` 從來沒有任何一份。判斷是**連雲端只試一次，那刻沒拿到 db／user 授權就整頁只存本機**（`sync.js`、`track.js` 的 `connect()` 回 `true` 不重試）。已改：沒拿到授權／沒登入／出錯都會再試（最多 15 次、間隔 1.5→15 秒）；切回前景（`visibilitychange`）、網路回來（`online`）、`pageshow` 再連；寫入失敗 15 秒後自動重送；💾 面板顯示雲端狀態、原因（不是在 claude.ai 裡／沒授權／沒登入／錯誤碼）、最後存到雲端時間，並有「重新連線雲端」。用假的 `window.claude` 測過：db 前兩次回 null、寫入前兩次失敗，都能自己恢復並把作答寫進雲端。

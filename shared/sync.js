@@ -10,11 +10,11 @@
   'use strict';
   const LIMIT = 200000, TOMB = 45 * 864e5;
   const stores = {}, statusFns = [];
-  const cloud = { col: null, status: 'local' };
+  const cloud = { col: null, status: 'local', why: '' };
   const enc = window.TextEncoder ? new TextEncoder() : null;
   const bytes = s => enc ? enc.encode(s).length : s.length * 3;
   const safe = s => s.replace(/[^A-Za-z0-9_-]/g, '_');
-  function setStatus(s) { if (cloud.status !== s) { cloud.status = s; statusFns.forEach(f => { try { f(s); } catch (e) {} }); } }
+  function setStatus(s, why) { if (why !== undefined) cloud.why = why; if (cloud.status !== s) { cloud.status = s; statusFns.forEach(f => { try { f(s); } catch (e) {} }); } }
 
   /* 依大小切成好幾份 */
   function pack(items) {
@@ -56,8 +56,8 @@
           sent[i] = body;
         }
         sent.length = n;
-        parts = n; setStatus('on');
-      } catch (e) { setStatus('error'); }
+        parts = n; cloud.last = Date.now(); setStatus('on', '');
+      } catch (e) { setStatus('error', (e && (e.code || e.message)) || 'write'); clearTimeout(timer); timer = setTimeout(send, 15000); }
       busy = false;
       if (again) { again = false; send(); }
     }
@@ -73,7 +73,7 @@
         Object.keys(items).forEach(id => { const b = remote[id]; if (!b || (items[id].t || 0) > (b.t || 0)) needPush = true; });
         if (changed) { keep(); emit(true); }
         if (needPush) send();
-      } catch (e) { setStatus('error'); }
+      } catch (e) { setStatus('error', (e && (e.code || e.message)) || 'read'); }
     }
     const api = {
       name,
@@ -90,21 +90,36 @@
     return api;
   }
 
+  /* 連雲端：拿不到授權／沒登入／出錯都會再試（iPad 切回前景、網路回來時也會重新連），不再「一次沒成功就整頁只存本機」 */
+  let connecting = false;
   async function connect() {
     try {
-      if (!window.claude || typeof window.claude.use !== 'function') return false;
+      if (!window.claude || typeof window.claude.use !== 'function') { cloud.why = 'no-claude'; return false; }
       const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+      if (!db) { cloud.why = 'no-db'; return false; }
       const id = user ? await user.id() : null;
-      if (!db || !id) return true;
+      if (!id) { cloud.why = 'no-user'; return false; }
       cloud.col = db.collection('data/users/' + id);
-      setStatus('on');
+      setStatus('on', '');
       await Promise.all(Object.keys(stores).map(k => stores[k]._pull()));
-    } catch (e) { setStatus('error'); }
-    return true;
+      return true;
+    } catch (e) { cloud.why = (e && (e.code || e.message)) || 'error'; setStatus('error'); return false; }
   }
-  (function tryConnect(n) { connect().then(ok => { if (!ok && n < 5) setTimeout(() => tryConnect(n + 1), 800 * (n + 1)); }); })(0);
+  function tryConnect(n) {
+    if (cloud.col) return;
+    if (n === 0) { if (connecting) return; connecting = true; }
+    connect().then(ok => {
+      if (ok || n >= 14) { connecting = false; return; }
+      setTimeout(() => tryConnect(n + 1), Math.min(1500 * (n + 1), 15000));
+    });
+  }
+  tryConnect(0);
+  const again = () => { if (!cloud.col && !connecting) tryConnect(0); else if (cloud.col) Object.keys(stores).forEach(k => stores[k]._pull()); };
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') again(); });
+  window.addEventListener('online', again);
+  window.addEventListener('pageshow', again);
 
-  window.__SYNC = { open, status: () => cloud.status, onStatus: fn => statusFns.push(fn), safe };
+  window.__SYNC = { open, status: () => cloud.status, why: () => cloud.why, last: () => cloud.last || 0, reconnect: () => { connecting = false; cloud.col = null; tryConnect(0); }, onStatus: fn => statusFns.push(fn), safe };
 })();
 
 /* ============================================================
@@ -145,7 +160,7 @@
     '<div class="ee-bk-panel" role="dialog" aria-label="備份與還原"><button type="button" class="ee-bk-x" aria-label="關閉">×</button>' +
     '<b>💾 備份你的紀錄</b>' +
     (risky ? '<p>iPad 會把嵌在 claude.ai 裡的網頁資料<span class="k">關掉視窗就清掉</span>。所以請按「存成備份檔」，存進『檔案』App；下次回來按「從備份檔還原」就全部回來。</p>' : '<p>作答、手寫、學習紀錄只存在這個瀏覽器裡。換裝置、清除網站資料前，先存成備份檔，之後可以還原。</p>') +
-    '<p class="ee-bk-stat"></p><div class="ee-bk-row"><button type="button" class="main" data-a="save">存成備份檔</button><button type="button" data-a="load">從備份檔還原</button></div>' +
+    '<p class="ee-bk-stat"></p><div class="ee-bk-row"><button type="button" class="main" data-a="save">存成備份檔</button><button type="button" data-a="load">從備份檔還原</button></div><div class="ee-bk-row"><button type="button" data-a="reconnect">重新連線雲端</button></div>' +
     '<div class="ee-bk-msg" aria-live="polite"></div><input type="file" accept=".json,application/json" hidden></div>';
   document.body.appendChild(box);
   const fab = box.querySelector('.ee-bk-fab'), msg = box.querySelector('.ee-bk-msg'), stat = box.querySelector('.ee-bk-stat'), file = box.querySelector('input[type=file]');
@@ -153,13 +168,17 @@
   const fmt = t => { const d = new Date(t); return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); };
   function refresh() {
     const last = +ls.get(LASTK) || 0;
-    stat.textContent = '目前有 ' + count() + ' 筆紀錄；' + (last ? '上次備份 ' + fmt(last) : '還沒備份過') + '。';
+    const S = window.__SYNC, st = S ? S.status() : 'local', why = S ? S.why() : '';
+    const WHY = { 'no-claude': '不是在 claude.ai 裡打開', 'no-db': '這次沒拿到雲端授權', 'no-user': '沒有登入 claude.ai' };
+    const cl = st === 'on' ? '☁ 雲端已連上（' + (Math.max(S.last(), window.__TRK && window.__TRK.last ? window.__TRK.last() : 0) ? '最後存到雲端 ' + fmt(Math.max(S.last(), window.__TRK && window.__TRK.last ? window.__TRK.last() : 0)) : '還沒有新紀錄') + '）' : '⚠ 雲端沒連上' + (why ? '：' + (WHY[why] || why) : '') + '，紀錄只存在這個視窗';
+    stat.textContent = '目前有 ' + count() + ' 筆紀錄；' + (last ? '上次備份 ' + fmt(last) : '還沒備份過') + '。' + cl;
     fab.classList.toggle('dirty', count() > 0 && sig() !== base);
   }
   fab.addEventListener('click', () => { box.classList.toggle('open'); say(''); refresh(); const t = box.querySelector('.ee-bk-toast'); if (t) t.remove(); });
   box.querySelector('.ee-bk-x').addEventListener('click', () => box.classList.remove('open'));
   setTimeout(() => { base = sig(); refresh(); }, 2500);   /* 頁面自己建立的空紀錄不算「還沒備份」 */
   setInterval(refresh, 3000); refresh();
+  if (window.__SYNC) window.__SYNC.onStatus(refresh);
 
   /* ---------- 存成備份檔 ---------- */
   async function exportAll() {
@@ -212,7 +231,9 @@
   }
   box.addEventListener('click', e => {
     const b = e.target.closest('button[data-a]'); if (!b) return;
-    if (b.dataset.a === 'save') exportAll(); else file.click();
+    if (b.dataset.a === 'save') exportAll();
+    else if (b.dataset.a === 'reconnect') { say('重新連線中…'); window.__SYNC.reconnect(); if (window.__TRK && window.__TRK.reconnect) window.__TRK.reconnect(); setTimeout(() => { refresh(); say(window.__SYNC.status() === 'on' ? '雲端已連上。' : '還是沒連上，請先備份成檔案。', window.__SYNC.status() !== 'on'); }, 2500); }
+    else file.click();
   });
   file.addEventListener('change', () => { const f = file.files && file.files[0]; file.value = ''; if (f) importFrom(f); });
 
