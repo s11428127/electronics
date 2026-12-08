@@ -210,7 +210,7 @@
       '<div class="ann-pcs">' + COLORS.map(c => '<button type="button" data-pc="' + c + '" title="顏色"><i class="c' + c + '"></i></button>').join('') + '</div>' +
       '<label class="ann-sl"><span>粗細</span><b data-v="w"></b><input type="range" data-s="w" min="' + (isPen ? 0.2 : 4) + '" max="' + (isPen ? 4 : 30) + '" step="' + (isPen ? 0.1 : 1) + '" value="' + cfg.w[kind] + '"></label>' +
       (isPen ? '<label class="ann-sl"><span>筆畫穩定</span><b data-v="stab"></b><input type="range" data-s="stab" min="0" max="200" step="5" value="' + cfg.stab + '"></label>' +
-        '<label class="ann-sl ann-ck"><span>塗抹＝擦掉<small>在字上來回塗幾下，就把塗到的筆畫擦掉</small></span><input type="checkbox" data-s="scrub"' + (cfg.scrub ? ' checked' : '') + '></label>' +
+        '<label class="ann-sl ann-ck"><span>塗抹＝擦掉<small>在字上來回塗三趟以上，就把塗到的筆畫擦掉</small></span><input type="checkbox" data-s="scrub"' + (cfg.scrub ? ' checked' : '') + '></label>' +
         '<p class="ann-pop-n">穩定度越高，手抖的地方越平滑，但線會稍微「跟在筆後面」；超過 100% 是加強版，放開筆後線條會再修順一次。鋼筆、畫筆會跟著下筆力道變粗變細。</p>' : '') +
       '<p class="ann-pop-n">' + statusTxt() + '</p>';
     pop.dataset.kind = kind; pop.hidden = false;
@@ -375,13 +375,13 @@
     })).map(d => d.id);
   }
   function eraseAt(q) { hitAt(q).forEach(id => { if (store.get(id)) del(id); }); }
-  /* 判斷「來回塗」：掉頭 ≥ 4 次，而且走過的路 ≥ 範圍對角線的 3.5 倍（寫 m、w 這種字不會到） */
+  /* 判斷「來回塗」：掉頭 ≥ 5 次，而且走過的路 ≥ 範圍對角線的 4.8 倍（12/8 調低靈敏度：重描的 M、草寫 M、連寫 mm 都不會被當成塗抹；來回塗三趟以上才算） */
   function isScribble(q) {
     if (q.length < 12) return false;
     let len = 0, x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
     q.forEach((p, i) => { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); if (i) len += Math.hypot(p[0] - q[i - 1][0], p[1] - q[i - 1][1]); });
     const diag = Math.hypot(x1 - x0, y1 - y0);
-    if (diag < 10 || len < 3.5 * diag) return false;
+    if (diag < 10 || len < 4.8 * diag) return false;
     /* 沿 x、y 各數一次「掉頭」：反方向走超過門檻才算，抖一下不算 */
     const turns = (k, range) => {
       const th = Math.max(5, range * 0.25); let dir = 0, ext = q[0][k], n = 0;
@@ -393,7 +393,7 @@
       });
       return n;
     };
-    return Math.max(turns(0, x1 - x0), turns(1, y1 - y0)) >= 4;
+    return Math.max(turns(0, x1 - x0), turns(1, y1 - y0)) >= 5;
   }
   /* 加強版穩定：放開後用移動平均再修順（頭尾不動） */
   function soften(raw, k) {
