@@ -1,17 +1,21 @@
 /* ============================================================
-   電子學 CH3 PART 2 觀念填充題（自編練習，不用計算；只考講義 3-1～3-23 與 11/24 板書寫過的內容）
+   電子學 CH3 PART 2 觀念填充題（自編練習，不用計算；只考講義 3-1～3-23 與 11/24 板書寫過的內容；3-1～3-14 的節放 ch3-part1.html，3-15 起放 ch3-part2.html）
    每一小節 8 題。選項正解寫在第一個，hw.js 會打亂；選項不能有標籤、底線。
    用法：<div class="hw-list" data-bank="__CH32C" data-sec="fet"></div>
    ============================================================ */
 (function () {
   'use strict';
-  const P = 'ch3-part2.html';
+  const P1 = ['fet', 'struct', 'type', 'field', 'moscap'];  /* 原講義 PART 1（3-1～3-14）→ ch3-part1.html；其餘 → ch3-part2.html */
   const S = o => ({ o, a: 0 });
   const items = [];
-  const NO = { fet: '01', struct: '02', type: '03', field: '04', moscap: '05', nmos: '06', on: '07' };
+  const NO = { fet: '01', struct: '02', type: '03', field: '04', moscap: '05', enh: '01', nmos: '02', on: '03' }, CNT = {};
   const sub = s => s.replace(/(^|[^A-Za-z])([A-Za-zγ])_([A-Za-z0-9()]+)/g, '$1$2<sub>$3</sub>');
-  const C = (sec, n, title, q, en, b, ex, how) =>
-    items.push({ id: 'c32' + sec + '-' + n, kind: 'cf', sec, no: NO[sec] + '-' + n, how: !!how, link: P + '#' + sec, title, q: sub(q), en: sub(en), b, ex });
+  /* sec 寫 'enh/struct'：放在 enh 節、id 沿用 struct（12/10 拆頁時搬過去的題目，紀錄才對得上） */
+  const C = (sec, n, title, q, en, b, ex, how) => {
+    const [s, ids] = sec.split('/');
+    CNT[s] = (CNT[s] || 0) + 1;
+    items.push({ id: 'c32' + (ids || s) + '-' + n, kind: 'cf', sec: s, no: NO[s] + '-' + CNT[s], how: !!how, link: (P1.includes(s) ? 'ch3-part1.html' : 'ch3-part2.html') + '#' + s, title, q: sub(q), en: sub(en), b, ex });
+  };
 
   /* ═════════ 01 MOSFET 是什麼 ═════════ */
   C('fet', 1, 'MOSFET 的全名', 'MOSFET 的中文是 {0}。', 'MOSFET stands for ___.',
@@ -32,22 +36,31 @@
     [S(['單載子', '雙載子', '無載子', '光電'])], '投影片 3-8、3-10。');
 
   /* ═════════ 02 結構與基板效應 ═════════ */
-  C('struct', 1, '源極', '源極 S 的功能是 {0}。', 'The source S ___.',
+  C('enh/struct', 1, '源極', '源極 S 的功能是 {0}。', 'The source S ___.',
     [S(['提供載子流向通道', '從通道汲取載子', '控制通道高度', '把電流導到基板'])], '投影片 3-17。');
-  C('struct', 2, '汲極', '汲極 D 的功能是 {0}。', 'The drain D ___.',
+  C('enh/struct', 2, '汲極', '汲極 D 的功能是 {0}。', 'The drain D ___.',
     [S(['從通道汲取載子', '提供載子流向通道', '隔絕閘極', '當成基板'])], '投影片 3-17。');
-  C('struct', 3, 'NMOS 的井', 'NMOS 的源極和汲極是兩個 {0} 區，做在 {1} 型基板上。', 'The NMOS source and drain are ___ regions in a ___-type substrate.',
+  C('enh/struct', 3, 'NMOS 的井', 'NMOS 的源極和汲極是兩個 {0} 區，做在 {1} 型基板上。', 'The NMOS source and drain are ___ regions in a ___-type substrate.',
     [S(['n+', 'p+', 'SiO2', '金屬']), S(['p', 'n', '金屬', '絕緣'])], '投影片 3-16（Fig 3.5）。');
   C('struct', 4, '製程幾奈米', '製程「7 nm、5 nm」指的是通道的 {0}。', 'A "7 nm" process refers to the channel ___.',
-    [S(['長度 L', '寬度 W', '氧化層厚度', '基板厚度'])], '投影片 3-4、3-16。');
+    [S(['長度 L', '寬度 W', '氧化層厚度', '基板厚度'])], '投影片 3-4。');
   C('struct', 5, 'L 縮小', '縮小通道長度 L，可以讓電晶體 {0}。', 'Shrinking L gives ___.',
     [S(['效能更高、功耗更低', '效能更低、功耗更高', '電壓更高', '尺寸更大'])], '投影片 3-4。');
-  C('struct', 6, '閘極材料', '閘極可以是金屬，通常是高摻雜的 {0}。', 'The gate can be metal but is usually heavily doped ___.',
+  C('enh/struct', 6, '閘極材料', '閘極可以是金屬，通常是高摻雜的 {0}。', 'The gate can be metal but is usually heavily doped ___.',
     [S(['多晶矽', '二氧化矽', '鍺', '銅'])], '投影片 3-16（poly gate）。');
   C('struct', 7, '基板效應', '對 NMOS，V_SB 增加時空乏區變寬，V_th {0}，更 {1} 導通。', 'For NMOS, as V_SB increases, V_th ___ and it is ___ to turn on.',
     [S(['上升', '下降', '不變', '變成 0']), S(['難', '容易', '快', '常'])], '投影片 3-4。');
   C('struct', 8, 'B 接哪裡', '大多數情況下，基板極 B 會跟 {0} 相接，以減少基板效應。', 'In most cases the body B is tied to ___.',
     [S(['源極 S', '汲極 D', '閘極 G', '電源正端'])], '投影片 3-4；符號上 S、B 連線也代表接在一起（3-5）。');
+
+  C('struct', 9, '放大與開關', '閘極電壓決定元件的導電度，所以 MOSFET 可以拿來 {0}。', 'Because the gate voltage controls conductivity, a MOSFET can be used for ___.',
+    [S(['放大與開關', '整流與濾波', '發光與照明', '儲存電荷'])], '投影片 3-3（Wikipedia 那段：amplifying or switching）。');
+  C('struct', 10, '絕緣閘極', 'MOSFET 的閘極是 {0}（insulated gate）。', 'A MOSFET has an ___ gate.',
+    [S(['絕緣的', '直接接通道的', '接地的', '浮接在基板裡的'])], '投影片 3-3：It has an insulated gate。');
+  C('struct', 11, '調 B 電壓', '特殊設計會調節 BODY 極的電壓，用來改變 {0}。', 'Special designs adjust the body voltage to change ___.',
+    [S(['臨界電壓 Vth', '通道長度 L', '氧化層厚度', '源極材料'])], '投影片 3-4 (3)。');
+  C('struct', 12, '基板極', '四個極裡，B 叫做 {0}。', 'Among the four terminals, B is the ___.',
+    [S(['基板極（BODY 極）', '閘極', '源極', '汲極'])], '投影片 3-3、3-4。');
 
   /* ═════════ 03 空乏型與增強型 ═════════ */
   C('type', 1, 'FET 兩大類', '場效電晶體分成 {0} 和 MOSFET。', 'FETs are divided into ___ and MOSFETs.',
@@ -100,11 +113,20 @@
     [S(['少數載子（電子）', '多數載子（電洞）', '正離子', '金屬原子'])], '投影片 3-13（Fig 3.3(c)）。');
   C('moscap', 7, '反轉的意思', '「反轉」是指原本的 {0} 區域變成 {1}。', 'Inversion means the region changes from ___ to ___.',
     [S(['p type', 'n type', '金屬', '絕緣體']), S(['n type', 'p type', '金屬', '絕緣體'])], '投影片 3-13 Remark (2)。');
-  C('moscap', 8, 'n 基板', 'n 型基板要產生電洞反轉層，閘極要加 {0} 電壓（PMOS）。', 'For an n-substrate hole inversion layer, the gate voltage must be ___.',
+  C('enh/moscap', 8, 'n 基板', 'n 型基板要產生電洞反轉層，閘極要加 {0} 電壓（PMOS）。', 'For an n-substrate hole inversion layer, the gate voltage must be ___.',
     [S(['夠負的', '正的', '零', '交流'])], '投影片 3-14、3-15。');
 
+  C('moscap', 9, 'n 基板加正壓', 'n 型基板的 MOS 電容加正閘極電壓，電子被吸到界面形成 {0}。', 'For an n-substrate MOS capacitor with a positive gate, electrons form an ___.',
+    [S(['電子累積層', '電洞反轉層', '空乏區', '電洞累積層'])], '投影片 3-14（Fig 3.4）。');
+
+  /* ═════════ PART 2 頁 01 增強型概念與結構（3-15、3-16）═════════ */
+  C('enh', 1, '尺寸', 'NMOS 的通道長度 L {0}，通道寬度 W 約 10 μm，氧化層厚度 t_ox ≤ 400 Å。', 'The NMOS channel length L is ___, W ≈ 10 μm, t_ox ≤ 400 Å.',
+    [S(['< 1 μm', '≈ 10 μm', '≈ 1 mm', '≤ 400 Å'])], '投影片 3-16。');
+  C('enh', 2, '場氧化層', 'Fig 3.5(b) 中，成長在電晶體外圍的厚氧化層叫 {0}。', 'In Fig 3.5(b), the thick oxide around the transistor is the ___.',
+    [S(['場氧化層（field oxide）', '閘極氧化層', '空乏區', '反轉層'])], '投影片 3-16。');
+
   /* ═════════ 06 NMOS 與臨界電壓 ═════════ */
-  C('nmos', 1, '通道區', 'MOSFET 的電流由 {0} 電荷流動形成，所以它又叫通道區。', 'MOSFET current comes from the ___ charge, so it is called the channel.',
+  C('enh/nmos', 1, '通道區', 'MOSFET 的電流由 {0} 電荷流動形成，所以它又叫通道區。', 'MOSFET current comes from the ___ charge, so it is called the channel.',
     [S(['反轉層', '累積層', '空乏區', '氧化層'])], '投影片 3-16。');
   C('nmos', 2, '增強型命名', '因為要加 vG > 0 才能產生電子反轉層，所以叫 {0} MOSFET。', 'Because vG > 0 is needed for the inversion layer, it is called ___ MOSFET.',
     [S(['增強型', '空乏型', '接面型', '雙極性'])], '投影片 3-17 Remark 1。');
@@ -120,6 +142,9 @@
     [S(['= 0', '> 0', '最大', '跟 vDS 成正比'])], '投影片 3-18、3-19（Fig 3.7(a)）。');
   C('nmos', 7, 'D–B 接面', 'Fig 3.7 中，汲極與基板的 pn 接面是 {0}，所以電流只存在於通道。', 'In Fig 3.7, the drain–body junction is ___, so current flows only in the channel.',
     [S(['反向偏壓', '順向偏壓', '短路', '崩潰'])], '投影片 3-19。');
+
+  C('nmos', 9, '電流和誰有關', '電流的大小與 vGS 有關，也與 {0} 有關。', 'The current depends on vGS and also on ___.',
+    [S(['vDS', 'vSB', '基板厚度', '頻率'])], '投影片 3-17 Remark 4。');
 
   /* ═════════ 07 導通條件與偏壓（板書） ═════════ */
   C('on', 1, '板書第一步', '板書：給名稱 E-NMOS，第一步是 {0}。', 'Board notes: given "E-NMOS", the first step is ___.',

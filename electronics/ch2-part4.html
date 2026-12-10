@@ -53,7 +53,7 @@
         <span class="chip">25 個畫面的故事模式</span>
         <span class="chip">每種情況一張圖</span>
         <span class="chip">6 個互動模組</span>
-        <span class="chip">13 題計算練習</span>
+        <span class="chip">HW4 第 1～3 題</span>
         <span class="chip">72 題觀念填充</span>
       </div>
       <div class="lec-links"><a href="ch2-1117.html">📝 11/17 上課筆記（箝位器，純板書）</a><a href="ch2-1118.html">📝 11/18 上課筆記（純板書）</a><a href="ch2-part3.html">⏮ CH2 PART 3：截波與箝位</a></div>
@@ -76,7 +76,7 @@
     <div class="sec-pick" id="sec-pick"></div>
 
     <section class="sec" id="filter">
-      <div class="eyebrow"><span class="part-tag">原講義 Chapter 2（FINAL）</span>01 · 投影片 2-15～2-20 · 2.1.3 Filters · Fig 2.8、2.9 · Example 2.3</div>
+      <div class="eyebrow"><span class="part-tag">原講義 Chapter 2（FINAL）</span>01 · 投影片 2-15～2-20 · 2.1.3 Filters · Fig 2.8、2.9 · Example 2.3 <a class="hw-tag" href="#hw4-filter">📝 HW4 第 1 題</a></div>
       <h2>濾波電容與漣波<span class="h2-en">FILTER CAPACITOR AND RIPPLE</span></h2>
       <p class="lede">整流完的電壓一包一包。電阻旁並一顆電容，像水塔一樣「來電時存、沒來電時放」，輸出就變平。</p>
       <div class="tf">
@@ -150,7 +150,7 @@
           <li><span class="x">✗</span> f 用輸出頻率（全波 120 Hz）。<span class="o">✓ f 是 v<sub>S</sub> 的頻率</span></li>
         </ul>
       </div>
-      <div class="exbook" id="pp-filter" data-bank="__CH24EX" data-sec="filter" data-title="🧮 計算練習（自編，照講義例題改數字）"></div>
+      <div class="exbook" id="hw4-filter" data-bank="__HW4" data-sec="filter" data-title="📝 HW4 作業原題"></div>
       <div class="cf-wrap" id="cf-filter">
         <h3>🧠 觀念填充 01-1（不用算，用選的）</h3>
         <div class="hw-list" data-bank="__CH24C" data-sec="filter"></div>
@@ -257,7 +257,6 @@
           <li><span class="x">✗</span> 峰值和平均用同一個係數。<span class="o">✓ 峰值 π、導通期間平均 π/2</span></li>
         </ul>
       </div>
-      <div class="exbook" id="pp-dcur" data-bank="__CH24EX" data-sec="dcur" data-title="🧮 計算練習（自編，照講義例題改數字）"></div>
       <div class="cf-wrap" id="cf-dcur">
         <h3>🧠 觀念填充 02（不用算，用選的）</h3>
         <div class="hw-list" data-bank="__CH24C" data-sec="dcur"></div>
@@ -265,7 +264,7 @@
     </section>
 
     <section class="sec" id="design">
-      <div class="eyebrow"><span class="part-tag">原講義 Chapter 2（FINAL）</span>03 · 投影片 2-26 · Design Example 2.4 · Fig 2-12</div>
+      <div class="eyebrow"><span class="part-tag">原講義 Chapter 2（FINAL）</span>03 · 投影片 2-26 · Design Example 2.4 · Fig 2-12 <a class="hw-tag" href="#hw4-design">📝 HW4 第 2 題</a></div>
       <h2>Design Example 2.4：設計一個全波整流器<span class="h2-en">DESIGN EXAMPLE 2.4</span></h2>
       <p class="lede">把前兩節串起來：從規格一路求出所有元件和二極體的規格。</p>
       <div class="tf">
@@ -303,7 +302,7 @@
           <li><span class="x">✗</span> 匝數比用峰值除。<span class="o">✓ 用 rms 除</span></li>
         </ul>
       </div>
-      <div class="exbook" id="pp-design" data-bank="__CH24EX" data-sec="design" data-title="🧮 計算練習（自編，照講義例題改數字）"></div>
+      <div class="exbook" id="hw4-design" data-bank="__HW4" data-sec="design" data-title="📝 HW4 作業原題"></div>
       <div class="cf-wrap" id="cf-design">
         <h3>🧠 觀念填充 03（不用算，用選的）</h3>
         <div class="hw-list" data-bank="__CH24C" data-sec="design"></div>
@@ -311,7 +310,7 @@
     </section>
 
     <section class="sec" id="clamp">
-      <div class="eyebrow"><span class="part-tag">原講義 Chapter 2（FINAL）</span>04 · 投影片 2-37 ＋ 板書 11/17、11/18 · 2.3 Clamper</div>
+      <div class="eyebrow"><span class="part-tag">原講義 Chapter 2（FINAL）</span>04 · 投影片 2-37 ＋ 板書 11/17、11/18 · 2.3 Clamper <a class="hw-tag" href="#hw4-clamp">📝 HW4 第 3 題（箝位器）</a></div>
       <h2>箝位器：把整個波形往下搬<span class="h2-en">CLAMPER CIRCUIT</span></h2>
       <p class="lede">電容串在路上。第一次正半週把電容充好就 hold 住，之後輸出 = 輸入 − 電容電壓。</p>
       <div class="tf">
@@ -357,7 +356,7 @@
           <li><span class="x">✗</span> 最低點是 −V<sub>M</sub>。<span class="o">✓ −2V<sub>M</sub> + (V<sub>B</sub> + V<sub>γ</sub>)</span></li>
         </ul>
       </div>
-      <div class="exbook" id="pp-clamp" data-bank="__CH24EX" data-sec="clamp" data-title="🧮 計算練習（自編，照講義例題改數字）"></div>
+      <div class="exbook" id="hw4-clamp" data-bank="__HW4" data-sec="clamp" data-title="📝 HW4 作業原題"></div>
       <div class="cf-wrap" id="cf-clamp">
         <h3>🧠 觀念填充 04（不用算，用選的）</h3>
         <div class="hw-list" data-bank="__CH24C" data-sec="clamp"></div>
@@ -408,7 +407,6 @@
           <li><span class="x">✗</span> v<sub>I</sub> = 4 V 時以為 i<sub>R1</sub> = i<sub>R2</sub>。<span class="o">✓ i<sub>R2</sub> = i<sub>D1</sub> + i<sub>D2</sub></span></li>
         </ul>
       </div>
-      <div class="exbook" id="pp-multi" data-bank="__CH24EX" data-sec="multi" data-title="🧮 計算練習（自編，照講義例題改數字）"></div>
       <div class="cf-wrap" id="cf-multi">
         <h3>🧠 觀念填充 05（不用算，用選的）</h3>
         <div class="hw-list" data-bank="__CH24C" data-sec="multi"></div>
@@ -416,7 +414,7 @@
     </section>
 
     <section class="sec" id="ex211">
-      <div class="eyebrow"><span class="part-tag">原講義 Chapter 2（FINAL）</span>06 · 投影片 2-43、2-44 · Example 2.11 · Fig 2.40</div>
+      <div class="eyebrow"><span class="part-tag">原講義 Chapter 2（FINAL）</span>06 · 投影片 2-43、2-44 · Example 2.11 · Fig 2.40 <a class="hw-tag" href="#hw4-ex211">📝 HW4 第 3 題（Ex 2.11）</a></div>
       <h2>Example 2.11：三顆二極體<span class="h2-en">EXAMPLE 2.11</span></h2>
       <p class="lede">先猜三顆都通，算出一個負的電流 → 那顆其實不通，改假設再算一次。</p>
       <div class="tf">
@@ -456,7 +454,7 @@
         </ul>
       </div>
       <p class="note">講義 Comment：二極體越多，組合越多、要算的次數越多；多二極體電路用電腦模擬可以省時間。</p>
-      <div class="exbook" id="pp-ex211" data-bank="__CH24EX" data-sec="ex211" data-title="🧮 計算練習（自編，照講義例題改數字）"></div>
+      <div class="exbook" id="hw4-ex211" data-bank="__HW4" data-sec="ex211" data-title="📝 HW4 作業原題"></div>
       <div class="cf-wrap" id="cf-ex211">
         <h3>🧠 觀念填充 06（不用算，用選的）</h3>
         <div class="hw-list" data-bank="__CH24C" data-sec="ex211"></div>
@@ -496,7 +494,6 @@
           <li><span class="x">✗</span> 兩個都 5 V 時每顆 0.43 mA。<span class="o">✓ 兩顆平分，各 0.215 mA</span></li>
         </ul>
       </div>
-      <div class="exbook" id="pp-logic" data-bank="__CH24EX" data-sec="logic" data-title="🧮 計算練習（自編，照講義例題改數字）"></div>
       <div class="cf-wrap" id="cf-logic">
         <h3>🧠 觀念填充 07（不用算，用選的）</h3>
         <div class="hw-list" data-bank="__CH24C" data-sec="logic"></div>
@@ -592,18 +589,19 @@
 <script src="assets/ch2-part4-ex.js"></script>
 <script>
 __EXB.picker(document.getElementById('sec-pick'), [
-  { id: 'filter', no: '01', name: '濾波與漣波', count: '算 3・填 16' },
+  { id: 'filter', no: '01', name: '濾波與漣波', count: 'HW 1・填 16' },
   { id: 'whyon', no: '補', name: '為什麼峰值前導通', count: '填 8' },
-  { id: 'dcur', no: '02', name: '二極體電流', count: '算 1・填 8' },
-  { id: 'design', no: '03', name: 'Design 2.4', count: '算 1・填 8' },
-  { id: 'clamp', no: '04', name: '箝位器', count: '算 2・填 8' },
-  { id: 'multi', no: '05', name: '多二極體', count: '算 2・填 8' },
-  { id: 'ex211', no: '06', name: 'Ex 2.11', count: '算 2・填 8' },
-  { id: 'logic', no: '07', name: '邏輯閘', count: '算 2・填 8' }
+  { id: 'dcur', no: '02', name: '二極體電流', count: '填 8' },
+  { id: 'design', no: '03', name: 'Design 2.4', count: 'HW 1・填 8' },
+  { id: 'clamp', no: '04', name: '箝位器', count: 'HW 1・填 8' },
+  { id: 'multi', no: '05', name: '多二極體', count: '填 8' },
+  { id: 'ex211', no: '06', name: 'Ex 2.11', count: 'HW 1・填 8' },
+  { id: 'logic', no: '07', name: '邏輯閘', count: '填 8' }
 ], { key: 'ch2-part4', alwaysAll: ['ref', 'check', 'glossary', 'quiz-sec'] });
 </script>
 <script src="assets/ch2-part4.js"></script>
 <script src="assets/ch2-part4-story.js"></script>
+<script src="assets/hw4-bank.js"></script>
 <script src="../shared/sync.js"></script>
 <script src="../shared/annot.js"></script>
 <script src="../shared/track.js"></script>

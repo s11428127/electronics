@@ -346,7 +346,8 @@
       m_pmos: c('PMOS', 'p-channel enhancement MOSFET', 'NMOS 的互補元件：n 型基板、p<sup>+</sup> 的 S、D，載子是電洞，電流 S → D。公式把下標反過來、V<sub>TN</sub> 換成 −V<sub>TP</sub>。', 'v<sub>SD(sat)</sub> = v<sub>SG</sub> + V<sub>TP</sub>', 'pmos'),
       m_sym4: c('四種符號', 'MOSFET symbols', '斷開三段＝增強型（一開始沒通道）；實線（加粗）＝空乏型（一開始就有）；箭頭方向分 N、P。', '要會：名稱 ⇄ 電路符號', 'sym4')
     }, {
-      e32: ['m_mosfet', 'm_gate', 'm_body', 'm_mode', 'm_field', 'm_cap', 'm_inv', 'm_vt', 'm_sym', 'm_bias'],
+      e31: ['m_mosfet', 'm_gate', 'm_body', 'm_mode', 'm_field', 'm_cap', 'm_inv'],
+      e32: ['m_inv', 'm_vt', 'm_sym', 'm_bias'],
       e33: ['m_tri', 'm_pinch', 'm_sat', 'm_fam', 'm_kn', 'm_vccs', 'm_pmos', 'm_sym4']
     }, { 'MOSFET': 'm_mosfet', '基板效應': 'm_body', '反轉層': 'm_inv', '臨界電壓': 'm_vt', '增強型': 'm_mode', '夾止': 'm_pinch', '飽和區': 'm_sat', '非飽和區': 'm_tri', '導電參數': 'm_kn', 'VCCS': 'm_vccs', 'PMOS': 'm_pmos' });
   }

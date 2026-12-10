@@ -127,7 +127,7 @@
 (function () {
   'use strict';
   if (!window.__c3) return;
-  window.__c3.quiz('#quiz', [
+  const Q = [
     { zh: 'MOSFET 的閘極和通道之間隔著什麼？', en: 'What separates the gate from the channel in a MOSFET?',
       o: [['氧化層（SiO<sub>2</sub>）', 'an oxide layer (SiO<sub>2</sub>)'], ['n<sup>+</sup> 區', 'an n<sup>+</sup> region'], ['金屬', 'metal'], ['空乏區', 'a depletion region']], a: 0, e: '投影片 3-3：G 極與通道是隔絕的。' },
     { zh: 'MOSFET 是單載子元件，NMOS 靠哪種載子導電？', en: 'MOSFET is a unipolar device. Which carrier conducts in an NMOS?',
@@ -148,5 +148,21 @@
       o: [['汲極 D → 源極 S', 'drain to source'], ['源極 S → 汲極 D', 'source to drain'], ['閘極 → 源極', 'gate to source'], ['基板 → 汲極', 'body to drain']], a: 0, e: '投影片 3-17：電子 S → D，所以電流 D → S。' },
     { zh: '增強型 PMOS 的導通條件是？', en: 'The turn-on conditions of an E-PMOS are?',
       o: [['v<sub>GS</sub> &lt; V<sub>TP</sub> &lt; 0 且 v<sub>DS</sub> &lt; 0', 'v<sub>GS</sub> &lt; V<sub>TP</sub> &lt; 0 and v<sub>DS</sub> &lt; 0'], ['v<sub>GS</sub> &gt; V<sub>TP</sub> &gt; 0 且 v<sub>DS</sub> &gt; 0', 'v<sub>GS</sub> &gt; V<sub>TP</sub> &gt; 0 and v<sub>DS</sub> &gt; 0'], ['v<sub>GS</sub> = 0', 'v<sub>GS</sub> = 0'], ['v<sub>DS</sub> = 0', 'v<sub>DS</sub> = 0']], a: 0, e: '投影片 3-22：電洞 S → D，S 要高電位；G 要比 S 低超過 |V<sub>TP</sub>|。' }
-  ], pct => pct >= 90 ? '構造和導通條件都通了。下一份：<a href="ch3-part3.html">PART 3 的 i–v 特性</a>。' : '答錯的回去玩 §04、§05、§07 的互動模組。');
+  ];
+  /* 12/10 拆頁：前 8 題（3-1～3-14）給 ch3-part1.html；PART 2 頁用 3-15～3-23 的題目 */
+  const P1 = /ch3-part1/.test(location.pathname);
+  const Q2 = [Q[4], Q[8], Q[9],
+    { zh: '臨界電壓 V<sub>TN</sub> 的意思是？', en: 'What is the threshold voltage V<sub>TN</sub>?',
+      o: [['能感應出通道的最小閘極電壓', 'the minimum gate voltage that induces a channel'], ['最大可加的汲極電壓', 'the maximum drain voltage'], ['二極體的導通電壓', 'the diode turn-on voltage'], ['基板的電壓', 'the body voltage']], a: 0, e: '投影片 3-18：在絕緣層下產生反轉電荷所需的最小外加閘極電壓。' },
+    { zh: 'NMOS 的 V<sub>TN</sub> 是正還是負？', en: 'Is V<sub>TN</sub> of an (enhancement) NMOS positive or negative?',
+      o: [['正（V<sub>TN</sub> &gt; 0）', 'positive'], ['負', 'negative'], ['0', 'zero'], ['看 v<sub>DS</sub>', 'depends on v<sub>DS</sub>']], a: 0, e: '投影片 3-18：只有正閘極電壓才能從 p 中吸取電子形成反轉層。' },
+    { zh: 'NMOS 的通道長度 L 大約是？', en: 'The NMOS channel length L is about?',
+      o: [['&lt; 1 μm', 'less than 1 μm'], ['≈ 10 μm', 'about 10 μm'], ['≈ 1 mm', 'about 1 mm'], ['≤ 400 Å', 'at most 400 Å']], a: 0, e: '投影片 3-16：L &lt; 1 μm、W ≈ 10 μm、t<sub>ox</sub> ≤ 400 Å。' },
+    { zh: 'Fig 3.7 導通時，電流為什麼只在通道裡？', en: 'In Fig 3.7, why does current flow only in the channel?',
+      o: [['汲極和基板的 pn 接面仍是逆偏', 'the drain–body junction is still reverse-biased'], ['基板是金屬', 'the body is metal'], ['閘極把電流吸走', 'the gate absorbs it'], ['源極沒接地', 'the source is floating']], a: 0, e: '投影片 3-19 Remark。' },
+    { zh: '固定 v<sub>GS</sub>，在飽和區 i<sub>D</sub> 和 v<sub>DS</sub> 的關係？', en: 'With v<sub>GS</sub> fixed, how does i<sub>D</sub> depend on v<sub>DS</sub> in saturation?',
+      o: [['無關', 'independent'], ['二次曲線關係', 'quadratic'], ['成正比', 'proportional'], ['成反比', 'inversely proportional']], a: 0, e: '投影片 3-21：飽和區 i<sub>D</sub> = K<sub>n</sub>(v<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup>，跟 v<sub>DS</sub> 無關；非飽和區才是二次曲線。' }];
+  window.__c3.quiz('#quiz', P1 ? Q.slice(0, 8) : Q2, P1
+    ? pct => pct >= 90 ? '入門觀念都通了。下一份：<a href="ch3-part2.html">PART 2 增強型 NMOS 與導通條件</a>。' : '答錯的回去玩 §02～§05 的互動模組。'
+    : pct => pct >= 90 ? '導通條件都通了。下一份：<a href="ch3-part3.html">PART 3 的 i–v 特性</a>。' : '答錯的回去看 §02、§03。');
 })();

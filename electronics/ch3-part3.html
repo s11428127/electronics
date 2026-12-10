@@ -51,7 +51,7 @@
         <span class="chip">每種情況一張圖</span>
         <span class="chip">2 個互動模組</span>
         <span class="chip">Example 3.1 詳解</span>
-        <span class="chip">計算練習 4 題</span>
+        <span class="chip">HW4 第 7 題</span>
         <span class="chip">填充 48 題</span>
       </div>
       <div class="lec-links"><a href="ch3-part2.html">⏮ CH3 PART 2：構造與導通條件</a><a href="ch3-part4.html">⏭ CH3 PART 4：PMOS、空乏型、CMOS</a><a href="ch3-1124.html">📝 11/24 上課筆記（純板書）</a></div>
@@ -180,7 +180,7 @@
     </section>
 
     <section class="sec" id="regions">
-      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 3</span>04 · 投影片 3-32～3-35 · Fig 3.10 Three Regions</div>
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 PART 3</span>04 · 投影片 3-32～3-35 · Fig 3.10 Three Regions <a class="hw-tag" href="#hw4-regions">📝 HW4 第 7 題</a></div>
       <h2>曲線族與三個區<span class="h2-en">FAMILY OF CURVES · THREE REGIONS</span></h2>
       <p class="lede">把很多個 v<sub>GS</sub> 的曲線畫在一起（Fig 3.10）：虛線 v<sub>DS(sat)</sub> 把圖切成三區。</p>
       <div class="tf">
@@ -208,6 +208,7 @@
           <li><span class="x">✗</span> 放大器操作在非飽和區。<span class="o">✓ 放大器在飽和區</span></li>
         </ul>
       </div>
+      <div class="exbook" id="hw4-regions" data-bank="__HW4" data-sec="regions" data-title="📝 HW4 作業原題"></div>
       <div class="cf-wrap" id="cf-regions">
         <h3>🧠 觀念填充 04（不用算，用選的）</h3>
         <div class="hw-list" data-bank="__CH33C" data-sec="regions"></div>
@@ -278,7 +279,6 @@
           <li><span class="x">✗</span> Å 換成 10<sup>−10</sup> cm。<span class="o">✓ 1 Å = 10<sup>−8</sup> cm</span></li>
         </ul>
       </div>
-      <div class="exbook" id="pp-ex31" data-bank="__CH33EX" data-sec="ex31" data-title="🧮 計算練習（自編，照講義例題改數字）"></div>
       <div class="cf-wrap" id="cf-ex31">
         <h3>🧠 觀念填充 06（不用算，用選的）</h3>
         <div class="hw-list" data-bank="__CH33C" data-sec="ex31"></div>
@@ -348,13 +348,14 @@ __EXB.picker(document.getElementById('sec-pick'), [
   { id: 'small', no: '01', name: '小 v_DS', count: '填 8' },
   { id: 'pinch', no: '02', name: '夾止', count: '填 8' },
   { id: 'ac', no: '03', name: '交流 VCCS', count: '填 8' },
-  { id: 'regions', no: '04', name: '三個區', count: '填 8' },
+  { id: 'regions', no: '04', name: '三個區', count: 'HW 1・填 8' },
   { id: 'kn', no: '05', name: 'K_n', count: '填 8' },
-  { id: 'ex31', no: '06', name: 'Ex 3.1', count: '算 4・填 8' }
+  { id: 'ex31', no: '06', name: 'Ex 3.1', count: '填 8' }
 ], { key: 'ch3-part3', alwaysAll: ['check', 'glossary', 'quiz-sec'] });
 </script>
 <script src="assets/ch3-part3.js"></script>
 <script src="assets/ch3-part3-story.js"></script>
+<script src="assets/hw4-bank.js"></script>
 <script src="../shared/sync.js"></script>
 <script src="../shared/annot.js"></script>
 <script src="../shared/track.js"></script>

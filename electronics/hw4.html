@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HW4 作業原題</title>
+<meta name="description" content="電子學 HW4（V2）作業原題 8 題逐步詳解：濾波電容、Design Example 2.4、偏壓箝位器、Example 2.11、E-NMOS、E-PMOS、D-NMOS、三區。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/app.css">
+<link rel="stylesheet" href="../shared/story.css">
+</head>
+<body data-subject="electronics" data-look="clean">
+<div class="topbar">
+  <div class="topbar-in">
+    <nav class="crumbs" aria-label="所在位置">
+      <a href="../index.html">主頁</a><span>›</span><a href="index.html">電子學</a><span>›</span><b>HW4 作業原題</b>
+    </nav>
+    <span class="spacer"></span>
+    <button class="btn" id="theme-btn" type="button" aria-label="切換明暗主題">明 / 暗</button>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="rail" aria-label="章節導覽">
+    <div class="rail-title">HW4</div>
+    <ol>
+      <li><a href="#h-filter"><i>1</i>Example 2.3 濾波電容</a></li>
+      <li><a href="#h-design"><i>2</i>Design Example 2.4</a></li>
+      <li><a href="#h-clamp"><i>3</i>偏壓箝位器</a></li>
+      <li><a href="#h-ex211"><i>4</i>Example 2.11</a></li>
+      <li><a href="#h-on"><i>5</i>增強型 NMOS（不用繳交）</a></li>
+      <li><a href="#h-pmosb"><i>6</i>增強型 PMOS</a></li>
+      <li><a href="#h-dmos"><i>7</i>空乏型 NMOS</a></li>
+      <li><a href="#h-regions"><i>8</i>三區、開關與放大器</a></li>
+    </ol>
+  </nav>
+  <main>
+    <div class="hero">
+      <div class="eyebrow">Homework #4 (V2) · 12/2 發 · 12/14（一）23:59 交</div>
+      <h1>HW4 作業原題總複習</h1>
+      <p class="sub">8 題全部是<strong>作業原題</strong>（沒有自編題）。先自己寫在手寫板上，再按「看答案」「看詳解」對。同一題也放在講義對應小節的最下面。</p>
+      <div class="hero-meta"><span class="chip h">🎯 第 3 次考試範圍</span><span class="chip">8 題作業原題</span><span class="chip">第 4 題不用繳交</span></div>
+      <p class="note">作業 PDF 有兩個「3.」：一個是箝位器、一個是 Example 2.11。作業最後寫「課本其他觀念也要注意，期中考會考選擇題」→ 各講義小節的觀念填充照舊保留。</p>
+    </div>
+    <section class="sec" id="h-filter">
+      <div class="eyebrow">HW4 第 1 題 · <a href="ch2-part4.html#filter">在講義 CH2 PART 4 §01</a></div>
+      <h2>Example 2.3 濾波電容</h2>
+      <div class="exbook" id="hw4-filter" data-bank="__HW4" data-sec="filter" data-title="📝 HW4 作業原題"></div>
+    </section>
+    <section class="sec" id="h-design">
+      <div class="eyebrow">HW4 第 2 題 · <a href="ch2-part4.html#design">在講義 CH2 PART 4 §03</a></div>
+      <h2>Design Example 2.4</h2>
+      <div class="exbook" id="hw4-design" data-bank="__HW4" data-sec="design" data-title="📝 HW4 作業原題"></div>
+    </section>
+    <section class="sec" id="h-clamp">
+      <div class="eyebrow">HW4 第 3 題 · <a href="ch2-part4.html#clamp">在講義 CH2 PART 4 §04</a></div>
+      <h2>偏壓箝位器</h2>
+      <div class="exbook" id="hw4-clamp" data-bank="__HW4" data-sec="clamp" data-title="📝 HW4 作業原題"></div>
+    </section>
+    <section class="sec" id="h-ex211">
+      <div class="eyebrow">HW4 第 3 題（第二個） · <a href="ch2-part4.html#ex211">在講義 CH2 PART 4 §06</a></div>
+      <h2>Example 2.11</h2>
+      <div class="exbook" id="hw4-ex211" data-bank="__HW4" data-sec="ex211" data-title="📝 HW4 作業原題"></div>
+    </section>
+    <section class="sec" id="h-on">
+      <div class="eyebrow">HW4 第 4 題 · <a href="ch3-part2.html#on">在講義 CH3 PART 2 §03</a></div>
+      <h2>增強型 NMOS（不用繳交）</h2>
+      <div class="exbook" id="hw4-on" data-bank="__HW4" data-sec="on" data-title="📝 HW4 作業原題"></div>
+    </section>
+    <section class="sec" id="h-pmosb">
+      <div class="eyebrow">HW4 第 5 題 · <a href="ch3-part4.html#pmosb">在講義 CH3 PART 4 §02</a></div>
+      <h2>增強型 PMOS</h2>
+      <div class="exbook" id="hw4-pmosb" data-bank="__HW4" data-sec="pmosb" data-title="📝 HW4 作業原題"></div>
+    </section>
+    <section class="sec" id="h-dmos">
+      <div class="eyebrow">HW4 第 6 題 · <a href="ch3-part4.html#dmos">在講義 CH3 PART 4 §06</a></div>
+      <h2>空乏型 NMOS</h2>
+      <div class="exbook" id="hw4-dmos" data-bank="__HW4" data-sec="dmos" data-title="📝 HW4 作業原題"></div>
+    </section>
+    <section class="sec" id="h-regions">
+      <div class="eyebrow">HW4 第 7 題 · <a href="ch3-part3.html#regions">在講義 CH3 PART 3 §04</a></div>
+      <h2>三區、開關與放大器</h2>
+      <div class="exbook" id="hw4-regions" data-bank="__HW4" data-sec="regions" data-title="📝 HW4 作業原題"></div>
+    </section>
+    <footer class="foot"><p>題目照 HW4-V2.pdf；數字都用程式驗算過。</p></footer>
+  </main>
+</div>
+<script src="../shared/app.js"></script>
+<script src="../shared/terms.js"></script>
+<script src="../shared/story.js"></script>
+<script src="../shared/schem.js"></script>
+<script src="assets/ch3-kit.js"></script>
+<script src="assets/ch3-figs2.js"></script>
+<script src="assets/ch3-common.js"></script>
+<script src="../shared/exbook.js"></script>
+<script src="assets/ch2-figs.js"></script>
+<script src="assets/ch2-part4.js"></script>
+<script src="assets/ch3-part3.js"></script>
+<script src="assets/hw4-bank.js"></script>
+<script src="../shared/sync.js"></script>
+<script src="../shared/annot.js"></script>
+<script src="../shared/track.js"></script>
+</body>
+</html>
