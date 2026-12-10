@@ -29,6 +29,78 @@
         T(x, y - 12, 'S', { cls: 't', fs: 14 }) + T(x + w, y - 12, 'D', { cls: 't', fs: 14 }) +
         T(500, 186, '＝背對背兩顆二極體（p<sup>+</sup>→n←p<sup>+</sup>）', { cls: 'ta', fs: 12.5 }) + T(500, 206, '→ 電流 = 0（截止）', { cls: 'tm', fs: 12.5 });
     });
+    /* ── 作業要畫的圖（使用者 12/10：作業有要畫圖，詳解也要詳細畫出來） ── */
+    const { sym, R } = K;
+    /* (1) 剖面圖（V_GS = 0），全部部位都標名字 */
+    const Dc = window.__Story && window.__Story.draw;
+    const dev = (sub, note, dm) => () => {
+      const w = sub === 'p' ? 'n' : 'p', ch = (x, y, t, e, k) => Dc ? Dc.chip(x, y, t, e, null, { fs: 12, acc: k }) : T(x, y, t, { cls: 't', fs: 12 });
+      return mos(110, 120, 420, Object.assign({ lab: true, B: true, sub }, dm ? { ch: 'dm' } : {})) +
+        ch(560, 92, '氧化層 SiO<sub>2</sub>', '絕緣，厚度 t<sub>ox</sub>') + A(522, 102, 412, 113, 'ln2') +
+        ch(84, 92, '金屬閘極 G', 'Gate', true) + A(130, 96, 234, 104, 'ln2') +
+        ch(80, 220, '源極 S（' + w + '<sup>+</sup>）', 'Source') + ch(556, 220, '汲極 D（' + w + '<sup>+</sup>）', 'Drain') +
+        T(320, 188, dm ? '一開始就有 n 通道（製造時做好）' : '沒有通道（' + sub + ' 型隔開 S、D）', { cls: 'ta', fs: 13 }) + T(395, 266, '基板極 B', { cls: 't', fs: 12, a: 'start' }) +
+        T(320, 312, note, { cls: 'ta', fs: 14 });
+    };
+    def('hw4devN', 322, dev('p', 'v<sub>GS</sub> = 0：S、D 被 p 型基板隔開（背對背兩顆二極體）→ i<sub>D</sub> = 0'));
+    def('hw4devD', 322, dev('p', 'v<sub>GS</sub> = 0：n 通道已經把 S、D 接起來 → 加 v<sub>DS</sub> &gt; 0 就有 i<sub>D</sub>', true));
+    def('hw4devP', 322, dev('n', 'v<sub>GS</sub> = 0：S、D 被 n 型基板隔開（背對背兩顆二極體）→ i<sub>D</sub> = 0'));
+    /* (4) 電路符號：課本 ① 四端、② 簡化（箭頭在 S），加板書 S、B 接一起 */
+    const syms = (type, nm) => () => sym(110, 130, type, { body4: true }) + T(120, 250, '① 四端：B 拉出來', { cls: 't', fs: 13 }) +
+      sym(320, 130, type, { simple: true }) + T(330, 250, '② 簡化：箭頭在 S＝電流方向', { cls: 't', fs: 13 }) +
+      sym(520, 130, type, {}) + T(530, 250, '板書：S、B 接一起', { cls: 'tm', fs: 13 }) + T(320, 286, nm, { cls: 'ta', fs: 14 });
+    def('hw4symN', 300, syms('en', 'E-NMOS：通道斷開三段（增強型）、箭頭指向通道（N）'));
+    def('hw4symP', 300, syms('ep', 'E-PMOS：通道斷開三段（增強型）、箭頭從通道出來（P）'));
+    def('hw4symD', 300, syms('dn', 'D-NMOS：通道畫實線（一開始就有通道）、箭頭指向通道（N）'));
+    /* (6) 輸出特性：一條曲線＋三區＋每區的 i_D 公式 */
+    const ivDet = o => () => {
+      const x0 = 70, x1 = 610, y0 = 34, y1 = 236, X = v => x0 + v / 2.7 * (x1 - x0), Y = i => y1 - i / 1.6 * (y1 - y0);
+      let d = ''; for (let k = 0; k <= 80; k++) { const v = k / 80 * 2.6, i = v < 1 ? 2 * v - v * v : 1; d += (k ? ' L' : 'M') + X(v).toFixed(1) + ' ' + Y(i).toFixed(1); }
+      let r = R(x0, y0, X(1) - x0, y1 - y0, 'accw', 'opacity:.35') + R(X(1), y0, x1 - X(1), y1 - y0, 'card', 'fill:var(--s-ink3);opacity:.10');
+      r += A(x0 - 4, y1, x1 + 10, y1, 'ln') + A(x0, y1 + 4, x0, y0 - 14, 'ln') + T(x1 + 8, y1 + 20, o.x, { cls: 'tm', fs: 13, a: 'end' }) + T(x0 - 8, y0 - 4, 'i<sub>D</sub>', { cls: 'tm', fs: 13, a: 'end' });
+      r += P(d, 'lna', 'fill:none;stroke-width:3.4') + L(X(1), y0, X(1), y1, 'ln', 'stroke-dasharray:6 4') + '<circle class="acc" cx="' + X(1).toFixed(1) + '" cy="' + Y(1).toFixed(1) + '" r="5"/>';
+      r += T(X(1), y1 + 20, o.sat, { cls: 't', fs: 13 }) + T((X(1) + x1) / 2, Y(1) + 56, o.lab, { cls: 'ta', fs: 12.5 });
+      r += T((x0 + X(1)) / 2, y0 + 22, '非飽和區', { cls: 'ta', fs: 15 }) + T((x0 + X(1)) / 2, y0 + 44, o.c1, { cls: 'tm', fs: 12 }) + T(X(0.6), Y(0.3), o.f1[0], { cls: 't', fs: 12 }) + T(X(0.6), Y(0.3) + 17, o.f1[1], { cls: 't', fs: 12 });
+      r += T((X(1) + x1) / 2, y0 + 22, '飽和區', { cls: 't', fs: 15 }) + T((X(1) + x1) / 2, y0 + 44, o.c2, { cls: 'tm', fs: 12 }) + T((X(1) + x1) / 2, Y(1) + 30, o.f2, { cls: 't', fs: 12.5 });
+      r += L(x0, y1 - 2, x1, y1 - 2, 'ln', 'stroke-width:5;opacity:.35') + T(x0 + 8, y1 + 38, o.c0, { cls: 't', fs: 12.5, a: 'start' });
+      return r;
+    };
+    def('hw4ivN', 290, ivDet({ x: 'v<sub>DS</sub>', sat: 'v<sub>DS(sat)</sub> = v<sub>GS</sub> − V<sub>TN</sub>', lab: '固定 v<sub>GS</sub>（&gt; V<sub>TN</sub>）這一條',
+      c1: '0 &lt; v<sub>DS</sub> &lt; v<sub>DS(sat)</sub>', f1: ['i<sub>D</sub> = K<sub>n</sub>[2(v<sub>GS</sub> − V<sub>TN</sub>)v<sub>DS</sub>', '− v<sub>DS</sub><sup>2</sup>]'],
+      c2: 'v<sub>DS</sub> ≥ v<sub>DS(sat)</sub>', f2: 'i<sub>D</sub> = K<sub>n</sub>(v<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup>', c0: '截止區：v<sub>GS</sub> &lt; V<sub>TN</sub> → i<sub>D</sub> = 0（整條貼在橫軸）' }));
+    def('hw4ivP', 290, ivDet({ x: 'v<sub>SD</sub>', sat: 'v<sub>SD(sat)</sub> = v<sub>SG</sub> + V<sub>TP</sub>', lab: '固定 v<sub>SG</sub>（&gt; |V<sub>TP</sub>|）這一條',
+      c1: '0 &lt; v<sub>SD</sub> &lt; v<sub>SD(sat)</sub>', f1: ['i<sub>D</sub> = K<sub>p</sub>[2(v<sub>SG</sub> + V<sub>TP</sub>)v<sub>SD</sub>', '− v<sub>SD</sub><sup>2</sup>]'],
+      c2: 'v<sub>SD</sub> ≥ v<sub>SD(sat)</sub>', f2: 'i<sub>D</sub> = K<sub>p</sub>(v<sub>SG</sub> + V<sub>TP</sub>)<sup>2</sup>', c0: '截止區：v<sub>SG</sub> &lt; −V<sub>TP</sub>（= |V<sub>TP</sub>|）→ i<sub>D</sub> = 0' }));
+    def('hw4ivD', 290, ivDet({ x: 'v<sub>DS</sub>', sat: 'v<sub>DS(sat)</sub> = v<sub>GS</sub> − V<sub>TN</sub>', lab: 'v<sub>GS</sub> = 0 這一條：飽和電流 = I<sub>DSS</sub>',
+      c1: '0 &lt; v<sub>DS</sub> &lt; v<sub>DS(sat)</sub>', f1: ['i<sub>D</sub> = K<sub>n</sub>[2(v<sub>GS</sub> − V<sub>TN</sub>)v<sub>DS</sub>', '− v<sub>DS</sub><sup>2</sup>]'],
+      c2: 'v<sub>DS</sub> ≥ v<sub>DS(sat)</sub>', f2: 'i<sub>D</sub> = K<sub>n</sub>(v<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup>', c0: '截止區：v<sub>GS</sub> &lt; V<sub>TN</sub>（V<sub>TN</sub> &lt; 0）→ i<sub>D</sub> = 0' }));
+    /* D-NMOS 輸入特性 i_D–v_GS（飽和區） */
+    def('hw4inD', 300, () => {
+      const x0 = 60, x1 = 600, xo = 400, y0 = 40, y1 = 236, VT = -2, X = v => xo + v / 1.5 * (x1 - xo) * 0.75, Y = i => y1 - i / 2.1 * (y1 - y0);
+      let d = ''; for (let k = 0; k <= 60; k++) { const v = VT + k / 60 * 2.8, i = 0.25 * (v - VT) ** 2; d += (k ? ' L' : 'M') + X(v).toFixed(1) + ' ' + Y(i).toFixed(1); }
+      let r = R(X(VT), y0, xo - X(VT), y1 - y0, 'accw', 'opacity:.30') + R(xo, y0, x1 - xo, y1 - y0, 'card', 'fill:var(--s-ink3);opacity:.10');
+      r += A(x0, y1, x1 + 10, y1, 'ln') + A(xo, y1 + 4, xo, y0 - 14, 'ln') + T(x1 + 8, y1 + 20, 'v<sub>GS</sub>', { cls: 'tm', fs: 13, a: 'end' }) + T(xo - 8, y0 - 4, 'i<sub>D</sub>', { cls: 'tm', fs: 13, a: 'end' });
+      r += L(x0, y1 - 2, X(VT), y1 - 2, 'ln', 'stroke-width:5;opacity:.35') + P(d, 'lna', 'fill:none;stroke-width:3.4');
+      r += '<circle class="ink" cx="' + X(VT).toFixed(1) + '" cy="' + y1 + '" r="5"/>' + T(X(VT), y1 + 20, 'V<sub>TN</sub>（&lt; 0）', { cls: 't', fs: 13 });
+      r += '<circle class="acc" cx="' + xo + '" cy="' + Y(1).toFixed(1) + '" r="5"/>' + L(xo, Y(1), xo + 14, Y(1), 'ln') + T(xo + 18, Y(1) + 5, 'I<sub>DSS</sub> = K<sub>n</sub>V<sub>TN</sub><sup>2</sup>（v<sub>GS</sub> = 0）', { cls: 'ta', fs: 12.5, a: 'start' }) + T(xo + 4, y1 + 20, '0', { cls: 'tm', fs: 13, a: 'start' });
+      r += T((X(VT) + xo) / 2, y0 + 22, '空乏模式', { cls: 'ta', fs: 15 }) + T((X(VT) + xo) / 2, y0 + 42, 'V<sub>TN</sub> &lt; v<sub>GS</sub> &lt; 0', { cls: 'tm', fs: 12 });
+      r += T((xo + x1) / 2 + 20, y0 + 22, '增強模式', { cls: 't', fs: 15 }) + T((xo + x1) / 2 + 20, y0 + 42, 'v<sub>GS</sub> &gt; 0', { cls: 'tm', fs: 12 });
+      r += T((x0 + X(VT)) / 2, y0 + 22, '截止', { cls: 't', fs: 15 }) + T((x0 + X(VT)) / 2, y0 + 42, 'v<sub>GS</sub> &lt; V<sub>TN</sub>', { cls: 'tm', fs: 12 }) + T((x0 + X(VT)) / 2, y1 - 12, 'i<sub>D</sub> = 0', { cls: 't', fs: 12 });
+      r += T(320, 278, '飽和區：i<sub>D</sub> = K<sub>n</sub>(v<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup>（拋物線從 V<sub>TN</sub> 開始）', { cls: 't', fs: 13 });
+      return r;
+    });
+    /* 第 7 題：一條曲線上的 (a)～(d) 四點，對應通道樣子 */
+    def('hw4ch7', 290, () => {
+      const x0 = 70, x1 = 610, y0 = 30, y1 = 230, X = v => x0 + v / 2.7 * (x1 - x0), Y = i => y1 - i / 1.3 * (y1 - y0), f = v => v < 1 ? 2 * v - v * v : 1;
+      let d = ''; for (let k = 0; k <= 80; k++) { const v = k / 80 * 2.6; d += (k ? ' L' : 'M') + X(v).toFixed(1) + ' ' + Y(f(v)).toFixed(1); }
+      let r = A(x0 - 4, y1, x1 + 10, y1, 'ln') + A(x0, y1 + 4, x0, y0 - 10, 'ln') + T(x1 + 8, y1 + 20, 'v<sub>DS</sub>', { cls: 'tm', fs: 13, a: 'end' }) + T(x0 - 8, y0 - 2, 'i<sub>D</sub>', { cls: 'tm', fs: 13, a: 'end' });
+      r += P(d, 'lna', 'fill:none;stroke-width:3.4') + L(X(1), y0 + 30, X(1), y1, 'ln', 'stroke-dasharray:6 4') + T(X(1), y1 + 20, 'v<sub>DS(sat)</sub>', { cls: 't', fs: 13 });
+      [[0.25, '(a) 通道均勻：i<sub>D</sub> ∝ v<sub>DS</sub>', -1], [0.62, '(b) 汲極端變薄：斜率變小', 0], [1, '(c) 汲極端夾止', 1], [1.9, '(d) 夾止點往 S 移：i<sub>D</sub> 不變', 1]].forEach(([v, t, s]) => {
+        r += '<circle class="acc" cx="' + X(v).toFixed(1) + '" cy="' + Y(f(v)).toFixed(1) + '" r="5.5" style="stroke:var(--s-card);stroke-width:1.5"/>' + (s === 0 ? T(X(v) - 10, Y(f(v)) - 10, t, { cls: 'ta', fs: 12.5, a: 'end' }) : T(X(v) + (s > 0 ? 10 : 12), Y(f(v)) + (s > 0 ? -12 : 18), t, { cls: 'ta', fs: 12.5, a: 'start' })); });
+      r += T((x0 + X(1)) / 2, y1 - 20, '非飽和區', { cls: 'tm', fs: 13 }) + T((X(1) + x1) / 2, y1 - 20, '飽和區', { cls: 'tm', fs: 13 }) + T(320, 280, '固定一個 v<sub>GS</sub>（垂直電場），v<sub>DS</sub>（水平電場）由小到大', { cls: 't', fs: 13 });
+      return r;
+    });
+
     /* 箝位器：V_M = 5、V_B + V_γ = 1.7 只拿來決定形狀，圖上只標符號 */
     const VM = 5, VB = 1.7, x0 = 200, x1 = 612, TM = 1.6, X = t => x0 + t / TM * (x1 - x0);
     const t1 = Math.asin(VB / VM) / (2 * Math.PI);
@@ -126,14 +198,14 @@
       q: '關於增強型 NMOS：<ol><li>畫元件剖面圖（V<sub>GS</sub> = 0 時）。</li><li>寫出截止區、非飽和區、飽和區的導通條件（垂直電壓 V<sub>GS</sub>、水平電壓 V<sub>DS</sub>）。</li><li>給出工作電壓（B 與 S 接在一起接地，V<sub>GS</sub>、V<sub>DS</sub> 偏壓接法）。</li><li>畫元件電路符號（課本前兩種畫法）。</li><li>畫偏壓電路（用電路符號）。</li><li>畫輸出特性曲線 i<sub>D</sub>–v<sub>DS</sub>（一條就好），標出三區的 i<sub>D</sub> 公式。</li></ol>',
       fig: kf('steps5'),
       hint: '照板書 11/24 的五步：元件 → 符號 → 偏壓 → 偏壓電路 → i<sub>D</sub>–v<sub>DS</sub>。',
-      steps: [st('(1) V<sub>GS</sub> = 0 的剖面。', 'p 型基板＋兩個 n<sup>+</sup>（S、D），沒有通道', 'S、D 中間被 p 隔開，等於背對背兩顆二極體 → 電流 = 0。' + kf('cutoff')),
+      steps: [st('(1) V<sub>GS</sub> = 0 的剖面。', 'p 型基板＋兩個 n<sup>+</sup>（S、D），沒有通道', 'S、D 中間被 p 隔開，等於背對背兩顆二極體 → 電流 = 0。各部位名稱都要標。' + kf('hw4devN') + kf('cutoff')),
         st('(2) 截止區。', 'v<sub>GS</sub> &lt; V<sub>TN</sub> ⇒ i<sub>D</sub> = 0', '垂直電場不夠，沒有反轉層。'),
         st('(2) 非飽和區。', 'v<sub>GS</sub> &gt; V<sub>TN</sub> 且 0 &lt; v<sub>DS</sub> &lt; v<sub>DS(sat)</sub> = v<sub>GS</sub> − V<sub>TN</sub>', '有通道，汲極端還沒夾止。'),
         st('(2) 飽和區。', 'v<sub>GS</sub> &gt; V<sub>TN</sub> 且 v<sub>DS</sub> ≥ v<sub>DS(sat)</sub> = v<sub>GS</sub> − V<sub>TN</sub>', '汲極端夾止，電流不再隨 v<sub>DS</sub> 變。' + kf('stages')),
-        st('(3) 工作電壓（B、S 接地）。', 'V<sub>GS</sub> &gt; V<sub>TN</sub> &gt; 0（G 接正），V<sub>DS</sub> &gt; 0（D 接正）', 'G 正才能吸電子形成 n 通道；D 正電子才會從 S 流到 D（電流 D → S）。'),
-        st('(4) 電路符號（課本前兩種）。', '① 四端：基板 B 拉出來、箭頭在 B 指向通道 ② 三端：S、B 接一起、箭頭畫在源極往外（電流從 S 流出）', '箭頭方向＝pn 接面方向（p 基板 → n 通道），E 型通道畫虛線。' + figs(kf('symN'), kf('symAlt'))),
+        st('(3) 工作電壓（B、S 接地）。', 'V<sub>GS</sub> &gt; V<sub>TN</sub> &gt; 0（G 接正），V<sub>DS</sub> &gt; 0（D 接正）', 'G 正才能吸電子形成 n 通道；D 正電子才會從 S 流到 D（電流 D → S）。' + kf('biasDev')),
+        st('(4) 電路符號（課本前兩種）。', '① 四端：基板 B 拉出來、箭頭在 B 指向通道 ② 三端：S、B 接一起、箭頭畫在源極往外（電流從 S 流出）', '箭頭方向＝pn 接面方向（p 基板 → n 通道），E 型通道畫斷開三段。' + kf('hw4symN')),
         st('(5) 偏壓電路。', 'V<sub>GS</sub> 電池正端接 G；V<sub>DS</sub> 電池正端接 D；S、B 接地', '' + kf('biasN')),
-        st('(6) 輸出特性曲線與公式。', '截止：i<sub>D</sub> = 0；非飽和：i<sub>D</sub> = K<sub>n</sub>[2(v<sub>GS</sub> − V<sub>TN</sub>)v<sub>DS</sub> − v<sub>DS</sub><sup>2</sup>]；飽和：i<sub>D</sub> = K<sub>n</sub>(v<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup>', '分界點 v<sub>DS(sat)</sub> = v<sub>GS</sub> − V<sub>TN</sub>，左邊拋物線、右邊水平線。' + kf('ivN'))],
+        st('(6) 輸出特性曲線與公式。', '截止：i<sub>D</sub> = 0；非飽和：i<sub>D</sub> = K<sub>n</sub>[2(v<sub>GS</sub> − V<sub>TN</sub>)v<sub>DS</sub> − v<sub>DS</sub><sup>2</sup>]；飽和：i<sub>D</sub> = K<sub>n</sub>(v<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup>', '分界點 v<sub>DS(sat)</sub> = v<sub>GS</sub> − V<sub>TN</sub>，左邊拋物線、右邊水平線；三區和三個公式都要標在圖上。' + kf('hw4ivN'))],
       ans: '截止 v<sub>GS</sub> &lt; V<sub>TN</sub>（i<sub>D</sub> = 0）；非飽和 v<sub>GS</sub> &gt; V<sub>TN</sub>、0 &lt; v<sub>DS</sub> &lt; v<sub>GS</sub> − V<sub>TN</sub>（i<sub>D</sub> = K<sub>n</sub>[2(v<sub>GS</sub> − V<sub>TN</sub>)v<sub>DS</sub> − v<sub>DS</sub><sup>2</sup>]）；飽和 v<sub>DS</sub> ≥ v<sub>GS</sub> − V<sub>TN</sub>（i<sub>D</sub> = K<sub>n</sub>(v<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup>）；工作電壓 V<sub>GS</sub> &gt; V<sub>TN</sub> &gt; 0、V<sub>DS</sub> &gt; 0。剖面、符號、偏壓電路、曲線見詳解的圖。',
       note: '作業寫「第 4 題不要繳交」，但期中考可能考。(4)(6) 的符號與曲線在 CH3 PART 3、PART 4 才細講，這裡先看答案就好。' }),
 
@@ -142,14 +214,14 @@
       q: '關於增強型 PMOS：<ol><li>畫元件剖面圖（V<sub>GS</sub> = 0 時）。</li><li>寫出截止區、非飽和區、飽和區的導通條件（垂直電壓、水平電壓）。</li><li>給出工作電壓（B 與 S 接在一起接地）。</li><li>畫元件電路符號（課本前兩種畫法）。</li><li>畫偏壓電路（用電路符號）。</li><li>畫輸出特性曲線（一條就好），標出三區的 i<sub>D</sub> 公式。</li></ol>',
       fig: kf('pmos'),
       hint: '全部換成 v<sub>SG</sub>、v<sub>SD</sub>（都是正的），公式就跟 NMOS 長一樣，V<sub>TN</sub> 換成 −V<sub>TP</sub>。',
-      steps: [st('(1) V<sub>GS</sub> = 0 的剖面。', 'n 型基板＋兩個 p<sup>+</sup>（S、D），沒有通道', '跟 NMOS 剛好相反；S、D 中間被 n 隔開 → 背對背二極體，電流 = 0。' + kf('hw4epOff')),
+      steps: [st('(1) V<sub>GS</sub> = 0 的剖面。', 'n 型基板＋兩個 p<sup>+</sup>（S、D），沒有通道', '跟 NMOS 剛好相反；S、D 中間被 n 隔開 → 背對背二極體，電流 = 0。各部位名稱都要標。' + kf('hw4devP') + kf('hw4epOff')),
         st('(2) 截止區。', 'v<sub>SG</sub> &lt; −V<sub>TP</sub>（即 v<sub>GS</sub> &gt; V<sub>TP</sub>）⇒ i<sub>D</sub> = 0', 'V<sub>TP</sub> &lt; 0。G 不夠負，吸不出電洞反轉層。'),
         st('(2) 非飽和區。', 'v<sub>SG</sub> &gt; −V<sub>TP</sub> 且 0 &lt; v<sub>SD</sub> &lt; v<sub>SD(sat)</sub> = v<sub>SG</sub> + V<sub>TP</sub>', '有電洞通道，汲極端還沒夾止。'),
         st('(2) 飽和區。', 'v<sub>SG</sub> &gt; −V<sub>TP</sub> 且 v<sub>SD</sub> ≥ v<sub>SD(sat)</sub> = v<sub>SG</sub> + V<sub>TP</sub>', '用 v<sub>GS</sub>、v<sub>DS</sub> 寫就是 v<sub>GS</sub> &lt; V<sub>TP</sub>、v<sub>DS</sub> ≤ v<sub>GS</sub> − V<sub>TP</sub>（都是負數，不等號反過來）。'),
-        st('(3) 工作電壓（B、S 接地）。', 'V<sub>GS</sub> &lt; V<sub>TP</sub> &lt; 0（G 接負），V<sub>DS</sub> &lt; 0（D 接負）', 'G 負才能吸電洞形成 p 通道；D 比 S 低，電洞從 S 流到 D（電流 S → D）。'),
-        st('(4) 電路符號（課本前兩種）。', '① 四端：B 拉出、箭頭從通道指向 B（往外）② 三端：箭頭畫在源極往內（電流流進 S）', '箭頭方向＝pn 接面（p 通道 → n 基板），跟 NMOS 相反。' + figs(kf('symP'), kf('symAlt'))),
+        st('(3) 工作電壓（B、S 接地）。', 'V<sub>GS</sub> &lt; V<sub>TP</sub> &lt; 0（G 接負），V<sub>DS</sub> &lt; 0（D 接負）', 'G 負才能吸電洞形成 p 通道；D 比 S 低，電洞從 S 流到 D（電流 S → D）。' + kf('pmos')),
+        st('(4) 電路符號（課本前兩種）。', '① 四端：B 拉出、箭頭從通道指向 B（往外）② 三端：箭頭畫在源極往內（電流流進 S）', '箭頭方向＝pn 接面（p 通道 → n 基板），跟 NMOS 相反。' + kf('hw4symP')),
         st('(5) 偏壓電路。', 'V<sub>SG</sub> 電池：S 端正、G 端負；V<sub>SD</sub> 電池：S 端正、D 端負', '' + kf('biasP')),
-        st('(6) 輸出特性曲線與公式。', '截止：i<sub>D</sub> = 0；非飽和：i<sub>D</sub> = K<sub>p</sub>[2(v<sub>SG</sub> + V<sub>TP</sub>)v<sub>SD</sub> − v<sub>SD</sub><sup>2</sup>]；飽和：i<sub>D</sub> = K<sub>p</sub>(v<sub>SG</sub> + V<sub>TP</sub>)<sup>2</sup>', '橫軸用 v<sub>SD</sub>，曲線長得跟 NMOS 一樣；分界點 v<sub>SD(sat)</sub> = v<sub>SG</sub> + V<sub>TP</sub>。' + kf('ivP'))],
+        st('(6) 輸出特性曲線與公式。', '截止：i<sub>D</sub> = 0；非飽和：i<sub>D</sub> = K<sub>p</sub>[2(v<sub>SG</sub> + V<sub>TP</sub>)v<sub>SD</sub> − v<sub>SD</sub><sup>2</sup>]；飽和：i<sub>D</sub> = K<sub>p</sub>(v<sub>SG</sub> + V<sub>TP</sub>)<sup>2</sup>', '橫軸用 v<sub>SD</sub>，曲線長得跟 NMOS 一樣；分界點 v<sub>SD(sat)</sub> = v<sub>SG</sub> + V<sub>TP</sub>。三區和公式都標在圖上。' + kf('hw4ivP'))],
       ans: '截止 v<sub>SG</sub> &lt; −V<sub>TP</sub>；非飽和 v<sub>SG</sub> &gt; −V<sub>TP</sub>、0 &lt; v<sub>SD</sub> &lt; v<sub>SG</sub> + V<sub>TP</sub>（i<sub>D</sub> = K<sub>p</sub>[2(v<sub>SG</sub> + V<sub>TP</sub>)v<sub>SD</sub> − v<sub>SD</sub><sup>2</sup>]）；飽和 v<sub>SD</sub> ≥ v<sub>SG</sub> + V<sub>TP</sub>（i<sub>D</sub> = K<sub>p</sub>(v<sub>SG</sub> + V<sub>TP</sub>)<sup>2</sup>）；工作電壓 V<sub>GS</sub> &lt; V<sub>TP</sub> &lt; 0、V<sub>DS</sub> &lt; 0。',
       note: '作業 (2) 寫「垂直電壓 V<sub>GS</sub> 與水平電壓 V<sub>DS</sub> 條件」：用 v<sub>SG</sub>／v<sub>SD</sub> 寫或用 v<sub>GS</sub>／v<sub>DS</sub>（不等號反過來）都對，詳解兩種都列了。' }),
 
@@ -158,14 +230,14 @@
       q: '關於空乏型 NMOS：<ol><li>畫元件剖面圖（V<sub>GS</sub> = 0 時）。</li><li>寫出截止區、非飽和區、飽和區的導通條件。</li><li>給出工作電壓（B 與 S 接在一起接地；V<sub>GS</sub> 有兩種接法——空乏模式與增強模式）。</li><li>畫元件電路符號（課本前兩種畫法）。</li><li>畫偏壓電路（用電路符號）。</li><li>畫輸入特性曲線 i<sub>D</sub>–v<sub>GS</sub>、輸出特性曲線 i<sub>D</sub>–v<sub>DS</sub>（一條就好），標出三區的 i<sub>D</sub> 公式。</li></ol>',
       fig: kf('dnDev'),
       hint: '公式跟 E-NMOS 一模一樣，只是 V<sub>TN</sub> &lt; 0（v<sub>GS</sub> = 0 就有通道）。',
-      steps: [st('(1) V<sub>GS</sub> = 0 的剖面。', 'p 型基板＋兩個 n<sup>+</sup>，中間<b>已經有一條 n 通道</b>', '製造時就做好通道，所以 v<sub>GS</sub> = 0 就能導通。' + kf('dnDev')),
+      steps: [st('(1) V<sub>GS</sub> = 0 的剖面。', 'p 型基板＋兩個 n<sup>+</sup>，中間<b>已經有一條 n 通道</b>', '製造時就做好通道，所以 v<sub>GS</sub> = 0 就能導通。各部位名稱都要標。' + kf('hw4devD')),
         st('(2) 三區條件（V<sub>TN</sub> &lt; 0）。', '截止 v<sub>GS</sub> &lt; V<sub>TN</sub>；非飽和 v<sub>GS</sub> &gt; V<sub>TN</sub>、0 &lt; v<sub>DS</sub> &lt; v<sub>GS</sub> − V<sub>TN</sub>；飽和 v<sub>DS</sub> ≥ v<sub>GS</sub> − V<sub>TN</sub>', '跟 E-NMOS 同一套，只是門檻是負的：G 要負到比 V<sub>TN</sub> 還低才把通道趕光。' + kf('dnOff')),
         st('(3) 工作電壓：空乏模式。', 'V<sub>TN</sub> &lt; V<sub>GS</sub> &lt; 0，V<sub>DS</sub> &gt; 0', 'G 接負，把通道裡的電子推走 → 通道變薄、電流變小。' + kf('dnD')),
         st('(3) 工作電壓：增強模式。', 'V<sub>GS</sub> &gt; 0，V<sub>DS</sub> &gt; 0', 'G 接正，再吸更多電子 → 通道變厚、電流變大。' + kf('dnE')),
-        st('(4) 電路符號。', '通道畫<b>實線</b>（E 型是虛線）；四端畫 B、三端箭頭在源極往外', '實線＝本來就有通道。' + kf('sym4')),
-        st('(5) 偏壓電路（兩種）。', '空乏模式：V<sub>GS</sub> 電池負端接 G；增強模式：V<sub>GS</sub> 電池正端接 G；V<sub>DS</sub> 正端都接 D', '' + figs(kf('dnBiasD'), kf('dnBiasE'))),
-        st('(6) 輸入特性 i<sub>D</sub>–v<sub>GS</sub>（飽和區）。', 'i<sub>D</sub> = K<sub>n</sub>(v<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup>；v<sub>GS</sub> = 0 時 i<sub>D</sub> = I<sub>DSS</sub> = K<sub>n</sub>V<sub>TN</sub><sup>2</sup>', '拋物線從 V<sub>TN</sub>（負）開始，跟縱軸交在 I<sub>DSS</sub>。' + kf('dnCurves')),
-        st('(6) 輸出特性 i<sub>D</sub>–v<sub>DS</sub>。', '截止 i<sub>D</sub> = 0；非飽和 i<sub>D</sub> = K<sub>n</sub>[2(v<sub>GS</sub> − V<sub>TN</sub>)v<sub>DS</sub> − v<sub>DS</sub><sup>2</sup>]；飽和 i<sub>D</sub> = K<sub>n</sub>(v<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup>', '曲線跟 E-NMOS 一樣，只是 v<sub>GS</sub> = 0、甚至負的也有曲線。')],
+        st('(4) 電路符號。', '通道畫<b>實線</b>（E 型是虛線）；四端畫 B、三端箭頭在源極往外', '實線＝本來就有通道。' + kf('hw4symD') + kf('sym4')),
+        st('(5) 偏壓電路（兩種）。', '空乏模式：V<sub>GS</sub> 電池負端接 G；增強模式：V<sub>GS</sub> 電池正端接 G；V<sub>DS</sub> 正端都接 D', '左：空乏模式；右：增強模式。' + kf('dnBiasD') + kf('dnBiasE')),
+        st('(6) 輸入特性 i<sub>D</sub>–v<sub>GS</sub>（飽和區）。', 'i<sub>D</sub> = K<sub>n</sub>(v<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup>；v<sub>GS</sub> = 0 時 i<sub>D</sub> = I<sub>DSS</sub> = K<sub>n</sub>V<sub>TN</sub><sup>2</sup>', '拋物線從 V<sub>TN</sub>（負）開始，跟縱軸交在 I<sub>DSS</sub>；左邊截止、中間空乏模式、右邊增強模式。' + kf('hw4inD')),
+        st('(6) 輸出特性 i<sub>D</sub>–v<sub>DS</sub>。', '截止 i<sub>D</sub> = 0；非飽和 i<sub>D</sub> = K<sub>n</sub>[2(v<sub>GS</sub> − V<sub>TN</sub>)v<sub>DS</sub> − v<sub>DS</sub><sup>2</sup>]；飽和 i<sub>D</sub> = K<sub>n</sub>(v<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup>', '曲線跟 E-NMOS 一樣，只是 v<sub>GS</sub> = 0、甚至負的也有曲線（下面第二張是 v<sub>GS</sub> = +1、0、−1 三條）。' + kf('hw4ivD') + kf('dnCurves'))],
       ans: '剖面：V<sub>GS</sub> = 0 已有 n 通道。條件同 E-NMOS 但 V<sub>TN</sub> &lt; 0。工作電壓：空乏模式 V<sub>TN</sub> &lt; V<sub>GS</sub> &lt; 0、增強模式 V<sub>GS</sub> &gt; 0，V<sub>DS</sub> &gt; 0。輸入特性 i<sub>D</sub> = K<sub>n</sub>(v<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup>（v<sub>GS</sub> = 0 時 I<sub>DSS</sub> = K<sub>n</sub>V<sub>TN</sub><sup>2</sup>）。',
       note: '作業原文 (6) 是「輸入特性曲線、輸出特性曲線」，這裡把輸入特性當成 i<sub>D</sub>–v<sub>GS</sub>（PDF 轉出來看不到下標，請對照紙本確認）。' }),
 
@@ -174,10 +246,10 @@
       q: '根據講義的圖回答：<ol><li>固定一個 v<sub>GS</sub>（垂直電場），變動 v<sub>DS</sub>（水平電場），畫出特性曲線（一條就好），並畫出對應的通道大致樣子。</li><li>在曲線上標出三區並寫出條件。</li><li>電晶體當開關用，要操作在哪一區？</li><li>電晶體當放大器用，要操作在哪一區？</li><li>固定某個 v<sub>GS</sub>，v<sub>DS(sat)</sub> 是定值，寫出 v<sub>DS(sat)</sub> 的表示式。</li></ol>',
       fig: kf('stages'),
       hint: '作業 (2) 自己就給了答案格式：飽和 v<sub>DS</sub> &gt; v<sub>DS(sat)</sub>……',
-      steps: [st('(1) 曲線＋通道樣子。', 'v<sub>DS</sub> 很小：通道均勻（直線）→ 變大：汲極端變薄（斜率變小）→ = v<sub>DS(sat)</sub>：汲極端夾止 → 更大：夾止點往 S 移、i<sub>D</sub> 不變', '作業寫「解答如上圖」就是講義這四格。' + kf('ivN')),
+      steps: [st('(1) 曲線＋通道樣子。', 'v<sub>DS</sub> 很小：通道均勻（直線）→ 變大：汲極端變薄（斜率變小）→ = v<sub>DS(sat)</sub>：汲極端夾止 → 更大：夾止點往 S 移、i<sub>D</sub> 不變', '作業寫「解答如上圖」就是講義這四格：曲線上 (a)～(d) 四點，對應下面四個通道樣子。' + kf('hw4ch7') + '（通道樣子見題目的圖）'),
         st('(2) 飽和區。', 'v<sub>DS</sub> &gt; v<sub>DS(sat)</sub>', '曲線右邊水平那段。'),
         st('(2) 非飽和區。', '0 &lt; v<sub>DS</sub> &lt; v<sub>DS(sat)</sub>', '曲線左邊拋物線那段。'),
-        st('(2) 截止區。', 'v<sub>GS</sub> &lt; V<sub>TN</sub>', 'i<sub>D</sub> = 0，貼在橫軸上。' + kf('family')),
+        st('(2) 截止區。', 'v<sub>GS</sub> &lt; V<sub>TN</sub>', 'i<sub>D</sub> = 0，貼在橫軸上。三區、條件畫在同一張圖：' + kf('hw4ivN') + kf('family')),
         st('(3) 開關。', '<b>截止區＋非飽和區</b>', 'OFF＝截止（不通）；ON＝非飽和（v<sub>DS</sub> 很小，像一顆小電阻）。'),
         st('(4) 放大器。', '<b>飽和區</b>', 'i<sub>D</sub> 只由 v<sub>GS</sub> 控制、跟 v<sub>DS</sub> 無關 → 電壓控制電流源。'),
         st('(5) v<sub>DS(sat)</sub>。', 'v<sub>DS(sat)</sub> = v<sub>GS</sub> − V<sub>TN</sub>', 'v<sub>GS</sub> 固定，它就是定值。')],
