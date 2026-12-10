@@ -156,7 +156,7 @@
   def('roInf', 250, () => smallSig(250, false) + T(320, 236, 'r<sub>o</sub> = ∞：i<sub>d</sub> = g<sub>m</sub>v<sub>gs</sub>（v<sub>ds</sub> 不影響電流）', { cls: 't', fs: 13 }));
   def('roFin', 250, () => smallSig(230, true) + T(320, 236, 'r<sub>o</sub> 有限：i<sub>d</sub> = g<sub>m</sub>v<sub>gs</sub> + v<sub>ds</sub>/r<sub>o</sub>', { cls: 'ta', fs: 13 }));
 
-  /* ── 基板效應（3-75～3-78）：兩顆 NMOS 串在同一個 p 基板 ── */
+  /* ── 基板效應（3-78～3-81）：兩顆 NMOS 串在同一個 p 基板 ── */
   def('body2', 270, () => {
     const y = 120;
     let s = R(40, y, 560, 100, 'card', 'stroke:var(--s-ink);stroke-width:1.6') + T(320, y + 88, 'p-substrate（兩顆共用）', { cls: 'ts', fs: 12 });
@@ -178,7 +178,7 @@
     return s;
   });
 
-  /* ── 為什麼要直流偏壓（3-84～3-87）：轉移曲線＋輸入／輸出波形 ── */
+  /* ── 為什麼要直流偏壓（3-87～3-90）：轉移曲線＋輸入／輸出波形 ── */
   function dcw(mode) {
     const x0 = 150, y0 = 20, w = 300, h = 150, Vt = 1, k = 0.9, X = v => x0 + v / 4 * w, Y = i => y0 + h - i / 7 * h;
     let s = A(x0 - 4, Y(0), x0 + w + 10, Y(0), 'ln') + A(x0, Y(0) + 4, x0, y0 - 8, 'ln') + T(x0 + w + 8, Y(0) + 16, 'v<sub>GS</sub>', { cls: 'tm', fs: 12, a: 'end' }) + T(x0 - 6, y0 + 4, 'i<sub>D</sub>', { cls: 'tm', fs: 12, a: 'end' });

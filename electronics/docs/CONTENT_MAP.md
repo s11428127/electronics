@@ -411,4 +411,17 @@ item 有 `zh` → `shared/hw.js` 以英文題幹為主，中文收在「中文�
   - `ch3-part1.html`（新）：01 fet、02 struct、03 type、04 field、05 moscap（拿掉 3-15、3-16 的內容），故事 14 幕，名詞圖鑑 e31，測驗 8 題。
   - `ch3-part2.html`：只放 3-15～3-23 —— 01 enh（3-15、3-16，新）、02 nmos（3-17～3-19，加 3-18 偏壓接法）、03 on（3-20～3-23＋11/24 板書；兩區只講到講義的程度：非飽和二次曲線、飽和跟 v<sub>DS</sub> 無關，為什麼 → PART 3），故事 12 幕，名詞圖鑑 e32，測驗 8 題（5 題新）。
   - `__CH32C`：struct-1、2、3、6、moscap-8、nmos-1 改放 enh（id 不變，紀錄對得上）；新增 struct-9～12、moscap-9、enh-1、2、nmos-9，每節 8 題，共 64 題。
-- 還沒做：CH3 PART 6、7（3-97～3-113，考試到 3-113）新頁；ch3-part5 投影片編號 +3。
+
+## 12/10：CH3 PART 6、7 → `ch3-part6.html`（3-97～3-113）
+
+- PART 6 PDF = PART 7 的前 107 頁。PART 7 在 3-75～3-77 插了 3 頁（λ = 0 vs λ > 0、R<sub>DS</sub>(t) 概念、小訊號波形）→ 補進 `ch3-part5.html` §01「PART 7 講義新加的 3 頁」；PART 5 頁 3-75 以後的頁碼全部 +3（照 PART 7）。
+| 節 | 投影片 | 內容 |
+|---|---|---|
+| 01 thermo | 3-97（PART 6） | 熱跑脫、R<sub>S</sub> 回授 |
+| 02 rsdc | 3-98（3-99～3-102 參考） | 有 R<sub>S</sub> 的直流分析：V<sub>GS</sub> = 2.046 V、I<sub>D</sub> = 0.777 mA、V<sub>DS</sub> = 5.34 V（另一根 −1.45 V 不合）；Ex 3.4 參考：0.515 mA、1.14 V |
+| 03 d35 | 3-103～3-105（自行研讀；trade-off 參考） | K<sub>n</sub> = 0.25、V<sub>GS</sub> = 2.614 V、R<sub>S</sub> = 4.77 kΩ、R<sub>D</sub> = 7.23 kΩ；標準值 2.622 V、0.506 mA、3.83 V |
+| 04 ll | 3-106、3-107 | 負載線 V<sub>DS</sub> = 5 − 20I<sub>D</sub>、Q (3 V, 0.1 mA)、轉態點 (1.35 V, 0.182 mA)、四種模式 |
+| 05 qmove | 3-108（PART 7） | V<sub>GS</sub>↑ → Q 左上 |
+| 06 d44 | 3-109～3-113（PART 7） | V<sub>DSt</sub> vs V<sub>DS(sat)</sub>；Design 4.4：I<sub>Dt</sub> = 4 mA、V<sub>GSt</sub> = 3 V、V<sub>DSt</sub> = 2 V、V<sub>DSQ</sub> = 7 V、R<sub>D</sub> = 2.5 kΩ、V<sub>GSQ</sub> = 2.41 V、R<sub>1</sub> = 498 kΩ、R<sub>2</sub> = 125 kΩ |
+- 數字全部 python 驗算過。勘誤：3-100 V<sub>G</sub> = V<sub>GS</sub>（PMOS 不對）、V<sub>GS(sat)</sub> → V<sub>SD(sat)</sub>；3-110 紅字 V<sub>DSt(sat)</sub> 應是 V<sub>DS(sat)</sub>（請確認）。
+- 沒有作業題、沒有自編計算題（12/10 規則）；每節 8 題觀念填充（`__CH36C`）。

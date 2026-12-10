@@ -1,5 +1,5 @@
 /* ============================================================
-   電子學 CH3 觀念填充（12/6 新增）—— 只考講義 PART 5（3-28～3-93）與 11/25、12/1、12/2 板書寫過的內容
+   電子學 CH3 觀念填充（12/6 新增）—— 只考講義 PART 5（3-28～3-96）與 11/25、12/1、12/2 板書寫過的內容
    window.__CH34C（name 'ch34c'）；sec：ac（PART 3）、ex32 sym dmos dpmos cmos sum（PART 4）、clm body dcwhy dc（PART 5）
    每節 8 題；選項正解寫在第一個（hw.js 會打亂）；選項不能有標籤、底線。
    ============================================================ */
@@ -144,36 +144,36 @@
   C('clm', 8, 'ro 無窮大', 'r_o → ∞ 時，v_ds 的交流變化 {0} 造成小訊號電流變化。', 'When r_o → ∞, v_ds changes ___ change the small-signal current.', [S(['不會', '會', '一定會加倍', '會反向'])], '投影片 3-74 (1)、12/1 板書。');
 
   /* PART 5 §02 基板效應 */
-  C('body', 1, '前提', '之前都假設基板與源極 {0}，所以臨界電壓是常數。', 'Until now the body was assumed ___ to the source.', [S(['相連', '斷開', '反接', '短路到 VDD'])], '投影片 3-75。');
-  C('body', 2, 'IC 裡', '積體電路中，所有 n-channel MOSFET 的基板都接在一起，接到電路中 {0} 的電壓。', 'In an IC all NMOS bodies connect to the ___ voltage.', [S(['最負', '最正', '中間', '浮接'])], '投影片 3-76。');
-  C('body', 3, 'M2', 'Fig 3.21：M1 的 v_DS ≠ 0，所以 M2 的 Source 與 P 基板電位 {0}。', 'In Fig 3.21 the M2 source and the body are at ___ potentials.', [S(['不同', '相同', '都為零', '都為 VDD'])], '投影片 3-77。');
-  C('body', 4, '接面', 'M2 的 Source 與 P 型基板之間是 {0} 的 PN 接面。', 'The M2 source–body junction is ___.', [S(['逆偏', '順偏', '零偏', '崩潰'])], '投影片 3-77。');
-  C('body', 5, '影響', 'v_SB ↑ → V_TN {0} → i_D {1}。', 'v_SB ↑ → V_TN ___ → i_D ___.', [S(['↑', '↓', '不變', '變 0']), S(['↓', '↑', '不變', '無限大'])], '投影片 3-78 Remark。');
-  C('body', 6, '第二閘極', '本體（B 極）可視為 MOSFET 的 {0}，可以控制門檻電壓。', 'The body acts like a ___ controlling the threshold.', [S(['第二閘極', '第二汲極', '第二源極', '電容'])], '投影片 3-78。');
-  C('body', 7, '公式', 'V_TN = V_TN0 + γ[√(2φ_f + v_SB) − √(2φ_f)]，V_TN0 是 {0} 時的門檻電壓。', 'V_TN0 is the threshold when ___.', [S(['vSB = 0', 'vGS = 0', 'vDS = 0', 'γ = 0'])], '投影片 3-78。');
-  C('body', 8, 'γ', 'γ 叫本體臨界參數（body-effect parameter），典型值約 {0}。', 'The typical value of γ is about ___.', [S(['0.5（V 的 1/2 次方）', '5 V', '0.026 V', '650'])], '投影片 3-78。');
+  C('body', 1, '前提', '之前都假設基板與源極 {0}，所以臨界電壓是常數。', 'Until now the body was assumed ___ to the source.', [S(['相連', '斷開', '反接', '短路到 VDD'])], '投影片 3-78。');
+  C('body', 2, 'IC 裡', '積體電路中，所有 n-channel MOSFET 的基板都接在一起，接到電路中 {0} 的電壓。', 'In an IC all NMOS bodies connect to the ___ voltage.', [S(['最負', '最正', '中間', '浮接'])], '投影片 3-79。');
+  C('body', 3, 'M2', 'Fig 3.21：M1 的 v_DS ≠ 0，所以 M2 的 Source 與 P 基板電位 {0}。', 'In Fig 3.21 the M2 source and the body are at ___ potentials.', [S(['不同', '相同', '都為零', '都為 VDD'])], '投影片 3-80。');
+  C('body', 4, '接面', 'M2 的 Source 與 P 型基板之間是 {0} 的 PN 接面。', 'The M2 source–body junction is ___.', [S(['逆偏', '順偏', '零偏', '崩潰'])], '投影片 3-80。');
+  C('body', 5, '影響', 'v_SB ↑ → V_TN {0} → i_D {1}。', 'v_SB ↑ → V_TN ___ → i_D ___.', [S(['↑', '↓', '不變', '變 0']), S(['↓', '↑', '不變', '無限大'])], '投影片 3-81 Remark。');
+  C('body', 6, '第二閘極', '本體（B 極）可視為 MOSFET 的 {0}，可以控制門檻電壓。', 'The body acts like a ___ controlling the threshold.', [S(['第二閘極', '第二汲極', '第二源極', '電容'])], '投影片 3-81。');
+  C('body', 7, '公式', 'V_TN = V_TN0 + γ[√(2φ_f + v_SB) − √(2φ_f)]，V_TN0 是 {0} 時的門檻電壓。', 'V_TN0 is the threshold when ___.', [S(['vSB = 0', 'vGS = 0', 'vDS = 0', 'γ = 0'])], '投影片 3-81。');
+  C('body', 8, 'γ', 'γ 叫本體臨界參數（body-effect parameter），典型值約 {0}。', 'The typical value of γ is about ___.', [S(['0.5（V 的 1/2 次方）', '5 V', '0.026 V', '650'])], '投影片 3-81。');
 
   /* PART 5 §04 為什麼要直流偏壓 */
-  C('dcwhy', 1, '目的', '電晶體要把小訊號不失真的放大，必須先給予適當的 {0}。', 'To amplify without distortion, the transistor needs proper ___.', [S(['偏壓（直流）', '交流訊號', '負載電容', '散熱片'])], '投影片 3-83。');
-  C('dcwhy', 2, '直流分析', '直流分析就是 {0}。', 'DC analysis is ___.', [S(['偏壓設計', '頻率響應', '小訊號增益', '雜訊分析'])], '投影片 3-83。');
-  C('dcwhy', 3, '沒有偏壓', '沒有直流偏壓：{0}。', 'Without dc bias: ___.', [S(['不會全週期放大', '一定線性放大', '輸出更大', '電流更穩'])], '投影片 3-85。');
-  C('dcwhy', 4, '線性條件', '有直流偏壓時，v_gs 夠小，Q 點附近近似 {0} → 線性放大。', 'With small v_gs, the curve near Q is approximately ___.', [S(['直線', '拋物線', '指數', '水平線'])], '投影片 3-86 (1)。');
-  C('dcwhy', 5, 'Q 點太邊', 'Q 點靠近歐姆區（非飽和區）或截止區，輸出會被 {0}。', 'If Q is near the ohmic or cutoff region, the output is ___.', [S(['截掉而失真', '放大更多', '變直流', '不受影響'])], '投影片 3-86 (2)。');
-  C('dcwhy', 6, '大訊號', '輸入 v_gs 太大時，即使有偏壓也會變成 {0} 放大。', 'With a large v_gs the amplification becomes ___.', [S(['非線性', '線性', '零', '反相不變'])], '投影片 3-87。');
-  C('dcwhy', 7, '耦合電容', '耦合電容 C_G、C_D：對直流 {0}，對交流 {1}。', 'Coupling capacitors: DC ___, AC ___.', [S(['幾乎不通', '短路', '放大', '反相']), S(['可以通過', '開路', '被擋住', '被放大'])], '投影片 3-88。');
-  C('dcwhy', 8, '旁路電容', '旁路電容 C_S：對直流幾乎是 {0}，對交流幾乎是 {1}。', 'Bypass capacitor C_S: DC ___, AC ___.', [S(['開路', '短路', '電阻', '電源']), S(['短路到地', '開路', '電阻', '電源'])], '投影片 3-88。');
+  C('dcwhy', 1, '目的', '電晶體要把小訊號不失真的放大，必須先給予適當的 {0}。', 'To amplify without distortion, the transistor needs proper ___.', [S(['偏壓（直流）', '交流訊號', '負載電容', '散熱片'])], '投影片 3-86。');
+  C('dcwhy', 2, '直流分析', '直流分析就是 {0}。', 'DC analysis is ___.', [S(['偏壓設計', '頻率響應', '小訊號增益', '雜訊分析'])], '投影片 3-86。');
+  C('dcwhy', 3, '沒有偏壓', '沒有直流偏壓：{0}。', 'Without dc bias: ___.', [S(['不會全週期放大', '一定線性放大', '輸出更大', '電流更穩'])], '投影片 3-88。');
+  C('dcwhy', 4, '線性條件', '有直流偏壓時，v_gs 夠小，Q 點附近近似 {0} → 線性放大。', 'With small v_gs, the curve near Q is approximately ___.', [S(['直線', '拋物線', '指數', '水平線'])], '投影片 3-89 (1)。');
+  C('dcwhy', 5, 'Q 點太邊', 'Q 點靠近歐姆區（非飽和區）或截止區，輸出會被 {0}。', 'If Q is near the ohmic or cutoff region, the output is ___.', [S(['截掉而失真', '放大更多', '變直流', '不受影響'])], '投影片 3-89 (2)。');
+  C('dcwhy', 6, '大訊號', '輸入 v_gs 太大時，即使有偏壓也會變成 {0} 放大。', 'With a large v_gs the amplification becomes ___.', [S(['非線性', '線性', '零', '反相不變'])], '投影片 3-90。');
+  C('dcwhy', 7, '耦合電容', '耦合電容 C_G、C_D：對直流 {0}，對交流 {1}。', 'Coupling capacitors: DC ___, AC ___.', [S(['幾乎不通', '短路', '放大', '反相']), S(['可以通過', '開路', '被擋住', '被放大'])], '投影片 3-91。');
+  C('dcwhy', 8, '旁路電容', '旁路電容 C_S：對直流幾乎是 {0}，對交流幾乎是 {1}。', 'Bypass capacitor C_S: DC ___, AC ___.', [S(['開路', '短路', '電阻', '電源']), S(['短路到地', '開路', '電阻', '電源'])], '投影片 3-91。');
 
   /* PART 5 §05 共源極直流分析 */
   C('dc', 1, '直流等效', '畫直流等效電路時，交流電壓源令為 {0}，電容 {1}。', 'For the dc equivalent, ac sources are ___ and capacitors are ___.',
-    [S(['0（短路）', '開路', '加倍', '不變']), S(['開路', '短路', '保留', '換成電阻'])], '投影片 3-84。');
-  C('dc', 2, 'I_G', 'MOSFET 的閘極電流 I_G = {0}，所以 V_G 直接用分壓算。', 'I_G = ___, so V_G comes from the divider.', [S(['0', 'ID', 'IS', 'VDD/R1'])], '投影片 3-90。');
-  C('dc', 3, 'Step 1', 'MOSFET 直流分析 Step 1：先假設偏在 {0}。', 'Step 1: assume the MOSFET is in ___.', [S(['飽和區', '非飽和區', '截止區', '崩潰區'])], '投影片 3-89。');
-  C('dc', 4, 'Step 3', 'Step 3 要檢查 V_GS > V_TN 且 V_DS {0} V_DS(sat)。', 'Step 3 checks V_GS > V_TN and V_DS ___ V_DS(sat).', [S(['>', '<', '=', '≤'])], '投影片 3-89。');
-  C('dc', 5, '不符合', '若 V_GS > V_TN 但 V_DS < V_DS(sat)，電晶體偏在 {0}。', 'If V_GS > V_TN but V_DS < V_DS(sat), it is in the ___.', [S(['非飽和區（Triode）', '飽和區', '截止區', '崩潰區'])], '投影片 3-89。');
-  C('dc', 6, 'V_DS', '共源極電路：V_DS = {0}。', 'In the common-source circuit, V_DS = ___.', [S(['VDD − ID·RD', 'VDD + ID·RD', 'ID·RD', 'VG − VTN'])], '投影片 3-90。');
-  C('dc', 7, '功率', '電晶體消耗功率 P_T = {0}。', 'The transistor power P_T = ___.', [S(['ID·VDS', 'ID·VGS', 'VDD·ID', 'ID²·RD'])], '投影片 3-90。');
+    [S(['0（短路）', '開路', '加倍', '不變']), S(['開路', '短路', '保留', '換成電阻'])], '投影片 3-87。');
+  C('dc', 2, 'I_G', 'MOSFET 的閘極電流 I_G = {0}，所以 V_G 直接用分壓算。', 'I_G = ___, so V_G comes from the divider.', [S(['0', 'ID', 'IS', 'VDD/R1'])], '投影片 3-93。');
+  C('dc', 3, 'Step 1', 'MOSFET 直流分析 Step 1：先假設偏在 {0}。', 'Step 1: assume the MOSFET is in ___.', [S(['飽和區', '非飽和區', '截止區', '崩潰區'])], '投影片 3-92。');
+  C('dc', 4, 'Step 3', 'Step 3 要檢查 V_GS > V_TN 且 V_DS {0} V_DS(sat)。', 'Step 3 checks V_GS > V_TN and V_DS ___ V_DS(sat).', [S(['>', '<', '=', '≤'])], '投影片 3-92。');
+  C('dc', 5, '不符合', '若 V_GS > V_TN 但 V_DS < V_DS(sat)，電晶體偏在 {0}。', 'If V_GS > V_TN but V_DS < V_DS(sat), it is in the ___.', [S(['非飽和區（Triode）', '飽和區', '截止區', '崩潰區'])], '投影片 3-92。');
+  C('dc', 6, 'V_DS', '共源極電路：V_DS = {0}。', 'In the common-source circuit, V_DS = ___.', [S(['VDD − ID·RD', 'VDD + ID·RD', 'ID·RD', 'VG − VTN'])], '投影片 3-93。');
+  C('dc', 7, '功率', '電晶體消耗功率 P_T = {0}。', 'The transistor power P_T = ___.', [S(['ID·VDS', 'ID·VGS', 'VDD·ID', 'ID²·RD'])], '投影片 3-93。');
   C('dc', 8, 'Example 3.3', 'Example 3.3：V_GS = 2 V、K_n = 0.1、V_TN = 1 → I_D = {0}、V_DS = {1}。', 'Example 3.3: I_D = ___ and V_DS = ___.',
-    [S(['0.1 mA', '0.2 mA', '0.4 mA', '1 mA']), S(['3 V', '2 V', '1 V', '5 V'])], '投影片 3-93。');
+    [S(['0.1 mA', '0.2 mA', '0.4 mA', '1 mA']), S(['3 V', '2 V', '1 V', '5 V'])], '投影片 3-96。');
 
   window.__CH34C = { name: 'ch34c', title: 'CH3 PART 3～5 觀念填充（12/6）', items };
 })();
