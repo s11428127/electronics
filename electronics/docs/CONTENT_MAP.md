@@ -425,3 +425,7 @@ item 有 `zh` → `shared/hw.js` 以英文題幹為主，中文收在「中文�
 | 06 d44 | 3-109～3-113（PART 7） | V<sub>DSt</sub> vs V<sub>DS(sat)</sub>；Design 4.4：I<sub>Dt</sub> = 4 mA、V<sub>GSt</sub> = 3 V、V<sub>DSt</sub> = 2 V、V<sub>DSQ</sub> = 7 V、R<sub>D</sub> = 2.5 kΩ、V<sub>GSQ</sub> = 2.41 V、R<sub>1</sub> = 498 kΩ、R<sub>2</sub> = 125 kΩ |
 - 數字全部 python 驗算過。勘誤：3-100 V<sub>G</sub> = V<sub>GS</sub>（PMOS 不對）、V<sub>GS(sat)</sub> → V<sub>SD(sat)</sub>；3-110 紅字 V<sub>DSt(sat)</sub> 應是 V<sub>DS(sat)</sub>（請確認）。
 - 沒有作業題、沒有自編計算題（12/10 規則）；每節 8 題觀念填充（`__CH36C`）。
+
+## 12/11：HW4 V3
+
+- V3 只改題號＋拿掉「第 4 題不要繳交」（8 題都要交）：1 Ex 2.3、2 Design 2.4、3 箝位器、**4 Ex 2.11**、5 E-NMOS、6 E-PMOS、7 D-NMOS、8 三區。網站 tag、hw-tag、hw4.html、首頁卡片已改成 V3 題號（題目 id 不變，紀錄對得上）。

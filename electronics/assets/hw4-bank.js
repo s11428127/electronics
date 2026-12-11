@@ -1,5 +1,5 @@
 /* ============================================================
-   電子學 HW4（V2，12/2 發、12/14 交）作業原題 —— 放進各講義小節（使用者 12/10：只讀作業題，自編計算題不要）
+   電子學 HW4（V3 題號，12/2 發、12/14 交）作業原題 —— 放進各講義小節（使用者 12/10：只讀作業題，自編計算題不要）
    window.__HW4；sec：filter、design、clamp、ex211（ch2-part4）｜on（ch3-part2）｜regions（ch3-part3）｜pmosb、dmos（ch3-part4）
    數字都用程式驗算過。要在 ch3-kit.js（ch2 頁還要 ch2-figs.js）之後、track.js 之前載入。
    ============================================================ */
@@ -163,7 +163,7 @@
       note: '作業公式還給了平均電流：i<sub>D(avg)</sub> = ' + fr('1', 'π') + sq(fr('2V<sub>r</sub>', 'V<sub>M</sub>')) + ' · ' + fr('V<sub>M</sub>', 'R') + '[1 + ' + fr('π', '2') + sq(fr('2V<sub>M</sub>', 'V<sub>r</sub>')) + '] ≈ 132 mA（這題沒問，但講義有算）。' }),
 
     /* ── 第 3 題：偏壓箝位器 ── */
-    HW(3, { tag: '📝 HW4 作業原題 第 3 題（箝位器）', id: 'hw4-3', sec: 'clamp', title: '偏壓箝位器（照上課板書分析）',
+    HW(3, { id: 'hw4-3', sec: 'clamp', title: '偏壓箝位器（照上課板書分析）',
       q: 'Fig. 2 偏壓箝位器，v<sub>S</sub>(t) = V<sub>M</sub> sin(ωt)，定電壓降二極體模型、理想電容、輸出不接負載、v<sub>C</sub>(0) = 0，V<sub>M</sub> &gt; V<sub>B</sub> + V<sub>γ</sub> &gt; 0，週期 T。<ol><li>用 KVL 分析第一個週期：依 v<sub>S</sub> 的範圍判斷 D 的 ON／OFF、畫等效電路、算 v<sub>C</sub> 和 v<sub>O</sub>。</li><li>畫 v<sub>C</sub> 從 t = 0 到 ∞（含暫態與穩態），標出關鍵點電壓。</li><li>畫 v<sub>O</sub> 從 t = 0 到 ∞（含暫態與穩態），標出關鍵點電壓。</li><li>在波形上標出 D 的 ON／OFF 區間與電容充電區間。</li></ol>',
       en: 'Consider the biased clamper circuit shown in Fig. 2. The sinusoidal input voltage is given by v<sub>S</sub>(t) = V<sub>M</sub> sin(ωt). Assume the constant-voltage-drop diode model, an ideal capacitor, no output loading, and zero initial capacitor voltage. The input period is T. (1) Using KVL, analyze the first input cycle for different v<sub>S</sub> ranges, identify the diode ON/OFF states, draw the corresponding equivalent circuits, and calculate v<sub>C</sub> and v<sub>O</sub> for each v<sub>S</sub> range. (2) Sketch the capacitor voltage waveform v<sub>C</sub> from t = 0 to ∞, including the initial transient and steady-state responses. (3) Sketch the output voltage waveform v<sub>O</sub> from t = 0 to ∞. (4) Label the diode ON and OFF intervals and the capacitor charging intervals on the waveform.',
       fig: cf('clamp'),
@@ -180,7 +180,7 @@
       note: '作業寫「若此題已書寫就照您書寫方式」——上面是照 11/17、11/18 板書的寫法。' }),
 
     /* ── 第 3 題（作業編號重複）：Example 2.11 ── */
-    HW(3, { tag: '📝 HW4 作業原題 第 3 題（Ex 2.11）', id: 'hw4-3b', sec: 'ex211', title: 'Example 2.11（第四版）多二極體電路分析',
+    HW(4, { id: 'hw4-3b', sec: 'ex211', title: 'Example 2.11（第四版）多二極體電路分析',
       q: 'Fig 2.40：求每顆二極體的電流與 V<sub>A</sub>、V<sub>B</sub>，每顆 V<sub>γ</sub> = 0.7 V。（R<sub>1</sub> = R<sub>2</sub> = R<sub>3</sub> = 5 kΩ，+5 V、−10 V、−5 V）',
       en: 'Determine the current in each diode and the voltages V<sub>A</sub> and V<sub>B</sub> in the multidiode circuit shown in Figure 2.40. Let V<sub>γ</sub> = 0.7 V for each diode.',
       fig: cf('ex211'),
@@ -191,10 +191,10 @@
         st('右邊迴路。', 'I<sub>D3</sub> = ' + fr('0 − (−5) − 0.7', '5 k') + ' = <b>0.86 mA</b>', '地 → D<sub>3</sub> → R<sub>3</sub> → −5 V。'),
         st('算電壓並檢查 D<sub>2</sub>。', 'V<sub>A</sub> = 5 − (1.43)(5) = <b>−2.15 V</b>，V<sub>B</sub> = <b>−0.7 V</b>；V<sub>A</sub> − V<sub>B</sub> = −1.45 V &lt; 0.7 V ✓', 'D<sub>2</sub> 兩端電壓不到 V<sub>γ</sub>，OFF 的假設成立。')],
       ans: 'I<sub>D1</sub> = 1.43 mA、I<sub>D2</sub> = 0、I<sub>D3</sub> = 0.86 mA、V<sub>A</sub> = −2.15 V、V<sub>B</sub> = −0.7 V',
-      note: '作業 PDF 有兩個「3.」，這是第二個。' }),
+      note: 'HW4 V2 有兩個「3.」，V3 改成第 4 題，後面題號都往後一號。' }),
 
     /* ── 第 4 題：E-NMOS ── */
-    HW(4, { id: 'hw4-4', sec: 'on', title: '增強型 NMOS 六件事（這題不用繳交）',
+    HW(5, { id: 'hw4-4', sec: 'on', title: '增強型 NMOS 六件事',
       q: '關於增強型 NMOS：<ol><li>畫元件剖面圖（V<sub>GS</sub> = 0 時）。</li><li>寫出截止區、非飽和區、飽和區的導通條件（垂直電壓 V<sub>GS</sub>、水平電壓 V<sub>DS</sub>）。</li><li>給出工作電壓（B 與 S 接在一起接地，V<sub>GS</sub>、V<sub>DS</sub> 偏壓接法）。</li><li>畫元件電路符號（課本前兩種畫法）。</li><li>畫偏壓電路（用電路符號）。</li><li>畫輸出特性曲線 i<sub>D</sub>–v<sub>DS</sub>（一條就好），標出三區的 i<sub>D</sub> 公式。</li></ol>',
       fig: kf('steps5'),
       hint: '照板書 11/24 的五步：元件 → 符號 → 偏壓 → 偏壓電路 → i<sub>D</sub>–v<sub>DS</sub>。',
@@ -207,10 +207,10 @@
         st('(5) 偏壓電路。', 'V<sub>GS</sub> 電池正端接 G；V<sub>DS</sub> 電池正端接 D；S、B 接地', '' + kf('biasN')),
         st('(6) 輸出特性曲線與公式。', '截止：i<sub>D</sub> = 0；非飽和：i<sub>D</sub> = K<sub>n</sub>[2(v<sub>GS</sub> − V<sub>TN</sub>)v<sub>DS</sub> − v<sub>DS</sub><sup>2</sup>]；飽和：i<sub>D</sub> = K<sub>n</sub>(v<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup>', '分界點 v<sub>DS(sat)</sub> = v<sub>GS</sub> − V<sub>TN</sub>，左邊拋物線、右邊水平線；三區和三個公式都要標在圖上。' + kf('hw4ivN'))],
       ans: '截止 v<sub>GS</sub> &lt; V<sub>TN</sub>（i<sub>D</sub> = 0）；非飽和 v<sub>GS</sub> &gt; V<sub>TN</sub>、0 &lt; v<sub>DS</sub> &lt; v<sub>GS</sub> − V<sub>TN</sub>（i<sub>D</sub> = K<sub>n</sub>[2(v<sub>GS</sub> − V<sub>TN</sub>)v<sub>DS</sub> − v<sub>DS</sub><sup>2</sup>]）；飽和 v<sub>DS</sub> ≥ v<sub>GS</sub> − V<sub>TN</sub>（i<sub>D</sub> = K<sub>n</sub>(v<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup>）；工作電壓 V<sub>GS</sub> &gt; V<sub>TN</sub> &gt; 0、V<sub>DS</sub> &gt; 0。剖面、符號、偏壓電路、曲線見詳解的圖。',
-      note: '作業寫「第 4 題不要繳交」，但期中考可能考。(4)(6) 的符號與曲線在 CH3 PART 3、PART 4 才細講，這裡先看答案就好。' }),
+      note: 'HW4 V3 起這題也要繳交（V2 寫「第 4 題不要繳交」，V3 拿掉了）。(4)(6) 的符號與曲線在 CH3 PART 3、PART 4 才細講。' }),
 
     /* ── 第 5 題：E-PMOS ── */
-    HW(5, { id: 'hw4-5', sec: 'pmosb', title: '增強型 PMOS 六件事',
+    HW(6, { id: 'hw4-5', sec: 'pmosb', title: '增強型 PMOS 六件事',
       q: '關於增強型 PMOS：<ol><li>畫元件剖面圖（V<sub>GS</sub> = 0 時）。</li><li>寫出截止區、非飽和區、飽和區的導通條件（垂直電壓、水平電壓）。</li><li>給出工作電壓（B 與 S 接在一起接地）。</li><li>畫元件電路符號（課本前兩種畫法）。</li><li>畫偏壓電路（用電路符號）。</li><li>畫輸出特性曲線（一條就好），標出三區的 i<sub>D</sub> 公式。</li></ol>',
       fig: kf('pmos'),
       hint: '全部換成 v<sub>SG</sub>、v<sub>SD</sub>（都是正的），公式就跟 NMOS 長一樣，V<sub>TN</sub> 換成 −V<sub>TP</sub>。',
@@ -226,7 +226,7 @@
       note: '作業 (2) 寫「垂直電壓 V<sub>GS</sub> 與水平電壓 V<sub>DS</sub> 條件」：用 v<sub>SG</sub>／v<sub>SD</sub> 寫或用 v<sub>GS</sub>／v<sub>DS</sub>（不等號反過來）都對，詳解兩種都列了。' }),
 
     /* ── 第 6 題：D-NMOS ── */
-    HW(6, { id: 'hw4-6', sec: 'dmos', title: '空乏型 NMOS 六件事',
+    HW(7, { id: 'hw4-6', sec: 'dmos', title: '空乏型 NMOS 六件事',
       q: '關於空乏型 NMOS：<ol><li>畫元件剖面圖（V<sub>GS</sub> = 0 時）。</li><li>寫出截止區、非飽和區、飽和區的導通條件。</li><li>給出工作電壓（B 與 S 接在一起接地；V<sub>GS</sub> 有兩種接法——空乏模式與增強模式）。</li><li>畫元件電路符號（課本前兩種畫法）。</li><li>畫偏壓電路（用電路符號）。</li><li>畫輸入特性曲線 i<sub>D</sub>–v<sub>GS</sub>、輸出特性曲線 i<sub>D</sub>–v<sub>DS</sub>（一條就好），標出三區的 i<sub>D</sub> 公式。</li></ol>',
       fig: kf('dnDev'),
       hint: '公式跟 E-NMOS 一模一樣，只是 V<sub>TN</sub> &lt; 0（v<sub>GS</sub> = 0 就有通道）。',
@@ -242,7 +242,7 @@
       note: '作業原文 (6) 是「輸入特性曲線、輸出特性曲線」，這裡把輸入特性當成 i<sub>D</sub>–v<sub>GS</sub>（PDF 轉出來看不到下標，請對照紙本確認）。' }),
 
     /* ── 第 7 題：Fig 3.10 三區 ── */
-    HW(7, { id: 'hw4-7', sec: 'regions', title: '照講義的圖：三區、開關與放大器',
+    HW(8, { id: 'hw4-7', sec: 'regions', title: '照講義的圖：三區、開關與放大器',
       q: '根據講義的圖回答：<ol><li>固定一個 v<sub>GS</sub>（垂直電場），變動 v<sub>DS</sub>（水平電場），畫出特性曲線（一條就好），並畫出對應的通道大致樣子。</li><li>在曲線上標出三區並寫出條件。</li><li>電晶體當開關用，要操作在哪一區？</li><li>電晶體當放大器用，要操作在哪一區？</li><li>固定某個 v<sub>GS</sub>，v<sub>DS(sat)</sub> 是定值，寫出 v<sub>DS(sat)</sub> 的表示式。</li></ol>',
       fig: kf('stages'),
       hint: '作業 (2) 自己就給了答案格式：飽和 v<sub>DS</sub> &gt; v<sub>DS(sat)</sub>……',
