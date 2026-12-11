@@ -29,7 +29,7 @@
     if (!box.hidden) box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
-  /* enFirst（電路學章末題，使用者 11/7）：題目英文在前，中文收進「中文翻譯」（跟電子學作業一樣） */
+  /* enFirst（電路學章末題，使用者 11/7；'open' ＝中文翻譯預設展開）：題目英文在前，中文收進「中文翻譯」（跟電子學作業一樣） */
   function card(it, enFirst) {
     const el = document.createElement('article');
     el.className = 'xb-card ' + (it.kind === 'ex' ? 'is-ex' : 'is-pp');
@@ -40,7 +40,7 @@
           /* 選項清單（Review Question 的 a. b. c.）不收起來，留在英文下面 */
           const lists = (String(it.q).match(/<(ol|ul)\b[\s\S]*?<\/\1>/g) || []).join('');
           const zhq = lists && !/<(ol|ul)\b/.test(it.en) ? String(it.q).replace(/<(ol|ul)\b[\s\S]*?<\/\1>/g, '') : it.q;
-          return '<div class="xb-q">' + it.en + (/<(ol|ul)\b/.test(it.en) ? '' : lists) + '<details class="hw-zh dv-ui"><summary>中文翻譯</summary><div>' + zhq + '</div></details></div>';
+          return '<div class="xb-q">' + it.en + (/<(ol|ul)\b/.test(it.en) ? '' : lists) + '<details class="hw-zh dv-ui"' + (enFirst === 'open' ? ' open' : '') + '><summary>中文翻譯</summary><div>' + zhq + '</div></details></div>';
         })()
         : '<div class="xb-q">' + it.q + (it.en ? '<div class="q-en">' + it.en + '</div>' : '') + '</div>') + (it.fig ? '<figure class="xb-fig">' + it.fig + (it.cap ? '<figcaption>' + it.cap + '</figcaption>' : '') + '</figure>' : '');
     const steps = '<ol class="xb-steps">' + it.steps.map((s, i) => stepHTML(s, i)).join('') + '</ol>';
@@ -96,7 +96,7 @@
     const nEx = items.filter(i => i.kind === 'ex').length, nPp = items.length - nEx;
     host.innerHTML = host.dataset.title ? '<div class="xb-title"><span>' + host.dataset.title + '</span><small>' + items.length + ' 題</small></div>'
       : '<div class="xb-title"><span>📘 課本例題與練習</span><small>Example ' + nEx + ' 題 · Practice Problem ' + nPp + ' 題</small></div>';
-    items.forEach(it => host.appendChild(card(it, bank.enFirst || host.dataset.enFirst === '1')));
+    items.forEach(it => host.appendChild(card(it, host.dataset.enFirst === 'open' ? 'open' : (bank.enFirst || host.dataset.enFirst === '1'))));  /* data-en-first="open"：英文在前、中文翻譯預設打開（HW4 寫作業頁，12/11） */
     if (window.__EE && window.__EE.wireTerms) window.__EE.wireTerms();
   }
 
