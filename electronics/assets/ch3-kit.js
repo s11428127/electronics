@@ -121,11 +121,11 @@
     let s = '';
     s += L(x - u(12), y - u(22), x - u(12), y + u(22), 'ln', 'stroke-width:2.4');                 /* 閘極板 */
     s += L(x - u(44), y + (opt.gmid ? 0 : u(14)), x - u(12), y + (opt.gmid ? 0 : u(14)));          /* 閘極引線 */
-    if (opt.solid) s += L(x, y - u(24), x, y + u(24), 'ln', 'stroke-width:3');      /* 課本 Fig 3.12(b)、3.13(b)：通道一條實線 */
+    if (opt.solid || opt.thin) s += L(x, y - u(24), x, y + u(24), 'ln', 'stroke-width:3');      /* 課本 Fig 3.12(b)、3.13(b)：通道一條實線 */
     else if (E) s += L(x, y - u(24), x, y - u(10), 'ln', 'stroke-width:3') + L(x, y - u(6), x, y + u(6), 'ln', 'stroke-width:3') + L(x, y + u(10), x, y + u(24), 'ln', 'stroke-width:3');
     else s += L(x, y - u(24), x, y + u(24), 'ln', 'stroke-width:3') + R(x - u(2.5), y - u(24), u(5), u(48), 'ink', '');
     s += P('M' + x + ' ' + (y - u(17)) + ' H' + (x + u(20)) + ' V' + (y - u(54)), 'ln', 'fill:none') + P('M' + x + ' ' + (y + u(17)) + ' H' + (x + u(20)) + ' V' + (y + u(54)), 'ln', 'fill:none');
-    if (opt.solid) {
+    if (opt.solid || opt.stub) {
       s += P_ ? A(x + u(19), y + u(17), x + u(4), y + u(17), 'ln') : A(x + u(4), y + u(17), x + u(19), y + u(17), 'ln');   /* 箭頭在 S 的小橫線上＝電流方向 */
     } else if (!opt.simple) {
       s += L(x, y, x + u(20), y);

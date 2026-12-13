@@ -53,12 +53,12 @@
       const g0 = sym(x, 130, type, Object.assign({ lab: false }, o)).replace(/<text\b[^>]*>B<\/text>/g, '');
       return '<g transform="translate(0,260) scale(1,-1)">' + g0 + '</g>' + T(x + 20, 70, 'S', { cls: 't', fs: 15 }) + T(x + 20, 200, 'D', { cls: 't', fs: 15 }) + T(x - 52, 121, 'G', { cls: 't', fs: 15, a: 'end' }) + (o.body4 ? T(x + 50, 135, 'B', { cls: 't', fs: 14, a: 'start' }) : '');
     };
-    const syms = (type, nm) => () => one(110, type, { body4: true }) + T(120, 250, '課本 (a)：四端，B 拉出來', { cls: 't', fs: 13 }) +
-      one(320, type, type[0] === 'd' ? { simple: true } : { solid: true }) + T(330, 250, '課本 (b)：箭頭在 S＝電流方向', { cls: 't', fs: 13 }) +
+    const syms = (type, nm) => () => one(110, type, type[0] === 'd' ? { body4: true, thin: true } : { body4: true }) + T(120, 250, '課本 (a)：四端，B 拉出來', { cls: 't', fs: 13 }) +
+      one(320, type, type[0] === 'd' ? { stub: true } : { solid: true }) + T(330, 250, '課本 (b)：箭頭在 S＝電流方向', { cls: 't', fs: 13 }) +
       one(520, type, {}) + T(530, 250, '（板書：S、B 接一起）', { cls: 'tm', fs: 13 }) + T(320, 286, nm, { cls: 'ta', fs: 14 });
     def('hw4symN', 300, syms('en', 'E-NMOS：(a) 通道斷開三段＝增強型，B 的箭頭指向通道（N）'));
     def('hw4symP', 300, syms('ep', 'E-PMOS（S 在上）：(a) B 的箭頭從通道出來（P）；(b) S 的箭頭往內'));
-    def('hw4symD', 300, syms('dn', 'D-NMOS：通道畫實線（一開始就有通道）、箭頭指向通道（N）'));
+    def('hw4symD', 300, syms('dn', 'D-NMOS（Fig 3.16）：(a) 通道一條連續實線＋B；(b) 通道加粗、箭頭在 S＝電流方向'));
     /* (6) 輸出特性：一條曲線＋三區＋每區的 i_D 公式 */
     const ivDet = o => () => {
       const x0 = 70, x1 = 610, y0 = 34, y1 = 236, X = v => x0 + v / 2.7 * (x1 - x0), Y = i => y1 - i / 1.6 * (y1 - y0);
@@ -244,7 +244,7 @@
         st('(2) 三區條件（V<sub>TN</sub> &lt; 0）。', '截止 v<sub>GS</sub> &lt; V<sub>TN</sub>；非飽和 v<sub>GS</sub> &gt; V<sub>TN</sub>、0 &lt; v<sub>DS</sub> &lt; v<sub>GS</sub> − V<sub>TN</sub>；飽和 v<sub>DS</sub> ≥ v<sub>GS</sub> − V<sub>TN</sub>', '跟 E-NMOS 同一套，只是門檻是負的：G 要負到比 V<sub>TN</sub> 還低才把通道趕光。' + kf('dnOff')),
         st('(3) 工作電壓：空乏模式。', 'V<sub>TN</sub> &lt; V<sub>GS</sub> &lt; 0，V<sub>DS</sub> &gt; 0', 'G 接負，把通道裡的電子推走 → 通道變薄、電流變小。' + kf('dnD')),
         st('(3) 工作電壓：增強模式。', 'V<sub>GS</sub> &gt; 0，V<sub>DS</sub> &gt; 0', 'G 接正，再吸更多電子 → 通道變厚、電流變大。' + kf('dnE')),
-        st('(4) 電路符號。', '通道畫<b>實線</b>（E 型是虛線）；四端畫 B、三端箭頭在源極往外', '實線＝本來就有通道。' + kf('hw4symD') + kf('sym4')),
+        st('(4) 電路符號。', '課本 Fig 3.16 (a) 通道畫<b>連續實線</b>（E 型是斷開三段）＋ B 拉出來；(b) 簡化：通道<b>加粗</b>，箭頭在 S 往外＝電流方向', '實線＝本來就有通道。' + kf('hw4symD') + kf('sym4')),
         st('(5) 偏壓電路（兩種）。', '空乏模式：V<sub>GS</sub> 電池負端接 G；增強模式：V<sub>GS</sub> 電池正端接 G；V<sub>DS</sub> 正端都接 D', '左：空乏模式；右：增強模式。' + kf('dnBiasD') + kf('dnBiasE')),
         st('(6) 輸入特性 i<sub>D</sub>–v<sub>GS</sub>（飽和區）。', 'i<sub>D</sub> = K<sub>n</sub>(v<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup>；v<sub>GS</sub> = 0 時 i<sub>D</sub> = I<sub>DSS</sub> = K<sub>n</sub>V<sub>TN</sub><sup>2</sup>', '拋物線從 V<sub>TN</sub>（負）開始，跟縱軸交在 I<sub>DSS</sub>；左邊截止、中間空乏模式、右邊增強模式。' + kf('hw4inD')),
         st('(6) 輸出特性 i<sub>D</sub>–v<sub>DS</sub>。', '截止 i<sub>D</sub> = 0；非飽和 i<sub>D</sub> = K<sub>n</sub>[2(v<sub>GS</sub> − V<sub>TN</sub>)v<sub>DS</sub> − v<sub>DS</sub><sup>2</sup>]；飽和 i<sub>D</sub> = K<sub>n</sub>(v<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup>', '曲線跟 E-NMOS 一樣，只是 v<sub>GS</sub> = 0、甚至負的也有曲線（下面第二張是 v<sub>GS</sub> = +1、0、−1 三條）。' + kf('hw4ivD') + kf('dnCurves'))],
