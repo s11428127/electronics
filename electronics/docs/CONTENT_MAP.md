@@ -434,3 +434,9 @@ item 有 `zh` → `shared/hw.js` 以英文題幹為主，中文收在「中文�
 
 - `hw4-warn.js`：使用者自己對出來的 18 個錯／漏（箝位器充電中 v<sub>C</sub>、非飽和前項平方、PMOS −V<sub>TP</sub>／K<sub>p</sub>／箭頭、D-NMOS 導通條件／兩種接法／B 接地與箭頭、增強型截止條件、漏 rms、Ex 2.11 抄成第一次假設值、漏氧化層、通道要用畫的）掛進詳解紅框＋提示。
 - `hw4-mock.js`（`__HW4M`）10 題自編仿題：設計 9 V/90 mA/4%（2083 μF、2.09 A）、箝位 10 V/3 V（6.3 V、−16.3 V）、多二極體 +6/−8/−4 V（1.33 mA）、E-NMOS 代數字（1.5、2 mA）、剖面＋四端偏壓清單、E-PMOS（1.2、1.6 mA、截止 v<sub>SG</sub> &lt; 1 V）、PMOS 箭頭、D-NMOS（I<sub>DSS</sub> 1 mA、0.25、1.25 mA）、D-NMOS 兩種偏壓、三區（v<sub>DS(sat)</sub> 1.5 V）。數字 python 驗算過。
+
+## 12/14：第 3 次考試觀念填充 `review3.html`
+
+- 使用者要「這次段考的選擇填空，不要算數字，考觀念、公式，多一點」。範圍照已知的 CH2 PART 4 ～ CH3 PART 7（3-113）（使用者說附了範圍，但附件沒收到）。
+- 新題庫 `assets/mt3-concept.js`（`__MT3C` name `mt3c`）103 題，9 節 f-filter／f-clamp／f-multi／f-fet／f-pinch／f-pmos／f-dmos／f-clm／f-bias；HW4 錯過的點標「⚠ HW4 錯過」。
+- 下面接各節原本的填充（`__CH24C`、`__CH32C`、`__CH33C`、`__CH34C`、`__CH36C`），用 `hw.js` 新的 `data-skip="id,id"` 拿掉 20 題計算題，剩 316 題；全頁 419 題。

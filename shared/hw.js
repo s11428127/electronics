@@ -137,7 +137,8 @@
     /* 觀念填充：data-sec="11.2" → 這一節的全部題目，直接列出 */
     if (host.dataset.sec) {
       const want = host.dataset.sec.split(',').map(x => x.trim());
-      bank.items.filter(it => want.indexOf(it.sec) >= 0).forEach(it => host.appendChild(card(it, bank.name)));
+      const skip = (host.dataset.skip || '').split(',').map(x => x.trim());   /* data-skip="id,id"：總複習頁拿掉計算題 */
+      bank.items.filter(it => want.indexOf(it.sec) >= 0 && skip.indexOf(it.id) < 0).forEach(it => host.appendChild(card(it, bank.name)));
       if (!host.previousElementSibling || !host.previousElementSibling.classList.contains('hw-tools')) host.before(tools());
       return;
     }
