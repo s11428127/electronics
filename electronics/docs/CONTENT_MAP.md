@@ -429,3 +429,8 @@ item 有 `zh` → `shared/hw.js` 以英文題幹為主，中文收在「中文�
 ## 12/11：HW4 V3
 
 - V3 只改題號＋拿掉「第 4 題不要繳交」（8 題都要交）：1 Ex 2.3、2 Design 2.4、3 箝位器、**4 Ex 2.11**、5 E-NMOS、6 E-PMOS、7 D-NMOS、8 三區。網站 tag、hw-tag、hw4.html、首頁卡片已改成 V3 題號（題目 id 不變，紀錄對得上）。
+
+## 12/14：HW4 錯題標註＋仿題
+
+- `hw4-warn.js`：使用者自己對出來的 18 個錯／漏（箝位器充電中 v<sub>C</sub>、非飽和前項平方、PMOS −V<sub>TP</sub>／K<sub>p</sub>／箭頭、D-NMOS 導通條件／兩種接法／B 接地與箭頭、增強型截止條件、漏 rms、Ex 2.11 抄成第一次假設值、漏氧化層、通道要用畫的）掛進詳解紅框＋提示。
+- `hw4-mock.js`（`__HW4M`）10 題自編仿題：設計 9 V/90 mA/4%（2083 μF、2.09 A）、箝位 10 V/3 V（6.3 V、−16.3 V）、多二極體 +6/−8/−4 V（1.33 mA）、E-NMOS 代數字（1.5、2 mA）、剖面＋四端偏壓清單、E-PMOS（1.2、1.6 mA、截止 v<sub>SG</sub> &lt; 1 V）、PMOS 箭頭、D-NMOS（I<sub>DSS</sub> 1 mA、0.25、1.25 mA）、D-NMOS 兩種偏壓、三區（v<sub>DS(sat)</sub> 1.5 V）。數字 python 驗算過。
