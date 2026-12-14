@@ -149,6 +149,6 @@
       m_vdst: c('轉態點、V<sub>DSt</sub>', 'transition point', '負載線碰到飽和區邊界（虛線拋物線）的那一點。V<sub>DSt</sub> 是負載線上的；V<sub>DS(sat)</sub> 是某一條曲線自己的轉折。', '飽和區在 V<sub>DSt</sub> ～ V<sub>DD</sub> 之間', 'llT')
     }, { e36: ['m_run', 'm_rs', 'm_ll', 'm_q', 'm_vdst'] }, { '熱跑脫': 'm_run', '負載線': 'm_ll', '工作點': 'm_q' });
   }
-  K.F3 = { ll, qOf, E33, qdot, t };
+  K.F3 = { ll, qOf, E33, qdot, t, cs, trans };
   if (document.readyState !== 'loading' && K.mountFigs) K.mountFigs();
 })();

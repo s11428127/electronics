@@ -440,3 +440,7 @@ item 有 `zh` → `shared/hw.js` 以英文題幹為主，中文收在「中文�
 - 使用者要「這次段考的選擇填空，不要算數字，考觀念、公式，多一點」。範圍照已知的 CH2 PART 4 ～ CH3 PART 7（3-113）（使用者說附了範圍，但附件沒收到）。
 - 新題庫 `assets/mt3-concept.js`（`__MT3C` name `mt3c`）103 題，9 節 f-filter／f-clamp／f-multi／f-fet／f-pinch／f-pmos／f-dmos／f-clm／f-bias；HW4 錯過的點標「⚠ HW4 錯過」。
 - 下面接各節原本的填充（`__CH24C`、`__CH32C`、`__CH33C`、`__CH34C`、`__CH36C`），用 `hw.js` 新的 `data-skip="id,id"` 拿掉 20 題計算題，剩 316 題；全頁 419 題。
+
+## 12/14：CH3 PART 6、7 計算練習（自編）
+
+- 使用者要「Part 6 的計算題出一些題目練習」。`assets/ch3-part6-ex.js`（`__CH36EX`）10 題：rsdc 3（12 V／40k／20k／3k／2k → 2.30 V、0.849 mA、7.76 V；9 V → 2 V、1 mA、6 V；10 V／R<sub>1</sub> = R<sub>2</sub> → 假設飽和得 0.25 V &lt; 1.56 V，要改非飽和）、d35 2（0.4 mA／3 V → 7.5 kΩ、10 kΩ；1 mA／4 V → 2.79 kΩ、3.21 kΩ）、ll 2（6 V／10 kΩ／K<sub>n</sub> 0.2：Q (4 V, 0.2 mA)、轉態點 (1.5 V, 0.45 mA, V<sub>GSt</sub> 2.5 V)；V<sub>GS</sub> = 3 V 非飽和 (0.81 V, 0.52 mA)）、qmove 1（1.8 → 2.2 V：(4.72, 0.128) → (3.12, 0.288)）、d44 2（10 V／200k／1 mA：2、6 V、4 kΩ、2.41 V、828k、264k；15 V／50k／0.5 mA：2.83、8.91 V、12.2 kΩ、3.5 V、214k、65.2k）。數字 python 驗算過。
