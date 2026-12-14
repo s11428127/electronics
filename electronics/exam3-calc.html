@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>考前計算練習</title>
+<meta name="description" content="電子學第 3 次考試考前計算練習：HW4 計算題改數字、畫圖題照原題、CH3 PART 6、7 計算題，英文題目＋中文翻譯＋手寫板＋詳解。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/app.css">
+<link rel="stylesheet" href="../shared/story.css">
+</head>
+<body data-subject="electronics" data-look="clean">
+<div class="topbar">
+  <div class="topbar-in">
+    <nav class="crumbs" aria-label="所在位置">
+      <a href="../index.html">主頁</a><span>›</span><a href="index.html">電子學</a><span>›</span><b>考前計算練習</b>
+    </nav>
+    <span class="spacer"></span>
+    <button class="btn" id="theme-btn" type="button" aria-label="切換明暗主題">明 / 暗</button>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="rail" aria-label="章節導覽">
+    <div class="rail-title">考前計算練習</div>
+    <ol>
+      <li><a href="#c-filter"><i>1</i>全波濾波電容</a></li>
+      <li><a href="#c-design"><i>2</i>橋式整流器設計</a></li>
+      <li><a href="#c-ex211"><i>3</i>三顆二極體</a></li>
+      <li><a href="#c-mos"><i>4</i>MOSFET 公式代數字</a></li>
+      <li><a href="#c-draw2"><i>5</i>偏壓箝位器：畫 v<sub>C</sub>、v<sub>O</sub></a></li>
+      <li><a href="#c-draw3"><i>6</i>E-NMOS、E-PMOS、D-NMOS、三區</a></li>
+      <li><a href="#c-p6"><i>7</i>R<sub>S</sub> 分析、Design 3.5、負載線、Design 4.4</a></li>
+    </ol>
+  </nav>
+  <main>
+    <div class="hero">
+      <div class="eyebrow">Exam 3 · Calculation practice</div>
+      <h1>考前計算練習</h1>
+      <p class="sub"><strong>作業計算題換數字</strong>（問法跟作業一樣）、<strong>畫圖題照作業原題一字不改</strong>，最後加 CH3 PART 6、7 的計算題。題目英文在上、中文翻譯在下，每題有手寫板：先自己寫，再按「看答案」「看詳解」。詳解的<b style="color:var(--bad)">紅框 ⚠</b> 是你作業錯過的地方。</p>
+      <div class="hero-meta"><span class="chip h">🎯 第 3 次考試範圍</span><span class="chip">20 題</span><span class="chip">改數字 9・畫圖原題 5・PART 6、7 計算 6</span><span class="chip">新題數字程式驗算過</span></div>
+      <div class="lec-links"><a href="hw4.html">✍ HW4 寫作業</a><a href="review3.html">🧠 觀念填充（不用算）</a><a href="ch3-part6.html">CH3 PART 6、7</a><a href="mistakes.html">📕 錯題本</a></div>
+    </div>
+    <section class="sec" id="c-filter">
+      <div class="eyebrow">作業第 1 題改數字 · 2 題 · <a href="ch2-part4.html#filter">回講義</a></div>
+      <h2>全波濾波電容</h2>
+      <div class="exbook" id="ex3-filter" data-bank="__EX3C" data-sec="filter" data-title="✏️ 改數字（照 HW4 第 1 題，自編）" data-en-first="open"></div>
+    </section>
+    <section class="sec" id="c-design">
+      <div class="eyebrow">作業第 2 題改數字 · 2 題 · <a href="ch2-part4.html#design">回講義</a></div>
+      <h2>橋式整流器設計</h2>
+      <div class="exbook" id="ex3-design" data-bank="__EX3C" data-sec="design" data-title="✏️ 改數字（照 HW4 第 2 題，自編）" data-en-first="open"></div>
+    </section>
+    <section class="sec" id="c-ex211">
+      <div class="eyebrow">作業第 4 題改數字 · 2 題 · <a href="ch2-part4.html#ex211">回講義</a></div>
+      <h2>三顆二極體</h2>
+      <div class="exbook" id="ex3-ex211" data-bank="__EX3C" data-sec="ex211" data-title="✏️ 改數字（照 HW4 第 4 題，自編）" data-en-first="open"></div>
+    </section>
+    <section class="sec" id="c-mos">
+      <div class="eyebrow">作業第 5～7 題延伸 · 3 題 · <a href="ch3-part4.html#sum">回講義</a></div>
+      <h2>MOSFET 公式代數字</h2>
+      <div class="exbook" id="ex3-mos" data-bank="__EX3C" data-sec="mos" data-title="✏️ 代數字（從 HW4 第 5～7 題延伸，自編）" data-en-first="open"></div>
+    </section>
+    <section class="sec" id="c-draw2">
+      <div class="eyebrow">作業第 3 題（畫圖，原題） · 1 題 · <a href="ch2-part4.html#clamp">回講義</a></div>
+      <h2>偏壓箝位器：畫 v<sub>C</sub>、v<sub>O</sub></h2>
+      <div class="exbook" id="ex3-draw2" data-bank="__EX3C" data-sec="draw2" data-title="📝 HW4 作業原題（畫圖題，一字不改）" data-en-first="open"></div>
+    </section>
+    <section class="sec" id="c-draw3">
+      <div class="eyebrow">作業第 5～8 題（畫圖，原題） · 4 題 · <a href="ch3-part2.html#on">回講義</a></div>
+      <h2>E-NMOS、E-PMOS、D-NMOS、三區</h2>
+      <div class="exbook" id="ex3-draw3" data-bank="__EX3C" data-sec="draw3" data-title="📝 HW4 作業原題（畫圖題，一字不改）" data-en-first="open"></div>
+    </section>
+    <section class="sec" id="c-p6">
+      <div class="eyebrow">CH3 PART 6、7 · 6 題 · <a href="ch3-part6.html">回講義</a></div>
+      <h2>R<sub>S</sub> 分析、Design 3.5、負載線、Design 4.4</h2>
+      <div class="exbook" id="ex3-p6" data-bank="__EX3C" data-sec="p6" data-title="🧮 CH3 PART 6、7 計算（自編）" data-en-first="open"></div>
+    </section>
+    <footer class="foot"><p>改數字的題目是自編的（照作業問法），畫圖題是 HW4 V3 原題；數字都用程式驗算過。</p></footer>
+  </main>
+</div>
+<script src="../shared/app.js"></script>
+<script src="../shared/terms.js"></script>
+<script src="../shared/story.js"></script>
+<script src="../shared/schem.js"></script>
+<script src="assets/ch3-kit.js"></script>
+<script src="assets/ch3-figs2.js"></script>
+<script src="assets/ch3-figs3.js"></script>
+<script src="assets/ch3-common.js"></script>
+<script src="../shared/exbook.js"></script>
+<script src="assets/ch2-figs.js"></script>
+<script src="assets/ch2-part4.js"></script>
+<script src="assets/ch3-part3.js"></script>
+<script src="assets/hw4-bank.js"></script>
+<script src="assets/hw4-warn.js"></script>
+<script src="assets/hw4-mock.js"></script>
+<script src="assets/ch3-part6-ex.js"></script>
+<script src="assets/exam3-calc.js"></script>
+<script src="../shared/sync.js"></script>
+<script src="../shared/annot.js"></script>
+<script src="../shared/track.js"></script>
+</body>
+</html>
