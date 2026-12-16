@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>尺度變換與應用</title>
+<meta name="description" content="電路學 CH14 PART 5（14.9、14.12）：大小尺度與頻率尺度變換、收音機、按鍵電話、分頻網路。故事模式＋推導＋互動＋可改數字例題＋課本 Example 14.14、14.17–14.19。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/app.css">
+<link rel="stylesheet" href="../shared/story.css">
+</head>
+<body data-subject="circuits" data-look="clean">
+<div class="topbar">
+  <div class="topbar-in">
+    <nav class="crumbs" aria-label="所在位置">
+      <a href="../index.html">主頁</a><span>›</span><a href="index.html">電路學</a><span>›</span><b>CH14 PART 5</b>
+    </nav>
+    <span class="spacer"></span>
+    <button class="btn" id="theme-btn" type="button" aria-label="切換明暗主題">明 / 暗</button>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="rail" aria-label="章節導覽">
+    <div class="rail-title">CH14 PART 5</div>
+    <ol>
+      <li><a href="#story-sec"><i>▶</i>故事模式（先看這個）</a></li>
+      <li><a href="#map"><i>00</i>課程地圖</a></li>
+      <li><a href="#scl"><i>14.9</i>尺度變換</a></li>
+      <li><a href="#app"><i>14.12</i>應用</a></li>
+      <li><a href="#glossary"><i>★</i>名詞中英對照</a></li>
+      <li><a href="#quiz-sec"><i>✓</i>觀念小測驗</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <div class="hero">
+      <div class="eyebrow"><span class="part-tag">課本 CH14</span>Chapter 14 · Part 5 · 課本 p.646–661</div>
+      <h1>尺度變換與應用</h1>
+      <p class="sub">設計時用 1 Ω、1 rad/s 這種好算的數字，最後再<button class="tm" data-t="尺度變換">縮放</button>成買得到的元件。最後看共振和濾波器在收音機、按鍵電話、<button class="tm" data-t="分頻網路">分頻網路</button>裡怎麼用。14.10 PSpice、14.11 MATLAB 照之前的規則不做。</p>
+      <div class="hero-meta">
+        <span class="chip">17 個畫面的故事模式</span>
+        <span class="chip">📘 課本 Example 4 題 ＋ Practice 4 題（每題都有 🎬 圖解故事）</span>
+        <span class="chip">2 個互動模組 ＋ 4 個可改數字例題</span>
+        <span class="chip">觀念填充 16 題 ＋ 10 題測驗</span>
+      </div>
+      <div class="lec-links"><a href="ch14-part4.html">← CH14 PART 4 濾波器</a><a href="ch14-problems.html">✏️ CH14 章末練習題</a><a href="ch14-review.html">🧠 CH14 觀念填充總複習</a></div>
+    </div>
+
+    <section class="sec" id="story-sec">
+      <div class="eyebrow"><span class="part-tag">課本 CH14</span>Story mode · 先看這段，再往下讀</div>
+      <h2>17 個畫面看懂縮放與應用<span class="h2-en">THE STORY IN 17 SCENES</span></h2>
+      <p class="lede">點畫面（或往左滑）前進一步，點左邊四分之一退回一步；也可以按「自動播放」。</p>
+      <div id="story"></div>
+    </section>
+
+    <div class="sec-pick" id="sec-pick"></div>
+
+    <section class="sec" id="map">
+      <div class="eyebrow"><span class="part-tag">課本 CH14</span>Course map</div>
+      <h2>CH14 最後一段<span class="h2-en">COURSE MAP</span></h2>
+      <p class="lede">濾波器會設計了，但課本表格給的元件值常常不實際（幾法拉的電容）。這一頁學怎麼縮放，再看三個實際應用。</p>
+      <div class="outline">
+        <div class="outline-row done"><code>14.1–14.3</code><b><a href="ch14-part1.html">轉移函數、零點極點、分貝</a> <span style="color:var(--ink-3);font-weight:400">PART 1</span></b><span class="dot"></span></div>
+        <div class="outline-row done"><code>14.4</code><b><a href="ch14-part2.html">波德圖</a> <span style="color:var(--ink-3);font-weight:400">PART 2</span></b><span class="dot"></span></div>
+        <div class="outline-row done"><code>14.5–14.6</code><b><a href="ch14-part3.html">串聯、並聯共振</a> <span style="color:var(--ink-3);font-weight:400">PART 3</span></b><span class="dot"></span></div>
+        <div class="outline-row done"><code>14.7–14.8</code><b><a href="ch14-part4.html">被動、主動濾波器</a> <span style="color:var(--ink-3);font-weight:400">PART 4</span></b><span class="dot"></span></div>
+        <div class="outline-row done"><code>14.9、14.12</code><b>尺度變換、應用 <span style="color:var(--ink-3);font-weight:400">← 這一頁（14.10 PSpice、14.11 MATLAB 不做）</span></b><span class="dot"></span></div>
+      </div>
+    </section>
+
+    <!-- ══════════ 14.9 ══════════ -->
+    <section class="sec" id="scl">
+      <div class="eyebrow"><span class="part-tag">課本 CH14</span>14.9 · Scaling</div>
+      <h2>尺度變換<span class="h2-en">SCALING</span></h2>
+      <p class="lede">兩招：<b>大小尺度</b>（所有阻抗乘 K<sub>m</sub>，頻率響應不變）、<b>頻率尺度</b>（頻率響應整條搬到 K<sub>f</sub> 倍，阻抗不變）。可以一起用。</p>
+      <div class="eq">R′ = K<sub>m</sub>R　·　L′ = (K<sub>m</sub>/K<sub>f</sub>)L　·　C′ = C/(K<sub>m</sub>K<sub>f</sub>)　·　ω′ = K<sub>f</sub>ω　·　ω<sub>0</sub>′ = K<sub>f</sub>ω<sub>0</sub>、B′ = K<sub>f</sub>B、Q′ = Q</div>
+      <div class="derive">
+        <h4>大小尺度（式 14.78–14.81）</h4>
+        <ol>
+          <li><span class="d-eq">Z<sub>R</sub> = R、Z<sub>L</sub> = jωL、Z<sub>C</sub> = 1/jωC</span><div class="why">三種阻抗。</div></li>
+          <li><span class="d-eq">每個 × K<sub>m</sub>（頻率不變）：K<sub>m</sub>R、jω(K<sub>m</sub>L)、1/[jω(C/K<sub>m</sub>)]</span><div class="why">電容在分母，要讓阻抗變大，C 要除以 K<sub>m</sub>。</div></li>
+          <li><span class="d-eq hi">R′ = K<sub>m</sub>R、L′ = K<sub>m</sub>L、C′ = C/K<sub>m</sub>；ω<sub>0</sub>′ = 1/√(K<sub>m</sub>L · C/K<sub>m</sub>) = ω<sub>0</sub></span><p>共振頻率、Q、頻寬都不變；電壓增益、電流增益這種無單位的轉移函數也不變。</p></li>
+        </ol>
+      </div>
+      <div class="derive">
+        <h4>頻率尺度（式 14.82–14.86）</h4>
+        <ol>
+          <li><span class="d-eq">頻率乘 K<sub>f</sub>，但阻抗要一樣：j(K<sub>f</sub>ω)L′ = jωL ⟹ L′ = L/K<sub>f</sub></span><div class="why">頻率變大，電感要變小才能抵銷。</div></li>
+          <li><span class="d-eq">1/[j(K<sub>f</sub>ω)C′] = 1/jωC ⟹ C′ = C/K<sub>f</sub>；R′ = R</span><div class="why">電阻跟頻率無關。</div></li>
+          <li><span class="d-eq">ω<sub>0</sub>′ = 1/√((L/K<sub>f</sub>)(C/K<sub>f</sub>)) = K<sub>f</sub>ω<sub>0</sub>、B′ = K<sub>f</sub>B、Q′ = Q</span><div class="why">整條曲線沿頻率軸搬家，形狀不變。</div></li>
+          <li><span class="d-eq hi">兩個一起：R′ = K<sub>m</sub>R、L′ = (K<sub>m</sub>/K<sub>f</sub>)L、C′ = C/(K<sub>m</sub>K<sub>f</sub>)、ω′ = K<sub>f</sub>ω</span><p>只做一種就把另一個因子設成 1。</p></li>
+        </ol>
+      </div>
+      <div class="bench">
+        <div class="bench-head"><h3>正規化 Butterworth（Example 14.14）縮放成真的</h3></div>
+        <div class="stage-wrap"><canvas id="cv-sc" aria-label="尺度變換前後的頻率響應"></canvas></div>
+        <div class="controls">
+          <div class="ctrl"><label for="sc-f">要的截止頻率<output for="sc-f"></output></label><input type="range" id="sc-f" min="1" max="200" step="1" value="50"></div>
+          <div class="ctrl"><label for="sc-r">電阻換成<output for="sc-r"></output></label><input type="range" id="sc-r" min="0.1" max="100" step="0.1" value="10"></div>
+        </div>
+        <dl class="readout">
+          <div><dt>K<sub>f</sub></dt><dd id="sc-kf" style="color:var(--accent)">—</dd></div>
+          <div><dt>K<sub>m</sub></dt><dd id="sc-km">—</dd></div>
+          <div><dt>L′<sub>1</sub>（原 1.848 H）</dt><dd id="sc-l1">—</dd></div>
+          <div><dt>L′<sub>2</sub>（原 0.765 H）</dt><dd id="sc-l2">—</dd></div>
+          <div><dt>C′<sub>1</sub>（原 0.765 F）</dt><dd id="sc-c1">—</dd></div>
+          <div><dt>C′<sub>2</sub>（原 1.848 F）</dt><dd id="sc-c2">—</dd></div>
+        </dl>
+      </div>
+      <p class="note">拉「電阻」：元件值全變，曲線一動也不動（大小尺度）。拉「截止頻率」：曲線整條往右搬（頻率尺度）。灰色虛線是原型（ω<sub>c</sub> = 1 rad/s）。</p>
+      <div id="ex-1414"></div>
+      <div class="howto">
+        <h4>尺度變換題的標準流程</h4>
+        <ol>
+          <li><b>K<sub>f</sub> = 新的頻率 ÷ 舊的頻率</b>（Hz 要先乘 2π 換成 rad/s）。</li>
+          <li><b>K<sub>m</sub> = 新的電阻 ÷ 舊的電阻</b>；題目指定電容（或電感）的話，用 C′ = C/(K<sub>m</sub>K<sub>f</sub>) 反求 K<sub>m</sub>。</li>
+          <li><b>套公式：</b>R′ = K<sub>m</sub>R、L′ = (K<sub>m</sub>/K<sub>f</sub>)L、C′ = C/(K<sub>m</sub>K<sub>f</sub>)。</li>
+          <li><b>檢查：</b>單位（mH、pF）合不合理；共振頻率應該剛好乘 K<sub>f</sub>。</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>尺度變換的坑</h4>
+        <ul>
+          <li><span class="x">✗</span> 大小尺度時電容也乘 K<sub>m</sub>。<span class="o">✓ 電容除以 K<sub>m</sub>（阻抗在分母）。</span></li>
+          <li><span class="x">✗</span> 50 kHz 直接當 K<sub>f</sub> = 50,000。<span class="o">✓ 原型是 1 rad/s，K<sub>f</sub> = 2π × 50 k = π × 10<sup>5</sup>。</span></li>
+          <li><span class="x">✗</span> 頻率尺度時電阻也要變。<span class="o">✓ 電阻只跟 K<sub>m</sub> 有關。</span></li>
+          <li><span class="x">✗</span> 頻率尺度後 Q 也乘 K<sub>f</sub>。<span class="o">✓ Q 兩招都不變。</span></li>
+        </ul>
+      </div>
+      <div class="note">📝 講義檢查（請確認）：圖 14.48(b) 第二個電感標「24.35 H」，內文算出來是 24.35 mH。</div>
+      <div class="exbook" data-bank="__CH14EX" data-sec="14.9"></div>
+      <div class="cf-wrap" id="cf-scl">
+        <h3>🧠 觀念填充 14.9（不用算，用選的）</h3>
+        <p>每格從下拉選單挑一個，按「對答案」看解釋。全部集中在 <a href="ch14-review.html">CH14 觀念填充總複習</a>。</p>
+        <div class="hw-list" data-bank="__CH14C" data-sec="scl"></div>
+      </div>
+    </section>
+
+    <!-- ══════════ 14.12 ══════════ -->
+    <section class="sec" id="app">
+      <div class="eyebrow"><span class="part-tag">課本 CH14</span>14.12 · Applications</div>
+      <h2>應用：收音機、按鍵電話、分頻網路<span class="h2-en">APPLICATIONS</span></h2>
+      <p class="lede">三個例子，看共振電路和濾波器在真東西裡做什麼：收音機用共振選台、電話用濾波器聽出你按哪顆鍵、音響用高通和低通把聲音分給兩個喇叭。</p>
+      <div class="eq">調諧：C = 1/(4π<sup>2</sup>f<sub>0</sub><sup>2</sup>L)　·　帶通：L = R/B、C = 1/(ω<sub>0</sub><sup>2</sup>L)　·　分頻：C = 1/(2πf<sub>c</sub>R<sub>1</sub>)、L = R<sub>2</sub>/(2πf<sub>c</sub>)</div>
+      <div class="derive">
+        <h4>14.12.1 收音機（Example 14.17）</h4>
+        <ol>
+          <li><span class="d-eq">超外差：RF 放大 → 混頻（跟本地振盪）→ IF 455 kHz 放大 → 檢波 → 音訊放大</span><div class="why">選 800 kHz 時本地振盪 1255 kHz，差頻 455 kHz；換台時同軸調諧一起轉，後面的 IF 永遠 455 kHz。</div></li>
+          <li><span class="d-eq">調諧電路是並聯共振：ω<sub>0</sub> = 2πf<sub>0</sub> = 1/√(LC) ⟹ C = 1/(4π<sup>2</sup>f<sub>0</sub><sup>2</sup>L)</span><div class="why">14.6 的公式。</div></li>
+          <li><span class="d-eq hi">L = 1 μH、AM 540～1600 kHz ⟹ C = 86.9 nF ～ 9.9 nF</span><p>頻率高的那端電容小。</p></li>
+        </ol>
+      </div>
+      <div class="derive">
+        <h4>14.12.2 按鍵電話（Example 14.18）</h4>
+        <ol>
+          <li><span class="d-eq">每顆鍵 = 低頻群（697、770、852、941 Hz）+ 高頻群（1209、1336、1477 Hz）</span><div class="why">4 列 × 3 行 = 12 顆鍵；按 6 是 770 + 1477 Hz。</div></li>
+          <li><span class="d-eq">偵測：放大 → LP／HP 分群 → 限幅 → 7 個帶通（BP1～BP7）→ 偵測器</span><div class="why">哪兩個偵測器有輸出就知道按了哪顆。</div></li>
+          <li><span class="d-eq hi">BP2：B = 2π(852 − 697) = 973.89 rad/s、L = 600/B = 0.616 H、C = 1/(4π<sup>2</sup>·770<sup>2</sup>·L) = 69.36 nF</span><p>串聯 RLC 帶通（14.7），頻寬取到兩個鄰居的音。</p></li>
+        </ol>
+      </div>
+      <div class="derive">
+        <h4>14.12.3 分頻網路（Example 14.19）</h4>
+        <ol>
+          <li><span class="d-eq">高音喇叭：H<sub>1</sub> = V<sub>1</sub>/V<sub>s</sub> = jωR<sub>1</sub>C/(1 + jωR<sub>1</sub>C)（RC 高通）</span><div class="why">式 14.87。</div></li>
+          <li><span class="d-eq">低音喇叭：H<sub>2</sub> = V<sub>2</sub>/V<sub>s</sub> = R<sub>2</sub>/(R<sub>2</sub> + jωL)（RL 低通）</span><div class="why">式 14.88。</div></li>
+          <li><span class="d-eq hi">兩個截止頻率設一樣（分頻點）：1/R<sub>1</sub>C = R<sub>2</sub>/L = 2πf<sub>c</sub></span><p>6 Ω、2.5 kHz ⟹ C = 10.61 μF、L = 382 μH。</p></li>
+        </ol>
+      </div>
+      <div class="bench">
+        <div class="bench-head"><h3>按鍵電話：按一顆看兩個音</h3></div>
+        <div id="tt-pad"></div>
+        <div class="stage-wrap"><canvas id="cv-tt" aria-label="按鍵電話的七個音"></canvas></div>
+        <p class="note" id="tt-out" style="text-align:center">—</p>
+      </div>
+      <div id="ex-1417"></div>
+      <div id="ex-1418"></div>
+      <div id="ex-1419"></div>
+      <div class="howto">
+        <h4>應用題的標準流程</h4>
+        <ol>
+          <li><b>先認出是哪一種電路：</b>調諧 = 共振（串聯或並聯）、選一個音 = 帶通、分給兩個喇叭 = 高通 + 低通。</li>
+          <li><b>頻率換 rad/s</b>（ω = 2πf；頻寬 B 也要乘 2π）。</li>
+          <li><b>套那一種的公式：</b>ω<sub>0</sub> = 1/√(LC)、B = R/L、ω<sub>c</sub> = 1/RC 或 R/L。</li>
+          <li><b>有範圍的（頻帶兩端）就各代一次。</b></li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>應用題的坑</h4>
+        <ul>
+          <li><span class="x">✗</span> C = 1/(f<sub>0</sub><sup>2</sup>L)。<span class="o">✓ 要 4π<sup>2</sup>：C = 1/(4π<sup>2</sup>f<sub>0</sub><sup>2</sup>L)。</span></li>
+          <li><span class="x">✗</span> 頻率高的那端電容也大。<span class="o">✓ f 越高 C 越小（平方反比）。</span></li>
+          <li><span class="x">✗</span> 分頻網路的 L = 1/(2πf<sub>c</sub>R)。<span class="o">✓ RL 低通 ω<sub>c</sub> = R/L，L = R/(2πf<sub>c</sub>)。</span></li>
+          <li><span class="x">✗</span> 帶通的 B 用 Hz 直接除。<span class="o">✓ B = 2π(f<sub>2</sub> − f<sub>1</sub>)。</span></li>
+        </ul>
+      </div>
+      <div class="note">📝 講義檢查（請確認）：14.12.1 有一句寫「the same IF signal (445 kHz)」，同一節其他地方和圖 14.62 都是 455 kHz，應該是 455。</div>
+      <div class="exbook" data-bank="__CH14EX" data-sec="14.12r"></div>
+      <div class="exbook" data-bank="__CH14EX" data-sec="14.12t"></div>
+      <div class="exbook" data-bank="__CH14EX" data-sec="14.12x"></div>
+      <div class="cf-wrap" id="cf-app">
+        <h3>🧠 觀念填充 14.12（不用算，用選的）</h3>
+        <p>每格從下拉選單挑一個，按「對答案」看解釋。</p>
+        <div class="hw-list" data-bank="__CH14C" data-sec="app"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="glossary">
+      <div class="eyebrow"><span class="part-tag">課本 CH14</span>Glossary · 中英對照</div>
+      <h2>名詞中英對照表<span class="h2-en">GLOSSARY</span></h2>
+      <div class="glossary">
+        <div class="gl-row"><b>中文</b><span>English</span><code>符號</code></div>
+        <div class="gl-row"><b>尺度變換</b><span>scaling</span><code>—</code></div>
+        <div class="gl-row"><b>大小（阻抗）尺度</b><span>magnitude (impedance) scaling</span><code>K<sub>m</sub></code></div>
+        <div class="gl-row"><b>頻率尺度</b><span>frequency scaling</span><code>K<sub>f</sub></code></div>
+        <div class="gl-row"><b>正規化</b><span>normalized</span><code>ω<sub>c</sub> = 1 rad/s</code></div>
+        <div class="gl-row"><b>Butterworth 濾波器</b><span>Butterworth filter</span><code>—</code></div>
+        <div class="gl-row"><b>超外差接收機</b><span>superheterodyne receiver</span><code>—</code></div>
+        <div class="gl-row"><b>中頻</b><span>intermediate frequency (IF)</span><code>455 kHz</code></div>
+        <div class="gl-row"><b>本地振盪器</b><span>local oscillator</span><code>—</code></div>
+        <div class="gl-row"><b>同軸調諧</b><span>ganged tuning</span><code>—</code></div>
+        <div class="gl-row"><b>按鍵電話</b><span>touch-tone telephone</span><code>—</code></div>
+        <div class="gl-row"><b>分頻網路</b><span>crossover network</span><code>f<sub>c</sub></code></div>
+        <div class="gl-row"><b>高音喇叭／低音喇叭</b><span>tweeter / woofer</span><code>—</code></div>
+      </div>
+    </section>
+
+    <section class="sec" id="quiz-sec">
+      <div class="eyebrow"><span class="part-tag">課本 CH14</span>自我檢查</div>
+      <h2>觀念小測驗<span class="h2-en">QUIZ · 中英對照</span></h2>
+      <p class="lede">10 題，中英對照。</p>
+      <div class="quiz" id="quiz"></div>
+    </section>
+
+    <footer class="foot">
+      <p>教材依據：Alexander &amp; Sadiku, <em>Fundamentals of Electric Circuits</em>, Chapter 14，14.9 Scaling、14.12 Applications（使用者 12/15 提供；14.10 PSpice、14.11 MATLAB 不做）。</p>
+      <p><a href="ch14-part4.html">← CH14 PART 4</a>　｜　<a href="index.html">回電路學首頁</a>　｜　<a href="ch14-problems.html">CH14 章末題 →</a></p>
+    </footer>
+  </main>
+</div>
+<script src="../shared/app.js"></script>
+<script src="../shared/terms.js"></script>
+<script src="../shared/schem.js"></script>
+<script src="../shared/story.js"></script>
+<script src="assets/ch12-kit.js"></script>
+<script src="assets/ch13-kit.js"></script>
+<script src="assets/ch13-skit.js"></script>
+<script src="assets/ch14-bode.js"></script>
+<script src="assets/ch14-ex4.js"></script>
+<script src="assets/ch14-ex5.js"></script>
+<script src="assets/prob-story.js"></script>
+<script src="../shared/exbook.js"></script>
+<script src="assets/ch14-concept.js"></script>
+<script src="../shared/hw.js"></script>
+<script>
+__EXB.picker(document.getElementById('sec-pick'), [
+  { id: 'scl', no: '14.9', name: '尺度變換', count: '例 1 · 練 1' },
+  { id: 'app', no: '14.12', name: '應用', count: '例 3 · 練 3' }
+], { key: 'ch14-part5', alwaysAll: ['map', 'glossary', 'quiz-sec'] });
+</script>
+<script src="assets/ch12.js"></script>
+<script src="assets/ch14-part5.js"></script>
+<script src="assets/ch14-part5-story.js"></script>
+<script src="../shared/sync.js"></script>
+<script src="../shared/annot.js"></script>
+<script src="../shared/track.js"></script>
+</body>
+</html>

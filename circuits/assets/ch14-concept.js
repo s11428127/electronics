@@ -146,6 +146,45 @@
   C('af', 8, AF, '主動帶拒', '主動帶拒是把低通、高通 {0}，再用 {1} 加起來。', 'The active band-reject filter combines a low-pass and a high-pass filter in ___ through a ___.',
     [S(['並聯 parallel', '串聯 series', '回授 feedback', '交錯 alternation']), S(['加法放大器 summing amplifier', '反相器 inverter', '電壓隨耦器 voltage follower', '微分器 differentiator'])], '通帶增益 K = Rf/Ri。');
 
+
+  /* ═════════ 14.9 尺度變換 ═════════ */
+  const SC = 'ch14-part5.html#scl';
+  C('scl', 1, SC, '為什麼要縮放', '設計時先用 1 Ω、1 H、1 F 這種好算的值，再用 {0} 換成實際的元件值。', 'Circuits are often designed with 1 Ω, 1 H, 1 F values and then transformed to realistic values by ___.',
+    [S(['尺度變換 scaling', '戴維寧等效 Thevenin equivalent', '相量轉換 phasor transform', '拉氏轉換 Laplace transform'])], '濾波器表格都是正規化（ωc = 1 rad/s）的。');
+  C('scl', 2, SC, '大小尺度', '大小尺度變換是把所有阻抗乘上 {0}，而頻率響應 {1}。', 'Magnitude scaling multiplies all impedances by ___ while the frequency response ___.',
+    [S(['Km', 'Kf', 'ω', 'Q']), S(['不變 remains unchanged', '往右搬 shifts up', '往左搬 shifts down', '變尖 gets sharper'])], 'R → KmR、L → KmL、C → C/Km。');
+  C('scl', 3, SC, '電容怎麼變', '大小尺度變換時，電容要 {0} Km，因為它的阻抗是 1/jωC。', 'In magnitude scaling, a capacitance is ___ Km because its impedance is 1/jωC.',
+    [S(['除以 divided by', '乘以 multiplied by', '加上 added to', '平方乘 multiplied by the square of'])], '阻抗要變大，C 就要變小。');
+  C('scl', 4, SC, '頻率尺度', '頻率尺度變換是把頻率響應沿頻率軸 {0}，阻抗 {1}。', 'Frequency scaling ___ the frequency response along the frequency axis while the impedance ___.',
+    [S(['往上或往下搬 shifts up or down', '放大 magnifies', '翻轉 flips', '壓扁 flattens']), S(['保持不變 stays the same', '乘上 Kf is multiplied by Kf', '除以 Kf is divided by Kf', '變成 0 becomes zero'])], '像錄音快轉。');
+  C('scl', 5, SC, '頻率尺度的元件', '頻率尺度變換時，L → {0}、C → {1}，R 不變。', 'In frequency scaling, L becomes ___, C becomes ___, and R is unchanged.',
+    [S(['L/Kf', 'KfL', 'KmL', 'L/Km']), S(['C/Kf', 'KfC', 'C/Km', 'KmC'])], 'ω 變 Kf 倍，jωL 不變 → L 除 Kf。');
+  C('scl', 6, SC, '頻率尺度後', '頻率尺度變換後，共振頻率和頻寬都 {0}，品質因數 {1}。', 'After frequency scaling, the resonant frequency and bandwidth are ___, while Q is ___.',
+    [S(['乘 Kf multiplied by Kf', '不變 unchanged', '除 Kf divided by Kf', '乘 Km multiplied by Km']), S(['不變 unchanged', '乘 Kf multiplied by Kf', '除 Kf divided by Kf', '變 0 zero'])], 'Q = ω0/B，上下都乘 Kf。');
+  C('scl', 7, SC, '一起用', '同時做大小與頻率尺度：L′ = {0}、C′ = {1}。', 'With both scalings, L′ = ___ and C′ = ___.',
+    [S(['(Km/Kf)L', 'KmKfL', 'L/(KmKf)', '(Kf/Km)L']), S(['C/(KmKf)', '(Km/Kf)C', 'KmKfC', '(Kf/Km)C'])], '式 14.86。');
+  C('scl', 8, SC, '都不變的量', '同時做大小與頻率尺度，{0} 不受影響。', 'When an RLC circuit is both magnitude- and frequency-scaled, the ___ is unaffected.',
+    [S(['品質因數 quality factor', '電阻 resistor', '共振頻率 resonant frequency', '頻寬 bandwidth'])], 'Review Question 14.8。');
+
+  /* ═════════ 14.12 應用 ═════════ */
+  const AP = 'ch14-part5.html#app';
+  C('app', 1, AP, '收音機', '收音機用 {0} 電路（或帶通濾波器）從天線收到的眾多電台裡選出一個。', 'A radio receiver uses a ___ circuit (or band-pass filter) to select one station among all those picked up by the antenna.',
+    [S(['共振 resonant', '整流 rectifier', '積分 integrator', '截波 clipper'])], '轉旋鈕 = 改可變電容。');
+  C('app', 2, AP, '超外差', '超外差收音機把選到的電台跟本地振盪混頻，得到固定的中頻 {0}。', 'A superheterodyne receiver mixes the station with a local oscillator to produce a fixed IF of ___.',
+    [S(['455 kHz', '800 kHz', '1255 kHz', '60 Hz'])], '例：1255 − 800 = 455 kHz。');
+  C('app', 3, AP, '同軸調諧', '兩顆可變電容的轉軸連在一起、用一個旋鈕同時調，叫 {0}。', 'Two variable capacitors mechanically coupled and turned by a single control is called ___.',
+    [S(['同軸調諧 ganged tuning', '分頻 crossover', '頻率尺度 frequency scaling', '混頻 mixing'])], 'RF 放大和本地振盪一起調。');
+  C('app', 4, AP, '按鍵電話', '按鍵電話按一顆鍵，會送出 {0} 個弦波：一個低頻群、一個高頻群。', 'Pressing a touch-tone button generates ___ sinusoids, one from the low group and one from the high group.',
+    [S(['2', '1', '3', '7'])], '按 6：770 Hz + 1477 Hz。');
+  C('app', 5, AP, '分辨按鍵', '電話局先用低通、高通分開兩群，再用 {0} 個帶通濾波器各抓一個音。', 'At the telephone office, after LP and HP filters separate the groups, ___ band-pass filters each detect one tone.',
+    [S(['7', '12', '4', '3'])], '4 個低頻 + 3 個高頻。');
+  C('app', 6, AP, '分頻網路', '分頻網路用一個 {0} 把高頻送給高音喇叭、一個 {1} 把低頻送給低音喇叭。', 'A crossover network uses a ___ filter to feed the tweeter and a ___ filter to feed the woofer.',
+    [S(['高通 high-pass', '低通 low-pass', '帶拒 band-stop', '帶通 band-pass']), S(['低通 low-pass', '高通 high-pass', '帶拒 band-stop', '全通 all-pass'])], '上 RC 高通、下 RL 低通。');
+  C('app', 7, AP, '分頻點', '分頻網路的高通和低通要選成 {0}，這個頻率叫分頻頻率。', 'In a crossover network, the high-pass and low-pass filters are chosen to have the same ___, called the crossover frequency.',
+    [S(['截止頻率 cutoff frequency', '電阻 resistance', '相位 phase', '增益 gain'])], '兩條曲線交在 0.707。');
+  C('app', 8, AP, '60 Hz 雜訊', '要把通訊電路裡 60 Hz 的電源雜訊擋掉，可以用截止在 60 Hz 的 {0}。', 'To eliminate 60-Hz power-line noise in communications electronics, use a ___ filter centered at 60 Hz.',
+    [S(['陷波（帶拒）notch (band-stop)', '帶通 band-pass', '低通 low-pass', '全通 all-pass'])], '14.12 開頭的例子。');
+
   window.__CH14C = window.__CH14C || { name: 'ch14c', items: [] };
   window.__CH14C.items = window.__CH14C.items.concat(items);
 })();
