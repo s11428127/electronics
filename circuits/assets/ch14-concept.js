@@ -68,6 +68,45 @@
   C('bdr', 8, R, '分不出的東西', '只看大小的直線波德圖，{0} 分不出來。', 'From the straight-line magnitude plot alone, you cannot tell ___.',
     [S(['二次極點的 ζ the damping ratio ζ of a quadratic pole', '轉角頻率 corner frequencies', '斜率 slopes', 'K 的大小 the magnitude of K'])], '直線近似不管 ζ。');
 
+
+  /* ═════════ 14.5 串聯共振 ═════════ */
+  const SR = 'ch14-part3.html#sr';
+  C('sr', 1, SR, '共振的定義', '共振是 RLC 電路中，電容和電感的 {0} 大小相等，整個阻抗變成 {1}。', 'Resonance is a condition in which the capacitive and inductive ___ are equal in magnitude, giving a purely ___ impedance.',
+    [S(['電抗 reactances', '電阻 resistances', '電流 currents', '功率 powers']), S(['純電阻 resistive', '純電感 inductive', '純電容 capacitive', '無限大 infinite'])], '虛部 ωL − 1/ωC = 0。');
+  C('sr', 2, SR, '共振頻率', '串聯 RLC 的共振頻率 ω<sub>0</sub> = {0}，跟 R {1}。', 'For a series RLC circuit, ω0 = ___, which ___ on R.',
+    [S(['1/√(LC)', '√(LC)', 'R/L', '1/RC']), S(['無關 does not depend', '成正比 depends linearly', '成反比 depends inversely', '平方相關 depends quadratically'])], 'ω₀L = 1/(ω₀C)。');
+  C('sr', 3, SR, '共振時的電路', '串聯共振時，LC 串聯像 {0}，電壓和電流 {1}。', 'At series resonance, the LC combination acts like a ___, and voltage and current are ___.',
+    [S(['短路 short circuit', '斷路 open circuit', '電流源 current source', '大電阻 large resistor']), S(['同相 in phase', '差 90° 90° apart', '反相 180° apart', '差 45° 45° apart'])], '只剩 R，功率因數 = 1。');
+  C('sr', 4, SR, '電感電壓', '串聯共振時，電感和電容上的電壓大小都等於 {0}。', 'At series resonance, the inductor and capacitor voltages both have magnitude ___.',
+    [S(['QVm', 'Vm', 'Vm/Q', '0'])], 'Q 大時可以比電源大很多（Example 14.7：500 V）。');
+  C('sr', 5, SR, '半功率頻率', '半功率頻率是功率剩最大值 {0} 的頻率，這時電流是最大值的 {1} 倍。', 'At the half-power frequencies the power is ___ of its maximum, and the current is ___ times its maximum.',
+    [S(['一半 one-half', '四分之一 one-quarter', '0.707', '兩倍 twice']), S(['0.707', '0.5', '0.25', '1.414'])], 'P ∝ I²：一半功率 → 1/√2。');
+  C('sr', 6, SR, '幾何平均', '共振頻率是兩個半功率頻率的 {0}。', 'The resonant frequency is the ___ of the half-power frequencies.',
+    [S(['幾何平均 geometric mean', '算術平均 arithmetic mean', '差 difference', '和 sum'])], 'ω₀ = √(ω₁ω₂)。');
+  C('sr', 7, SR, '頻寬與 Q', '串聯 RLC 的頻寬 B = {0}，品質因數 Q = {1}。', 'For a series RLC circuit, B = ___ and Q = ___.',
+    [S(['R/L', '1/RC', 'L/R', 'RC']), S(['ω0L/R', 'R/(ω0L)', 'ω0RC', 'R/L'])], 'Q = ω₀/B。');
+  C('sr', 8, SR, '高 Q', 'Q ≥ 10 時，半功率頻率可以近似成 {0}。', 'For a high-Q circuit (Q ≥ 10), the half-power frequencies are approximately ___.',
+    [S(['ω0 ∓ B/2', 'ω0 ∓ B', 'ω0/2 和 2ω0', 'B/2 和 B'])], '高 Q 時曲線幾乎對稱。');
+
+  /* ═════════ 14.6 並聯共振 ═════════ */
+  const PR = 'ch14-part3.html#pr';
+  C('pr', 1, PR, '並聯看導納', '並聯 RLC 的共振條件是 {0} 的虛部 = 0。', 'Parallel RLC resonance occurs when the imaginary part of the ___ is zero.',
+    [S(['導納 Y admittance Y', '阻抗的實部 real part of Z', '電流 current', '功率 power'])], 'Y = 1/R + j(ωC − 1/ωL)。');
+  C('pr', 2, PR, '並聯的共振頻率', '並聯 RLC 的共振頻率跟串聯 {0}。', 'The resonant frequency of a parallel RLC circuit is ___ that of the series circuit.',
+    [S(['一樣 the same as', '兩倍 twice', '一半 half', '平方 the square of'])], '都是 1/√(LC)。');
+  C('pr', 3, PR, '並聯共振時', '並聯共振時，LC 並聯像 {0}，電流全部流過 {1}。', 'At parallel resonance, the parallel LC acts like an ___, so all the current flows through ___.',
+    [S(['斷路 open circuit', '短路 short circuit', '電阻 resistor', '電壓源 voltage source']), S(['R', 'L', 'C', '電源 the source'])], '所以電壓最大 = ImR。');
+  C('pr', 4, PR, '對偶', '把串聯公式裡的 R、L、C 換成 {0}，就得到並聯的公式。', 'Replacing R, L, C in the series formulas with ___ gives the parallel formulas.',
+    [S(['1/R、C、L', 'R、C、L', '1/R、L、C', 'R、1/L、1/C'])], '並聯是串聯的對偶。', true);
+  C('pr', 5, PR, '並聯的頻寬', '並聯 RLC 的頻寬 B = {0}，所以 B 跟 R {1}。', 'For a parallel RLC circuit, B = ___, so B is ___ R.',
+    [S(['1/RC', 'R/L', 'RC', 'L/R']), S(['成反比 inversely proportional to', '成正比 proportional to', '無關 independent of', '平方成正比 proportional to the square of'])], 'Review Question 14.7：B 跟 R 成正比是錯的。');
+  C('pr', 6, PR, '並聯的 Q', '並聯 RLC 的品質因數 Q = {0}，R 越大 Q 越 {1}。', 'For a parallel RLC circuit, Q = ___; the larger R, the ___ Q.',
+    [S(['R/(ω0L)', 'ω0L/R', 'R/L', '1/(ω0RC)']), S(['大 higher', '小 lower', '不變 same', '接近 1 closer to 1'])], '跟串聯相反：Example 14.8 的 R = 8 kΩ → Q = 1600。');
+  C('pr', 7, PR, '放大的是誰', '並聯共振時，電感和電容的 {0} 可以比電源的大 Q 倍。', 'At parallel resonance, the inductor and capacitor ___ can be Q times larger than the source value.',
+    [S(['電流 currents', '電壓 voltages', '電阻 resistances', '頻率 frequencies'])], 'IL = IC = QIm。');
+  C('pr', 8, PR, '其他共振電路', '電感串了一顆電阻時，要用 {0} 求共振頻率，不能直接套 1/√(LC)。', 'When the inductor has a series resistance, the resonant frequency is found by ___, not simply 1/√(LC).',
+    [S(['令輸入導納的虛部 = 0 setting Im of the input admittance to zero', '令實部 = 0 setting the real part to zero', '令 R = 0 setting R to zero', '用頻寬 using the bandwidth'])], 'Example 14.9：2 rad/s，不是 2.24。', true);
+
   window.__CH14C = window.__CH14C || { name: 'ch14c', items: [] };
   window.__CH14C.items = window.__CH14C.items.concat(items);
 })();

@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>串聯與並聯共振</title>
+<meta name="description" content="電路學 CH14 PART 3（14.5、14.6）：串聯共振、並聯共振。共振頻率、半功率頻率、頻寬、品質因數、對偶。故事模式＋推導＋互動＋可改數字例題＋課本 Example 14.7–14.9。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/app.css">
+<link rel="stylesheet" href="../shared/story.css">
+</head>
+<body data-subject="circuits" data-look="clean">
+<div class="topbar">
+  <div class="topbar-in">
+    <nav class="crumbs" aria-label="所在位置">
+      <a href="../index.html">主頁</a><span>›</span><a href="index.html">電路學</a><span>›</span><b>CH14 PART 3</b>
+    </nav>
+    <span class="spacer"></span>
+    <button class="btn" id="theme-btn" type="button" aria-label="切換明暗主題">明 / 暗</button>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="rail" aria-label="章節導覽">
+    <div class="rail-title">CH14 PART 3</div>
+    <ol>
+      <li><a href="#story-sec"><i>▶</i>故事模式（先看這個）</a></li>
+      <li><a href="#map"><i>00</i>課程地圖</a></li>
+      <li><a href="#sr"><i>14.5</i>串聯共振</a></li>
+      <li><a href="#pr"><i>14.6</i>並聯共振</a></li>
+      <li><a href="#glossary"><i>★</i>名詞中英對照</a></li>
+      <li><a href="#quiz-sec"><i>✓</i>觀念小測驗</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <div class="hero">
+      <div class="eyebrow"><span class="part-tag">課本 CH14</span>Chapter 14 · Part 3 · 課本 p.627–635</div>
+      <h1>串聯與並聯共振</h1>
+      <p class="sub">頻率響應裡最顯眼的東西：一座尖尖的山。電感、電容的電抗剛好抵消時叫<button class="tm" data-t="共振">共振</button>，用五個數字描述：ω<sub>0</sub>、ω<sub>1</sub>、ω<sub>2</sub>、<button class="tm" data-t="頻寬">頻寬</button> B、<button class="tm" data-t="品質因數">品質因數</button> Q。</p>
+      <div class="hero-meta">
+        <span class="chip">18 個畫面的故事模式</span>
+        <span class="chip">📘 課本 Example 3 題 ＋ Practice 3 題（每題都有 🎬 圖解故事）</span>
+        <span class="chip">2 個互動模組 ＋ 3 個可改數字例題</span>
+        <span class="chip">觀念填充 16 題 ＋ 10 題測驗</span>
+      </div>
+      <div class="lec-links"><a href="ch14-part2.html">← CH14 PART 2 波德圖</a><a href="ch14-problems.html">✏️ CH14 章末練習題</a><a href="ch14-review.html">🧠 CH14 觀念填充總複習</a></div>
+    </div>
+
+    <section class="sec" id="story-sec">
+      <div class="eyebrow"><span class="part-tag">課本 CH14</span>Story mode · 先看這段，再往下讀</div>
+      <h2>18 個畫面看懂共振<span class="h2-en">THE STORY IN 18 SCENES</span></h2>
+      <p class="lede">點畫面（或往左滑）前進一步，點左邊四分之一退回一步；也可以按「自動播放」。</p>
+      <div id="story"></div>
+    </section>
+
+    <div class="sec-pick" id="sec-pick"></div>
+
+    <section class="sec" id="map">
+      <div class="eyebrow"><span class="part-tag">課本 CH14</span>Course map</div>
+      <h2>CH14 走到哪了<span class="h2-en">COURSE MAP</span></h2>
+      <p class="lede">PART 2 學會畫頻率響應；這一頁看最常見的一種形狀：共振的山。PART 4 再拿它來做濾波器。</p>
+      <div class="outline">
+        <div class="outline-row done"><code>14.1–14.3</code><b><a href="ch14-part1.html">轉移函數、零點極點、分貝</a> <span style="color:var(--ink-3);font-weight:400">PART 1</span></b><span class="dot"></span></div>
+        <div class="outline-row done"><code>14.4</code><b><a href="ch14-part2.html">波德圖</a> <span style="color:var(--ink-3);font-weight:400">PART 2</span></b><span class="dot"></span></div>
+        <div class="outline-row done"><code>14.5–14.6</code><b>串聯、並聯共振 <span style="color:var(--ink-3);font-weight:400">← 這一頁</span></b><span class="dot"></span></div>
+        <div class="outline-row"><code>14.7–14.8</code><b><a href="ch14-part4.html">被動、主動濾波器</a> <span style="color:var(--ink-3);font-weight:400">PART 4</span></b><span class="dot"></span></div>
+        <div class="outline-row"><code>14.9、14.12</code><b><a href="ch14-part5.html">尺度變換、應用</a> <span style="color:var(--ink-3);font-weight:400">PART 5</span></b><span class="dot"></span></div>
+      </div>
+      <div class="derive">
+        <h4>先複習（這一頁直接拿來用）</h4>
+        <ol>
+          <li><span class="d-eq">Z<sub>L</sub> = jωL（+j）、Z<sub>C</sub> = 1/jωC = −j/ωC（−j）</span><div class="why">電感、電容的虛部方向相反，可以互相抵消。</div></li>
+          <li><span class="d-eq">平均功率 P = ½I<sub>m</sub><sup>2</sup>R</span><div class="why">CH11：弦波的平均功率。</div></li>
+          <li><span class="d-eq">−3 dB = 大小 × 0.707 = 功率 × ½</span><div class="why">PART 1 的分貝。</div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ══════════ 14.5 ══════════ -->
+    <section class="sec" id="sr">
+      <div class="eyebrow"><span class="part-tag">課本 CH14</span>14.5 · Series Resonance</div>
+      <h2>串聯共振<span class="h2-en">SERIES RESONANCE</span></h2>
+      <p class="lede">串聯 RLC 的阻抗虛部 ωL − 1/ωC 在某個頻率剛好 = 0：阻抗只剩 R、最小，電流最大。往兩邊走電流變小，形成一座山。</p>
+      <div class="eq">ω<sub>0</sub> = 1/√(LC)　·　ω<sub>1,2</sub> = ∓R/2L + √((R/2L)<sup>2</sup> + 1/LC)　·　ω<sub>0</sub> = √(ω<sub>1</sub>ω<sub>2</sub>)　·　B = ω<sub>2</sub> − ω<sub>1</sub> = R/L　·　Q = ω<sub>0</sub>L/R = 1/(ω<sub>0</sub>CR) = ω<sub>0</sub>/B</div>
+      <div class="derive">
+        <h4>共振頻率（式 14.22–14.27）</h4>
+        <ol>
+          <li><span class="d-eq">Z = R + jωL + 1/jωC = R + j(ωL − 1/ωC)</span><div class="why">串聯：阻抗相加；1/j = −j。</div></li>
+          <li><span class="d-eq">Im(Z) = ωL − 1/ωC = 0</span><div class="why">共振的定義：轉移函數的虛部 = 0。</div></li>
+          <li><span class="d-eq hi">ω<sub>0</sub>L = 1/(ω<sub>0</sub>C) ⟹ ω<sub>0</sub> = 1/√(LC) rad/s、f<sub>0</sub> = 1/(2π√(LC)) Hz</span><p>跟 R 無關。共振時：Z = R（最小）、V、I 同相、|V<sub>L</sub>| = |V<sub>C</sub>| = QV<sub>m</sub>（可以比電源大很多）。</p></li>
+        </ol>
+      </div>
+      <div class="derive">
+        <h4>半功率頻率與頻寬（式 14.28–14.35）</h4>
+        <ol>
+          <li><span class="d-eq">|I| = V<sub>m</sub>/√(R<sup>2</sup> + (ωL − 1/ωC)<sup>2</sup>)、P = ½|I|<sup>2</sup>R</span><div class="why">電流跟著頻率變；共振時最大 V<sub>m</sub>/R，P(ω<sub>0</sub>) = V<sub>m</sub><sup>2</sup>/2R。</div></li>
+          <li><span class="d-eq">P(ω<sub>1</sub>) = P(ω<sub>2</sub>) = V<sub>m</sub><sup>2</sup>/4R ⟺ |Z| = √2 R</span><div class="why">功率一半 → 電流 ÷ √2 → 阻抗 × √2。</div></li>
+          <li><span class="d-eq">R<sup>2</sup> + (ωL − 1/ωC)<sup>2</sup> = 2R<sup>2</sup> ⟹ ωL − 1/ωC = ±R</span><div class="why">兩邊平方後相減。</div></li>
+          <li><span class="d-eq">LCω<sup>2</sup> ∓ RCω − 1 = 0 ⟹ ω<sub>1,2</sub> = ∓R/2L + √((R/2L)<sup>2</sup> + 1/LC)</span><div class="why">乘上 ωC 變二次方程，取正根。</div></li>
+          <li><span class="d-eq hi">B = ω<sub>2</sub> − ω<sub>1</sub> = R/L；ω<sub>1</sub>ω<sub>2</sub> = 1/LC = ω<sub>0</sub><sup>2</sup></span><p>根號那項相減抵消；相乘用平方差。共振頻率是兩個半功率頻率的幾何平均。</p></li>
+        </ol>
+      </div>
+      <div class="derive">
+        <h4>品質因數（式 14.36–14.40）</h4>
+        <ol>
+          <li><span class="d-eq">Q = 2π × 儲存能量的峰值 ÷ 每週期消耗的能量 = 2π · (½LI<sup>2</sup>)/(½I<sup>2</sup>R/f<sub>0</sub>)</span><div class="why">L、C 存能量，R 燒掉。</div></li>
+          <li><span class="d-eq">Q = 2πf<sub>0</sub>L/R = ω<sub>0</sub>L/R = 1/(ω<sub>0</sub>CR)</span><div class="why">沒有單位（跟虛功率 Q 不一樣）。</div></li>
+          <li><span class="d-eq hi">B = R/L = ω<sub>0</sub>/Q；Q ≥ 10 時 ω<sub>1,2</sub> ≈ ω<sub>0</sub> ∓ B/2</span><p>Q 越大，山越尖、頻寬越窄、選擇性越好。這些公式只適用串聯 RLC。</p></li>
+        </ol>
+      </div>
+      <div class="bench">
+        <div class="bench-head"><h3>串聯共振：電流的山</h3><span class="spacer"></span><button class="btn" id="rs-cmp" type="button">比較：R 變 4 倍／變 1/4</button></div>
+        <div class="stage-wrap"><canvas id="cv-rs" aria-label="串聯 RLC 的電流對頻率"></canvas></div>
+        <div class="controls">
+          <div class="ctrl"><label for="rs-rs">R<output for="rs-rs"></output></label><input type="range" id="rs-rs" min="0.5" max="50" step="0.5" value="2"></div>
+          <div class="ctrl"><label for="rs-ls">L<output for="rs-ls"></output></label><input type="range" id="rs-ls" min="0.2" max="5" step="0.1" value="1"></div>
+          <div class="ctrl"><label for="rs-cs">C<output for="rs-cs"></output></label><input type="range" id="rs-cs" min="0.1" max="2" step="0.05" value="0.4"></div>
+          <div class="ctrl"><label for="rs-xs">看的頻率<output for="rs-xs"></output></label><input type="range" id="rs-xs" min="0.05" max="2" step="0.01" value="1"></div>
+        </div>
+        <dl class="readout">
+          <div><dt>ω<sub>0</sub></dt><dd id="rs-w0" style="color:var(--accent)">—</dd></div>
+          <div><dt>ω<sub>1</sub>、ω<sub>2</sub></dt><dd id="rs-w12">—</dd></div>
+          <div><dt>B</dt><dd id="rs-b">—</dd></div>
+          <div><dt>Q</dt><dd id="rs-q" style="color:var(--accent)">—</dd></div>
+          <div><dt>|I| / (V<sub>m</sub>/R)</dt><dd id="rs-x">—</dd></div>
+        </dl>
+      </div>
+      <p class="note">預設是 Example 14.7（Q = 25，很尖）。把 R 拉大，山變寬、Q 變小；改 L、C 會移動 ω<sub>0</sub>。橫軸是 0 到 2ω<sub>0</sub>（線性）。</p>
+      <div id="ex-147"></div>
+      <div class="howto">
+        <h4>串聯共振題的標準流程</h4>
+        <ol>
+          <li><b>ω<sub>0</sub> = 1/√(LC)</b>（要 Hz 就除 2π）。</li>
+          <li><b>B = R/L、Q = ω<sub>0</sub>L/R = ω<sub>0</sub>/B</b>；已知 Q 反求元件就移項。</li>
+          <li><b>半功率頻率：</b>Q ≥ 10 → ω<sub>0</sub> ∓ B/2；不然用 ∓R/2L + √((R/2L)<sup>2</sup> + 1/LC)。</li>
+          <li><b>電流、功率：</b>I(ω<sub>0</sub>) = V<sub>m</sub>/R、I(ω<sub>1,2</sub>) = V<sub>m</sub>/(√2R)；P = V<sub>m</sub><sup>2</sup>/2R、V<sub>m</sub><sup>2</sup>/4R。</li>
+          <li><b>元件電壓：</b>共振時 |V<sub>L</sub>| = |V<sub>C</sub>| = QV<sub>m</sub>。</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>串聯共振的坑</h4>
+        <ul>
+          <li><span class="x">✗</span> Q 小也用 ω<sub>0</sub> ∓ B/2。<span class="o">✓ 只有 Q ≥ 10 才近似對稱；Q 小一定用公式。</span></li>
+          <li><span class="x">✗</span> ω<sub>0</sub> = (ω<sub>1</sub> + ω<sub>2</sub>)/2。<span class="o">✓ 幾何平均 √(ω<sub>1</sub>ω<sub>2</sub>)（高 Q 時兩個差不多）。</span></li>
+          <li><span class="x">✗</span> 共振時電感電壓 ≤ 電源電壓。<span class="o">✓ 是 Q 倍，可以大很多。</span></li>
+          <li><span class="x">✗</span> 品質因數 Q 跟虛功率 Q 混在一起。<span class="o">✓ 品質因數沒有單位；虛功率單位 VAR。</span></li>
+          <li><span class="x">✗</span> f<sub>0</sub> 和 ω<sub>0</sub> 混用。<span class="o">✓ 1/√(LC) 是 rad/s；Hz 要再除 2π。</span></li>
+        </ul>
+      </div>
+      <div class="exbook" data-bank="__CH14EX" data-sec="14.5"></div>
+      <div class="cf-wrap" id="cf-sr">
+        <h3>🧠 觀念填充 14.5（不用算，用選的）</h3>
+        <p>每格從下拉選單挑一個，按「對答案」看解釋。全部集中在 <a href="ch14-review.html">CH14 觀念填充總複習</a>。</p>
+        <div class="hw-list" data-bank="__CH14C" data-sec="sr"></div>
+      </div>
+    </section>
+
+    <!-- ══════════ 14.6 ══════════ -->
+    <section class="sec" id="pr">
+      <div class="eyebrow"><span class="part-tag">課本 CH14</span>14.6 · Parallel Resonance</div>
+      <h2>並聯共振<span class="h2-en">PARALLEL RESONANCE</span></h2>
+      <p class="lede">R、L、C 並聯、用電流源推：看導納。它是串聯的對偶，公式把 R → 1/R、L ↔ C 換一下就好。共振時 LC 並聯像斷路，電流全部走 R。</p>
+      <div class="eq">Y = 1/R + j(ωC − 1/ωL)　·　ω<sub>0</sub> = 1/√(LC)　·　B = 1/RC　·　Q = ω<sub>0</sub>/B = ω<sub>0</sub>RC = R/(ω<sub>0</sub>L)　·　|I<sub>L</sub>| = |I<sub>C</sub>| = QI<sub>m</sub></div>
+      <div class="derive">
+        <h4>並聯 RLC（式 14.41–14.49）</h4>
+        <ol>
+          <li><span class="d-eq">Y = I/V = 1/R + jωC + 1/jωL = 1/R + j(ωC − 1/ωL)</span><div class="why">並聯：導納相加。</div></li>
+          <li><span class="d-eq">ωC − 1/ωL = 0 ⟹ ω<sub>0</sub> = 1/√(LC)</span><div class="why">跟串聯一樣；共振時 |V| 最大 = I<sub>m</sub>R。</div></li>
+          <li><span class="d-eq">串聯公式裡 R → 1/R、L → C、C → L</span><div class="why">比較式 14.42 和 14.23：形狀完全一樣（對偶）。</div></li>
+          <li><span class="d-eq">ω<sub>1,2</sub> = ∓1/(2RC) + √((1/2RC)<sup>2</sup> + 1/LC)、B = 1/RC</span><div class="why">直接把串聯的 R/2L 換成 1/(2RC)。</div></li>
+          <li><span class="d-eq hi">Q = ω<sub>0</sub>/B = ω<sub>0</sub>RC = R/(ω<sub>0</sub>L)</span><p>並聯的 R 越大 Q 越大（串聯剛好相反）。Q ≥ 10 時一樣 ω<sub>1,2</sub> ≈ ω<sub>0</sub> ∓ B/2。</p></li>
+        </ol>
+      </div>
+      <div class="derive">
+        <h4>其他共振電路（Example 14.9）</h4>
+        <ol>
+          <li><span class="d-eq">Y = jω0.1 + 1/10 + 1/(2 + jω2) = 0.1 + jω0.1 + (2 − jω2)/(4 + 4ω<sup>2</sup>)</span><div class="why">不是標準 RLC 時，回到定義：寫出輸入導納，有理化。</div></li>
+          <li><span class="d-eq hi">Im(Y) = 0：ω<sub>0</sub>·0.1 − 2ω<sub>0</sub>/(4 + 4ω<sub>0</sub><sup>2</sup>) = 0 ⟹ ω<sub>0</sub> = 2 rad/s</span><p>不是 1/√(LC) = 2.24；電感串了電阻，公式不能直接套。</p></li>
+        </ol>
+      </div>
+      <div class="bench">
+        <div class="bench-head"><h3>並聯共振：電壓的山</h3><span class="spacer"></span><button class="btn" id="rp-cmp" type="button">比較：R 變 4 倍／變 1/4</button></div>
+        <div class="stage-wrap"><canvas id="cv-rp" aria-label="並聯 RLC 的電壓對頻率"></canvas></div>
+        <div class="controls">
+          <div class="ctrl"><label for="rp-rs">R<output for="rp-rs"></output></label><input type="range" id="rp-rs" min="0.01" max="20" step="0.01" value="8"></div>
+          <div class="ctrl"><label for="rp-ls">L<output for="rp-ls"></output></label><input type="range" id="rp-ls" min="0.05" max="2" step="0.05" value="0.2"></div>
+          <div class="ctrl"><label for="rp-cs">C<output for="rp-cs"></output></label><input type="range" id="rp-cs" min="0.5" max="20" step="0.5" value="8"></div>
+          <div class="ctrl"><label for="rp-xs">看的頻率<output for="rp-xs"></output></label><input type="range" id="rp-xs" min="0.05" max="2" step="0.01" value="1"></div>
+        </div>
+        <dl class="readout">
+          <div><dt>ω<sub>0</sub></dt><dd id="rp-w0" style="color:var(--accent)">—</dd></div>
+          <div><dt>ω<sub>1</sub>、ω<sub>2</sub></dt><dd id="rp-w12">—</dd></div>
+          <div><dt>B</dt><dd id="rp-b">—</dd></div>
+          <div><dt>Q</dt><dd id="rp-q" style="color:var(--accent)">—</dd></div>
+          <div><dt>|V| / (I<sub>m</sub>R)</dt><dd id="rp-x">—</dd></div>
+        </dl>
+      </div>
+      <p class="note">預設是 Example 14.8（Q = 1600，細到看起來像一根針）。把 R 拉小到 0.05 kΩ 附近才看得到山的形狀；按「比較」看 R 變大反而更尖——跟串聯相反。</p>
+      <div id="ex-148"></div>
+      <div id="ex-149"></div>
+      <div class="howto">
+        <h4>並聯共振題的標準流程</h4>
+        <ol>
+          <li><b>ω<sub>0</sub> = 1/√(LC)</b>（跟串聯一樣）。</li>
+          <li><b>Q = R/(ω<sub>0</sub>L) = ω<sub>0</sub>RC、B = 1/RC = ω<sub>0</sub>/Q</b>。</li>
+          <li><b>半功率頻率：</b>Q ≥ 10 → ω<sub>0</sub> ∓ B/2；不然用 ∓1/2RC + √((1/2RC)<sup>2</sup> + 1/LC)。</li>
+          <li><b>共振時 Z = R：</b>電流全部走 R，P = V<sub>m</sub><sup>2</sup>/2R；半功率時 V<sub>m</sub><sup>2</sup>/4R。</li>
+          <li><b>不是標準 RLC：</b>寫出輸入 Y（或 Z），有理化，令虛部 = 0 解 ω<sub>0</sub>。</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>並聯共振的坑</h4>
+        <ul>
+          <li><span class="x">✗</span> 並聯也用 Q = ω<sub>0</sub>L/R。<span class="o">✓ 並聯是 R/(ω<sub>0</sub>L)，倒過來。</span></li>
+          <li><span class="x">✗</span> 並聯的 B = R/L。<span class="o">✓ B = 1/RC（Review Question 14.7：B 跟 R 成反比）。</span></li>
+          <li><span class="x">✗</span> 並聯共振時 LC 像短路。<span class="o">✓ 像斷路；串聯才像短路。</span></li>
+          <li><span class="x">✗</span> 什麼電路都套 1/√(LC)。<span class="o">✓ 只有標準串聯、並聯 RLC；其他電路令虛部 = 0。</span></li>
+        </ul>
+      </div>
+      <div class="note">📝 講義檢查（請確認）：圖 14.26 的圖說寫「series resonant circuit of Fig. 14.25」、縱軸畫的是電流，但圖 14.25 是<b>並聯</b>電路，畫的應該是電壓 |V| 對頻率（縱軸 I<sub>m</sub>R、0.707I<sub>m</sub>R 也是電壓）。</div>
+      <div class="exbook" data-bank="__CH14EX" data-sec="14.6"></div>
+      <div class="cf-wrap" id="cf-pr">
+        <h3>🧠 觀念填充 14.6（不用算，用選的）</h3>
+        <p>每格從下拉選單挑一個，按「對答案」看解釋。</p>
+        <div class="hw-list" data-bank="__CH14C" data-sec="pr"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="glossary">
+      <div class="eyebrow"><span class="part-tag">課本 CH14</span>Glossary · 中英對照</div>
+      <h2>名詞中英對照表<span class="h2-en">GLOSSARY</span></h2>
+      <div class="glossary">
+        <div class="gl-row"><b>中文</b><span>English</span><code>符號</code></div>
+        <div class="gl-row"><b>共振</b><span>resonance</span><code>Im(Z) = 0</code></div>
+        <div class="gl-row"><b>共振頻率</b><span>resonant frequency</span><code>ω<sub>0</sub> = 1/√(LC)</code></div>
+        <div class="gl-row"><b>串聯共振電路</b><span>series resonant circuit</span><code>—</code></div>
+        <div class="gl-row"><b>並聯共振電路</b><span>parallel resonant circuit</span><code>—</code></div>
+        <div class="gl-row"><b>半功率頻率</b><span>half-power frequency</span><code>ω<sub>1</sub>、ω<sub>2</sub></code></div>
+        <div class="gl-row"><b>頻寬</b><span>bandwidth</span><code>B = ω<sub>2</sub> − ω<sub>1</sub></code></div>
+        <div class="gl-row"><b>品質因數</b><span>quality factor</span><code>Q = ω<sub>0</sub>/B</code></div>
+        <div class="gl-row"><b>選擇性</b><span>selectivity</span><code>—</code></div>
+        <div class="gl-row"><b>高 Q 電路</b><span>high-Q circuit</span><code>Q ≥ 10</code></div>
+        <div class="gl-row"><b>幾何平均</b><span>geometric mean</span><code>√(ω<sub>1</sub>ω<sub>2</sub>)</code></div>
+        <div class="gl-row"><b>對偶</b><span>dual</span><code>R ↔ 1/R、L ↔ C</code></div>
+      </div>
+    </section>
+
+    <section class="sec" id="quiz-sec">
+      <div class="eyebrow"><span class="part-tag">課本 CH14</span>自我檢查</div>
+      <h2>觀念小測驗<span class="h2-en">QUIZ · 中英對照</span></h2>
+      <p class="lede">10 題，中英對照。</p>
+      <div class="quiz" id="quiz"></div>
+    </section>
+
+    <footer class="foot">
+      <p>教材依據：Alexander &amp; Sadiku, <em>Fundamentals of Electric Circuits</em>, Chapter 14，14.5 Series Resonance、14.6 Parallel Resonance（使用者 12/15 提供）。</p>
+      <p><a href="ch14-part2.html">← CH14 PART 2</a>　｜　<a href="index.html">回電路學首頁</a>　｜　<a href="ch14-part4.html">CH14 PART 4 濾波器 →</a></p>
+    </footer>
+  </main>
+</div>
+<script src="../shared/app.js"></script>
+<script src="../shared/terms.js"></script>
+<script src="../shared/schem.js"></script>
+<script src="../shared/story.js"></script>
+<script src="assets/ch12-kit.js"></script>
+<script src="assets/ch13-kit.js"></script>
+<script src="assets/ch13-skit.js"></script>
+<script src="assets/ch14-bode.js"></script>
+<script src="assets/ch14-ex3.js"></script>
+<script src="assets/prob-story.js"></script>
+<script src="../shared/exbook.js"></script>
+<script src="assets/ch14-concept.js"></script>
+<script src="../shared/hw.js"></script>
+<script>
+__EXB.picker(document.getElementById('sec-pick'), [
+  { id: 'sr', no: '14.5', name: '串聯共振', count: '例 1 · 練 1' },
+  { id: 'pr', no: '14.6', name: '並聯共振', count: '例 2 · 練 2' }
+], { key: 'ch14-part3', alwaysAll: ['map', 'glossary', 'quiz-sec'] });
+</script>
+<script src="assets/ch12.js"></script>
+<script src="assets/ch14-part3.js"></script>
+<script src="assets/ch14-part3-story.js"></script>
+<script src="../shared/sync.js"></script>
+<script src="../shared/annot.js"></script>
+<script src="../shared/track.js"></script>
+</body>
+</html>
