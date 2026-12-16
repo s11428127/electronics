@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>CH14 章末練習題（到 14.3）</title>
-<meta name="description" content="電路學 CH14 頻率響應章末練習題（期中考範圍到 14.3）：轉移函數與分貝，每題中英題目、重畫電路圖、逐步詳解。">
+<title>CH14 章末練習題</title>
+<meta name="description" content="電路學 CH14 頻率響應章末練習題：轉移函數、分貝、波德圖、串並聯共振、被動與主動濾波器、尺度變換、應用，每題中英題目、重畫電路圖、逐步詳解。">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +16,7 @@
 <div class="topbar">
   <div class="topbar-in">
     <nav class="crumbs" aria-label="所在位置">
-      <a href="../index.html">主頁</a><span>›</span><a href="index.html">電路學</a><span>›</span><b>CH14 章末練習題（到 14.3）</b>
+      <a href="../index.html">主頁</a><span>›</span><a href="index.html">電路學</a><span>›</span><b>CH14 章末練習題</b>
     </nav>
     <span class="spacer"></span>
     <button class="btn" id="theme-btn" type="button" aria-label="切換明暗主題">明 / 暗</button>
@@ -25,26 +25,34 @@
 
 <div class="shell">
   <nav class="rail" aria-label="章節導覽">
-    <div class="rail-title">CH14 章末練習題（到 14.3）</div>
+    <div class="rail-title">CH14 章末練習題</div>
     <ol>
       <li><a href="#types-sec"><i>▶</i>題型故事（先看）</a></li>
       <li><a href="#prq"><i>RQ</i>Review Question</a></li>
       <li><a href="#p142"><i>14.2</i>轉移函數</a></li>
       <li><a href="#p143"><i>14.3</i>分貝刻度</a></li>
+      <li><a href="#p144"><i>14.4</i>波德圖</a></li>
+      <li><a href="#p145"><i>14.5</i>串聯共振</a></li>
+      <li><a href="#p146"><i>14.6</i>並聯共振</a></li>
+      <li><a href="#p147"><i>14.7</i>被動濾波器</a></li>
+      <li><a href="#p148"><i>14.8</i>主動濾波器</a></li>
+      <li><a href="#p149"><i>14.9</i>尺度變換</a></li>
+      <li><a href="#p1412"><i>14.12</i>應用</a></li>
+      <li><a href="#pcomp"><i>綜</i>綜合題</a></li>
     </ol>
   </nav>
 
   <main>
     <div class="hero">
       <div class="eyebrow">Chapter 14 · End-of-chapter problems</div>
-      <h1>CH14 章末練習題（到 14.3）</h1>
-      <p class="sub">期中考範圍到 14.3，所以只收 14.2 轉移函數、14.3 分貝刻度的章末題（跳過 e⁷d 14.2、14.8）。</p>
+      <h1>CH14 章末練習題</h1>
+      <p class="sub">整章的章末題：14.2 轉移函數到 14.12 應用，加綜合題。題號旁有 e⁷d（自己設計題）、ML（PSpice）、小筆電圖示的不做，14.10 PSpice 整節跳過。</p>
       <div class="hero-meta">
-        <span class="chip h">Review 1 題 ＋ Problems 6 題</span>
-        <span class="chip">考試範圍到 14.3</span>
+        <span class="chip h">Review 10 題 ＋ Problems 70 題</span>
+        <span class="chip">12/15 補上 14.4 ～ 14.12</span>
         <span class="chip">sympy 驗算</span>
       </div>
-      <div class="lec-links"><a href="midterm.html">📝 期中考模擬卷</a><a href="ch14-part1.html">CH14 PART 1 轉移函數與分貝</a><a href="ch13-problems.html">CH13 章末題</a><a href="ch13-review.html">觀念填充 72 題</a></div>
+      <div class="lec-links"><a href="ch14-part1.html">PART 1 轉移函數</a><a href="ch14-part2.html">PART 2 波德圖</a><a href="ch14-part3.html">PART 3 共振</a><a href="ch14-part4.html">PART 4 濾波器</a><a href="ch14-part5.html">PART 5 尺度、應用</a><a href="ch14-review.html">CH14 觀念填充 72 題</a><a href="midterm.html">📝 期中考模擬卷</a><a href="ch13-problems.html">CH13 章末題</a><a href="ch13-review.html">CH13 觀念填充</a></div>
     </div>
 
     <section class="sec" id="types-sec">
@@ -59,7 +67,7 @@
     <section class="sec" id="prq">
       <div class="eyebrow">Review Questions · 課本章末題</div>
       <h2>Review Question<span class="h2-en">REVIEW QUESTION</span></h2>
-      <p class="lede">只有 RQ 14.1 在範圍內（其他是波德圖、共振）。</p>
+      <p class="lede">10 題選擇，都是觀念題。</p>
       <div class="exbook" data-bank="__CH14PB" data-sec="rq"></div>
     </section>
 
@@ -76,9 +84,57 @@
       <p class="lede">1 題。H<sub>dB</sub> = 20 log<sub>10</sub>|H|。</p>
       <div class="exbook" data-bank="__CH14PB" data-sec="14.3"></div>
     </section>
+    <section class="sec" id="p144">
+      <div class="eyebrow">Section 14.4 · 課本章末題</div>
+      <h2>波德圖<span class="h2-en">BODE PLOTS</span></h2>
+      <p class="lede">13 題。先化成標準式，再一個因子一個因子疊；最後三題是看圖反推 H。</p>
+      <div class="exbook" data-bank="__CH14PB" data-sec="14.4"></div>
+    </section>
+    <section class="sec" id="p145">
+      <div class="eyebrow">Section 14.5 · 課本章末題</div>
+      <h2>串聯共振<span class="h2-en">SERIES RESONANCE</span></h2>
+      <p class="lede">4 題。ω<sub>0</sub> = 1/√(LC)、B = R/L、Q = ω<sub>0</sub>/B。</p>
+      <div class="exbook" data-bank="__CH14PB" data-sec="14.5"></div>
+    </section>
+    <section class="sec" id="p146">
+      <div class="eyebrow">Section 14.6 · 課本章末題</div>
+      <h2>並聯共振<span class="h2-en">PARALLEL RESONANCE</span></h2>
+      <p class="lede">13 題。B = 1/RC、Q = ω<sub>0</sub>RC；不是標準 RLC 的電路，用「虛部 = 0」求共振。</p>
+      <div class="exbook" data-bank="__CH14PB" data-sec="14.6"></div>
+    </section>
+    <section class="sec" id="p147">
+      <div class="eyebrow">Section 14.7 · 課本章末題</div>
+      <h2>被動濾波器<span class="h2-en">PASSIVE FILTERS</span></h2>
+      <p class="lede">8 題。寫 H，看 ω → 0 和 ω → ∞ 判斷種類，再找截止頻率。</p>
+      <div class="exbook" data-bank="__CH14PB" data-sec="14.7"></div>
+    </section>
+    <section class="sec" id="p148">
+      <div class="eyebrow">Section 14.8 · 課本章末題</div>
+      <h2>主動濾波器<span class="h2-en">ACTIVE FILTERS</span></h2>
+      <p class="lede">6 題。反相：H = −Z<sub>f</sub>/Z<sub>i</sub>；非反相、隨耦器：先算 + 端電壓。</p>
+      <div class="exbook" data-bank="__CH14PB" data-sec="14.8"></div>
+    </section>
+    <section class="sec" id="p149">
+      <div class="eyebrow">Section 14.9 · 課本章末題</div>
+      <h2>尺度變換<span class="h2-en">SCALING</span></h2>
+      <p class="lede">12 題。R′ = K<sub>m</sub>R、L′ = (K<sub>m</sub>/K<sub>f</sub>)L、C′ = C/(K<sub>m</sub>K<sub>f</sub>)。</p>
+      <div class="exbook" data-bank="__CH14PB" data-sec="14.9"></div>
+    </section>
+    <section class="sec" id="p1412">
+      <div class="eyebrow">Section 14.12 · 課本章末題</div>
+      <h2>應用<span class="h2-en">APPLICATIONS</span></h2>
+      <p class="lede">2 題（14.94～14.96 是設計題，不做）。</p>
+      <div class="exbook" data-bank="__CH14PB" data-sec="14.12"></div>
+    </section>
+    <section class="sec" id="pcomp">
+      <div class="eyebrow">Comprehensive Problems · 課本章末題</div>
+      <h2>綜合題<span class="h2-en">COMPREHENSIVE PROBLEMS</span></h2>
+      <p class="lede">6 題，生活應用版的共振、RC 濾波器。</p>
+      <div class="exbook" data-bank="__CH14PB" data-sec="comp"></div>
+    </section>
 
     <footer class="foot">
-      <p>題目出處：Alexander &amp; Sadiku, <em>Fundamentals of Electric Circuits</em>, Chapter 14 章末題（使用者 11/5 提供）。考試範圍到 14.3；跳過 e⁷d 14.2、14.8。</p>
+      <p>題目出處：Alexander &amp; Sadiku, <em>Fundamentals of Electric Circuits</em>, Chapter 14 章末題（11/5、12/15 使用者提供）。跳過 e⁷d（14.2、14.8、14.10、14.20、14.26、14.27、14.31、14.32、14.41、14.49、14.51～14.54、14.63、14.67～14.70、14.72、14.94～14.96）、ML 14.18、14.10 PSpice 整節（14.84～14.92）、小筆電 14.104。</p>
     </footer>
   </main>
 </div>
@@ -87,12 +143,16 @@
 <script src="../shared/schem.js"></script>
 <script src="assets/ch13-kit.js"></script>
 <script src="assets/ch14-prob.js"></script>
+<script src="assets/ch14-bode.js"></script>
+<script src="assets/ch14-prob2.js"></script>
+<script src="assets/ch14-prob3.js"></script>
+<script src="assets/ch14-prob4.js"></script>
 <script src="../shared/story.js"></script>
 <script src="assets/ch12-kit.js"></script>
 <script src="assets/prob-story.js"></script>
 <script src="../shared/exbook.js"></script>
 <script>
-__EXB.picker(document.getElementById('sec-pick'), [{"id": "prq", "no": "RQ", "name": "Review Question", "count": "1 題"}, {"id": "p142", "no": "14.2", "name": "轉移函數", "count": "5 題"}, {"id": "p143", "no": "14.3", "name": "分貝刻度", "count": "1 題"}], { key: 'ch14-problems' });
+__EXB.picker(document.getElementById('sec-pick'), [{"id": "prq", "no": "RQ", "name": "Review Question", "count": "10 題"}, {"id": "p142", "no": "14.2", "name": "轉移函數", "count": "5 題"}, {"id": "p143", "no": "14.3", "name": "分貝刻度", "count": "1 題"}, {"id": "p144", "no": "14.4", "name": "波德圖", "count": "13 題"}, {"id": "p145", "no": "14.5", "name": "串聯共振", "count": "4 題"}, {"id": "p146", "no": "14.6", "name": "並聯共振", "count": "13 題"}, {"id": "p147", "no": "14.7", "name": "被動濾波器", "count": "8 題"}, {"id": "p148", "no": "14.8", "name": "主動濾波器", "count": "6 題"}, {"id": "p149", "no": "14.9", "name": "尺度變換", "count": "12 題"}, {"id": "p1412", "no": "14.12", "name": "應用", "count": "2 題"}, {"id": "pcomp", "no": "綜", "name": "綜合題", "count": "6 題"}], { key: 'ch14-problems' });
 (function () {
   'use strict';
   const links = Array.prototype.slice.call(document.querySelectorAll('.rail a[href^="#"]'));

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CH14 觀念填充</title>
+<meta name="description" content="電路學 CH14 頻率響應（14.4 波德圖～14.12 應用）觀念填充總複習，每節 8 題、共 72 題，中英對照、不用計算。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/app.css">
+</head>
+<body data-subject="circuits" data-look="clean">
+<div class="topbar">
+  <div class="topbar-in">
+    <nav class="crumbs" aria-label="所在位置">
+      <a href="../index.html">主頁</a><span>›</span><a href="index.html">電路學</a><span>›</span><b>CH14 觀念填充</b>
+    </nav>
+    <span class="spacer"></span>
+    <button class="btn" id="theme-btn" type="button" aria-label="切換明暗主題">明 / 暗</button>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="rail" aria-label="章節導覽">
+    <div class="rail-title">CH14 觀念填充</div>
+    <ol>
+      <li><a href="#rbdf"><i>14.4</i>波德圖的積木</a></li>
+      <li><a href="#rbdx"><i>14.4</i>加起來畫</a></li>
+      <li><a href="#rbdr"><i>14.4</i>從圖反推 H</a></li>
+      <li><a href="#rsr"><i>14.5</i>串聯共振</a></li>
+      <li><a href="#rpr"><i>14.6</i>並聯共振</a></li>
+      <li><a href="#rpf"><i>14.7</i>被動濾波器</a></li>
+      <li><a href="#raf"><i>14.8</i>主動濾波器</a></li>
+      <li><a href="#rscl"><i>14.9</i>尺度變換</a></li>
+      <li><a href="#rapp"><i>14.12</i>應用</a></li>
+    </ol>
+  </nav>
+  <main>
+    <div class="hero">
+      <div class="eyebrow">Chapter 14 · Concept check</div>
+      <h1>CH14 觀念填充總複習</h1>
+      <p class="sub">CH14 頻率響應 14.4 波德圖 ～ 14.12 應用（14.10 PSpice、14.11 MATLAB 不收），每一小節 8 題，共 72 題。<strong>全部用選的、不用計算</strong>：大部分考觀念與公式，標「解法」的考這類題目該怎麼下手。題目先中文，下面附英文。14.2、14.3 的 16 題在 <a href="ch13-review.html#r142">CH13～14 觀念填充</a>。</p>
+      <div class="hero-meta">
+        <span class="chip h">72 題 · 自編練習</span>
+        <span class="chip">答錯自動進錯題本</span>
+      </div>
+      <div class="hw-tools-slot"></div>
+      <div class="lec-links"><a href="ch14-part2.html">PART 2 波德圖</a><a href="ch14-part3.html">PART 3 共振</a><a href="ch14-part4.html">PART 4 濾波器</a><a href="ch14-part5.html">PART 5 尺度、應用</a><a href="ch14-problems.html">CH14 章末題</a></div>
+    </div>
+    <div class="sec-pick" id="sec-pick"></div>
+    <section class="sec" id="rbdf">
+      <div class="eyebrow">14.4 · 自編練習</div>
+      <h2>波德圖的積木<span class="h2-en">BODE FACTORS</span></h2>
+      <p class="lede">8 題。忘了就回去看 <a href="ch14-part2.html#bdf">講解</a>。</p>
+      <div class="hw-list" data-bank="__CH14C" data-sec="bdf"></div>
+    </section>
+    <section class="sec" id="rbdx">
+      <div class="eyebrow">14.4 · 自編練習</div>
+      <h2>加起來畫<span class="h2-en">SKETCHING BODE PLOTS</span></h2>
+      <p class="lede">8 題。忘了就回去看 <a href="ch14-part2.html#bdx">講解</a>。</p>
+      <div class="hw-list" data-bank="__CH14C" data-sec="bdx"></div>
+    </section>
+    <section class="sec" id="rbdr">
+      <div class="eyebrow">14.4 · 自編練習</div>
+      <h2>從圖反推 H<span class="h2-en">READING BODE PLOTS</span></h2>
+      <p class="lede">8 題。忘了就回去看 <a href="ch14-part2.html#bdr">講解</a>。</p>
+      <div class="hw-list" data-bank="__CH14C" data-sec="bdr"></div>
+    </section>
+    <section class="sec" id="rsr">
+      <div class="eyebrow">14.5 · 自編練習</div>
+      <h2>串聯共振<span class="h2-en">SERIES RESONANCE</span></h2>
+      <p class="lede">8 題。忘了就回去看 <a href="ch14-part3.html#sr">講解</a>。</p>
+      <div class="hw-list" data-bank="__CH14C" data-sec="sr"></div>
+    </section>
+    <section class="sec" id="rpr">
+      <div class="eyebrow">14.6 · 自編練習</div>
+      <h2>並聯共振<span class="h2-en">PARALLEL RESONANCE</span></h2>
+      <p class="lede">8 題。忘了就回去看 <a href="ch14-part3.html#pr">講解</a>。</p>
+      <div class="hw-list" data-bank="__CH14C" data-sec="pr"></div>
+    </section>
+    <section class="sec" id="rpf">
+      <div class="eyebrow">14.7 · 自編練習</div>
+      <h2>被動濾波器<span class="h2-en">PASSIVE FILTERS</span></h2>
+      <p class="lede">8 題。忘了就回去看 <a href="ch14-part4.html#pf">講解</a>。</p>
+      <div class="hw-list" data-bank="__CH14C" data-sec="pf"></div>
+    </section>
+    <section class="sec" id="raf">
+      <div class="eyebrow">14.8 · 自編練習</div>
+      <h2>主動濾波器<span class="h2-en">ACTIVE FILTERS</span></h2>
+      <p class="lede">8 題。忘了就回去看 <a href="ch14-part4.html#af">講解</a>。</p>
+      <div class="hw-list" data-bank="__CH14C" data-sec="af"></div>
+    </section>
+    <section class="sec" id="rscl">
+      <div class="eyebrow">14.9 · 自編練習</div>
+      <h2>尺度變換<span class="h2-en">SCALING</span></h2>
+      <p class="lede">8 題。忘了就回去看 <a href="ch14-part5.html#scl">講解</a>。</p>
+      <div class="hw-list" data-bank="__CH14C" data-sec="scl"></div>
+    </section>
+    <section class="sec" id="rapp">
+      <div class="eyebrow">14.12 · 自編練習</div>
+      <h2>應用<span class="h2-en">APPLICATIONS</span></h2>
+      <p class="lede">8 題。忘了就回去看 <a href="ch14-part5.html#app">講解</a>。</p>
+      <div class="hw-list" data-bank="__CH14C" data-sec="app"></div>
+    </section>
+    <footer class="foot">
+      <p>自編練習，題目依據 Alexander &amp; Sadiku, <em>Fundamentals of Electric Circuits</em>, Chapter 14（14.4–14.12）。</p>
+    </footer>
+  </main>
+</div>
+<script src="../shared/app.js"></script>
+<script src="../shared/terms.js"></script>
+<script src="assets/ch14-concept.js"></script>
+<script src="../shared/hw.js"></script>
+<script src="../shared/exbook.js"></script>
+<script>
+__EXB.picker(document.getElementById('sec-pick'), [{"id": "rbdf", "no": "14.4", "name": "波德圖的積木", "count": "8 題"}, {"id": "rbdx", "no": "14.4", "name": "加起來畫", "count": "8 題"}, {"id": "rbdr", "no": "14.4", "name": "從圖反推 H", "count": "8 題"}, {"id": "rsr", "no": "14.5", "name": "串聯共振", "count": "8 題"}, {"id": "rpr", "no": "14.6", "name": "並聯共振", "count": "8 題"}, {"id": "rpf", "no": "14.7", "name": "被動濾波器", "count": "8 題"}, {"id": "raf", "no": "14.8", "name": "主動濾波器", "count": "8 題"}, {"id": "rscl", "no": "14.9", "name": "尺度變換", "count": "8 題"}, {"id": "rapp", "no": "14.12", "name": "應用", "count": "8 題"}], { key: 'ch14-review' });
+(function () {
+  'use strict';
+  const links = Array.prototype.slice.call(document.querySelectorAll('.rail a[href^="#"]'));
+  const map = new Map();
+  links.forEach(a => { const s = document.getElementById(a.getAttribute('href').slice(1)); if (s) map.set(s, a); });
+  const io = new IntersectionObserver(es => {
+    es.forEach(en => { if (en.isIntersecting) { links.forEach(l => l.classList.remove('on')); map.get(en.target).classList.add('on'); } });
+  }, { rootMargin: '-84px 0px -62% 0px', threshold: 0 });
+  map.forEach((a, s) => io.observe(s));
+  const btn = document.getElementById('theme-btn');
+  if (btn) btn.addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme');
+    const isDark = cur ? cur === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    try { localStorage.setItem('ee-theme', isDark ? 'light' : 'dark'); } catch (e) {}
+  });
+  try { const t = localStorage.getItem('ee-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+})();
+</script>
+<script src="../shared/sync.js"></script>
+<script src="../shared/annot.js"></script>
+<script src="../shared/track.js"></script>
+</body>
+</html>

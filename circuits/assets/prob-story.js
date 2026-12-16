@@ -13,7 +13,18 @@
   const K = () => window.__K12;
 
   /* SVG 文字：只留 <sub>、<sup>，其他標籤拿掉 */
-  const clean = s => String(s || '').replace(/<(?!\/?su[bp]>)[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+  /* 分數 .fr、根號 .rt 先攤平成 (a)/(b)、√(x)，不然拿掉標籤後上下黏在一起 */
+  const par = x => /[ +−\-]/.test(x.replace(/<su[bp]>.*?<\/su[bp]>/g, '')) ? '(' + x + ')' : x;
+  function flat(s) {
+    let prev;
+    do {
+      prev = s;
+      s = s.replace(/<span class="rt">√<span class="sq">((?:(?!<span)[\s\S])*?)<\/span><\/span>/g, (m, x) => '√' + par(x))
+        .replace(/<span class="fr"><span>((?:(?!<span)[\s\S])*?)<\/span><span>((?:(?!<span)[\s\S])*?)<\/span><\/span>/g, (m, a, b) => par(a) + '/' + par(b));
+    } while (s !== prev);
+    return s;
+  }
+  const clean = s => flat(String(s || '')).replace(/<(?!\/?su[bp]>)[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
   const plainLen = s => clean(s).replace(/<[^>]+>/g, '').length;
   /* 去掉「Step 3　」前綴 */
   const head = t => clean(t).replace(/^Step\s*\d+\s*/, '').replace(/^[（(]?[a-z][)）]\s*/, m => m).trim();
@@ -115,9 +126,17 @@
     const steps = (it.steps || []).filter(s => s.t || s.eq);
     let i = 0, no = 0;
     while (i < steps.length) {
+      /* 這一步的算式本身是一張圖（例：波德圖）→ 自己一幕，圖放大 */
+      if (/<svg/.test(steps[i].eq || '')) {
+        no++;
+        const g = steps[i++];
+        scenes.push(sc((head(g.t).replace(/[。：:]$/, '') || '畫圖').slice(0, 16), 'STEP ' + no, figIn(g.eq, 10, 90, 620, 224, 'gf'),
+          [{ sub: g.why ? sub(g) : '畫出來：' + (head(g.t) || '圖'), on: 'gf' }]));
+        continue;
+      }
       const grp = [];
       let rowsN = 0;
-      while (i < steps.length && grp.length < 2) {
+      while (i < steps.length && grp.length < 2 && !/<svg/.test(steps[i].eq || '')) {
         const r = wrap(steps[i].eq, hasFig ? 28 : 40).length + 1;
         if (grp.length && rowsN + r > 6) break;
         grp.push(steps[i]); rowsN += r; i++;
