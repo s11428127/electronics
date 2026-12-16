@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CH14 小考衝刺</title>
+<meta name="description" content="電路學 CH14（14.4 波德圖 ～ 14.12 應用）小考前一晚的衝刺頁：照時間排好的六種題型，每型公式、解法、最常錯、課本 Example 與章末 Problem。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/app.css">
+<link rel="stylesheet" href="../shared/story.css">
+<style>
+.plan { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; }
+.pl-row { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; background: var(--surface); }
+.pl-row label { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; cursor: pointer; flex-wrap: wrap; }
+.pl-row input { width: 20px; height: 20px; accent-color: var(--accent); flex: none; }
+.pl-t { font-family: var(--font-mono); font-size: 13px; color: var(--ink-3); min-width: 98px; }
+.pl-row a { flex: none; font-size: 13.5px; }
+.pl-row.done { opacity: .55; }
+.pl-row.done b { text-decoration: line-through; }
+.pl-row.now { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 25%, transparent); }
+.pl-rest { background: color-mix(in srgb, var(--accent) 5%, var(--surface)); }
+.pl-bar { height: 8px; border-radius: 99px; background: var(--line-soft); overflow: hidden; margin-top: 12px; }
+.pl-bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s; }
+.q-time { display: inline-block; margin-right: 8px; padding: 1px 8px; border-radius: 99px; background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); font-weight: 600; }
+</style>
+</head>
+<body data-subject="circuits" data-look="clean">
+<div class="topbar">
+  <div class="topbar-in">
+    <nav class="crumbs" aria-label="所在位置">
+      <a href="../index.html">主頁</a><span>›</span><a href="index.html">電路學</a><span>›</span><b>CH14 小考衝刺</b>
+    </nav>
+    <span class="spacer"></span>
+    <button class="btn" id="theme-btn" type="button" aria-label="切換明暗主題">明 / 暗</button>
+  </div>
+</div>
+<div class="shell">
+  <nav class="rail" aria-label="章節導覽">
+    <div class="rail-title">CH14 小考衝刺</div>
+    <ol>
+      <li><a href="#plan"><i>⏰</i>今晚時間表</a></li>
+      <li><a href="#t1"><i>①</i>畫波德圖</a></li>
+      <li><a href="#t2"><i>②</i>看波德圖反推 H</a></li>
+      <li><a href="#t3"><i>③</i>串聯、並聯共振</a></li>
+      <li><a href="#t4"><i>④</i>濾波器（被動、主動）</a></li>
+      <li><a href="#t5"><i>⑤</i>尺度變換</a></li>
+      <li><a href="#t6"><i>⑥</i>應用（收音機、電話、分頻網路）</a></li>
+      <li><a href="#fs"><i>🔁</i>早上看的公式</a></li>
+    </ol>
+  </nav>
+  <main>
+    <div class="hero">
+      <div class="eyebrow">Chapter 14 · Quiz tonight</div>
+      <h1>CH14 小考衝刺（12/17 早上 9:00）</h1>
+      <p class="sub">範圍 14.4 ～ 14.12，考一題，從 Example 或 Problem 出。不要從頭讀到尾：CH14 後半只有六種題型，照下面的時間一型一型過，每型先看公式和寫法，再寫課本題。</p>
+      <div class="hero-meta">
+        <span class="chip h">6 種題型</span>
+        <span class="chip">Example／Practice 27 題</span>
+        <span class="chip">章末 Problem 28 題</span>
+      </div>
+      <div class="lec-links"><a href="ch14-part2.html">PART 2 波德圖</a><a href="ch14-part3.html">PART 3 共振</a><a href="ch14-part4.html">PART 4 濾波器</a><a href="ch14-part5.html">PART 5 尺度、應用</a><a href="ch14-problems.html">全部章末題</a></div>
+    </div>
+    <section class="sec" id="plan">
+      <div class="eyebrow">Tonight · 00:00 → 09:00</div>
+      <h2>今晚時間表<span class="h2-en">THE PLAN</span></h2>
+      <p class="lede">做完一段就打勾。超時就跳下一段，不要卡在同一型。</p>
+      <ol class="plan">
+      <li class="pl-row" data-k="t1"><label><input type="checkbox" data-k="t1"><span class="pl-t">00:00–02:00</span><b>① 畫波德圖</b></label><a href="#t1">去讀 ↓</a></li>
+      <li class="pl-row" data-k="t2"><label><input type="checkbox" data-k="t2"><span class="pl-t">02:00–02:30</span><b>② 看波德圖反推 H</b></label><a href="#t2">去讀 ↓</a></li>
+      <li class="pl-row" data-k="t3"><label><input type="checkbox" data-k="t3"><span class="pl-t">02:30–03:50</span><b>③ 串聯、並聯共振</b></label><a href="#t3">去讀 ↓</a></li>
+      <li class="pl-row" data-k="t4"><label><input type="checkbox" data-k="t4"><span class="pl-t">03:50–05:10</span><b>④ 濾波器（被動、主動）</b></label><a href="#t4">去讀 ↓</a></li>
+      <li class="pl-row" data-k="t5"><label><input type="checkbox" data-k="t5"><span class="pl-t">05:10–05:40</span><b>⑤ 尺度變換</b></label><a href="#t5">去讀 ↓</a></li>
+      <li class="pl-row" data-k="t6"><label><input type="checkbox" data-k="t6"><span class="pl-t">05:40–06:10</span><b>⑥ 應用（收音機、電話、分頻網路）</b></label><a href="#t6">去讀 ↓</a></li>
+      <li class="pl-row pl-rest" data-k="sleep"><label><input type="checkbox" data-k="sleep"><span class="pl-t">06:10–07:40</span><b>😴 睡 90 分鐘（一個睡眠週期）</b></label></li>
+      <li class="pl-row" data-k="fs"><label><input type="checkbox" data-k="fs"><span class="pl-t">07:40–08:30</span><b>🔁 只看公式總表＋再畫一次波德圖</b></label><a href="#fs">去看 ↓</a></li>
+      </ol>
+      <div class="pl-bar"><i id="pl-bar"></i></div>
+      <p class="note" id="pl-msg"></p>
+    </section>
+    <section class="sec" id="t1">
+      <div class="eyebrow"><span class="q-time">⏰ 00:00–02:00</span>題型 ① · 120 分鐘</div>
+      <h2>畫波德圖<span class="h2-en">SKETCHING BODE PLOTS</span></h2>
+      <p class="lede">給 H(ω) 或 H(s)，叫你畫大小（dB）和相位的波德圖。<b>最可能考、最花時間</b>，所以放第一個、給最多時間。</p>
+      <div class="lec-links"><a href="ch14-part2.html#story-sec">🎬 先看故事（約 10 分鐘）</a><a href="ch14-part2.html#bdx">📖 講義這一節</a></div>
+      <div class="fgrid"><div class="fcard key"><div class="mx">H = K<span class="fr"><span>(1 + jω/z)</span><span>jω(1 + jω/p)</span></span></div><div class="fcap">先化成標準式：每個括號常數項是 1</div></div><div class="fcard"><div class="mx">20 log<sub>10</sub>K</div><div class="fcap">K 的 dB：一條水平線</div></div><div class="fcard key"><div class="mx">±20 dB/decade</div><div class="fcap">每個零點 +20、極點 −20（二重乘 2）</div></div><div class="fcard"><div class="mx">±90° 分在 0.1z ～ 10z</div><div class="fcap">簡單零／極點的相位：在轉角前後一個 decade 內走完</div></div><div class="fcard"><div class="mx">(jω)<sup>±1</sup><br>±20 dB/decade、±90°</div><div class="fcap">原點零／極點：ω = 1 時 0 dB</div></div><div class="fcard"><div class="mx">ω<sub>n</sub>，±40 dB/decade</div><div class="fcap">二次式 1 + j2ζω/ω<sub>n</sub> + (jω/ω<sub>n</sub>)<sup>2</sup>：ζ 小有尖峰</div></div></div>
+      <div class="howto"><h4>拿到題目這樣寫</h4><ol><li>把 H 每個 (jω + a) 提出 a → 寫成標準式，算出 K。</li><li>列出所有轉角頻率，從小排到大。</li><li>從最左邊開始：起始斜率看有幾個原點 jω（沒有就是平的 20 log K）。</li><li>每過一個轉角就改斜率：零點 +20、極點 −20、二次式 ±40。</li><li>相位：每個因子各自畫，最後加起來；原點因子是固定 ±90°。</li><li>在轉角處標 dB 值（斜率 × decade 數算出來）。</li></ol></div>
+      <div class="pitfall"><h4>最常錯</h4><ul><li><span class="x">✗</span> 忘了提常數：(jω + 10) 直接當 1 + jω。<span class="o">✓ (jω + 10) = 10(1 + jω/10)，10 要乘進 K。</span></li><li><span class="x">✗</span> 原點極點的線從 ω = 0.1 的 0 dB 開始畫。<span class="o">✓ jω 那條線在 ω = 1 才是 0 dB。</span></li><li><span class="x">✗</span> 二重極點 (1 + jω/5)<sup>2</sup> 只轉 −20。<span class="o">✓ 二重 → −40 dB/decade、相位 −180°。</span></li></ul></div>
+      <div class="exbook" data-bank="__CH14EX" data-ids="ex14-3,ex14-4,ex14-5,pp14-3,pp14-4,pp14-5" data-title="① 課本 Example／Practice（必看，按「看下一步」前先自己猜）"></div>
+      <div class="exbook" data-bank="__CH14PB" data-ids="p14-11,p14-14,p14-16,p14-9,p14-13,p14-17" data-title="② 章末 Problem（先自己寫，卡 5 分鐘再看詳解）"></div>
+    </section>
+    <section class="sec" id="t2">
+      <div class="eyebrow"><span class="q-time">⏰ 02:00–02:30</span>題型 ② · 30 分鐘</div>
+      <h2>看波德圖反推 H<span class="h2-en">READING BODE PLOTS</span></h2>
+      <p class="lede">給你一張大小波德圖（只有直線），叫你寫出 H(ω)。其實就是 ① 倒過來做。</p>
+      <div class="lec-links"><a href="ch14-part2.html#story-sec">🎬 先看故事（約 10 分鐘）</a><a href="ch14-part2.html#bdr">📖 講義這一節</a></div>
+      <div class="fgrid"><div class="fcard key"><div class="mx">K = 10<sup>(dB/20)</sup></div><div class="fcap">一開始是平的：平的那段 dB 換回 K</div></div><div class="fcard key"><div class="mx">往上轉 = 零點；往下轉 = 極點</div><div class="fcap">轉多少：20 = 一次、40 = 二重或二次</div></div><div class="fcard"><div class="mx">一開始就斜 ±20 → (jω)<sup>±1</sup></div><div class="fcap">原點因子；用 ω = 1 那點的 dB 找 K</div></div></div>
+      <div class="howto"><h4>拿到題目這樣寫</h4><ol><li>看最左邊：平的 → K = 10<sup>dB/20</sup>；斜的 → 有原點零／極點。</li><li>沿著線走，每個轉角記下「往上或往下、轉多少」。</li><li>寫成標準式 K(1 + jω/z)…/(1 + jω/p)…。</li><li>需要的話化成 (jω + a) 的形式，常數重新乘一次。</li><li>驗算：挑一個轉角，用斜率 × decade 算 dB，看跟圖對不對。</li></ol></div>
+      <div class="pitfall"><h4>最常錯</h4><ul><li><span class="x">✗</span> 平的 40 dB 寫成 K = 40。<span class="o">✓ 40 dB → K = 100。</span></li><li><span class="x">✗</span> 化成 (jω + a) 形式時常數沒重算。<span class="o">✓ 10(1 + jω/2)/(1 + jω/20) = 100(jω + 2)/(jω + 20)。</span></li></ul></div>
+      <div class="exbook" data-bank="__CH14EX" data-ids="ex14-6,pp14-6" data-title="① 課本 Example／Practice（必看，按「看下一步」前先自己猜）"></div>
+      <div class="exbook" data-bank="__CH14PB" data-ids="p14-22,p14-23,p14-24" data-title="② 章末 Problem（先自己寫，卡 5 分鐘再看詳解）"></div>
+    </section>
+    <section class="sec" id="t3">
+      <div class="eyebrow"><span class="q-time">⏰ 02:30–03:50</span>題型 ③ · 80 分鐘</div>
+      <h2>串聯、並聯共振<span class="h2-en">RESONANCE</span></h2>
+      <p class="lede">給 R、L、C，求 ω<sub>0</sub>、Q、B、半功率頻率 ω<sub>1</sub>、ω<sub>2</sub>，或那時的電流、功率。也可能給「不是標準 RLC」的電路求共振頻率。</p>
+      <div class="lec-links"><a href="ch14-part3.html#story-sec">🎬 先看故事（約 10 分鐘）</a><a href="ch14-part3.html#sr">📖 講義這一節</a></div>
+      <div class="fgrid"><div class="fcard key"><div class="mx">ω<sub>0</sub> = <span class="fr"><span>1</span><span><span class="rt">√<span class="sq">LC</span></span></span></span></div><div class="fcap">串聯、並聯都一樣</div></div><div class="fcard key"><div class="mx">串聯：B = <span class="fr"><span>R</span><span>L</span></span>　Q = <span class="fr"><span>ω<sub>0</sub>L</span><span>R</span></span></div><div class="fcap">串聯 R 越大越鈍</div></div><div class="fcard key"><div class="mx">並聯：B = <span class="fr"><span>1</span><span>RC</span></span>　Q = ω<sub>0</sub>RC</div><div class="fcap">並聯 R 越大越尖（剛好相反）</div></div><div class="fcard"><div class="mx">Q = <span class="fr"><span>ω<sub>0</sub></span><span>B</span></span><br>ω<sub>0</sub><sup>2</sup> = ω<sub>1</sub>ω<sub>2</sub></div><div class="fcap">兩種都成立</div></div><div class="fcard"><div class="mx">ω<sub>1,2</sub> = ∓<span class="fr"><span>B</span><span>2</span></span> + <span class="rt">√<span class="sq">(B/2)<sup>2</sup> + ω<sub>0</sub><sup>2</sup></span></span></div><div class="fcap">Q ≥ 10 → ≈ ω<sub>0</sub> ∓ B/2</div></div><div class="fcard"><div class="mx">不是標準 RLC：<br>Im Z = 0 或 Im Y = 0</div><div class="fcap">串在外面的 → 用 Z；並在一起的 → 用 Y</div></div></div>
+      <div class="howto"><h4>拿到題目這樣寫</h4><ol><li>先認：串聯還是並聯？有電源電阻就先做戴維寧（電源短路看出去）。</li><li>算 ω<sub>0</sub> = 1/√(LC)。</li><li>照串聯／並聯選 B 公式，再 Q = ω<sub>0</sub>/B。</li><li>半功率頻率：Q ≥ 10 用 ω<sub>0</sub> ∓ B/2，否則用精確公式。</li><li>共振時：串聯 I = V/R、並聯 V = IR；半功率時電流（電壓）剩 1/√2，功率剩一半。</li><li>非標準電路：寫出 Y（或 Z），有理化，令虛部 = 0 解 ω。</li></ol></div>
+      <div class="pitfall"><h4>最常錯</h4><ul><li><span class="x">✗</span> 並聯也用 B = R/L。<span class="o">✓ 並聯 B = 1/RC，Q = ω<sub>0</sub>RC。</span></li><li><span class="x">✗</span> 電源旁邊的電阻沒並進去。<span class="o">✓ 電源短路後跟 R 並聯：R<sub>th</sub>。</span></li><li><span class="x">✗</span> Hz 和 rad/s 混用。<span class="o">✓ f = ω/2π；題目給 kHz 先乘 2π。</span></li></ul></div>
+      <div class="exbook" data-bank="__CH14EX" data-ids="ex14-7,pp14-7,ex14-8,pp14-8,ex14-9,pp14-9" data-title="① 課本 Example／Practice（必看，按「看下一步」前先自己猜）"></div>
+      <div class="exbook" data-bank="__CH14PB" data-ids="p14-29,p14-39,p14-40,p14-25,p14-36,p14-45" data-title="② 章末 Problem（先自己寫，卡 5 分鐘再看詳解）"></div>
+    </section>
+    <section class="sec" id="t4">
+      <div class="eyebrow"><span class="q-time">⏰ 03:50–05:10</span>題型 ④ · 80 分鐘</div>
+      <h2>濾波器（被動、主動）<span class="h2-en">FILTERS</span></h2>
+      <p class="lede">給一個電路，求 H = V<sub>o</sub>/V<sub>i</sub>、判斷是低通／高通／帶通／帶拒、算截止頻率；或照規格「設計」R、L、C。</p>
+      <div class="lec-links"><a href="ch14-part4.html#story-sec">🎬 先看故事（約 10 分鐘）</a><a href="ch14-part4.html#pf">📖 講義這一節</a></div>
+      <div class="fgrid"><div class="fcard key"><div class="mx">RC：ω<sub>c</sub> = <span class="fr"><span>1</span><span>RC</span></span><br>RL：ω<sub>c</sub> = <span class="fr"><span>R</span><span>L</span></span></div><div class="fcap">|H(ω<sub>c</sub>)| = 1/√2（−3 dB）</div></div><div class="fcard key"><div class="mx">帶通 H = <span class="fr"><span>sB</span><span>s<sup>2</sup> + sB + ω<sub>0</sub><sup>2</sup></span></span></div><div class="fcap">串聯 RLC 取 R：B = R/L</div></div><div class="fcard"><div class="mx">帶拒 H = <span class="fr"><span>s<sup>2</sup> + ω<sub>0</sub><sup>2</sup></span><span>s<sup>2</sup> + sB + ω<sub>0</sub><sup>2</sup></span></span></div><div class="fcap">取 L＋C 的電壓</div></div><div class="fcard key"><div class="mx">反相：H = −<span class="fr"><span>Z<sub>f</sub></span><span>Z<sub>i</sub></span></span></div><div class="fcap">主動濾波器幾乎都是這條</div></div><div class="fcard"><div class="mx">Z<sub>f</sub> = R<sub>f</sub> ∥ C<sub>f</sub> → 低通</div><div class="fcap">增益 −R<sub>f</sub>/R<sub>i</sub>，ω<sub>c</sub> = 1/R<sub>f</sub>C<sub>f</sub></div></div><div class="fcard"><div class="mx">Z<sub>i</sub> = R<sub>i</sub> + C<sub>i</sub> → 高通</div><div class="fcap">增益 −R<sub>f</sub>/R<sub>i</sub>，ω<sub>c</sub> = 1/R<sub>i</sub>C<sub>i</sub></div></div></div>
+      <div class="howto"><h4>拿到題目這樣寫</h4><ol><li>用分壓（被動）或 −Z<sub>f</sub>/Z<sub>i</sub>（反相放大器）寫出 H。</li><li>判斷種類：代 ω → 0 和 ω → ∞ 看 H 是多少（電容低頻斷路、高頻短路；電感相反）。</li><li>一階：截止頻率看分母 1 + jω/ω<sub>c</sub>；二階：令 |H| = 1/√2 解 ω。</li><li>設計題：從規格（增益、ω<sub>c</sub>、B）反推元件，通常先選一個（題目給的 C 或 R）。</li></ol></div>
+      <div class="pitfall"><h4>最常錯</h4><ul><li><span class="x">✗</span> 截止頻率給 rad/s，題目要 Hz。<span class="o">✓ f<sub>c</sub> = ω<sub>c</sub>/2π。</span></li><li><span class="x">✗</span> 反相放大器忘了負號。<span class="o">✓ H = −Z<sub>f</sub>/Z<sub>i</sub>，增益寫 |H| 才不用負號。</span></li><li><span class="x">✗</span> 二階低通也用 1/RC。<span class="o">✓ 二階要令 |H|<sup>2</sup> = 1/2 解 ω（Ex 14.10）。</span></li></ul></div>
+      <div class="exbook" data-bank="__CH14EX" data-ids="ex14-10,pp14-10,ex14-11,pp14-11,ex14-12,pp14-12,ex14-13" data-title="① 課本 Example／Practice（必看，按「看下一步」前先自己猜）"></div>
+      <div class="exbook" data-bank="__CH14PB" data-ids="p14-47,p14-50,p14-57,p14-59,p14-64,p14-61" data-title="② 章末 Problem（先自己寫，卡 5 分鐘再看詳解）"></div>
+    </section>
+    <section class="sec" id="t5">
+      <div class="eyebrow"><span class="q-time">⏰ 05:10–05:40</span>題型 ⑤ · 30 分鐘</div>
+      <h2>尺度變換<span class="h2-en">SCALING</span></h2>
+      <p class="lede">給 K<sub>m</sub>、K<sub>f</sub>，算新的 R、L、C；或反過來從想要的元件值求 K<sub>m</sub>、K<sub>f</sub>。<b>送分題</b>，三條公式背起來就會。</p>
+      <div class="lec-links"><a href="ch14-part5.html#story-sec">🎬 先看故事（約 10 分鐘）</a><a href="ch14-part5.html#scl">📖 講義這一節</a></div>
+      <div class="fgrid"><div class="fcard key"><div class="mx">R′ = K<sub>m</sub>R</div><div class="fcap">只有大小尺度會改電阻</div></div><div class="fcard key"><div class="mx">L′ = <span class="fr"><span>K<sub>m</sub></span><span>K<sub>f</sub></span></span>L</div></div><div class="fcard key"><div class="mx">C′ = <span class="fr"><span>C</span><span>K<sub>m</sub>K<sub>f</sub></span></span></div></div><div class="fcard"><div class="mx">ω<sub>0</sub>′ = K<sub>f</sub>ω<sub>0</sub>　B′ = K<sub>f</sub>B　Q′ = Q</div><div class="fcap">Q 不變</div></div></div>
+      <div class="howto"><h4>拿到題目這樣寫</h4><ol><li>看題目給的是 K<sub>m</sub>、K<sub>f</sub> 還是目標值。</li><li>目標值：用「想要的 L、C」列兩條方程式，相乘、相除解出 K<sub>m</sub>、K<sub>f</sub>。</li><li>三條公式套下去，每個元件都換。</li><li>頻率尺度：截止頻率要放大幾倍，K<sub>f</sub> 就是幾。</li></ol></div>
+      <div class="pitfall"><h4>最常錯</h4><ul><li><span class="x">✗</span> 電容乘 K<sub>m</sub>。<span class="o">✓ 電容是除以 K<sub>m</sub>K<sub>f</sub>。</span></li><li><span class="x">✗</span> 只做頻率尺度也改電阻。<span class="o">✓ K<sub>m</sub> = 1 時電阻不動。</span></li></ul></div>
+      <div class="exbook" data-bank="__CH14EX" data-ids="ex14-14,pp14-14" data-title="① 課本 Example／Practice（必看，按「看下一步」前先自己猜）"></div>
+      <div class="exbook" data-bank="__CH14PB" data-ids="p14-74,p14-77,p14-81,p14-82" data-title="② 章末 Problem（先自己寫，卡 5 分鐘再看詳解）"></div>
+    </section>
+    <section class="sec" id="t6">
+      <div class="eyebrow"><span class="q-time">⏰ 05:40–06:10</span>題型 ⑥ · 30 分鐘</div>
+      <h2>應用（收音機、電話、分頻網路）<span class="h2-en">APPLICATIONS</span></h2>
+      <p class="lede">其實都是 ③、④ 換個生活包裝：調諧電路＝共振、按鍵電話＝帶通、喇叭分頻＝一個低通＋一個高通。</p>
+      <div class="lec-links"><a href="ch14-part5.html#story-sec">🎬 先看故事（約 10 分鐘）</a><a href="ch14-part5.html#app">📖 講義這一節</a></div>
+      <div class="fgrid"><div class="fcard key"><div class="mx">C = <span class="fr"><span>1</span><span>(2πf)<sup>2</sup>L</span></span></div><div class="fcap">調諧：兩端頻率各算一個 C</div></div><div class="fcard key"><div class="mx">分頻點 ω<sub>c</sub> = <span class="fr"><span>R</span><span>L</span></span> = <span class="fr"><span>1</span><span>RC</span></span></div><div class="fcap">高音 RC 高通、低音 RL 低通</div></div></div>
+      <div class="howto"><h4>拿到題目這樣寫</h4><ol><li>先把題目翻譯成 ③ 或 ④ 的哪一種。</li><li>調諧範圍：頻帶兩端各代一次 C = 1/(ω<sup>2</sup>L)。</li><li>分頻網路：喇叭當電阻 R，C = 1/(ω<sub>c</sub>R)、L = R/ω<sub>c</sub>。</li></ol></div>
+      <div class="pitfall"><h4>最常錯</h4><ul><li><span class="x">✗</span> 頻率最高對到電容最大。<span class="o">✓ f 越高，C 越小（C ∝ 1/f<sup>2</sup>）。</span></li></ul></div>
+      <div class="exbook" data-bank="__CH14EX" data-ids="ex14-17,pp14-17,ex14-19,pp14-19" data-title="① 課本 Example／Practice（必看，按「看下一步」前先自己猜）"></div>
+      <div class="exbook" data-bank="__CH14PB" data-ids="p14-93,p14-101,p14-102" data-title="② 章末 Problem（先自己寫，卡 5 分鐘再看詳解）"></div>
+    </section>
+    <section class="sec" id="fs">
+      <div class="eyebrow">07:40 · 起床後只看這裡</div>
+      <h2>早上看的公式<span class="h2-en">FORMULA SHEET</span></h2>
+      <p class="lede">每型最重要的幾條。看完挑一題 ① 波德圖，從標準式開始再畫一次。</p>
+      <div class="fgrid"><div class="fcard key"><div class="fcap"><b>① 畫波德圖</b></div><div class="mx" style="font-size:16px;line-height:2">H = K<span class="fr"><span>(1 + jω/z)</span><span>jω(1 + jω/p)</span></span></div><div class="mx" style="font-size:16px;line-height:2">±20 dB/decade</div></div><div class="fcard key"><div class="fcap"><b>② 看波德圖反推 H</b></div><div class="mx" style="font-size:16px;line-height:2">K = 10<sup>(dB/20)</sup></div><div class="mx" style="font-size:16px;line-height:2">往上轉 = 零點；往下轉 = 極點</div></div><div class="fcard key"><div class="fcap"><b>③ 串聯、並聯共振</b></div><div class="mx" style="font-size:16px;line-height:2">ω<sub>0</sub> = <span class="fr"><span>1</span><span><span class="rt">√<span class="sq">LC</span></span></span></span></div><div class="mx" style="font-size:16px;line-height:2">串聯：B = <span class="fr"><span>R</span><span>L</span></span>　Q = <span class="fr"><span>ω<sub>0</sub>L</span><span>R</span></span></div><div class="mx" style="font-size:16px;line-height:2">並聯：B = <span class="fr"><span>1</span><span>RC</span></span>　Q = ω<sub>0</sub>RC</div></div><div class="fcard key"><div class="fcap"><b>④ 濾波器（被動、主動）</b></div><div class="mx" style="font-size:16px;line-height:2">RC：ω<sub>c</sub> = <span class="fr"><span>1</span><span>RC</span></span><br>RL：ω<sub>c</sub> = <span class="fr"><span>R</span><span>L</span></span></div><div class="mx" style="font-size:16px;line-height:2">帶通 H = <span class="fr"><span>sB</span><span>s<sup>2</sup> + sB + ω<sub>0</sub><sup>2</sup></span></span></div><div class="mx" style="font-size:16px;line-height:2">反相：H = −<span class="fr"><span>Z<sub>f</sub></span><span>Z<sub>i</sub></span></span></div></div><div class="fcard key"><div class="fcap"><b>⑤ 尺度變換</b></div><div class="mx" style="font-size:16px;line-height:2">R′ = K<sub>m</sub>R</div><div class="mx" style="font-size:16px;line-height:2">L′ = <span class="fr"><span>K<sub>m</sub></span><span>K<sub>f</sub></span></span>L</div><div class="mx" style="font-size:16px;line-height:2">C′ = <span class="fr"><span>C</span><span>K<sub>m</sub>K<sub>f</sub></span></span></div></div><div class="fcard key"><div class="fcap"><b>⑥ 應用（收音機、電話、分頻網路）</b></div><div class="mx" style="font-size:16px;line-height:2">C = <span class="fr"><span>1</span><span>(2πf)<sup>2</sup>L</span></span></div><div class="mx" style="font-size:16px;line-height:2">分頻點 ω<sub>c</sub> = <span class="fr"><span>R</span><span>L</span></span> = <span class="fr"><span>1</span><span>RC</span></span></div></div></div>
+    </section>
+    <footer class="foot">
+      <p>題目出處：Alexander &amp; Sadiku, <em>Fundamentals of Electric Circuits</em>, Chapter 14。題目、詳解和 CH14 PART 2～5、章末題頁是同一份，答題紀錄互通。</p>
+    </footer>
+  </main>
+</div>
+<script src="../shared/app.js"></script>
+<script src="../shared/terms.js"></script>
+<script src="../shared/schem.js"></script>
+<script src="../shared/story.js"></script>
+<script src="assets/ch12-kit.js"></script>
+<script src="assets/ch13-kit.js"></script>
+<script src="assets/ch13-skit.js"></script>
+<script src="assets/ch14-bode.js"></script>
+<script src="assets/ch14-ex.js"></script>
+<script src="assets/ch14-ex2.js"></script>
+<script src="assets/ch14-ex3.js"></script>
+<script src="assets/ch14-ex4.js"></script>
+<script src="assets/ch14-ex5.js"></script>
+<script src="assets/ch14-prob.js"></script>
+<script src="assets/ch14-prob2.js"></script>
+<script src="assets/ch14-prob3.js"></script>
+<script src="assets/ch14-prob4.js"></script>
+<script src="assets/prob-story.js"></script>
+<script src="../shared/exbook.js"></script>
+<script>
+(function () {
+  'use strict';
+  const btn = document.getElementById('theme-btn');
+  if (btn) btn.addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme');
+    const isDark = cur ? cur === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    try { localStorage.setItem('ee-theme', isDark ? 'light' : 'dark'); } catch (e) {}
+  });
+  try { const t = localStorage.getItem('ee-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+})();
+</script>
+<script src="../shared/sync.js"></script>
+<script>
+/* 時間表打勾：存在 __SYNC（雲端），沒有就只存這台裝置 */
+(function () {
+  'use strict';
+  const boxes = Array.prototype.slice.call(document.querySelectorAll('.plan input[data-k]'));
+  let st = null;
+  try { st = window.__SYNC ? __SYNC.open('circuits_ch14-quiz') : null; } catch (e) { st = null; }
+  const LS = 'ee-ch14quiz';
+  let loc = {};
+  try { loc = JSON.parse(localStorage.getItem(LS) || '{}') || {}; } catch (e) { loc = {}; }
+  const isOn = k => st ? !!(st.get(k) && st.get(k).on) : !!loc[k];
+  function paint() {
+    let n = 0, now = null;
+    boxes.forEach(b => {
+      const on = isOn(b.dataset.k); b.checked = on; if (on) n++;
+      const row = b.closest('.pl-row'); row.classList.toggle('done', on); row.classList.remove('now');
+      if (!on && !now) now = row;
+    });
+    if (now) now.classList.add('now');
+    document.getElementById('pl-bar').style.width = (n / boxes.length * 100) + '%';
+    document.getElementById('pl-msg').textContent = n === boxes.length ? '全部完成，去考試吧！' : '進度 ' + n + ' / ' + boxes.length + (now ? '，現在：' + now.querySelector('b').textContent : '');
+  }
+  boxes.forEach(b => b.addEventListener('change', () => {
+    if (st) st.put(b.dataset.k, { on: b.checked ? 1 : 0 });
+    loc[b.dataset.k] = b.checked ? 1 : 0;
+    try { localStorage.setItem(LS, JSON.stringify(loc)); } catch (e) {}
+    paint();
+  }));
+  if (st && st.on) st.on(paint);
+  paint();
+})();
+</script>
+<script src="../shared/annot.js"></script>
+<script src="../shared/track.js"></script>
+</body>
+</html>

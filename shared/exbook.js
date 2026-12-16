@@ -92,7 +92,9 @@
 
   function mount(host) {
     const bank = window[host.dataset.bank]; if (!bank) return;
-    const items = bank.items.filter(it => it.sec === host.dataset.sec);
+    /* data-ids="a,b,c"：照這個順序挑指定的題目（衝刺頁用，12/16）；沒有就照 data-sec 篩 */
+    const items = host.dataset.ids ? host.dataset.ids.split(',').map(id => bank.items.find(it => it.id === id.trim())).filter(Boolean)
+      : bank.items.filter(it => it.sec === host.dataset.sec);
     const nEx = items.filter(i => i.kind === 'ex').length, nPp = items.length - nEx;
     host.innerHTML = host.dataset.title ? '<div class="xb-title"><span>' + host.dataset.title + '</span><small>' + items.length + ' 題</small></div>'
       : '<div class="xb-title"><span>📘 課本例題與練習</span><small>Example ' + nEx + ' 題 · Practice Problem ' + nPp + ' 題</small></div>';
