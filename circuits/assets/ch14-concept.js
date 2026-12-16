@@ -107,6 +107,45 @@
   C('pr', 8, PR, '其他共振電路', '電感串了一顆電阻時，要用 {0} 求共振頻率，不能直接套 1/√(LC)。', 'When the inductor has a series resistance, the resonant frequency is found by ___, not simply 1/√(LC).',
     [S(['令輸入導納的虛部 = 0 setting Im of the input admittance to zero', '令實部 = 0 setting the real part to zero', '令 R = 0 setting R to zero', '用頻寬 using the bandwidth'])], 'Example 14.9：2 rad/s，不是 2.24。', true);
 
+
+  /* ═════════ 14.7 被動濾波器 ═════════ */
+  const PF = 'ch14-part4.html#pf';
+  C('pf', 1, PF, '濾波器的定義', '濾波器是讓 {0} 通過、把其他頻率 {1} 的電路。', 'A filter is a circuit designed to pass signals with ___ and reject or ___ others.',
+    [S(['想要的頻率 desired frequencies', '所有頻率 all frequencies', '直流 dc only', '最大電壓 maximum voltage']), S(['擋掉或衰減 attenuate', '放大 amplify', '反相 invert', '整流 rectify'])], '頻率的篩子。');
+  C('pf', 2, PF, '被動與主動', '只用 R、L、C 做的濾波器叫 {0}；再加上運算放大器等元件的叫 {1}。', 'A filter made only of R, L, C is a ___ filter; one that also uses op amps is an ___ filter.',
+    [S(['被動 passive', '主動 active', '數位 digital', '機械 mechanical']), S(['主動 active', '被動 passive', '理想 ideal', '線性 linear'])], '14.7 被動、14.8 主動。');
+  C('pf', 3, PF, '判斷類型', '判斷濾波器類型，最快的方法是看 {0}。', 'The quickest way to identify a filter type is to check ___.',
+    [S(['H(0) 和 H(∞) H(0) and H(∞)', '電阻大小 the resistor value', '電源電壓 the source voltage', '元件個數 the number of elements'])], '表 14.5：低通 1、0；高通 0、1；帶通 0、0；帶拒 1、1。', true);
+  C('pf', 4, PF, 'RC 低通', 'RC 電路輸出取在 {0} 上是低通；取在 {1} 上是高通。', 'An RC circuit is low-pass with the output across ___ and high-pass with the output across ___.',
+    [S(['電容 the capacitor', '電阻 the resistor', '電源 the source', '電感 an inductor']), S(['電阻 the resistor', '電容 the capacitor', '電源 the source', '地 ground'])], '高頻電容短路。');
+  C('pf', 5, PF, '截止頻率', '截止頻率是 |H| 掉到最大值 {0} 的頻率，RC 濾波器的 ωc = {1}。', 'The cutoff frequency is where |H| drops to ___ of its maximum; for an RC filter ωc = ___.',
+    [S(['70.71%', '50%', '10%', '0%']), S(['1/RC', 'RC', '1/√(RC)', 'R/C'])], '也叫 rolloff 頻率、功率剩一半。');
+  C('pf', 6, PF, '帶通的接法', '串聯 RLC 輸出取在 {0} 上是帶通；取在 {1} 上是帶拒。', 'A series RLC circuit is band-pass with the output across ___ and band-stop with the output across ___.',
+    [S(['電阻 R', '電感 L', '電容 C', 'LC 串聯 the series LC']), S(['LC 串聯 the series LC', '電阻 R', '電源 the source', '電容 C 單獨 C alone'])], '共振時 LC 短路。');
+  C('pf', 7, PF, '帶拒的別名', '帶拒濾波器也叫 {0}，它的中心頻率叫 {1}。', 'A band-stop filter is also called a ___ filter; its center frequency is the frequency of ___.',
+    [S(['陷波 notch', '低通 low-pass', '全通 all-pass', '帶通 band-pass']), S(['拒絕 rejection', '截止 cutoff', '共振增益 gain', '半功率 half-power'])], '例：擋掉 60 Hz 電源雜訊。');
+  C('pf', 8, PF, '被動的極限', '被動濾波器的最大增益是 {0}。', 'The maximum gain of a passive filter is ___.',
+    [S(['1', '無限大 infinite', '10', 'Q'])], '要大於 1 就用主動濾波器。');
+
+  /* ═════════ 14.8 主動濾波器 ═════════ */
+  const AF = 'ch14-part4.html#af';
+  C('af', 1, AF, '主動的優點', '主動濾波器的好處：比較小便宜（不用 {0}），而且能 {1}。', 'Active filters are smaller and cheaper because they need no ___, and they can provide ___.',
+    [S(['電感 inductors', '電阻 resistors', '電容 capacitors', '電源 power']), S(['放大（增益大於 1）gain greater than 1', '整流 rectification', '共振 resonance', '隔離 galvanic isolation'])], '還能用 buffer 隔開各級。');
+  C('af', 2, AF, '主動的缺點', '主動濾波器比較不可靠、不穩定，實用上限大約是 {0}。', 'Active filters are less reliable and stable; their practical limit is about ___.',
+    [S(['100 kHz', '100 Hz', '1 GHz', '60 Hz'])], '高頻還是用被動濾波器。');
+  C('af', 3, AF, '一階低通', '主動一階低通：Z<sub>f</sub> = R<sub>f</sub> 並聯 {0}，轉角頻率 ωc = {1}。', 'In the first-order active low-pass filter, Zf is Rf in parallel with ___, and ωc = ___.',
+    [S(['C<sub>f</sub>', 'L<sub>f</sub>', 'R<sub>i</sub>', 'C<sub>i</sub>'].map(x => x.replace(/<\/?sub>/g, ''))), S(['1/(RfCf)', '1/(RiCf)', 'Rf/Ri', '1/(RiCi)'])], 'ωc 跟 Ri 無關，所以可以接好幾個輸入一起加。');
+  C('af', 4, AF, '低通的直流增益', '主動低通在 ω → 0 的增益是 {0}。', 'The dc gain of the active low-pass filter is ___.',
+    [S(['−Rf/Ri', 'Rf/Ri + 1', '1', '0'])], '反相放大器：負號。');
+  C('af', 5, AF, '一階高通', '主動高通把電容放在 {0}，ω → ∞ 時增益趨近 {1}。', 'The active high-pass filter puts the capacitor in the ___, and its gain tends to ___ as ω → ∞.',
+    [S(['輸入端（跟 Ri 串聯） input branch, in series with Ri', '回授端 feedback branch', '輸出端 output', '地 ground']), S(['−Rf/Ri', '0', '1', '∞'])], 'ωc = 1/(RiCi)。');
+  C('af', 6, AF, '主動帶通', '主動帶通是把低通、高通和 {0} {1} 起來。', 'The active band-pass filter is made by ___ a low-pass filter, a high-pass filter and an ___.',
+    [S(['反相器 inverter', '加法器 summer', '積分器 integrator', '比較器 comparator']), S(['串接 cascading', '並聯相加 summing in parallel', '取平均 averaging', '相減 subtracting'])], '高通設 ω1、低通設 ω2。', true);
+  C('af', 7, AF, '帶通的增益', '主動帶通的通帶增益 K = {0}。', 'The passband gain of the active band-pass filter is K = ___.',
+    [S(['(Rf/Ri)·ω2/(ω1 + ω2)', 'Rf/Ri', '(Rf/Ri)·2ω1/(ω1 + ω2)', 'Rf/(Ri + R)'])], '式 14.73：兩級互相拉低一點。');
+  C('af', 8, AF, '主動帶拒', '主動帶拒是把低通、高通 {0}，再用 {1} 加起來。', 'The active band-reject filter combines a low-pass and a high-pass filter in ___ through a ___.',
+    [S(['並聯 parallel', '串聯 series', '回授 feedback', '交錯 alternation']), S(['加法放大器 summing amplifier', '反相器 inverter', '電壓隨耦器 voltage follower', '微分器 differentiator'])], '通帶增益 K = Rf/Ri。');
+
   window.__CH14C = window.__CH14C || { name: 'ch14c', items: [] };
   window.__CH14C.items = window.__CH14C.items.concat(items);
 })();

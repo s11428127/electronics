@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>被動與主動濾波器</title>
+<meta name="description" content="電路學 CH14 PART 4（14.7、14.8）：低通、高通、帶通、帶拒被動濾波器，主動一階低通、高通、帶通、帶拒。故事模式＋推導＋互動＋可改數字例題＋課本 Example 14.10–14.13。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/app.css">
+<link rel="stylesheet" href="../shared/story.css">
+</head>
+<body data-subject="circuits" data-look="clean">
+<div class="topbar">
+  <div class="topbar-in">
+    <nav class="crumbs" aria-label="所在位置">
+      <a href="../index.html">主頁</a><span>›</span><a href="index.html">電路學</a><span>›</span><b>CH14 PART 4</b>
+    </nav>
+    <span class="spacer"></span>
+    <button class="btn" id="theme-btn" type="button" aria-label="切換明暗主題">明 / 暗</button>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="rail" aria-label="章節導覽">
+    <div class="rail-title">CH14 PART 4</div>
+    <ol>
+      <li><a href="#story-sec"><i>▶</i>故事模式（先看這個）</a></li>
+      <li><a href="#map"><i>00</i>課程地圖</a></li>
+      <li><a href="#pf"><i>14.7</i>被動濾波器</a></li>
+      <li><a href="#af"><i>14.8</i>主動濾波器</a></li>
+      <li><a href="#glossary"><i>★</i>名詞中英對照</a></li>
+      <li><a href="#quiz-sec"><i>✓</i>觀念小測驗</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <div class="hero">
+      <div class="eyebrow"><span class="part-tag">課本 CH14</span>Chapter 14 · Part 4 · 課本 p.635–646</div>
+      <h1>被動與主動濾波器</h1>
+      <p class="sub"><button class="tm" data-t="濾波器">濾波器</button>是頻率的篩子：<button class="tm" data-t="低通濾波器">低通</button>、<button class="tm" data-t="高通濾波器">高通</button>、<button class="tm" data-t="帶通濾波器">帶通</button>、<button class="tm" data-t="帶拒濾波器">帶拒</button>四種。只用 R、L、C 是<button class="tm" data-t="被動濾波器">被動</button>的，加上運算放大器就是<button class="tm" data-t="主動濾波器">主動</button>的，可以放大。</p>
+      <div class="hero-meta">
+        <span class="chip">19 個畫面的故事模式</span>
+        <span class="chip">📘 課本 Example 4 題 ＋ Practice 4 題（每題都有 🎬 圖解故事）</span>
+        <span class="chip">2 個互動模組 ＋ 4 個可改數字例題</span>
+        <span class="chip">觀念填充 16 題 ＋ 10 題測驗</span>
+      </div>
+      <div class="lec-links"><a href="ch14-part3.html">← CH14 PART 3 共振</a><a href="ch14-problems.html">✏️ CH14 章末練習題</a><a href="ch14-review.html">🧠 CH14 觀念填充總複習</a></div>
+    </div>
+
+    <section class="sec" id="story-sec">
+      <div class="eyebrow"><span class="part-tag">課本 CH14</span>Story mode · 先看這段，再往下讀</div>
+      <h2>19 個畫面看懂濾波器<span class="h2-en">THE STORY IN 19 SCENES</span></h2>
+      <p class="lede">點畫面（或往左滑）前進一步，點左邊四分之一退回一步；也可以按「自動播放」。</p>
+      <div id="story"></div>
+    </section>
+
+    <div class="sec-pick" id="sec-pick"></div>
+
+    <section class="sec" id="map">
+      <div class="eyebrow"><span class="part-tag">課本 CH14</span>Course map</div>
+      <h2>CH14 走到哪了<span class="h2-en">COURSE MAP</span></h2>
+      <p class="lede">PART 3 的共振山，拿來篩頻率就是濾波器。這一頁先講被動的（R、L、C），再講主動的（加運算放大器）。</p>
+      <div class="outline">
+        <div class="outline-row done"><code>14.1–14.3</code><b><a href="ch14-part1.html">轉移函數、零點極點、分貝</a> <span style="color:var(--ink-3);font-weight:400">PART 1</span></b><span class="dot"></span></div>
+        <div class="outline-row done"><code>14.4</code><b><a href="ch14-part2.html">波德圖</a> <span style="color:var(--ink-3);font-weight:400">PART 2</span></b><span class="dot"></span></div>
+        <div class="outline-row done"><code>14.5–14.6</code><b><a href="ch14-part3.html">串聯、並聯共振</a> <span style="color:var(--ink-3);font-weight:400">PART 3</span></b><span class="dot"></span></div>
+        <div class="outline-row done"><code>14.7–14.8</code><b>被動、主動濾波器 <span style="color:var(--ink-3);font-weight:400">← 這一頁</span></b><span class="dot"></span></div>
+        <div class="outline-row"><code>14.9、14.12</code><b><a href="ch14-part5.html">尺度變換、應用</a> <span style="color:var(--ink-3);font-weight:400">PART 5</span></b><span class="dot"></span></div>
+      </div>
+      <div class="derive">
+        <h4>先複習（這一頁直接拿來用）</h4>
+        <ol>
+          <li><span class="d-eq">分壓：V<sub>o</sub>/V<sub>i</sub> = Z<sub>輸出那段</sub>/Z<sub>總</sub></span><div class="why">被動濾波器的轉移函數全靠分壓。</div></li>
+          <li><span class="d-eq">串聯 RLC：ω<sub>0</sub> = 1/√(LC)、B = R/L、Q = ω<sub>0</sub>/B</span><div class="why">PART 3；帶通、帶拒直接套。</div></li>
+          <li><span class="d-eq">反相放大器：V<sub>o</sub>/V<sub>i</sub> = −Z<sub>f</sub>/Z<sub>i</sub></span><div class="why">CH5、CH6；主動濾波器就是把 Z 換成 R、C 組合。</div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ══════════ 14.7 ══════════ -->
+    <section class="sec" id="pf">
+      <div class="eyebrow"><span class="part-tag">課本 CH14</span>14.7 · Passive Filters</div>
+      <h2>被動濾波器<span class="h2-en">PASSIVE FILTERS</span></h2>
+      <p class="lede">同一組 R、C（或 R、L、C），輸出拿在不同元件上就變成不同的濾波器。判斷類型看 H(0) 和 H(∞)。</p>
+      <div class="eq">低通 1/(1 + jωRC)、高通 jωRC/(1 + jωRC)，ω<sub>c</sub> = 1/RC　·　帶通 R/[R + j(ωL − 1/ωC)]、帶拒 j(ωL − 1/ωC)/[R + j(ωL − 1/ωC)]，ω<sub>0</sub> = 1/√(LC)</div>
+      <div class="derive">
+        <h4>低通、高通（式 14.50–14.53）</h4>
+        <ol>
+          <li><span class="d-eq">低通（輸出在 C）：H = (1/jωC)/(R + 1/jωC) = 1/(1 + jωRC)</span><div class="why">分壓；H(0) = 1、H(∞) = 0。</div></li>
+          <li><span class="d-eq">|H(ω<sub>c</sub>)| = 1/√(1 + ω<sub>c</sub><sup>2</sup>R<sup>2</sup>C<sup>2</sup>) = 1/√2 ⟹ ω<sub>c</sub> = 1/RC</span><div class="why">截止頻率：掉到 70.71%、功率一半。</div></li>
+          <li><span class="d-eq hi">高通（輸出在 R）：H = R/(R + 1/jωC) = jωRC/(1 + jωRC)，ω<sub>c</sub> = 1/RC</span><p>H(0) = 0、H(∞) = 1。RL 電路也行：輸出在 R 是低通、輸出在 L 是高通。</p></li>
+        </ol>
+      </div>
+      <div class="derive">
+        <h4>帶通、帶拒（式 14.54–14.57）</h4>
+        <ol>
+          <li><span class="d-eq">帶通（輸出在 R）：H = R/[R + j(ωL − 1/ωC)]，H(0) = H(∞) = 0</span><div class="why">就是串聯共振的電流曲線；共振時 LC 短路 → H = 1。</div></li>
+          <li><span class="d-eq">帶拒（輸出在 LC）：H = j(ωL − 1/ωC)/[R + j(ωL − 1/ωC)]，H(0) = H(∞) = 1</span><div class="why">共振時 LC 短路 → H = 0：那個頻率被挖掉。</div></li>
+          <li><span class="d-eq hi">ω<sub>0</sub> = 1/√(LC)；ω<sub>1</sub>、ω<sub>2</sub>、B、Q 都用 14.5 的串聯公式</span><p>帶通 + 帶拒 = 1（同一組 R、L、C）。帶拒的 ω<sub>0</sub> 叫拒絕頻率、B 叫拒絕頻寬。</p></li>
+        </ol>
+      </div>
+      <div class="bench">
+        <div class="bench-head"><h3>四種被動濾波器</h3><span class="spacer"></span><button class="btn" id="pf-kind" type="button">濾波器</button></div>
+        <div id="pf-fig" style="max-width:380px;margin:0 auto 6px"></div>
+        <div class="stage-wrap"><canvas id="cv-pf" aria-label="被動濾波器的頻率響應"></canvas></div>
+        <div class="controls">
+          <div class="ctrl"><label for="pf-rs">R<output for="pf-rs"></output></label><input type="range" id="pf-rs" min="0.1" max="10" step="0.1" value="1"></div>
+          <div class="ctrl"><label for="pf-ls">L<output for="pf-ls"></output></label><input type="range" id="pf-ls" min="1" max="100" step="1" value="10"></div>
+          <div class="ctrl"><label for="pf-cs">C<output for="pf-cs"></output></label><input type="range" id="pf-cs" min="0.1" max="10" step="0.1" value="1"></div>
+        </div>
+        <dl class="readout">
+          <div><dt>轉角／中心頻率</dt><dd id="pf-wc" style="color:var(--accent)">—</dd></div>
+          <div><dt>表 14.5</dt><dd id="pf-tab">—</dd></div>
+          <div><dt>帶通／帶拒</dt><dd id="pf-b">—</dd></div>
+        </dl>
+      </div>
+      <p class="note">按右上角切換四種濾波器（電路圖跟著換）。灰線是理想的方塊、藍線是實際的。帶通、帶拒把 R 拉大，Q 變小、變寬。</p>
+      <div id="ex-1410"></div>
+      <div id="ex-1411"></div>
+      <div class="howto">
+        <h4>被動濾波器題的標準流程</h4>
+        <ol>
+          <li><b>求 H(ω)：</b>換頻域，用分壓（並聯的先合起來）。</li>
+          <li><b>判斷類型：</b>代 ω = 0、ω → ∞（電容：0 斷路、∞ 短路；電感相反），對照表 14.5。</li>
+          <li><b>截止頻率：</b>一階 1/RC（或 R/L）；高階令 |H|<sup>2</sup> = |H|<sub>max</sub><sup>2</sup>/2 解方程（Example 14.10）。</li>
+          <li><b>設計帶通／帶拒：</b>B（換成 rad/s）→ L = R/B；ω<sub>0</sub> → C = 1/(ω<sub>0</sub><sup>2</sup>L)；Q = ω<sub>0</sub>/B。</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>被動濾波器的坑</h4>
+        <ul>
+          <li><span class="x">✗</span> 頻寬 100 Hz 直接代 B = R/L。<span class="o">✓ 先乘 2π 換成 rad/s。</span></li>
+          <li><span class="x">✗</span> 二階濾波器也用 1/RC 當截止頻率。<span class="o">✓ 令 |H| = 0.707 重新解（Example 14.10 是 742 rad/s，不是 1/RC = 250）。</span></li>
+          <li><span class="x">✗</span> 低通、高通串起來就是帶通，轉移函數直接相乘。<span class="o">✓ 被動的會互相「負載」，要整個電路一起算；主動的才可以直接乘。</span></li>
+          <li><span class="x">✗</span> 被動濾波器可以放大。<span class="o">✓ 最大增益 1。</span></li>
+        </ul>
+      </div>
+      <div class="exbook" data-bank="__CH14EX" data-sec="14.7"></div>
+      <div class="cf-wrap" id="cf-pf">
+        <h3>🧠 觀念填充 14.7（不用算，用選的）</h3>
+        <p>每格從下拉選單挑一個，按「對答案」看解釋。全部集中在 <a href="ch14-review.html">CH14 觀念填充總複習</a>。</p>
+        <div class="hw-list" data-bank="__CH14C" data-sec="pf"></div>
+      </div>
+    </section>
+
+    <!-- ══════════ 14.8 ══════════ -->
+    <section class="sec" id="af">
+      <div class="eyebrow"><span class="part-tag">課本 CH14</span>14.8 · Active Filters</div>
+      <h2>主動濾波器<span class="h2-en">ACTIVE FILTERS</span></h2>
+      <p class="lede">被動濾波器不能放大、要用大電感、低頻不好。換成「反相放大器 + R、C」：不用電感、可以放大，而且各級互不影響，可以直接串接。缺點是不穩、大約 100 kHz 以上就不行。</p>
+      <div class="eq">低通 H = −(R<sub>f</sub>/R<sub>i</sub>)/(1 + jωC<sub>f</sub>R<sub>f</sub>)，ω<sub>c</sub> = 1/R<sub>f</sub>C<sub>f</sub>　·　高通 H = −jωC<sub>i</sub>R<sub>f</sub>/(1 + jωC<sub>i</sub>R<sub>i</sub>)，ω<sub>c</sub> = 1/R<sub>i</sub>C<sub>i</sub>　·　帶通 K = (R<sub>f</sub>/R<sub>i</sub>)·ω<sub>2</sub>/(ω<sub>1</sub> + ω<sub>2</sub>)　·　帶拒 K = R<sub>f</sub>/R<sub>i</sub></div>
+      <div class="derive">
+        <h4>一階低通、高通（式 14.58–14.64）</h4>
+        <ol>
+          <li><span class="d-eq">反相放大器：H = −Z<sub>f</sub>/Z<sub>i</sub></span><div class="why">圖 14.41：選 Z<sub>i</sub>、Z<sub>f</sub> 決定是低通還是高通，其中一個要有電容。</div></li>
+          <li><span class="d-eq">低通：Z<sub>i</sub> = R<sub>i</sub>、Z<sub>f</sub> = R<sub>f</sub> ∥ (1/jωC<sub>f</sub>) = R<sub>f</sub>/(1 + jωC<sub>f</sub>R<sub>f</sub>)</span><div class="why">並聯：乘積 ÷ 和。</div></li>
+          <li><span class="d-eq">H = −(R<sub>f</sub>/R<sub>i</sub>)·1/(1 + jωC<sub>f</sub>R<sub>f</sub>)：直流增益 −R<sub>f</sub>/R<sub>i</sub>、ω<sub>c</sub> = 1/R<sub>f</sub>C<sub>f</sub></span><div class="why">跟 RC 低通一樣，多一個增益；ω<sub>c</sub> 跟 R<sub>i</sub> 無關。</div></li>
+          <li><span class="d-eq hi">高通：Z<sub>i</sub> = R<sub>i</sub> + 1/jωC<sub>i</sub>、Z<sub>f</sub> = R<sub>f</sub> ⟹ H = −jωC<sub>i</sub>R<sub>f</sub>/(1 + jωC<sub>i</sub>R<sub>i</sub>)</span><p>高頻增益 −R<sub>f</sub>/R<sub>i</sub>、ω<sub>c</sub> = 1/R<sub>i</sub>C<sub>i</sub>。</p></li>
+        </ol>
+      </div>
+      <div class="derive">
+        <h4>帶通、帶拒（式 14.65–14.77）</h4>
+        <ol>
+          <li><span class="d-eq">帶通 = 低通（ω<sub>2</sub> = 1/RC<sub>1</sub>）× 高通（ω<sub>1</sub> = 1/RC<sub>2</sub>）× 反相器（−R<sub>f</sub>/R<sub>i</sub>）</span><div class="why">主動的各級有運算放大器隔開，轉移函數可以直接相乘。</div></li>
+          <li><span class="d-eq">H = −(R<sub>f</sub>/R<sub>i</sub>)·jωω<sub>2</sub>/[(ω<sub>1</sub> + jω)(ω<sub>2</sub> + jω)]</span><div class="why">寫成標準式。ω<sub>0</sub> = √(ω<sub>1</sub>ω<sub>2</sub>)、B = ω<sub>2</sub> − ω<sub>1</sub>、Q = ω<sub>0</sub>/B。</div></li>
+          <li><span class="d-eq">|H(ω<sub>0</sub>)| = K = (R<sub>f</sub>/R<sub>i</sub>)·ω<sub>2</sub>/(ω<sub>1</sub> + ω<sub>2</sub>)</span><div class="why">代 ω = ω<sub>0</sub>：分母 (ω<sub>1</sub> + jω<sub>0</sub>)(ω<sub>2</sub> + jω<sub>0</sub>) = jω<sub>0</sub>(ω<sub>1</sub> + ω<sub>2</sub>)。</div></li>
+          <li><span class="d-eq hi">帶拒 = 低通（設 ω<sub>1</sub>）+ 高通（設 ω<sub>2</sub>）→ 加法器：通帶 K = R<sub>f</sub>/R<sub>i</sub>、中心 (R<sub>f</sub>/R<sub>i</sub>)·2ω<sub>1</sub>/(ω<sub>1</sub> + ω<sub>2</sub>)</span><p>兩路並聯相加：低頻走低通、高頻走高通，中間挖空。</p></li>
+        </ol>
+      </div>
+      <div class="bench">
+        <div class="bench-head"><h3>主動濾波器：增益可以超過 0 dB</h3><span class="spacer"></span><button class="btn" id="af-kind" type="button">濾波器</button></div>
+        <div id="af-fig" style="max-width:520px;margin:0 auto 6px"></div>
+        <div class="stage-wrap"><canvas id="cv-af" aria-label="主動濾波器的增益"></canvas></div>
+        <div class="controls">
+          <div class="ctrl"><label for="af-k">增益 R<sub>f</sub>/R<sub>i</sub><output for="af-k"></output></label><input type="range" id="af-k" min="0.5" max="20" step="0.5" value="4"></div>
+          <div class="ctrl"><label for="af-f1">f<sub>1</sub>（對數）<output for="af-f1"></output></label><input type="range" id="af-f1" min="1" max="4" step="0.02" value="2.4"></div>
+          <div class="ctrl"><label for="af-f2">f<sub>2</sub>（對數）<output for="af-f2"></output></label><input type="range" id="af-f2" min="1.5" max="4.7" step="0.02" value="3.48"></div>
+        </div>
+        <dl class="readout">
+          <div><dt>通帶增益</dt><dd id="af-g" style="color:var(--accent)">—</dd></div>
+          <div><dt>頻率</dt><dd id="af-fc">—</dd></div>
+        </dl>
+      </div>
+      <p class="note">0 dB 那條粗線就是被動濾波器的天花板；主動的可以整條抬上去。帶通把 f<sub>1</sub>、f<sub>2</sub> 拉近，看峰值掉下來——兩級互相拉低，所以 K 要用式 14.73 算。</p>
+      <div id="ex-1412"></div>
+      <div id="ex-1413"></div>
+      <div class="howto">
+        <h4>主動濾波器設計的標準流程</h4>
+        <ol>
+          <li><b>頻率換 rad/s</b>（或公式裡的 2π 約掉）。</li>
+          <li><b>低通：</b>ω<sub>c</sub> = 1/R<sub>f</sub>C<sub>f</sub>、增益 R<sub>f</sub>/R<sub>i</sub>；<b>高通：</b>ω<sub>c</sub> = 1/R<sub>i</sub>C<sub>i</sub>、增益 R<sub>f</sub>/R<sub>i</sub>。</li>
+          <li><b>未知數比條件多：</b>先選一個（通常是電容或 R），再算其他的。</li>
+          <li><b>帶通：</b>C<sub>2</sub> = 1/(Rω<sub>1</sub>)、C<sub>1</sub> = 1/(Rω<sub>2</sub>)、R<sub>f</sub>/R<sub>i</sub> = K(ω<sub>1</sub> + ω<sub>2</sub>)/ω<sub>2</sub>。</li>
+          <li><b>帶拒：</b>B = ω<sub>0</sub>/Q、ω<sub>1,2</sub> ≈ ω<sub>0</sub> ∓ B/2（高 Q），R<sub>f</sub> = KR<sub>i</sub>。</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>主動濾波器的坑</h4>
+        <ul>
+          <li><span class="x">✗</span> 主動低通的 ω<sub>c</sub> = 1/R<sub>i</sub>C<sub>f</sub>。<span class="o">✓ 1/R<sub>f</sub>C<sub>f</sub>（R、C 在同一個並聯裡）。</span></li>
+          <li><span class="x">✗</span> 帶通的增益就是 R<sub>f</sub>/R<sub>i</sub>。<span class="o">✓ 還要乘 ω<sub>2</sub>/(ω<sub>1</sub> + ω<sub>2</sub>)；Example 14.13 的 K = 10 要 R<sub>f</sub>/R<sub>i</sub> = 10.83。</span></li>
+          <li><span class="x">✗</span> 帶通的低通、高通誰設誰搞反。<span class="o">✓ 高通擋低頻 → 設下截止 ω<sub>1</sub>；低通擋高頻 → 設上截止 ω<sub>2</sub>。</span></li>
+          <li><span class="x">✗</span> 忘了負號。<span class="o">✓ 反相放大器的增益是 −R<sub>f</sub>/R<sub>i</sub>（相位差 180°）。</span></li>
+        </ul>
+      </div>
+      <div class="note">📝 講義檢查（請確認）：式 14.75 的下標前後不一致（第一項寫 1/(1 + jω/ω<sub>2</sub>)，(jω)<sup>2</sup>/ω<sub>1</sub>ω<sub>1</sub> 應是 ω<sub>1</sub>ω<sub>2</sub>），照課本自己說的「低通設 ω<sub>1</sub>、高通設 ω<sub>2</sub>」重算，中心頻率的結果 14.77 = (R<sub>f</sub>/R<sub>i</sub>)·2ω<sub>1</sub>/(ω<sub>1</sub> + ω<sub>2</sub>) 是對的。Practice 14.13 課本答案的 C<sub>1</sub>、C<sub>2</sub> 看起來對調了，詳見那題的說明。</div>
+      <div class="exbook" data-bank="__CH14EX" data-sec="14.8"></div>
+      <div class="cf-wrap" id="cf-af">
+        <h3>🧠 觀念填充 14.8（不用算，用選的）</h3>
+        <p>每格從下拉選單挑一個，按「對答案」看解釋。</p>
+        <div class="hw-list" data-bank="__CH14C" data-sec="af"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="glossary">
+      <div class="eyebrow"><span class="part-tag">課本 CH14</span>Glossary · 中英對照</div>
+      <h2>名詞中英對照表<span class="h2-en">GLOSSARY</span></h2>
+      <div class="glossary">
+        <div class="gl-row"><b>中文</b><span>English</span><code>符號</code></div>
+        <div class="gl-row"><b>濾波器</b><span>filter</span><code>H(ω)</code></div>
+        <div class="gl-row"><b>被動／主動濾波器</b><span>passive / active filter</span><code>—</code></div>
+        <div class="gl-row"><b>低通濾波器</b><span>low-pass filter</span><code>H(0) = 1、H(∞) = 0</code></div>
+        <div class="gl-row"><b>高通濾波器</b><span>high-pass filter</span><code>H(0) = 0、H(∞) = 1</code></div>
+        <div class="gl-row"><b>帶通濾波器</b><span>band-pass filter</span><code>ω<sub>1</sub> &lt; ω &lt; ω<sub>2</sub></code></div>
+        <div class="gl-row"><b>帶拒（陷波）濾波器</b><span>band-stop (band-reject, notch) filter</span><code>—</code></div>
+        <div class="gl-row"><b>截止頻率</b><span>cutoff (rolloff) frequency</span><code>ω<sub>c</sub></code></div>
+        <div class="gl-row"><b>通帶／截止帶</b><span>passband / stopband</span><code>—</code></div>
+        <div class="gl-row"><b>中心頻率</b><span>center frequency</span><code>ω<sub>0</sub></code></div>
+        <div class="gl-row"><b>拒絕頻率</b><span>frequency of rejection</span><code>ω<sub>0</sub></code></div>
+        <div class="gl-row"><b>串接</b><span>cascade</span><code>—</code></div>
+        <div class="gl-row"><b>加法放大器</b><span>summing amplifier</span><code>—</code></div>
+        <div class="gl-row"><b>反相器</b><span>inverter</span><code>−R<sub>f</sub>/R<sub>i</sub></code></div>
+      </div>
+    </section>
+
+    <section class="sec" id="quiz-sec">
+      <div class="eyebrow"><span class="part-tag">課本 CH14</span>自我檢查</div>
+      <h2>觀念小測驗<span class="h2-en">QUIZ · 中英對照</span></h2>
+      <p class="lede">10 題，中英對照。</p>
+      <div class="quiz" id="quiz"></div>
+    </section>
+
+    <footer class="foot">
+      <p>教材依據：Alexander &amp; Sadiku, <em>Fundamentals of Electric Circuits</em>, Chapter 14，14.7 Passive Filters、14.8 Active Filters（使用者 12/15 提供）。</p>
+      <p><a href="ch14-part3.html">← CH14 PART 3</a>　｜　<a href="index.html">回電路學首頁</a>　｜　<a href="ch14-part5.html">CH14 PART 5 尺度變換、應用 →</a></p>
+    </footer>
+  </main>
+</div>
+<script src="../shared/app.js"></script>
+<script src="../shared/terms.js"></script>
+<script src="../shared/schem.js"></script>
+<script src="../shared/story.js"></script>
+<script src="assets/ch12-kit.js"></script>
+<script src="assets/ch13-kit.js"></script>
+<script src="assets/ch13-skit.js"></script>
+<script src="assets/ch14-bode.js"></script>
+<script src="assets/ch14-ex4.js"></script>
+<script src="assets/prob-story.js"></script>
+<script src="../shared/exbook.js"></script>
+<script src="assets/ch14-concept.js"></script>
+<script src="../shared/hw.js"></script>
+<script>
+__EXB.picker(document.getElementById('sec-pick'), [
+  { id: 'pf', no: '14.7', name: '被動濾波器', count: '例 2 · 練 2' },
+  { id: 'af', no: '14.8', name: '主動濾波器', count: '例 2 · 練 2' }
+], { key: 'ch14-part4', alwaysAll: ['map', 'glossary', 'quiz-sec'] });
+</script>
+<script src="assets/ch12.js"></script>
+<script src="assets/ch14-part4.js"></script>
+<script src="assets/ch14-part4-story.js"></script>
+<script src="../shared/sync.js"></script>
+<script src="../shared/annot.js"></script>
+<script src="../shared/track.js"></script>
+</body>
+</html>
