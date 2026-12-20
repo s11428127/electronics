@@ -4,7 +4,7 @@
 
 ## 現在狀態
 
-- 分支：`claude/eloquent-shannon-we2wx7`，最後 commit：「精簡 CLAUDE.md…」（e2549bf）。**不要開 PR**，只 push 到這個分支。
+- 分支：`claude/jolly-tesla-92d4pj`（12/20 起；之前是 `claude/eloquent-shannon-we2wx7`），最後 commit：「CLAUDE.md 故事模式一節再壓縮…」。**不要開 PR**，只 push 到這個分支。
 - 網站（artifact，同一個網址）：https://claude.ai/artifact/C1jbSvFB1hGPNceKabZ8MT ，最後發佈 v159（12/16 夜）。之後只改了 `CLAUDE.md` 和 `docs/`，網站內容沒變，不用重發。
 - 發佈方式：`Artifact` publish，`file_path = /home/user/electronics/index.html`，`root = /home/user/electronics`，`files` 帶改過的檔，**不要傳 `capabilities`**。若被擋「未讀過的檔」，用 `git show <上次發佈的 commit>:<檔> | sha256sum` 對過後用 `overwrite_unread`。
 - 本機測試：`cd /home/user/electronics && (setsid nohup npx http-server -p 8099 -s . >/dev/null 2>&1 &); sleep 4`，用 Playwright 在 320／390／680／1180 四寬度檢查（沒有 console 錯誤、沒有水平捲動）。上一個對話的 scratchpad 腳本（`vp.js` 等）**可能已經不在**，要用就重寫。
@@ -14,19 +14,13 @@
 - **電路學 CH14（14.4～14.12）**：`circuits/ch14-part2～5.html`（故事、推導、互動、Example／Practice）、`ch14-review.html`（觀念填充 72 題）、`ch14-problems.html`（章末題擴成整章 80 題，`ch14-prob2～4.js`）、波德圖工具 `assets/ch14-bode.js`。首頁卡片、錯題本、`circuits/docs/CONTENT_MAP.md` 都更新過。
 - **CH14 小考衝刺頁** `circuits/ch14-quiz.html`（12/17 早上 9:00 小考用，時間表可打勾）。exbook 新增 `data-ids="id,id"` 屬性可以挑指定題目。產生器腳本當時在 scratchpad（`genq.py`），**已不保證存在**，之後直接改 HTML。
 - `prob-story.js`：分數、根號在故事計算卡攤平成 `(a)/(b)`、`√(x)`；詳解某一步的 `eq` 是 `<svg>`（波德圖）時自成一幕放大。
+- **`CLAUDE.md`「故事模式」再壓縮**（12/20）：補課／實物／題目先／名詞配圖的案例原文搬到 `docs/NOTES-story-history.md` 檔尾，`CLAUDE.md` 每條留一句規則（該節 2.8k → 2.0k 字元，已比對原文每一行都還在）。
 - **`CLAUDE.md` 精簡**：61.7k → 32k 字元，各科歷史原文搬到 `docs/NOTES-*.md`（沒刪內容，已驗證每一行都還在），`CLAUDE.md` 最上面有目錄。
 
 ## 待辦
 
-1. **再壓縮 `CLAUDE.md` 的「故事模式」一節（目前約 5.8k 字元）**（使用者 12/20 要求）。做法：只把「某天使用者說了什麼、當時怎麼補」的案例敘述搬到 `docs/NOTES-story-history.md`（原文照搬），`CLAUDE.md` 每條只留一句規則。建議搬的條目：
-   - 「使用者說某一步之後聽不懂：先補課」的例子清單
-   - 「講接法、電路結構要先講實物」
-   - 「題目先」（CH12 PART 2 案例）
-   - 「名詞一定要配圖」（CH12 名詞圖鑑案例）
-   - 「版面實測」座標細節可留，但可壓成兩行
-   留下的規則務必保留：scene／step 結構、viewBox 與 y 範圍、視覺語彙、`lattice()` 的坑、`<`／`>` 要寫 `&lt;&gt;`、下標寫法、難度要淺、字幕一句話。做完用 python 比對「原文每一行都在 `CLAUDE.md` 或 `docs/`」。
-2. **CH14 勘誤請使用者確認**（列在 `circuits/docs/CONTENT_MAP.md`「CH14 14.4～14.12」）：Example 14.5 的 dB 少負號、圖 14.26 圖說、式 14.75 下標、PP 14.13 C₁C₂ 對調、Ex 14.12 的 Rᵢ、圖 14.48(b) mH、IF 445→455 kHz、Problem 14.82 轉角 0.5 rad/s、Problem 14.98 數字不吻合。
-3. **12/17 小考結果不知道**，有需要再問；老師沒說考哪一型，衝刺頁涵蓋六種題型。
+1. **CH14 勘誤請使用者確認**（列在 `circuits/docs/CONTENT_MAP.md`「CH14 14.4～14.12」）：Example 14.5 的 dB 少負號、圖 14.26 圖說、式 14.75 下標、PP 14.13 C₁C₂ 對調、Ex 14.12 的 Rᵢ、圖 14.48(b) mH、IF 445→455 kHz、Problem 14.82 轉角 0.5 rad/s、Problem 14.98 數字不吻合。
+2. **12/17 小考結果不知道**，有需要再問；老師沒說考哪一型，衝刺頁涵蓋六種題型。
 
 ## 使用者偏好（口頭說過的，部分已在 CLAUDE.md）
 
