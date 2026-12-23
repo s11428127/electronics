@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CH4 PART 1：MOSFET 放大器、轉導 gm、小訊號等效電路</title>
+<meta name="description" content="電子學 CH4 PART 1（原講義 CH4 PART1 投影片 4-1～4-23＋12/16 板書）：4.1 MOSFET 放大器：圖解分析、轉導 gm、AC 等效電路、小訊號等效電路（含 ro）、Example 4.1、4.2。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/app.css">
+<link rel="stylesheet" href="../shared/story.css">
+</head>
+<body data-subject="electronics" data-look="clean">
+<div class="topbar">
+  <div class="topbar-in">
+    <nav class="crumbs" aria-label="所在位置">
+      <a href="../index.html">主頁</a><span>›</span><a href="index.html">電子學</a><span>›</span><b>CH4 PART 1</b>
+    </nav>
+    <span class="spacer"></span>
+    <button class="btn" id="theme-btn" type="button" aria-label="切換明暗主題">明 / 暗</button>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="rail" aria-label="章節導覽">
+    <div class="rail-title">CH4 PART 1</div>
+    <ol>
+      <li><a href="#story-sec"><i>▶</i>故事模式（先看這個）</a></li>
+      <li><a href="#terms-pic"><i>🖼</i>名詞圖鑑</a></li>
+      <li><a href="#intro"><i>01</i>小訊號、線性、符號</a></li>
+      <li><a href="#gm"><i>02</i>轉導 g<sub>m</sub></a></li>
+      <li><a href="#aceq"><i>03</i>AC 等效電路</a></li>
+      <li><a href="#model"><i>04</i>小訊號等效電路、r<sub>o</sub></a></li>
+      <li><a href="#gain"><i>05</i>電壓增益 Example 4.2</a></li>
+      <li><a href="#check"><i>!</i>講義勘誤</a></li>
+      <li><a href="#glossary"><i>★</i>名詞中英對照</a></li>
+      <li><a href="#quiz-sec"><i>✓</i>觀念小測驗</a></li>
+    </ol>
+  </nav>
+  <main>
+    <div class="hero">
+      <div class="eyebrow"><span class="part-tag">原講義 CH4 PART1</span>Chapter 4 · 4.1 MOSFET Amplifier · 投影片 4-1～4-23</div>
+      <h1>CH4 PART 1：MOSFET 放大器與小訊號模型</h1>
+      <p class="sub">CH3 把 Q 放進飽和區；這一章問：小訊號 v<sub>i</sub> 進來，輸出放大幾倍？答案是把 MOSFET 換成一個<strong>線性的模型</strong>：g<sub>m</sub>v<sub>gs</sub>（和 r<sub>o</sub>）。</p>
+      <div class="hero-meta">
+        <span class="chip h">🎯 第 4 次（期末）考試範圍</span>
+        <span class="chip">18 個畫面的故事模式</span>
+        <span class="chip">12/16 板書推導照抄</span>
+        <span class="chip">1 個互動模組</span>
+        <span class="chip">講義例題 2 題</span>
+        <span class="chip">填充 40 題</span>
+      </div>
+      <div class="lec-links"><a href="ch4-1216.html">📝 12/16 上課筆記（純板書）</a><a href="ch3-part9.html">⏮ CH3 PART 9：反相器、NOR、放大器、多級</a></div>
+    </div>
+
+    <section class="sec" id="story-sec">
+      <div class="eyebrow"><span class="part-tag">原講義 CH4 PART1</span>Story mode · 先看這段，再往下讀</div>
+      <h2>18 個畫面看懂這一段<span class="h2-en">THE STORY IN 18 SCENES</span></h2>
+      <p class="lede">點畫面（或往左滑）前進一步，點左邊四分之一退回。</p>
+      <div id="story"></div>
+    </section>
+
+    <section class="sec" id="terms-pic">
+      <div class="eyebrow"><span class="part-tag">原講義 CH4 PART1</span>Picture glossary · 每個名詞一張圖</div>
+      <h2>名詞圖鑑：先看圖認名詞<span class="h2-en">TERMS IN PICTURES</span></h2>
+      <div class="tpic" data-set="e41"></div>
+    </section>
+
+    <div class="sec-pick" id="sec-pick"></div>
+
+    <section class="sec" id="intro">
+      <div class="eyebrow"><span class="part-tag">原講義 CH4 PART1</span>01 · 投影片 4-1～4-6 · 4.1 MOSFET Amplifier · 4.1.1 Graphical Analysis</div>
+      <h2>小訊號、線性放大器、符號<span class="h2-en">SMALL SIGNAL · LINEAR AMPLIFIER · NOTATION</span></h2>
+      <p class="lede">「小訊號」＝訊號小到可以把電路<b>線性化</b>；「線性」＝可以<b>重疊</b>：直流、交流分開算，再加起來（AC + DC）。</p>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp">
+          <li><b>本章目標</b>（4-2）：單電晶體放大小訊號 → 建立<button class="tm" data-t="小訊號模型">小訊號模型</button>；比較三種基本組態（CS、源極隨耦器、CG）；多級放大器；JFET；設計兩級 MOSFET 放大器。</li>
+          <li><b>small signal</b>（4-3）：can linearize the ac equivalent circuit。</li>
+          <li><b>linear amplifiers</b>：can use superposition，dc analysis and ac analysis 分開做，total response = 兩者相加（AC + DC）。</li>
+          <li>Fig 4.1 共源極：v<sub>i</sub> 串在閘極直流 V<sub>GSQ</sub> 上。dc load line 與 Q-point 由 V<sub>GS</sub>、V<sub>DD</sub>、R<sub>D</sub> 與電晶體參數決定（4-5）。</li>
+        </ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="f41"></div></div>
+      </div>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp">
+          <li><b>AC 關係（4-5）</b>：v<sub>i</sub> → v<sub>gs</sub> → i<sub>d</sub> → v<sub>ds</sub>。</li>
+          <li>v<sub>ds</sub> = 0 − i<sub>d</sub>R<sub>D</sub>（因為 V<sub>DD</sub> 在交流分析下接地）。</li>
+          <li>Fig 4.2：v<sub>GS</sub> 在 V<sub>GSQ</sub> 上下擺 → Q 沿負載線上下走 → i<sub>D</sub>、v<sub>DS</sub> 跟著弦波變（v<sub>DS</sub> 反相）。</li>
+        </ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="ampLL"></div></div>
+      </div>
+      <div class="fgrid">
+        <div class="fcard key"><div class="mx">i<sub>D</sub>、v<sub>GS</sub></div><div class="fcap">小寫＋大寫下標：Total instantaneous values（全部）</div></div>
+        <div class="fcard"><div class="mx">I<sub>D</sub>、V<sub>GS</sub></div><div class="fcap">大寫＋大寫下標：DC values（直流）</div></div>
+        <div class="fcard"><div class="mx">i<sub>d</sub>、v<sub>gs</sub></div><div class="fcap">小寫＋小寫下標：Instantaneous ac values（交流）</div></div>
+        <div class="fcard"><div class="mx">I<sub>d</sub>、V<sub>gs</sub></div><div class="fcap">大寫＋小寫下標：Phasor values（相量）</div></div>
+      </div>
+      <p class="note src">Table 4.1 Summary of notation（4-6）。記法：<b>大寫字母＝直流或相量，小寫下標＝交流</b>；i<sub>D</sub> = I<sub>DQ</sub> + i<sub>d</sub>。</p>
+      <div class="pitfall">
+        <h4>常見錯誤</h4>
+        <ul>
+          <li><span class="x">✗</span> v<sub>gs</sub> 跟 v<sub>GS</sub> 一樣。<span class="o">✓ v<sub>GS</sub> = V<sub>GSQ</sub> + v<sub>gs</sub>：v<sub>gs</sub> 只是交流那一小部分</span></li>
+          <li><span class="x">✗</span> 交流分析時 V<sub>DD</sub> 還是 5 V。<span class="o">✓ 直流電壓源在交流下是接地：v<sub>ds</sub> = 0 − i<sub>d</sub>R<sub>D</sub></span></li>
+        </ul>
+      </div>
+      <div class="cf-wrap" id="cf-intro">
+        <h3>🧠 觀念填充 01（不用算，用選的）</h3>
+        <div class="hw-list" data-bank="__CH41C" data-sec="intro"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="gm">
+      <div class="eyebrow"><span class="part-tag">原講義 CH4 PART1</span>02 · 投影片 4-7～4-11 · NMOS Transistor Small-Signal Parameters · 12/16 板書 · Example 4.1</div>
+      <h2>轉導 g<sub>m</sub>：小電壓換小電流<span class="h2-en">TRANSCONDUCTANCE g<sub>m</sub></span></h2>
+      <p class="lede">把 v<sub>GS</sub> = V<sub>GSQ</sub> + v<sub>gs</sub> 代進平方律，電流拆成三塊：直流、交流、諧波。小訊號條件下丟掉諧波，剩下 i<sub>d</sub> = g<sub>m</sub>v<sub>gs</sub>。</p>
+      <div class="derive">
+        <h4>推導：i<sub>D</sub> 拆成 DC + AC + 諧波（4.1）～（4.7）</h4>
+        <ol>
+          <li><span class="d-eq">v<sub>GS</sub> = V<sub>GSQ</sub> + v<sub>i</sub> = V<sub>GSQ</sub> + v<sub>gs</sub>　(4.1)</span>
+            <div class="why">直流成分＋交流成分。V<sub>GSQ</sub> is the dc component，v<sub>gs</sub> is the ac component。</div></li>
+          <li><span class="d-eq">i<sub>D</sub> = K<sub>n</sub>(v<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup>　(4.2)</span>
+            <div class="why">飽和區的瞬時汲極電流。</div></li>
+          <li><span class="d-eq">i<sub>D</sub> = K<sub>n</sub>[V<sub>GSQ</sub> + v<sub>gs</sub> − V<sub>TN</sub>]<sup>2</sup> = K<sub>n</sub>[(V<sub>GSQ</sub> − V<sub>TN</sub>) + v<sub>gs</sub>]<sup>2</sup>　(4.3(a))</span>
+            <div class="why">把 (4.1) 代進 (4.2)，把直流的兩項括在一起。</div></li>
+          <li><span class="d-eq hi">i<sub>D</sub> = K<sub>n</sub>(V<sub>GSQ</sub> − V<sub>TN</sub>)<sup>2</sup> + 2K<sub>n</sub>(V<sub>GSQ</sub> − V<sub>TN</sub>)v<sub>gs</sub> + K<sub>n</sub>v<sub>gs</sub><sup>2</sup>　(4.3(b))</span>
+            <div class="why">(a + b)<sup>2</sup> 展開：第一項 DC：I<sub>DQ</sub>；第二項 AC：i<sub>d</sub>；第三項 AC：Harmonics。squared term produces undesirable harmonics。</div></li>
+          <li><span class="d-eq">sin<sup>2</sup>θ = <span class="fr"><span>1 − cos 2θ</span><span>2</span></span></span>
+            <div class="why">v<sub>gs</sub> 是弦波時，v<sub>gs</sub><sup>2</sup> 會生出兩倍頻：這就是<button class="tm" data-t="諧波">諧波</button>。v<sub>gs</sub> 成平方之不想要諧波（非線性失真）。</div></li>
+          <li><span class="d-eq">K<sub>n</sub>v<sub>gs</sub><sup>2</sup> ≪ 2K<sub>n</sub>(V<sub>GSQ</sub> − V<sub>TN</sub>)v<sub>gs</sub> ⇒ v<sub>gs</sub> ≪ 2(V<sub>GSQ</sub> − V<sub>TN</sub>)　(4.4)</span>
+            <div class="why">Harmonics ≪ AC Term。(4.4) represents the small-signal condition that must be satisfied for linear amplifiers。</div></li>
+          <li><span class="d-eq">i<sub>D</sub> = I<sub>DQ</sub> + i<sub>d</sub>　(4.5)</span>
+            <div class="why">Neglecting the v<sub>gs</sub><sup>2</sup> term。小訊號＝線性 → 電流可以拆成直流＋交流。</div></li>
+          <li><span class="d-eq">i<sub>d</sub> = 2K<sub>n</sub>(V<sub>GSQ</sub> − V<sub>TN</sub>)v<sub>gs</sub>　(4.6)</span>
+            <div class="why">交流那一塊。</div></li>
+          <li><span class="d-eq hi">g<sub>m</sub> = <span class="fr"><span>i<sub>d</sub></span><span>v<sub>gs</sub></span></span> = 2K<sub>n</sub>(V<sub>GSQ</sub> − V<sub>TN</sub>)　(4.7)</span>
+            <div class="why">NOTE：轉導參數（transconductance）。g<sub>m</sub> ≜ 小訊號輸出電流／小訊號輸入電壓：可視為電晶體的轉導增益，反映輸入電壓控制輸出電流的能力。</div></li>
+        </ol>
+      </div>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp">
+          <li><b>Values depends on Q-point</b>（4-9）：g<sub>m</sub> = i<sub>d</sub>/v<sub>gs</sub> 物理意義見 Fig 4.3：輸入特性曲線在 Q 的切線斜率。</li>
+          <li>i<sub>d</sub> = g<sub>m</sub>v<sub>gs</sub>（類似 Δy = mΔx）。</li>
+          <li>(1) 與直流分析參數有關，不同直流工作點 Q，不同 g<sub>m</sub>；(2) g<sub>m</sub> 為線性化的 Model 參數。</li>
+          <li>Remark（4-10）：再從 Fig 4.3 看出 g<sub>m</sub> 為圖中曲線的斜率，若 v<sub>gs</sub> 甚小，則 g<sub>m</sub> 可視為定值。由於 Q 在飽和，電晶體的操作變成由 v<sub>gs</sub> 線性控制之電流源。</li>
+        </ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="gmTan"></div></div>
+      </div>
+      <div class="derive">
+        <h4>另一種求法：微分（4-9 Step 1～3）</h4>
+        <ol>
+          <li><span class="d-eq">g<sub>m</sub> = <span class="fr"><span>∂i<sub>D</sub></span><span>∂v<sub>GS</sub></span></span> |<sub>v<sub>GS</sub> = V<sub>GSQ</sub></sub></span>
+            <div class="why">Step 1：轉導的定義＝切線斜率。</div></li>
+          <li><span class="d-eq"><span class="fr"><span>∂i<sub>D</sub></span><span>∂v<sub>GS</sub></span></span> = 2K<sub>n</sub>(v<sub>GS</sub> − V<sub>TN</sub>)</span>
+            <div class="why">Step 2：微分汲極電流方程式 i<sub>D</sub> = K<sub>n</sub>(v<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup>。</div></li>
+          <li><span class="d-eq hi">g<sub>m</sub> = 2K<sub>n</sub>(V<sub>GSQ</sub> − V<sub>TN</sub>) = 2√(K<sub>n</sub>I<sub>DQ</sub>)　(4.8(a))</span>
+            <div class="why">Step 3：代入 Q 點值 v<sub>GS</sub> = V<sub>GSQ</sub>。跟 (4.7) 一樣。</div></li>
+        </ol>
+      </div>
+      <div class="derive">
+        <h4>12/16 板書：知 V<sub>GSQ</sub> 的公式 → 知 I<sub>DQ</sub> 的公式（照老師寫法）</h4>
+        <ol>
+          <li><span class="d-eq">g<sub>m</sub> = 2K<sub>n</sub>(V<sub>GSQ</sub> − V<sub>TN</sub>) = √(2<sup>2</sup>K<sub>n</sub><sup>2</sup>(V<sub>GSQ</sub> − V<sub>TN</sub>)<sup>2</sup>)</span>
+            <div class="why">先整個平方再開根號，值不變。</div></li>
+          <li><span class="d-eq">= √(2<sup>2</sup>K<sub>n</sub> · K<sub>n</sub>(V<sub>GSQ</sub> − V<sub>TN</sub>)<sup>2</sup>)</span>
+            <div class="why">把 K<sub>n</sub><sup>2</sup> 拆一個出來，湊出 I<sub>DQ</sub> = K<sub>n</sub>(V<sub>GSQ</sub> − V<sub>TN</sub>)<sup>2</sup>。</div></li>
+          <li><span class="d-eq">= √(4K<sub>n</sub>I<sub>DQ</sub>)</span>
+            <div class="why">代 I<sub>DQ</sub>。</div></li>
+          <li><span class="d-eq hi">= 2√(K<sub>n</sub>I<sub>DQ</sub>)</span>
+            <div class="why">4 開根號拿出來 = 2。兩個公式相同：知 V<sub>GSQ</sub> 用左邊、知 I<sub>DQ</sub> 用右邊。</div></li>
+        </ol>
+      </div>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp">
+          <li><b>12/16 板書</b>：g<sub>m</sub>v<sub>gs</sub> = i<sub>d</sub> ⇒ g<sub>m</sub> = i<sub>d</sub>/v<sub>gs</sub>；Δy = mΔx ↔ i<sub>d</sub> = g<sub>m</sub>v<sub>gs</sub>（g<sub>m</sub> 就是斜率 m）。</li>
+          <li>V<sub>GSQ2</sub> &gt; V<sub>GSQ1</sub> ⇒ g<sub>m2</sub> &gt; g<sub>m1</sub>：<b>g<sub>m</sub> 與工作點位置有關</b>。同一條曲線，I<sub>DQ2</sub> 那點切線比 I<sub>DQ1</sub> 陡。</li>
+        </ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="gm2"></div></div>
+      </div>
+      <div class="fgrid">
+        <div class="fcard key"><div class="mx">g<sub>m</sub> = 2K<sub>n</sub>(V<sub>GSQ</sub> − V<sub>TN</sub>)</div><div class="fcap">知 V<sub>GSQ</sub> 的 g<sub>m</sub> 公式</div></div>
+        <div class="fcard key"><div class="mx">g<sub>m</sub> = 2√(K<sub>n</sub>I<sub>DQ</sub>)</div><div class="fcap">知 I<sub>DQ</sub> 的 g<sub>m</sub> 公式（相同）</div></div>
+        <div class="fcard"><div class="mx">v<sub>gs</sub> ≪ 2(V<sub>GSQ</sub> − V<sub>TN</sub>)</div><div class="fcap">小訊號條件 (4.4)</div></div>
+      </div>
+      <div class="wx">
+        <div class="wx-h"><span class="tag">EXAMPLE 4.1</span>Calculate the g<sub>m</sub> of an NMOS：求 K<sub>n</sub>、g<sub>m</sub></div>
+        <div class="wx-q has-fig"><div><p>n 通道 MOSFET：V<sub>TN</sub> = 0.4 V、k′<sub>n</sub> = 100 μA/V<sup>2</sup>、W/L = 25，汲極電流 I<sub>D</sub> = 0.40 mA。求 K<sub>n</sub>、g<sub>m</sub>。</p><p class="q-en">Objective: Calculate the transconductance of an n-channel MOSFET. Consider an n-channel MOSFET with parameters V<sub>TN</sub> = 0.4 V, k′<sub>n</sub> = 100 μA/V<sup>2</sup>, and W/L = 25. Assume the drain current is I<sub>D</sub> = 0.40 mA.</p><ul class="wx-gv"><li>V<sub>TN</sub> = 0.4 V</li><li>k′<sub>n</sub> = 100 μA/V<sup>2</sup> = 0.1 mA/V<sup>2</sup></li><li>W/L = 25</li><li>I<sub>D</sub> = 0.40 mA</li></ul></div><div class="tf-fig" data-k3="gmTan"></div></div>
+        <ol class="wx-steps">
+          <li><div class="wt">The conduction parameter</div><div class="mx">K<sub>n</sub> = <span class="fr"><span>k′<sub>n</sub></span><span>2</span></span> · <span class="fr"><span>W</span><span>L</span></span> = (<span class="fr"><span>0.1</span><span>2</span></span>)(25) = <b>1.25 mA/V<sup>2</sup></b></div><div class="why">k′<sub>n</sub> 換成 mA/V<sup>2</sup>：100 μ = 0.1 m。</div></li>
+          <li><div class="wt">Assuming saturation，用 (4.8(b))</div><div class="mx">g<sub>m</sub> = 2√(K<sub>n</sub>I<sub>DQ</sub>) = 2√((1.25)(0.4)) = <b>1.41 mA/V</b></div><div class="why">題目給的是電流不是 V<sub>GSQ</sub> → 用知 I<sub>DQ</sub> 的公式。</div></li>
+          <li><div class="wt">Comment</div><div class="mx"><span class="fr"><span>W</span><span>L</span></span>↑ → g<sub>m</sub>↑　　I<sub>DQ</sub>↑ → g<sub>m</sub>↑</div><div class="why">g<sub>m</sub> can be increased by increasing the transistor W/L ratio and also by increasing the quiescent drain current。</div></li>
+        </ol>
+        <div class="wx-ans">答案：K<sub>n</sub> = 1.25 mA/V<sup>2</sup>、g<sub>m</sub> = 1.41 mA/V（程式驗算：2√0.5 = 1.414）</div>
+      </div>
+      <div class="howto">
+        <h4>求 g<sub>m</sub></h4>
+        <ol>
+          <li>先確定在飽和區（直流分析）。</li>
+          <li>知道 V<sub>GSQ</sub>：g<sub>m</sub> = 2K<sub>n</sub>(V<sub>GSQ</sub> − V<sub>TN</sub>)。</li>
+          <li>知道 I<sub>DQ</sub>：g<sub>m</sub> = 2√(K<sub>n</sub>I<sub>DQ</sub>)。K<sub>n</sub> 沒給就用 k′<sub>n</sub>/2 · W/L。</li>
+          <li>單位：K<sub>n</sub> 用 mA/V<sup>2</sup>、I 用 mA → g<sub>m</sub> 是 mA/V。</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>常見錯誤</h4>
+        <ul>
+          <li><span class="x">✗</span> K<sub>n</sub> = k′<sub>n</sub> · W/L。<span class="o">✓ 要除以 2：K<sub>n</sub> = (k′<sub>n</sub>/2)(W/L)</span></li>
+          <li><span class="x">✗</span> g<sub>m</sub> = 2√(K<sub>n</sub>) · I<sub>DQ</sub>。<span class="o">✓ 整個 K<sub>n</sub>I<sub>DQ</sub> 在根號裡</span></li>
+          <li><span class="x">✗</span> g<sub>m</sub> 是電晶體固定的常數。<span class="o">✓ 跟 Q 有關：V<sub>GSQ</sub>、I<sub>DQ</sub> 越大越大</span></li>
+        </ul>
+      </div>
+      <div class="cf-wrap" id="cf-gm">
+        <h3>🧠 觀念填充 02（不用算，用選的）</h3>
+        <div class="hw-list" data-bank="__CH41C" data-sec="gm"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="aceq">
+      <div class="eyebrow"><span class="part-tag">原講義 CH4 PART1</span>03 · 投影片 4-12～4-14 · AC Equivalent Circuit · 12/16 板書</div>
+      <h2>AC 等效電路：直流、交流分開看<span class="h2-en">AC EQUIVALENT CIRCUIT</span></h2>
+      <p class="lede">從輸出迴路出發，v<sub>O</sub> = V<sub>DD</sub> − (I<sub>DQ</sub> + i<sub>d</sub>)R<sub>D</sub> 自己就會拆成「直流那塊」和「交流那塊」。交流那塊單獨畫出來＝<button class="tm" data-t="交流等效電路">AC 等效電路</button>。</p>
+      <div class="derive">
+        <h4>12/16 板書：由電路（AC + DC）（照老師寫法）</h4>
+        <ol>
+          <li><span class="d-eq">V<sub>DD</sub> − i<sub>D</sub>R<sub>D</sub> − v<sub>DS</sub> = 0</span>
+            <div class="why">輸出迴路 KVL，用全部（AC + DC）的量。</div></li>
+          <li><span class="d-eq">v<sub>DS</sub> = V<sub>DD</sub> − i<sub>D</sub>R<sub>D</sub>　（= v<sub>O</sub>）</span>
+            <div class="why">輸出就是 v<sub>DS</sub>。</div></li>
+          <li><span class="d-eq">V<sub>O</sub> + v<sub>o</sub> = v<sub>O</sub> = V<sub>DD</sub> − (I<sub>DQ</sub> + i<sub>d</sub>)R<sub>D</sub>　(4.10)</span>
+            <div class="why">左邊拆成直流＋交流；右邊用 i<sub>D</sub> = I<sub>DQ</sub> + i<sub>d</sub>（4.5）。</div></li>
+          <li><span class="d-eq">直：V<sub>O</sub> = V<sub>DD</sub> − I<sub>DQ</sub>R<sub>D</sub></span>
+            <div class="why">兩邊直流配直流。</div></li>
+          <li><span class="d-eq hi">交：v<sub>o</sub> = −i<sub>d</sub>R<sub>D</sub>　（= v<sub>ds</sub>）</span>
+            <div class="why">兩邊交流配交流。The time-varying output signal is the time-varying drain-to-source voltage。</div></li>
+          <li><span class="d-eq hi">i<sub>d</sub> = g<sub>m</sub>v<sub>gs</sub> = g<sub>m</sub>v<sub>i</sub></span>
+            <div class="why">AC 等效電路裡閘極只有 v<sub>i</sub>，v<sub>gs</sub> = v<sub>i</sub>。重要式子：mapping v<sub>gs</sub> → i<sub>d</sub>。</div></li>
+        </ol>
+      </div>
+      <div class="cases">
+        <div class="case"><div class="case-h">DC：令交流為零<small>v<sub>i</sub> 短路</small></div><div class="tf-fig" data-k3="f41dc"></div><div class="case-r">V<sub>O</sub> = V<sub>DD</sub> − I<sub>DQ</sub>R<sub>D</sub>，求 I<sub>DQ</sub>、V<sub>DSQ</sub></div></div>
+        <div class="case"><div class="case-h">AC：令直流為零（Fig 4.4）<small>V<sub>DD</sub>、V<sub>GSQ</sub> 短路</small></div><div class="tf-fig" data-k3="f44"></div><div class="case-r">v<sub>o</sub> = −i<sub>d</sub>R<sub>D</sub>、i<sub>d</sub> = g<sub>m</sub>v<sub>i</sub></div></div>
+      </div>
+      <div class="fgrid">
+        <div class="fcard key"><div class="mx">v<sub>gs</sub> = v<sub>i</sub>　(4.13)</div><div class="fcap">相量：V<sub>gs</sub> = V<sub>i</sub></div></div>
+        <div class="fcard key"><div class="mx">i<sub>d</sub> = g<sub>m</sub>v<sub>gs</sub>　(4.14)</div><div class="fcap">相量：I<sub>d</sub> = g<sub>m</sub>V<sub>gs</sub></div></div>
+        <div class="fcard key"><div class="mx">v<sub>ds</sub> = −i<sub>d</sub>R<sub>D</sub>　(4.15)</div><div class="fcap">相量：V<sub>ds</sub> = −I<sub>d</sub>R<sub>D</sub></div></div>
+      </div>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp">
+          <li><b>In Summary（4-13）</b>：Fig 4.4 是令 Fig 4.1 之直流電源為零而得，其小訊號關係為 (4.13)～(4.15)。</li>
+          <li>Remark：V<sub>DD</sub> = 0 ⇒ R<sub>D</sub> 與 V<sub>DD</sub> 相接的節點為<button class="tm" data-t="訊號接地">訊號接地</button>（signal ground）。</li>
+          <li><b>直流偏壓觀點</b>：1. 獨立偏壓缺點：需要兩個直流電源 V<sub>DD</sub> 與 V<sub>GSQ</sub>。2. 另外因為無 R<sub>S</sub>，V<sub>GS</sub> 固定，若 K<sub>n</sub> 或 V<sub>TN</sub> 隨溫度變化，或隨製程不同（K<sub>n</sub> 不同），會造成直流工作點會飄（4-14）。</li>
+        </ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="drift"></div></div>
+      </div>
+      <p class="note src">4-14 右圖數字：V<sub>GSQ</sub> = 2 V 固定、K<sub>n</sub> = 0.1 mA/V<sup>2</sup>，V<sub>TN</sub> = 0.8／1.0／1.2 V → I<sub>DQ</sub> = 0.144／0.100／0.064 mA（程式驗算過）。V<sub>TN</sub> 才差 0.2 V，電流差了 44%。</p>
+      <div class="howto">
+        <h4>畫 AC 等效電路</h4>
+        <ol>
+          <li>直流電壓源（V<sub>DD</sub>、V<sub>GSQ</sub>）短路 → 接 V<sub>DD</sub> 的點變訊號接地。</li>
+          <li>（之後有電容的電路：電容短路；直流電流源開路。）</li>
+          <li>只剩交流源 v<sub>i</sub>：v<sub>gs</sub> = v<sub>i</sub>。</li>
+          <li>寫 i<sub>d</sub> = g<sub>m</sub>v<sub>gs</sub>、v<sub>o</sub> = −i<sub>d</sub>R<sub>D</sub>。</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>常見錯誤</h4>
+        <ul>
+          <li><span class="x">✗</span> 交流電流用大訊號公式：i<sub>d</sub> = K<sub>n</sub>(v<sub>gs</sub> − V<sub>TN</sub>)<sup>2</sup>。<span class="o">✓ 老師在板書上直接打叉：交流用 i<sub>d</sub> = g<sub>m</sub>v<sub>gs</sub>；平方律只能用全部的量 i<sub>D</sub> = K<sub>n</sub>(v<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup></span></li>
+          <li><span class="x">✗</span> v<sub>o</sub> = V<sub>DD</sub> − i<sub>d</sub>R<sub>D</sub>。<span class="o">✓ V<sub>DD</sub> 是直流，交流裡是 0：v<sub>o</sub> = −i<sub>d</sub>R<sub>D</sub></span></li>
+          <li><span class="x">✗</span> 漏掉負號。<span class="o">✓ 負號＝輸出反相（i<sub>d</sub> 大 → R<sub>D</sub> 壓降大 → v<sub>o</sub> 小）</span></li>
+        </ul>
+      </div>
+      <div class="cf-wrap" id="cf-aceq">
+        <h3>🧠 觀念填充 03（不用算，用選的）</h3>
+        <div class="hw-list" data-bank="__CH41C" data-sec="aceq"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="model">
+      <div class="eyebrow"><span class="part-tag">原講義 CH4 PART1</span>04 · 投影片 4-15～4-19 · 4.1.2 小信號等效電路 · 補充：Channel Length Modulation · 12/16 板書</div>
+      <h2>小訊號等效電路：G 開路、g<sub>m</sub>v<sub>gs</sub>、r<sub>o</sub><span class="h2-en">SMALL-SIGNAL EQUIVALENT CIRCUIT</span></h2>
+      <p class="lede">交流眼中的 MOSFET：閘極不吃電流（開路），D–S 之間是一顆由 v<sub>gs</sub> 控制的電流源 g<sub>m</sub>v<sub>gs</sub>；考慮通道長度調變再並一顆 r<sub>o</sub>。</p>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp">
+          <li><b>Assume</b>（4-15）：訊號頻率 ω 甚低 → 閘極端電容效應可忽略（X<sub>C</sub> = 1/(jωC) → ∞）→ 閘極的輸入可視為<b>開路</b>（交流信號角度）。</li>
+          <li>NOTE：閘極電容通常在數十 MHz 到數 GHz 的頻率範圍內需要特別考慮。</li>
+          <li><b>12/16 板書</b>：閘極電容 C<sub>x</sub>：f 小 → 隔絕，但 f 高 → 會通。<b>不是耦合電容</b>，是閘極本身的電容（對應 4-15）。</li>
+        </ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="cgate"></div></div>
+      </div>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp">
+          <li>NMOS 元件最後簡化小訊號等效電路如 Fig 4.5(b)：G–S 開路、D–S 受控電流源 i<sub>d</sub> = g<sub>m</sub>v<sub>gs</sub>，g<sub>m</sub> = 2√(K<sub>n</sub>I<sub>DQ</sub>)。</li>
+          <li>括號裡是相量寫法：V<sub>gs</sub>、I<sub>d</sub>、g<sub>m</sub>V<sub>gs</sub>、V<sub>ds</sub>。</li>
+        </ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="f45"></div></div>
+      </div>
+      <div class="derive">
+        <h4>考慮通道長度調變：r<sub>o</sub>（4-16、4-17）</h4>
+        <ol>
+          <li><span class="d-eq">i<sub>D</sub> = [K<sub>n</sub>(v<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup>(1 + λv<sub>DS</sub>)]</span>
+            <div class="why">若考慮<button class="tm" data-t="通道長度調變">通道長度調變</button>效應，即考慮汲源極間之有限阻抗。λ：通道長度調變係數。</div></li>
+          <li><span class="d-eq">r<sub>o</sub> = (<span class="fr"><span>∂i<sub>D</sub></span><span>∂v<sub>DS</sub></span></span>)<sup>−1</sup> |<sub>v<sub>GS</sub> = V<sub>GSQ</sub> = const.</sub>　(3.8)</span>
+            <div class="why">輸出電阻 r<sub>o</sub> 定義：輸出特性曲線斜率的倒數。r<sub>o</sub> is one of the small signal model parameters。</div></li>
+          <li><span class="d-eq">r<sub>o</sub> = [λK<sub>n</sub>(V<sub>GSQ</sub> − V<sub>TN</sub>)<sup>2</sup>]<sup>−1</sup>　(3.9(a))</span>
+            <div class="why">對 v<sub>DS</sub> 微分得 λK<sub>n</sub>(V<sub>GSQ</sub> − V<sub>TN</sub>)<sup>2</sup>，取倒數。</div></li>
+          <li><span class="d-eq hi">r<sub>o</sub> ≅ [λI<sub>DQ</sub>]<sup>−1</sup> = <span class="fr"><span>1</span><span>λI<sub>DQ</sub></span></span> = <span class="fr"><span>V<sub>A</sub></span><span>I<sub>DQ</sub></span></span>　(3.9(b))</span>
+            <div class="why">假設 I′<sub>DQ</sub> ≈ I<sub>DQ</sub> 差距很小：I′<sub>DQ</sub> = K<sub>n</sub>(V<sub>GSQ</sub> − V<sub>TN</sub>)<sup>2</sup> 就當成 I<sub>DQ</sub>。V<sub>A</sub> = 1/λ 是 Early 電壓。</div></li>
+        </ol>
+      </div>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp">
+          <li><b>補充說明：Early Voltage</b>（4-17、4-18）：飽和區的線往左延長都交在 −V<sub>A</sub> = −1/λ；斜率 = 1/r<sub>o</sub>。</li>
+          <li>(1) 若 MOSFET 的輸出電阻 r<sub>o</sub> = ∞，則 v<sub>ds</sub> 的交流變化不會造成 MOSFET 的小訊號電流變化（無 channel-length modulation）：i<sub>d</sub> = g<sub>m</sub>v<sub>gs</sub> + v<sub>ds</sub>/∞ = g<sub>m</sub>v<sub>gs</sub>。</li>
+          <li>(2) 若 r<sub>o</sub> 為有限值，則 v<sub>ds</sub> 的交流變化會透過 r<sub>o</sub> 產生額外的小訊號電流：i<sub>d</sub> = g<sub>m</sub>v<sub>gs</sub> + v<sub>ds</sub>/r<sub>o</sub>，形成 channel-length modulation 效應。</li>
+        </ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="early"></div><div class="tf-fig" data-k3="f46"></div></div>
+      </div>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp">
+          <li><b>4-19 三步</b>：① Fig 4.1 → AC 等效電路（Fig 4.4）；② 把電晶體（紅圈）換成 Fig 4.6 擴展小訊號等效電路；③ 得到 Fig 4.7 小訊號之等效電路。</li>
+          <li>12/16 板書最後一張：AC 等效 → g<sub>m</sub>v<sub>gs</sub>、r<sub>o</sub>、R<sub>D</sub> 三個並聯（G、S 標出來）；老師提醒「若有 R<sub>S</sub>」：下一節（共源極含 R<sub>S</sub>）會用到。</li>
+        </ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="f47"></div></div>
+      </div>
+      <div class="fgrid">
+        <div class="fcard key"><div class="mx">g<sub>m</sub> = 2√(K<sub>n</sub>I<sub>DQ</sub>)</div><div class="fcap">受控電流源</div></div>
+        <div class="fcard key"><div class="mx">r<sub>o</sub> = [λI<sub>DQ</sub>]<sup>−1</sup></div><div class="fcap">輸出電阻（λ = 0 → r<sub>o</sub> = ∞）</div></div>
+        <div class="fcard"><div class="mx">i<sub>d</sub> = g<sub>m</sub>v<sub>gs</sub> + <span class="fr"><span>v<sub>ds</sub></span><span>r<sub>o</sub></span></span></div><div class="fcap">含 r<sub>o</sub></div></div>
+      </div>
+      <div class="pitfall">
+        <h4>常見錯誤</h4>
+        <ul>
+          <li><span class="x">✗</span> 閘極在小訊號模型裡接到源極。<span class="o">✓ G–S 之間是開路（低頻）</span></li>
+          <li><span class="x">✗</span> r<sub>o</sub> = λI<sub>DQ</sub>。<span class="o">✓ 要取倒數：1/(λI<sub>DQ</sub>)</span></li>
+          <li><span class="x">✗</span> 閘極電容就是耦合電容。<span class="o">✓ 板書強調：不是耦合電容，是電晶體閘極本身的電容，高頻才要考慮</span></li>
+        </ul>
+      </div>
+      <div class="cf-wrap" id="cf-model">
+        <h3>🧠 觀念填充 04（不用算，用選的）</h3>
+        <div class="hw-list" data-bank="__CH41C" data-sec="model"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="gain">
+      <div class="eyebrow"><span class="part-tag">原講義 CH4 PART1</span>05 · 投影片 4-20～4-23 · 求小信號電壓增益 · Example 4.2 · In Summary</div>
+      <h2>電壓增益 A<sub>v</sub> = −g<sub>m</sub>(r<sub>o</sub> ∥ R<sub>D</sub>)<span class="h2-en">SMALL-SIGNAL VOLTAGE GAIN</span></h2>
+      <p class="lede">Fig 4.7 裡 g<sub>m</sub>V<sub>gs</sub> 流進 r<sub>o</sub> ∥ R<sub>D</sub>，輸出就是電流乘電阻（負號）。</p>
+      <div class="derive">
+        <h4>推導：A<sub>v</sub>（4-20、4-22）</h4>
+        <ol>
+          <li><span class="d-eq">V<sub>o</sub> = −g<sub>m</sub>V<sub>gs</sub>(r<sub>o</sub> ∥ R<sub>D</sub>)</span>
+            <div class="why">From Figure 4.7：電流 g<sub>m</sub>V<sub>gs</sub> 往下流過 r<sub>o</sub> ∥ R<sub>D</sub>，上正下負跟 V<sub>o</sub> 相反 → 負號。</div></li>
+          <li><span class="d-eq">V<sub>gs</sub> = V<sub>i</sub></span>
+            <div class="why">輸入端只有 V<sub>i</sub> 接在 G–S。</div></li>
+          <li><span class="d-eq hi">A<sub>v</sub> = <span class="fr"><span>V<sub>o</sub></span><span>V<sub>i</sub></span></span> = <span class="fr"><span>−g<sub>m</sub>V<sub>gs</sub>(r<sub>o</sub> ∥ R<sub>D</sub>)</span><span>V<sub>gs</sub></span></span> = −g<sub>m</sub>(r<sub>o</sub> ∥ R<sub>D</sub>)</span>
+            <div class="why">V<sub>gs</sub> 消掉。負號代表信號反相。</div></li>
+        </ol>
+      </div>
+      <div class="wx">
+        <div class="wx-h"><span class="tag">EXAMPLE 4.2</span>求小信號電壓增益（考慮通道調變效應，也就是需要考慮 r<sub>o</sub>）</div>
+        <div class="wx-q has-fig"><div><p>Fig 4.1：V<sub>GSQ</sub> = 2.12 V、V<sub>DD</sub> = 5 V、R<sub>D</sub> = 2.5 kΩ。電晶體 V<sub>TN</sub> = 1 V、K<sub>n</sub> = 0.80 mA/V<sup>2</sup>、λ = 0.02 V<sup>−1</sup>，假設在飽和區。求小訊號電壓增益。</p><p class="q-en">Objective: Determine the small-signal voltage gain of a MOSFET circuit. For the circuit in Figure 4.1, assume parameters are: V<sub>GSQ</sub> = 2.12 V, V<sub>DD</sub> = 5 V, and R<sub>D</sub> = 2.5 kΩ. Assume transistor parameters are: V<sub>TN</sub> = 1 V, K<sub>n</sub> = 0.80 mA/V<sup>2</sup>, and λ = 0.02 V<sup>−1</sup>. Assume the transistor is biased in the saturation region.</p><ul class="wx-gv"><li>V<sub>GSQ</sub> = 2.12 V</li><li>V<sub>DD</sub> = 5 V</li><li>R<sub>D</sub> = 2.5 kΩ</li><li>V<sub>TN</sub> = 1 V</li><li>K<sub>n</sub> = 0.80 mA/V<sup>2</sup></li><li>λ = 0.02 V<sup>−1</sup></li></ul></div><div class="tf-fig" data-k3="f41"></div></div>
+        <ol class="wx-steps">
+          <li><div class="wt">NOTE：此電路題組，從 DC 直流偏壓設計開始。The quiescent values are</div><div class="mx">I<sub>DQ</sub> ≅ K<sub>n</sub>(V<sub>GSQ</sub> − V<sub>TN</sub>)<sup>2</sup> = (0.8)(2.12 − 1)<sup>2</sup> = <b>1.0 mA</b></div><div class="why">先求小信號參數要用的直流量（從直流之 V<sub>GSQ</sub> 或 I<sub>D</sub>）。≅：忽略 (1 + λV<sub>DS</sub>)。</div></li>
+          <li><div class="wt">and</div><div class="mx">V<sub>DSQ</sub> = V<sub>DD</sub> − I<sub>DQ</sub>R<sub>D</sub> = 5 − (1)(2.5) = <b>2.5 V</b></div></li>
+          <li><div class="wt">Therefore（CHECK 飽和）</div><div class="mx">V<sub>DSQ</sub> = 2.5 V &gt; V<sub>DS</sub>(sat) = V<sub>GS</sub> − V<sub>TN</sub> = 2.12 − 1 = 1.12 V</div><div class="why">講義寫 1.82 − 1 = 0.82 V，應為 2.12 − 1 = 1.12 V（見勘誤）；結論一樣：在飽和區，as required for a linear amplifier。</div></li>
+          <li><div class="wt">The transconductance</div><div class="mx">g<sub>m</sub> = 2K<sub>n</sub>(V<sub>GSQ</sub> − V<sub>TN</sub>) = 2(0.8)(2.12 − 1) = <b>1.79 mA/V</b>　or　g<sub>m</sub> = 2√(K<sub>n</sub>I<sub>DQ</sub>)</div></li>
+          <li><div class="wt">The output resistance</div><div class="mx">r<sub>o</sub> = [λI<sub>DQ</sub>]<sup>−1</sup> = [(0.02)(1)]<sup>−1</sup> = <b>50 kΩ</b></div></li>
+          <li><div class="wt">From Figure 4.7，the output voltage</div><div class="mx">V<sub>o</sub> = −g<sub>m</sub>V<sub>gs</sub>(r<sub>o</sub> ∥ R<sub>D</sub>)</div></li>
+          <li><div class="wt">Since V<sub>gs</sub> = V<sub>i</sub>，the small-signal voltage gain</div><div class="mx">A<sub>v</sub> = <span class="fr"><span>V<sub>o</sub></span><span>V<sub>i</sub></span></span> = −g<sub>m</sub>(r<sub>o</sub> ∥ R<sub>D</sub>) = −(1.79)(50 ∥ 2.5) = <b>−4.26</b></div><div class="why">50 ∥ 2.5 = 125/52.5 = 2.381 kΩ。負號代表信號反相。</div></li>
+        </ol>
+        <div class="wx-ans">答案：I<sub>DQ</sub> = 1.0 mA、V<sub>DSQ</sub> = 2.5 V、g<sub>m</sub> = 1.79 mA/V、r<sub>o</sub> = 50 kΩ、A<sub>v</sub> = −4.26（程式驗算過）。Comment：輸出振幅是輸入的 4.26 倍 → 放大器；負號＝輸出弦波跟輸入差 180°。</div>
+      </div>
+      <div class="bench">
+        <h4>🎛 NOTE：畫出 v<sub>O</sub> 波形（DC + AC）（Example 4.2 數字）</h4>
+        <div id="kb-vo"></div>
+      </div>
+      <div class="howto">
+        <h4>In Summary：小訊號分析三步驟（4-23）</h4>
+        <ol>
+          <li>令交流小訊號輸入為零，僅直流電源存在時之電晶體電路，完成直流偏壓分析，求出 I<sub>DQ</sub>、V<sub>DSQ</sub>，並確認 MOS 是否處於 Sat.（電路直流分析：電容開路、獨立交流電壓源短路、獨立交流電流源開路，並將電路化為直流等效電路）</li>
+          <li>利用小訊號模型取代電路中之元件，即求出 g<sub>m</sub>、r<sub>o</sub> 等小信號參數（產生電晶體之小信號模型，利用 g<sub>m</sub>、r<sub>o</sub>）</li>
+          <li>令直流為零，分析小訊號等效電路，求出只有時變輸入訊號時的電路響應（電路交流分析：電容短路、獨立直流電壓源短路、獨立直流電流源開路，並將電路化為小信號等效電路）</li>
+        </ol>
+      </div>
+      <p class="note src">為什麼能分開？因為在小訊號分析中，我們會將 MOSFET 於操作點附近線性化，使電路近似為線性系統，因此可以將直流偏壓與交流小訊號分開分析（4-23）。</p>
+      <div class="pitfall">
+        <h4>常見錯誤</h4>
+        <ul>
+          <li><span class="x">✗</span> 直接算 A<sub>v</sub>，沒先做直流。<span class="o">✓ g<sub>m</sub>、r<sub>o</sub> 都要 I<sub>DQ</sub>（或 V<sub>GSQ</sub>）：DC 先</span></li>
+          <li><span class="x">✗</span> A<sub>v</sub> = −g<sub>m</sub>R<sub>D</sub>（有給 λ 時）。<span class="o">✓ 有 λ 就有 r<sub>o</sub>：−g<sub>m</sub>(r<sub>o</sub> ∥ R<sub>D</sub>)</span></li>
+          <li><span class="x">✗</span> 不檢查飽和。<span class="o">✓ V<sub>DSQ</sub> &gt; V<sub>GSQ</sub> − V<sub>TN</sub> 才能用 g<sub>m</sub> 模型</span></li>
+        </ul>
+      </div>
+      <div class="cf-wrap" id="cf-gain">
+        <h3>🧠 觀念填充 05（不用算，用選的）</h3>
+        <div class="hw-list" data-bank="__CH41C" data-sec="gain"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="check">
+      <div class="eyebrow"><span class="part-tag">原講義 CH4 PART1</span>Errata · 講義檢查結果</div>
+      <h2>講義勘誤（請確認）<span class="h2-en">ERRATA</span></h2>
+      <p class="lede">4-1～4-23 逐頁看過，Example 4.1、4.2 與 4-14 漂移圖數字都用程式驗算過。</p>
+      <div class="pitfall">
+        <h4>① 4-21 Example 4.2「V<sub>DS</sub>(sat) = V<sub>GS</sub> − V<sub>TN</sub> = 1.82 − 1 = 0.82 V」</h4>
+        <ul><li>題目 V<sub>GSQ</sub> = 2.12 V，應為 <span class="o">2.12 − 1 = 1.12 V</span>。課本原文筆誤；2.5 V &gt; 1.12 V 仍在飽和，後面數字不受影響。</li></ul>
+      </div>
+      <div class="pitfall">
+        <h4>② 4-21 I<sub>DQ</sub> ≅ 1.0 mA 是近似</h4>
+        <ul><li>(0.8)(1.12)<sup>2</sup> = 1.0035 mA，沒乘 (1 + λV<sub>DS</sub>)。乘了會是 1.05 mA 左右，講義用 ≅ 表示這個近似，所以照講義用 1.0 mA。</li></ul>
+      </div>
+      <p class="note src">4-10「電<s>X</s>體偏壓於 Sat. 時」：講義上手寫改成「電晶體」，已照改。</p>
+    </section>
+
+    <section class="sec" id="glossary">
+      <div class="eyebrow"><span class="part-tag">原講義 CH4 PART1</span>Glossary · 中英對照</div>
+      <h2>名詞中英對照表<span class="h2-en">GLOSSARY</span></h2>
+      <div class="glossary">
+        <div class="gl-row"><b>中文</b><span>English</span><code>符號</code></div>
+        <div class="gl-row"><b>小訊號</b><span>small signal</span><code>v_gs、i_d</code></div>
+        <div class="gl-row"><b>線性放大器</b><span>linear amplifier</span><code>—</code></div>
+        <div class="gl-row"><b>重疊原理</b><span>superposition</span><code>AC + DC</code></div>
+        <div class="gl-row"><b>瞬時值</b><span>total instantaneous value</span><code>i_D、v_GS</code></div>
+        <div class="gl-row"><b>相量</b><span>phasor</span><code>I_d、V_gs</code></div>
+        <div class="gl-row"><b>諧波</b><span>harmonics</span><code>K_n v_gs²</code></div>
+        <div class="gl-row"><b>轉導</b><span>transconductance</span><code>g_m</code></div>
+        <div class="gl-row"><b>交流等效電路</b><span>ac equivalent circuit</span><code>—</code></div>
+        <div class="gl-row"><b>訊號接地</b><span>signal ground</span><code>—</code></div>
+        <div class="gl-row"><b>小訊號等效電路</b><span>small-signal equivalent circuit</span><code>—</code></div>
+        <div class="gl-row"><b>受控電流源</b><span>dependent current source</span><code>g_m v_gs</code></div>
+        <div class="gl-row"><b>通道長度調變</b><span>channel length modulation</span><code>λ</code></div>
+        <div class="gl-row"><b>輸出電阻</b><span>output resistance</span><code>r_o</code></div>
+        <div class="gl-row"><b>Early 電壓</b><span>Early voltage</span><code>V_A = 1/λ</code></div>
+        <div class="gl-row"><b>小訊號電壓增益</b><span>small-signal voltage gain</span><code>A_v</code></div>
+        <div class="gl-row"><b>反相（差 180°）</b><span>180 degrees out of phase</span><code>A_v &lt; 0</code></div>
+      </div>
+    </section>
+
+    <section class="sec" id="quiz-sec">
+      <div class="eyebrow"><span class="part-tag">原講義 CH4 PART1</span>自我檢查</div>
+      <h2>觀念小測驗<span class="h2-en">QUIZ · 中英對照</span></h2>
+      <p class="lede">8 題，中英對照，選項順序每次打亂。</p>
+      <div class="quiz" id="quiz"></div>
+    </section>
+
+    <footer class="foot">
+      <p>教材依據：Donald A. Neamen, <em>Microelectronics: Circuit Analysis and Design</em>, 4th ed.（McGraw-Hill），Chapter 4；2026 Fall 課程原講義 CH4 PART1（4-1～4-23）與 12/16 板書。內容照講義重新整理、重畫。</p>
+    </footer>
+  </main>
+</div>
+<script src="../shared/app.js"></script>
+<script src="../shared/terms.js"></script>
+<script src="../shared/story.js"></script>
+<script src="../shared/tpic.js"></script>
+<script src="assets/ch3-kit.js"></script>
+<script src="assets/ch3-figs2.js"></script>
+<script src="assets/ch3-figs3.js"></script>
+<script src="assets/ch3-figs4.js"></script>
+<script src="assets/ch4-figs.js"></script>
+<script src="assets/ch3-common.js"></script>
+<script src="assets/ch4-part1-concept.js"></script>
+<script src="../shared/hw.js"></script>
+<script src="../shared/exbook.js"></script>
+<script>
+__EXB.picker(document.getElementById('sec-pick'), [
+  { id: 'intro', no: '01', name: '小訊號、符號', count: '填 8' },
+  { id: 'gm', no: '02', name: '轉導 gm', count: '例題・填 8' },
+  { id: 'aceq', no: '03', name: 'AC 等效', count: '填 8' },
+  { id: 'model', no: '04', name: '小訊號模型', count: '填 8' },
+  { id: 'gain', no: '05', name: '增益 4.2', count: '例題・填 8' }
+], { key: 'ch4-part1', alwaysAll: ['check', 'glossary', 'quiz-sec'] });
+</script>
+<script src="assets/ch4-part1.js"></script>
+<script src="assets/ch4-part1-story.js"></script>
+<script src="../shared/sync.js"></script>
+<script src="../shared/annot.js"></script>
+<script src="../shared/track.js"></script>
+</body>
+</html>

@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>偏壓設計流程、負載線三步驟、定電流源與增強型負載</title>
+<meta name="description" content="電子學 CH3 PART 8（原講義 CH3 FINAL2 投影片 3-110～3-116、3-122～3-136，12/15 板書）：設計流程、由特性曲線設計偏壓電阻、給偏壓電路畫負載線找 Q、Q1/Q2/Q3、Design Example 3.8 定電流源偏壓、增強型負載與 Example 3.9、反相器電壓轉移特性。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/app.css">
+<link rel="stylesheet" href="../shared/story.css">
+</head>
+<body data-subject="electronics" data-look="clean">
+<div class="topbar">
+  <div class="topbar-in">
+    <nav class="crumbs" aria-label="所在位置">
+      <a href="../index.html">主頁</a><span>›</span><a href="index.html">電子學</a><span>›</span><b>CH3 PART 8</b>
+    </nav>
+    <span class="spacer"></span>
+    <button class="btn" id="theme-btn" type="button" aria-label="切換明暗主題">明 / 暗</button>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="rail" aria-label="章節導覽">
+    <div class="rail-title">CH3 PART 8</div>
+    <ol>
+      <li><a href="#story-sec"><i>▶</i>故事模式（先看這個）</a></li>
+      <li><a href="#terms-pic"><i>🖼</i>名詞圖鑑</a></li>
+      <li><a href="#flow"><i>01</i>設計流程</a></li>
+      <li><a href="#curve2r"><i>02</i>由曲線設計電阻</a></li>
+      <li><a href="#r2ll"><i>03</i>畫負載線找 Q</a></li>
+      <li><a href="#ccs"><i>04</i>定電流源偏壓（參考）</a></li>
+      <li><a href="#eload"><i>05</i>增強型負載（參考）</a></li>
+      <li><a href="#vtc"><i>06</i>反相器 VTC</a></li>
+      <li><a href="#check"><i>!</i>講義勘誤</a></li>
+      <li><a href="#glossary"><i>★</i>名詞中英對照</a></li>
+      <li><a href="#quiz-sec"><i>✓</i>觀念小測驗</a></li>
+    </ol>
+  </nav>
+  <main>
+    <div class="hero">
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 FINAL2</span>Chapter 3 · 3.2 · 投影片 3-110～3-116、3-122～3-136</div>
+      <h1>偏壓設計流程與負載線三步驟</h1>
+      <p class="sub">兩個方向都要會：<strong>從曲線上的 Q 回頭算電阻</strong>，和<strong>給電路畫負載線找 Q</strong>。後半是老師標「參考」的定電流源、增強型負載。</p>
+      <div class="hero-meta">
+        <span class="chip h">🎯 第 4 次（期末）考試範圍</span>
+        <span class="chip">17 個畫面的故事模式</span>
+        <span class="chip">每種情況一張圖</span>
+        <span class="chip">2 個互動模組</span>
+        <span class="chip">12/15 板書 2 題（照老師寫法）</span>
+        <span class="chip">講義例題 2 題（參考）</span>
+        <span class="chip">填充 32 題</span>
+      </div>
+      <div class="lec-links"><a href="ch3-1215.html">📝 12/15 上課筆記（純板書）</a><a href="ch3-part6.html">⏮ CH3 PART 6、7：負載線、Design 4.4</a><a href="ch3-part9.html">⏭ CH3 PART 9：反相器、NOR、放大器、多級</a></div>
+      <p class="note">這頁接在 PART 6、7 後面。3-117（V<sub>GS</sub> 對 Q 的影響）、3-118～3-121（Design Example 4.4）已經在 <a href="ch3-part6.html#qmove">PART 6、7 §05、§06</a>，這裡不重複。老師 12/15 說建議看<b>乙班板書</b>，所以題目照乙班寫法。</p>
+    </div>
+
+    <section class="sec" id="story-sec">
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 FINAL2</span>Story mode · 先看這段，再往下讀</div>
+      <h2>17 個畫面看懂這一段<span class="h2-en">THE STORY IN 17 SCENES</span></h2>
+      <p class="lede">點畫面（或往左滑）前進一步，點左邊四分之一退回。</p>
+      <div id="story"></div>
+    </section>
+
+    <section class="sec" id="terms-pic">
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 FINAL2</span>Picture glossary · 每個名詞一張圖</div>
+      <h2>名詞圖鑑：先看圖認名詞<span class="h2-en">TERMS IN PICTURES</span></h2>
+      <div class="tpic" data-set="e38"></div>
+    </section>
+
+    <div class="sec-pick" id="sec-pick"></div>
+
+    <section class="sec" id="flow">
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 FINAL2</span>01 · 投影片 3-110 · MOSFET 偏壓電路設計流程</div>
+      <h2>偏壓電路設計流程<span class="h2-en">BIAS DESIGN FLOW</span></h2>
+      <p class="lede">設計題是反過來的分析題：先決定 Q 要站哪，再回頭算電阻（<button class="tm" data-t="偏壓設計">偏壓設計</button>）。這一段有兩種走法，下面兩節各講一種。</p>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp">
+          <li>流程 6 步：規格與 MOSFET 選擇 → <b>設定目標 Q</b> → <b>設計偏壓電路、算電阻</b> → <b>畫直流負載線</b> → <b>交點驗證 Q</b> → SPICE 模擬驗證。</li>
+          <li><b>(1)</b> 選定特性曲線上的工作點 → 設計偏壓電阻（§02）。</li>
+          <li><b>(2)</b> 由偏壓電路 → 負載線切輸出特性曲線 → 驗證 Q 工作點（§03）。</li>
+          <li><b>NOTE</b>：選 Q 時要檢查三件事：在不在<b>飽和區</b>？輸出<b>擺幅</b>夠不夠大？<b>靜態（直流）功率</b>合不合理？</li>
+        </ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="flow"></div></div>
+      </div>
+      <div class="cases"><div class="case"><div class="case-h">方向 (1)：Q → 電阻<small>§02，板書第 1 題</small></div><div class="tf-fig" data-k3="c111"></div><div class="case-r">從曲線讀 V<sub>GSQ</sub>、V<sub>DSQ</sub>、I<sub>DQ</sub> → 求 R<sub>1</sub>、R<sub>2</sub>、R<sub>D</sub></div></div><div class="case"><div class="case-h">方向 (2)：電路 → Q<small>§03，板書第 2 題</small></div><div class="tf-fig" data-k3="llQ"></div><div class="case-r">輸出迴路畫負載線 → V<sub>GSQ</sub> 選曲線 → 交點＝Q</div></div></div>
+      <div class="howto">
+        <h4>選 Q 點前先問自己</h4>
+        <ol>
+          <li>Q 在飽和區嗎？（放大器一定要飽和）</li>
+          <li>Q 左右兩邊留的空間夠不夠訊號擺？</li>
+          <li>I<sub>DQ</sub> × V<sub>DD</sub> 的直流功率會不會太大？</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>常見錯誤</h4>
+        <ul>
+          <li><span class="x">✗</span> 設計題跟分析題一樣，給電阻求 Q。<span class="o">✓ 設計題給 Q（或規格），求電阻</span></li>
+          <li><span class="x">✗</span> Q 只要在飽和區就好。<span class="o">✓ 還要看擺幅和靜態功率</span></li>
+        </ul>
+      </div>
+      <div class="cf-wrap" id="cf-flow">
+        <h3>🧠 觀念填充 01（不用算，用選的）</h3>
+        <div class="hw-list" data-bank="__CH38C" data-sec="flow"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="curve2r">
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 FINAL2</span>02 · 投影片 3-111、3-112 · 12/15 板書 · 由特性曲線 → 設計偏壓電阻</div>
+      <h2>由特性曲線設計偏壓電阻<span class="h2-en">FROM CURVES TO RESISTORS</span></h2>
+      <p class="lede">曲線上已經點好 Q，讀出三個數字，就能回頭算 R<sub>1</sub>、R<sub>2</sub>、R<sub>D</sub>。輸入迴路管 R<sub>1</sub>、R<sub>2</sub>，輸出迴路管 R<sub>D</sub>。</p>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp">
+          <li>NOTE（3-111）：要<b>由特性曲線找出工作點 V<sub>GSQ</sub>、V<sub>DSQ</sub>、I<sub>DQ</sub></b>，進而求偏壓電阻。</li>
+          <li>圖上 Q：V<sub>GSQ</sub> = 2 V 那條曲線上，V<sub>DSQ</sub> = 3 V、I<sub>DQ</sub> = 0.1 mA。</li>
+          <li>I<sub>G</sub> = 0，所以 V<sub>G</sub> 就是 R<sub>1</sub>、R<sub>2</sub> 單純分壓；S 接地 → V<sub>GS</sub> = V<sub>G</sub>。</li>
+        </ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="c111"></div><div class="tf-fig" data-k3="cs111"></div></div>
+      </div>
+      <div class="fgrid"><div class="fcard key"><div class="mx">V<sub>G</sub> = V<sub>GSQ</sub> = V<sub>DD</sub> × <span class="fr"><span>R<sub>2</sub></span><span>R<sub>1</sub> + R<sub>2</sub></span></span></div><div class="fcap">輸入迴路：分壓（S 接地）</div></div><div class="fcard"><div class="mx"><span class="fr"><span>R<sub>2</sub></span><span>R<sub>1</sub> + R<sub>2</sub></span></span> = <span class="fr"><span>R<sub>1</sub>R<sub>2</sub></span><span>R<sub>1</sub> + R<sub>2</sub></span></span> × <span class="fr"><span>1</span><span>R<sub>1</sub></span></span></div><div class="fcap">湊出並聯 R<sub>1</sub>∥R<sub>2</sub></div></div><div class="fcard key"><div class="mx">V<sub>DD</sub> − I<sub>D</sub>R<sub>D</sub> − V<sub>DS</sub> = 0</div><div class="fcap">輸出迴路：求 R<sub>D</sub></div></div></div>
+      <div class="derive">
+        <h4>為什麼要「湊並聯」（板書的關鍵一步）</h4>
+        <ol>
+          <li><span class="d-eq">5 × <span class="fr"><span>R<sub>2</sub></span><span>R<sub>1</sub> + R<sub>2</sub></span></span> = 2　……①</span>
+            <div class="why">分壓條件只有一條式子。兩個未知數 R<sub>1</sub>、R<sub>2</sub> 一條式子解不出來，所以題目多給 R<sub>1</sub>∥R<sub>2</sub> = 12 kΩ。</div></li>
+          <li><span class="d-eq"><span class="fr"><span>R<sub>1</sub>R<sub>2</sub></span><span>R<sub>1</sub> + R<sub>2</sub></span></span> = 12 K　……②</span>
+            <div class="why">這就是第二條式子：並聯電阻的定義。</div></li>
+          <li><span class="d-eq">5 × <span class="fr"><span>R<sub>2</sub>R<sub>1</sub></span><span>R<sub>1</sub> + R<sub>2</sub></span></span> × <span class="fr"><span>1</span><span>R<sub>1</sub></span></span> = 2</span>
+            <div class="why">① 的分子分母同乘 R<sub>1</sub>：裡面就長出 ② 那一坨，可以整個換掉。</div></li>
+          <li><span class="d-eq hi">5 × 12K × <span class="fr"><span>1</span><span>R<sub>1</sub></span></span> = 2 ⇒ R<sub>1</sub> = 30K</span>
+            <div class="why">代進 ② 後只剩 R<sub>1</sub> 一個未知數，一步解完。再回 ② 就得 R<sub>2</sub> = 20K。</div></li>
+        </ol>
+      </div>
+      <div class="wx">
+        <div class="wx-h"><span class="tag">12/15 板書（乙班）</span>由輸出特性曲線之工作點，求 R<sub>1</sub>、R<sub>2</sub>、R<sub>D</sub> 設計</div>
+        <div class="wx-q has-fig"><div><p>(1) 由輸出特性曲線之工作點，若固定偏壓為 V<sub>DD</sub> = 5 V，且 R<sub>1</sub>∥R<sub>2</sub> = 12 kΩ，求 R<sub>1</sub> 與 R<sub>2</sub>？(2) 由輸出特性曲線之工作點，求 R<sub>D</sub>？</p><p class="q-en">(1) From the Q-point on the output characteristics, with a fixed bias V<sub>DD</sub> = 5 V and R<sub>1</sub>∥R<sub>2</sub> = 12 kΩ, find R<sub>1</sub> and R<sub>2</sub>. (2) From the Q-point on the output characteristics, find R<sub>D</sub>.</p><ul class="wx-gv"><li>V<sub>DD</sub> = 5 V</li><li>R<sub>1</sub>∥R<sub>2</sub> = 12 kΩ</li><li>I<sub>G</sub> = 0</li><li>Q：V<sub>GSQ</sub> = 2 V 那條曲線</li></ul></div><div class="tf-fig" data-k3="c111"></div></div>
+        <ol class="wx-steps">
+          <li><div class="wt">(1) 求 R<sub>1</sub>、R<sub>2</sub>：先從特性曲線 Q 之位置知</div><div class="mx">V<sub>GSQ</sub> = 2 (V)<br>I<sub>DQ</sub> = 0.1 (mA)<br>V<sub>DSQ</sub> = 3 (V)</div><div class="why">老師第一步一定是「讀圖」：三個數字都從 Q 點讀出來。</div></li>
+          <li><div class="wt">輸入迴路：分壓</div><div class="mx">V<sub>G</sub> = V<sub>GSQ</sub> = 2 V = V<sub>DD</sub> × <span class="fr"><span>R<sub>2</sub></span><span>R<sub>1</sub> + R<sub>2</sub></span></span> = 5 × <span class="fr"><span>R<sub>2</sub></span><span>R<sub>1</sub> + R<sub>2</sub></span></span></div><div class="why">I<sub>G</sub> = 0，S 接地，所以 V<sub>G</sub> = V<sub>GSQ</sub>。</div></li>
+          <li><div class="wt">由題意 R<sub>1</sub>∥R<sub>2</sub> = 12K，列兩條式子</div><div class="mx">5 × <span class="fr"><span>R<sub>2</sub></span><span>R<sub>1</sub> + R<sub>2</sub></span></span> = 2　……①<br><span class="fr"><span>R<sub>1</sub>R<sub>2</sub></span><span>R<sub>1</sub> + R<sub>2</sub></span></span> = 12K　……②</div></li>
+          <li><div class="wt">由 ①（湊出 ②）</div><div class="mx">5 × <span class="fr"><span>R<sub>2</sub>R<sub>1</sub></span><span>R<sub>1</sub> + R<sub>2</sub></span></span> × <span class="fr"><span>1</span><span>R<sub>1</sub></span></span> = 2</div><div class="why">圈起來那一坨「由 ②」換成 12K。</div></li>
+          <li><div class="wt">代入 ②</div><div class="mx">5 × 12K × <span class="fr"><span>1</span><span>R<sub>1</sub></span></span> = 2 ⇒ <b>R<sub>1</sub> = 30K</b>、<b>R<sub>2</sub> = 20K</b></div><div class="why">R<sub>1</sub> = 60/2 = 30 kΩ；回 ②：30R<sub>2</sub>/(30 + R<sub>2</sub>) = 12 → R<sub>2</sub> = 20 kΩ。</div></li>
+          <li><div class="wt">(2) 求 R<sub>D</sub>：輸出迴路</div><div class="mx">V<sub>DD</sub> − I<sub>D</sub>R<sub>D</sub> − V<sub>DS</sub> = 0<br>5 − 0.1 mA × R<sub>D</sub> − 3 = 0 ⇒ <b>R<sub>D</sub> = 20K</b></div><div class="why">V<sub>DD</sub> = 5 V、I<sub>DQ</sub> = 0.1 mA、V<sub>DSQ</sub> = 3 V 都已知，只剩 R<sub>D</sub>。</div></li>
+        </ol>
+        <div class="wx-ans">答案：R<sub>1</sub> = 30 kΩ、R<sub>2</sub> = 20 kΩ、R<sub>D</sub> = 20 kΩ（程式驗算過；跟 Example 3.3 的電路一樣）</div>
+      </div>
+      <div class="howto">
+        <h4>由曲線設計電阻</h4>
+        <ol>
+          <li>讀圖：V<sub>GSQ</sub>（哪一條曲線）、V<sub>DSQ</sub>、I<sub>DQ</sub>。</li>
+          <li>輸入迴路：V<sub>DD</sub> × R<sub>2</sub>/(R<sub>1</sub> + R<sub>2</sub>) = V<sub>GSQ</sub>（式 ①）＋題目給的 R<sub>1</sub>∥R<sub>2</sub>（式 ②）。</li>
+          <li>① 乘 R<sub>1</sub>/R<sub>1</sub> 湊出 ② → 求 R<sub>1</sub> → 回 ② 求 R<sub>2</sub>。</li>
+          <li>輸出迴路：V<sub>DD</sub> − I<sub>DQ</sub>R<sub>D</sub> − V<sub>DSQ</sub> = 0 → R<sub>D</sub>。</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>常見錯誤</h4>
+        <ul>
+          <li><span class="x">✗</span> 只用分壓一條式子解 R<sub>1</sub>、R<sub>2</sub>。<span class="o">✓ 兩個未知數要兩條式子：還要 R<sub>1</sub>∥R<sub>2</sub></span></li>
+          <li><span class="x">✗</span> R<sub>1</sub> = 12 kΩ。<span class="o">✓ 12 kΩ 是並聯值</span></li>
+          <li><span class="x">✗</span> 用 V<sub>DD</sub> − I<sub>D</sub>R<sub>D</sub> = 0 求 R<sub>D</sub>。<span class="o">✓ 還要扣 V<sub>DS</sub> = 3 V</span></li>
+        </ul>
+      </div>
+      <div class="cf-wrap" id="cf-curve2r">
+        <h3>🧠 觀念填充 02（不用算，用選的）</h3>
+        <div class="hw-list" data-bank="__CH38C" data-sec="curve2r"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="r2ll">
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 FINAL2</span>03 · 投影片 3-113～3-116 · 12/15 板書 · 給偏壓電路 → 負載線 → Q 工作點</div>
+      <h2>給偏壓電路，畫負載線找 Q<span class="h2-en">LOAD LINE PLOT</span></h2>
+      <p class="lede">反過來：電阻都給了。輸出迴路畫一條負載線，它會跟每一條曲線各交一點（很多候選點）；V<sub>GSQ</sub> 決定是哪一條，Q 就定了。</p>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp">
+          <li>電路：V<sub>DD</sub> = 5 V、R<sub>1</sub> = 30 kΩ、R<sub>2</sub> = 20 kΩ、R<sub>D</sub> = 20 kΩ（§02 設計出來的那組）。</li>
+          <li><b>(1)</b> 由輸出迴路 V<sub>DD</sub> − I<sub>D</sub>R<sub>D</sub> − V<sub>DS</sub> = 0 求負載線方程式，透過<button class="tm" data-t="截距">截距</button>畫在特性曲線上，跟多條曲線切出很多 Q 的<b>候選點</b>。</li>
+          <li><b>(2)</b> 由輸入分壓求 V<sub>GSQ</sub> = 2 V，選 V<sub>GSQ</sub> = 2 V 那一條曲線。</li>
+          <li><b>(3)</b> 這樣就決定 Q。</li>
+        </ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="cs113"></div></div>
+      </div>
+      <div class="cases"><div class="case"><div class="case-h">① 畫負載線<small>兩個截距連起來</small></div><div class="tf-fig" data-k3="llInt"></div><div class="case-r">I<sub>D(INT)</sub> = V<sub>DD</sub>/R<sub>D</sub> = 0.25 mA、V<sub>DS(INT)</sub> = V<sub>DD</sub> = 5 V</div></div><div class="case"><div class="case-h">② 很多候選點<small>每條曲線各交一點</small></div><div class="tf-fig" data-k3="llCand"></div><div class="case-r">外在電路只決定「直線」，還不知道 Q 是哪一個</div></div><div class="case"><div class="case-h">③ V<sub>GSQ</sub> 選出那一條<small>由輸入分壓 = 2 V</small></div><div class="tf-fig" data-k3="llQ"></div><div class="case-r">Q：V<sub>DSQ</sub> = 3 V、I<sub>DQ</sub> = 0.1 mA</div></div></div>
+      <div class="fgrid"><div class="fcard key"><div class="mx">5 − I<sub>D</sub>(20k) − V<sub>DS</sub> = 0</div><div class="fcap">負載線方程式（y = I<sub>D</sub>、x = V<sub>DS</sub>）</div></div><div class="fcard"><div class="mx">I<sub>D(INT)</sub> = <span class="fr"><span>V<sub>DD</sub></span><span>R<sub>D</sub></span></span></div><div class="fcap">代 (0, I<sub>D(INT)</sub>)</div></div><div class="fcard"><div class="mx">V<sub>DS(INT)</sub> = V<sub>DD</sub></div><div class="fcap">代 (V<sub>DS(INT)</sub>, 0)</div></div></div>
+      <div class="wx">
+        <div class="wx-h"><span class="tag">12/15 板書（乙班）</span>Load Line Plot：負載線畫法</div>
+        <div class="wx-q has-fig"><div><p>電路 V<sub>DD</sub> = 5 V、R<sub>D</sub> = 20K、R<sub>1</sub> = 30K、R<sub>2</sub> = 20K。(1) 求 Load Line 方程式 (2) 求 i<sub>D</sub> 軸交點 I<sub>D(INT)</sub> (3) 求 V<sub>DS</sub> 軸交點 V<sub>DS(INT)</sub> (4) 畫出 Load Line。</p><p class="q-en">For the circuit with V<sub>DD</sub> = 5 V, R<sub>D</sub> = 20 kΩ, R<sub>1</sub> = 30 kΩ and R<sub>2</sub> = 20 kΩ: (1) find the load-line equation, (2) the i<sub>D</sub>-axis intercept I<sub>D(INT)</sub>, (3) the V<sub>DS</sub>-axis intercept V<sub>DS(INT)</sub>, and (4) plot the load line.</p><ul class="wx-gv"><li>V<sub>DD</sub> = 5 V</li><li>R<sub>D</sub> = 20 kΩ</li><li>R<sub>1</sub> = 30 kΩ、R<sub>2</sub> = 20 kΩ</li></ul></div><div class="tf-fig" data-k3="cs113"></div></div>
+        <ol class="wx-steps">
+          <li><div class="wt">(1) Load Line 方程式：由輸出迴路</div><div class="mx">V<sub>DD</sub> − I<sub>D</sub>R<sub>D</sub> − V<sub>DS</sub> = 0<br>5 − I<sub>D</sub>(20K) − V<sub>DS</sub> = 0</div><div class="why">I<sub>D</sub> 當 y、V<sub>DS</sub> 當 x：圖上的點是 (V<sub>DS</sub>, i<sub>D</sub>)。</div></li>
+          <li><div class="wt">(2) 求 I<sub>D(INT)</sub>：(0, I<sub>D(INT)</sub>) 代入 Load Line 方程式（在直線上一點）</div><div class="mx">5 − (20K)I<sub>D</sub> − 0 = 0<br>I<sub>D(INT)</sub> = I<sub>D</sub> = <span class="fr"><span>5</span><span>20K</span></span> = <span class="fr"><span>V<sub>DD</sub></span><span>R<sub>D</sub></span></span><br><b>I<sub>D(INT)</sub> = 0.25 mA</b></div><div class="why">縱軸上 V<sub>DS</sub> = 0。</div></li>
+          <li><div class="wt">(3) 求 V<sub>DS(INT)</sub>：(V<sub>DS(INT)</sub>, 0) 代入 Load Line 方程式</div><div class="mx">5 − 20K(I<sub>D</sub>) − V<sub>DS</sub> = 0<br><b>V<sub>DS(INT)</sub> = V<sub>DS</sub> = 5 (V) = V<sub>DD</sub></b></div><div class="why">橫軸上 I<sub>D</sub> = 0，R<sub>D</sub> 沒壓降。</div></li>
+          <li><div class="wt">(4) 畫出 Load Line</div><div class="mx">(0, 0.25 mA) 連到 (5 V, 0)</div><div class="why">兩點決定一條直線，跟每條特性曲線都會交一點。</div></li>
+        </ol>
+        <div class="wx-ans">負載線：5 − I<sub>D</sub>(20K) − V<sub>DS</sub> = 0，I<sub>D(INT)</sub> = 0.25 mA、V<sub>DS(INT)</sub> = 5 V</div>
+      </div>
+      <div class="wx">
+        <div class="wx-h"><span class="tag">12/15 板書（乙班）</span>(2) 要選哪一條特性曲線跟負載線相交 ⇒ 工作點</div>
+        <div class="wx-q has-fig"><div><p>同一個電路，要選哪一條特性曲線跟負載線相交得到工作點？求 Q 的 V<sub>DSQ</sub>、I<sub>DQ</sub>。</p><p class="q-en">For the same circuit, which characteristic curve intersects the load line at the Q-point? Find V<sub>DSQ</sub> and I<sub>DQ</sub>.</p><ul class="wx-gv"><li>R<sub>1</sub> = 30 kΩ、R<sub>2</sub> = 20 kΩ</li><li>V<sub>DD</sub> = 5 V</li></ul></div><div class="tf-fig" data-k3="llQ"></div></div>
+        <ol class="wx-steps">
+          <li><div class="wt">要選哪一條特性曲線與負載線相交 ⇒ 工作點，必需計算 V<sub>GSQ</sub></div><div class="mx">（候選點很多，要靠 V<sub>GSQ</sub> 挑）</div></li>
+          <li><div class="wt">由電路</div><div class="mx">V<sub>GSQ</sub> = V<sub>G</sub> = V<sub>DD</sub> × <span class="fr"><span>R<sub>2</sub></span><span>R<sub>1</sub> + R<sub>2</sub></span></span> = 5 × <span class="fr"><span>20K</span><span>30K + 20K</span></span><br>⇒ <b>V<sub>GSQ</sub> = 2 V</b></div><div class="why">I<sub>G</sub> = 0、S 接地，分壓直接就是 V<sub>GSQ</sub>。</div></li>
+          <li><div class="wt">由圖又知 Q 對應</div><div class="mx"><b>V<sub>DSQ</sub> = 3 V</b><br><b>I<sub>DQ</sub> = 0.1 (mA)</b></div><div class="why">負載線和 V<sub>GSQ</sub> = 2 V 那條曲線的交點，直接讀。</div></li>
+        </ol>
+        <div class="wx-ans">Q = (V<sub>DSQ</sub>, I<sub>DQ</sub>) = (3 V, 0.1 mA)，跟 §02 讀的 Q 一致（程式驗算：0.1(2 − 1)<sup>2</sup> = 0.1 mA，5 − 0.1 × 20 = 3 V）</div>
+      </div>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp">
+          <li><b>板書 Note（3-116）</b>：</li>
+          <li>(1) V<sub>DS(INT)</sub>、I<sub>D(INT)</sub> 兩個截距由<b>外在電路</b>（偏壓 V<sub>DD</sub> 和偏壓電阻 R<sub>D</sub>）決定。</li>
+          <li>(2) 負載線和特性曲線會切出很多工作點（候選點）。</li>
+          <li>(3) 由 V<sub>GS</sub> 決定哪一個工作點：V<sub>GSQ</sub> = 2 V（由電路）。</li>
+          <li>(4) 由工作點位置，描點可得 I<sub>DQ</sub> = 0.1 mA、V<sub>DSQ</sub> = 3 V（不同 V<sub>GS</sub> 不同）。</li>
+          <li>(5) 這樣分析的好處：可預測交流工作狀況，和工作點變化（看得到 Q 在曲線哪邊，大約可以振多大）。不然就像 Ex 3-3 直接算 Q 就好，不需要用輸出特性曲線。</li>
+        </ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="llQ"></div></div>
+      </div>
+      <p class="lede">12/15 甲班板書：同一條負載線上放三個 Q，哪個最好？</p>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp">
+          <li><b>Q<sub>1</sub></b> 貼著轉態點：訊號往左一點就掉進非飽和區（被削掉）。</li>
+          <li><b>Q<sub>2</sub>（good）</b> 在飽和區那段中間：上下都能擺最大。</li>
+          <li><b>Q<sub>3</sub></b> 貼著 V<sub>DD</sub>：訊號往右一點就截止。</li>
+          <li>這就是 3-110 NOTE「擺幅夠不夠大」；PART 6、7 的 Design Example 4.4 就是把 Q 放在 Q<sub>2</sub>。</li>
+        </ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="q123"></div></div>
+      </div>
+      <div class="bench">
+        <h4>🎛 拉 V<sub>GSQ</sub>，看 Q 和最大擺幅</h4>
+        <div id="kb-q123"></div>
+      </div>
+      <div class="howto">
+        <h4>給電路找 Q（圖解法）</h4>
+        <ol>
+          <li>輸出迴路 KVL：V<sub>DD</sub> − I<sub>D</sub>R<sub>D</sub> − V<sub>DS</sub> = 0。</li>
+          <li>(0, I<sub>D(INT)</sub>) 代入 → I<sub>D(INT)</sub> = V<sub>DD</sub>/R<sub>D</sub>；(V<sub>DS(INT)</sub>, 0) 代入 → V<sub>DS(INT)</sub> = V<sub>DD</sub>；連線。</li>
+          <li>輸入分壓求 V<sub>GSQ</sub>，挑那一條曲線。</li>
+          <li>交點讀 V<sub>DSQ</sub>、I<sub>DQ</sub>。</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>常見錯誤</h4>
+        <ul>
+          <li><span class="x">✗</span> 負載線跟曲線只有一個交點。<span class="o">✓ 跟每條曲線各交一點，都是候選點</span></li>
+          <li><span class="x">✗</span> 截距由電晶體決定。<span class="o">✓ 由外在電路 V<sub>DD</sub>、R<sub>D</sub> 決定</span></li>
+          <li><span class="x">✗</span> Q 越靠近 V<sub>DD</sub> 越好（電流小省電）。<span class="o">✓ 太靠近會截止，擺幅變小；放中間最好</span></li>
+        </ul>
+      </div>
+      <div class="cf-wrap" id="cf-r2ll">
+        <h3>🧠 觀念填充 03（不用算，用選的）</h3>
+        <div class="hw-list" data-bank="__CH38C" data-sec="r2ll"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="ccs">
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 FINAL2</span>04 · 投影片 3-122～3-124 · 參考 · 3.2.3 定電流源偏壓 · Design Example 3.8</div>
+      <h2>定電流源偏壓（參考）<span class="h2-en">CONSTANT-CURRENT BIASING</span></h2>
+      <p class="lede">老師標「參考」。源極下面直接接一顆電流源 I<sub>Q</sub>：電流被鎖住，電晶體參數飄了 I<sub>D</sub> 也不變（<button class="tm" data-t="定電流源偏壓">定電流源偏壓</button>）。</p>
+      <div class="cases"><div class="case"><div class="case-h">(a) CS 電路<small>Fig 3.32(a)</small></div><div class="tf-fig" data-k3="ccsA"></div><div class="case-r">交流 v<sub>i</sub> 經 R<sub>G</sub> 進閘極，C<sub>S</sub> 接在源極</div></div><div class="case"><div class="case-h">(b) 直流等效電路<small>v<sub>i</sub> = 0、電容開路</small></div><div class="tf-fig" data-k3="ccsB"></div><div class="case-r">閘極接地（I<sub>G</sub> = 0、R<sub>G</sub> 沒電流），I<sub>Q</sub> = I<sub>DQ</sub> = 250 μA</div></div></div>
+      <div class="fgrid"><div class="fcard key"><div class="mx">I<sub>D</sub> = <span class="fr"><span>k′<sub>n</sub></span><span>2</span></span> · <span class="fr"><span>W</span><span>L</span></span> (V<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup></div><div class="fcap">飽和區（假設）</div></div><div class="fcard"><div class="mx">V<sub>S</sub> = −V<sub>GS</sub></div><div class="fcap">閘極在地電位</div></div><div class="fcard"><div class="mx">R<sub>D</sub> = <span class="fr"><span>5 − V<sub>D</sub></span><span>I<sub>D</sub></span></span></div><div class="fcap">輸出端</div></div></div>
+      <div class="wx">
+        <div class="wx-h"><span class="tag">DESIGN EXAMPLE 3.8（參考）</span>定電流源偏壓的 CS 電路（Find R<sub>D</sub>，確認工作在飽和區）</div>
+        <div class="wx-q has-fig"><div><p>設計 Fig 3.32(a) 電路使靜態值 I<sub>DQ</sub> = 250 μA、V<sub>D</sub> = 2.5 V。電晶體 V<sub>TN</sub> = 0.8 V、k′<sub>n</sub> = 80 μA/V<sup>2</sup>、W/L = 3，k′<sub>n</sub> 可能變動 ±5%。</p><p class="q-en">Design a MOSFET circuit biased with a constant-current source to meet a set of specifications. Design the circuit such that the quiescent values are I<sub>DQ</sub> = 250 μA and V<sub>D</sub> = 2.5 V. A transistor with nominal values of V<sub>TN</sub> = 0.8 V, k′<sub>n</sub> = 80 μA/V<sup>2</sup>, and W/L = 3 is available. Assume k′<sub>n</sub> varies by ±5 percent.</p><ul class="wx-gv"><li>±5 V</li><li>I<sub>Q</sub> = I<sub>DQ</sub> = 250 μA</li><li>V<sub>D</sub> = 2.5 V</li><li>V<sub>TN</sub> = 0.8 V</li><li>k′<sub>n</sub> = 80 μA/V<sup>2</sup>、W/L = 3</li></ul></div><div class="tf-fig" data-k3="ccsB"></div></div>
+        <ol class="wx-steps">
+          <li><div class="wt">KEY (1)：I<sub>D</sub> → V<sub>GS</sub>（假設飽和）</div><div class="mx">I<sub>D</sub> = <span class="fr"><span>k′<sub>n</sub></span><span>2</span></span> · <span class="fr"><span>W</span><span>L</span></span> · (V<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup><br>250 = (<span class="fr"><span>80</span><span>2</span></span>) · (3)(V<sub>GS</sub> − 0.8)<sup>2</sup> ⇒ <b>V<sub>GS</sub> = 2.24 V</b></div><div class="why">v<sub>i</sub> = 0 時閘極接地、R<sub>G</sub> 沒電流；I<sub>Q</sub> = I<sub>DQ</sub> = 250 μA。單位用 μA 就不用換算。</div></li>
+          <li><div class="wt">KEY (1)：偏壓 → V<sub>S</sub></div><div class="mx">V<sub>S</sub> = −V<sub>GS</sub> = <b>−2.24 V</b></div><div class="why">V<sub>G</sub> = 0，所以 V<sub>S</sub> = V<sub>G</sub> − V<sub>GS</sub>。</div></li>
+          <li><div class="wt">KEY (2)：由 V<sub>D</sub> 與 I<sub>D</sub> → R<sub>D</sub></div><div class="mx">I<sub>D</sub> = <span class="fr"><span>5 − V<sub>D</sub></span><span>R<sub>D</sub></span></span> ⇒ R<sub>D</sub> = <span class="fr"><span>5 − 2.5</span><span>0.25</span></span> = <b>10 kΩ</b></div></li>
+          <li><div class="wt">KEY (3)：求 V<sub>DS</sub> 並確認操作在飽和區</div><div class="mx">V<sub>DS</sub> = V<sub>D</sub> − V<sub>S</sub> = 2.5 − (−2.24) = <b>4.74 V</b><br>4.74 V &gt; V<sub>DS(sat)</sub> = V<sub>GS</sub> − V<sub>TN</sub> = 2.24 − 0.8 = 1.44 V ✓</div><div class="why">跟一開始假設的飽和區一致。</div></li>
+        </ol>
+        <div class="wx-ans">答案：V<sub>GS</sub> = 2.24 V、V<sub>S</sub> = −2.24 V、R<sub>D</sub> = 10 kΩ、V<sub>DS</sub> = 4.74 V（飽和）（程式驗算過）</div>
+      </div>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp">
+          <li><b>Trade-offs</b>（3-124）：k′<sub>n</sub> 在 76～84 μA/V<sup>2</sup> 之間變，<b>汲極電流不變</b>（被 I<sub>Q</sub> 鎖住），只有 V<sub>GSQ</sub> 在 2.209～2.281 V、V<sub>DSQ</sub> 在 4.709～4.781 V 之間小小地動。</li>
+          <li>一般偏壓（不是定電流源）：I<sub>D</sub> = K<sub>n</sub>(V<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup>、K<sub>n</sub> = (k′<sub>n</sub>/2)(W/L)，k′<sub>n</sub> 一變 I<sub>D</sub> 就跟著變。</li>
+          <li><b>Remark</b>：電流源偏壓電路甚為穩定，常用於 IC 設計中，且定電流源 I<sub>Q</sub> 是由 MOSFET 設計組成。</li>
+        </ul></div>
+      </div>
+      <div class="pitfall">
+        <h4>常見錯誤</h4>
+        <ul>
+          <li><span class="x">✗</span> V<sub>S</sub> = +2.24 V。<span class="o">✓ 閘極接地、源極比閘極低 V<sub>GS</sub>：V<sub>S</sub> = −2.24 V</span></li>
+          <li><span class="x">✗</span> V<sub>DS</sub> = V<sub>D</sub> = 2.5 V。<span class="o">✓ 源極不在地：V<sub>DS</sub> = V<sub>D</sub> − V<sub>S</sub> = 4.74 V</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec" id="eload">
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 FINAL2</span>05 · 投影片 3-125～3-130 · 參考 · 增強型負載 · Example 3.9</div>
+      <h2>增強型負載與 NMOS 驅動（參考）<span class="h2-en">ENHANCEMENT LOAD · EXAMPLE 3.9</span></h2>
+      <p class="lede">老師標「參考」。把 NMOS 的汲極和閘極接在一起，它就變成一顆非線性電阻（<button class="tm" data-t="增強型負載">增強型負載</button>），在 IC 裡比做一顆真的電阻省面積。</p>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp">
+          <li>分析（3-125）：NMOS V<sub>TN</sub> &gt; 0，又 V<sub>DS</sub> = V<sub>GS</sub>，故 V<sub>DS</sub> &gt; V<sub>DS(sat)</sub> = V<sub>GS</sub> − V<sub>TN</sub> = V<sub>DS</sub> − V<sub>TN</sub> ⇒ <b>NMOS 必操作於 Sat. region</b>。</li>
+          <li>i<sub>D</sub> = K<sub>n</sub>(V<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup> = K<sub>n</sub>(V<sub>DS</sub> − V<sub>TN</sub>)<sup>2</sup>（式 3.21）。Fig 3.35：K<sub>n</sub> = 1 mA/V<sup>2</sup>、V<sub>TN</sub> = 1 V。</li>
+          <li>NOTE：y = 2x<sup>2</sup> 往右平移 1 就是 y = 2(x − 1)<sup>2</sup>；同理曲線從 V<sub>TN</sub> 才開始。</li>
+        </ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="eload"></div></div>
+      </div>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp">
+          <li>Fig 3.36（3-126）：M<sub>L</sub> 稱為<b>負載元件</b>，偏壓於 Sat. region；M<sub>D</sub> 稱為<button class="tm" data-t="驅動電晶體">驅動電晶體</button>，依 V<sub>I</sub> 決定偏於 Sat. 或 Non-Sat. region。</li>
+          <li>該電路可以是放大器或數位邏輯電路中的<button class="tm" data-t="反相器">反相器</button>（inverter）。</li>
+        </ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="eInv"></div></div>
+      </div>
+      <p class="lede">怎麼判斷 M<sub>D</sub> 在哪一區（3-127）：</p>
+      <div class="cases"><div class="case"><div class="case-h">V<sub>in</sub>↑<small>V<sub>GS</sub>↑、I<sub>D</sub>↑</small></div><div class="tf-fig" data-k3="eInv5"></div><div class="case-r">V<sub>in</sub>↑ → i<sub>D</sub>↑ → 壓降多 → V<sub>O</sub>↓（M<sub>D</sub> 的 V<sub>D</sub> = V<sub>O</sub>↓）→ V<sub>GD</sub> &gt; V<sub>T</sub>（可能上通道已沒有夾止）→ <b>M<sub>D</sub> 非飽和區</b></div></div><div class="case"><div class="case-h">V<sub>in</sub>↓<small>V<sub>GS</sub>↓、I<sub>D</sub>↓</small></div><div class="tf-fig" data-k3="eInv15"></div><div class="case-r">V<sub>in</sub>↓ → i<sub>D</sub>↓ → 壓降少 → V<sub>O</sub>↑ → V<sub>GD</sub> &lt; V<sub>T</sub>（汲極端夾止）→ <b>M<sub>D</sub> 飽和區</b></div></div></div>
+      <div class="fgrid"><div class="fcard"><div class="mx">K<sub>nD</sub>[2(V<sub>GSD</sub> − V<sub>TND</sub>)V<sub>DSD</sub> − V<sub>DSD</sub><sup>2</sup>]</div><div class="fcap">M<sub>D</sub> 非飽和電流</div></div><div class="fcard key"><div class="mx">K<sub>nL</sub>[V<sub>GSL</sub> − V<sub>TNL</sub>]<sup>2</sup></div><div class="fcap">M<sub>L</sub> 飽和電流（永遠）</div></div><div class="fcard"><div class="mx">V<sub>GSD</sub> = V<sub>I</sub>、V<sub>DSD</sub> = V<sub>O</sub><br>V<sub>GSL</sub> = V<sub>DSL</sub> = V<sub>DD</sub> − V<sub>O</sub></div><div class="fcap">電路關係</div></div></div>
+      <div class="wx">
+        <div class="wx-h"><span class="tag">EXAMPLE 3.9（參考）</span>增強型負載電路：Find v<sub>O</sub> and I<sub>D</sub>（V<sub>I</sub> = 5 V）</div>
+        <div class="wx-q has-fig"><div><p>Fig 3.36 電晶體參數 V<sub>TND</sub> = V<sub>TNL</sub> = 1 V、K<sub>nD</sub> = 50 μA/V<sup>2</sup>、K<sub>nL</sub> = 10 μA/V<sup>2</sup>，λ = 0。求 V<sub>I</sub> = 5 V 與 V<sub>I</sub> = 1.5 V 時的 V<sub>O</sub>。</p><p class="q-en">Determine the dc transistor currents and voltages in a circuit containing an enhancement load device. The transistors in the circuit shown in Figure 3.36 have parameters V<sub>TND</sub> = V<sub>TNL</sub> = 1 V, K<sub>nD</sub> = 50 μA/V<sup>2</sup>, and K<sub>nL</sub> = 10 μA/V<sup>2</sup>. Also assume λ<sub>nD</sub> = λ<sub>nL</sub> = 0. Determine V<sub>O</sub> for V<sub>I</sub> = 5 V and V<sub>I</sub> = 1.5 V.</p><ul class="wx-gv"><li>V<sub>DD</sub> = 5 V</li><li>V<sub>TND</sub> = V<sub>TNL</sub> = 1 V</li><li>K<sub>nD</sub> = 50 μA/V<sup>2</sup></li><li>K<sub>nL</sub> = 10 μA/V<sup>2</sup></li></ul></div><div class="tf-fig" data-k3="eInv5"></div></div>
+        <ol class="wx-steps">
+          <li><div class="wt">假設：M<sub>L</sub> is always in saturation；M<sub>D</sub> NON-SATURATION</div><div class="mx">I<sub>DD</sub> = I<sub>DL</sub><br>K<sub>nD</sub>[2(V<sub>GSD</sub> − V<sub>TND</sub>)V<sub>DSD</sub> − V<sub>DSD</sub><sup>2</sup>] = K<sub>nL</sub>[V<sub>GSL</sub> − V<sub>TNL</sub>]<sup>2</sup></div><div class="why">輸入大 → 輸出低 → M<sub>D</sub> 的 V<sub>DS</sub> 小 → 猜非飽和。兩顆串在一起，電流相等。</div></li>
+          <li><div class="wt">把 v<sub>I</sub>（已知）與 v<sub>O</sub>（未知）用在同一個電流式子</div><div class="mx">K<sub>nD</sub>[2(V<sub>I</sub> − V<sub>TND</sub>)V<sub>O</sub> − V<sub>O</sub><sup>2</sup>] = K<sub>nL</sub>[V<sub>DD</sub> − V<sub>O</sub> − V<sub>TNL</sub>]<sup>2</sup></div><div class="why">V<sub>GSD</sub> = V<sub>I</sub>、V<sub>DSD</sub> = V<sub>O</sub>、V<sub>GSL</sub> = V<sub>DSL</sub> = V<sub>DD</sub> − V<sub>O</sub>。</div></li>
+          <li><div class="wt">代數字</div><div class="mx">(50)[2(5 − 1)V<sub>O</sub> − V<sub>O</sub><sup>2</sup>] = (10)[5 − V<sub>O</sub> − 1]<sup>2</sup><br>3V<sub>O</sub><sup>2</sup> − 24V<sub>O</sub> + 8 = 0</div></li>
+          <li><div class="wt">公式解</div><div class="mx">V<sub>O</sub> = 7.65 V　或　V<sub>O</sub> = 0.349 V</div><div class="why">輸出不能比 V<sub>DD</sub> = 5 V 大，所以 <b>V<sub>O</sub> = 0.349 V</b>。</div></li>
+          <li><div class="wt">CHECK!!</div><div class="mx">V<sub>DSD</sub> = V<sub>O</sub> = 0.349 V &lt; V<sub>GSD</sub> − V<sub>TND</sub> = 5 − 1 = 4 V ✓</div><div class="why">M<sub>D</sub> 確實是非飽和，跟假設一致。</div></li>
+          <li><div class="wt">電流 By M<sub>L</sub></div><div class="mx">I<sub>D</sub> = K<sub>nL</sub>(V<sub>GSL</sub> − V<sub>TNL</sub>)<sup>2</sup> = K<sub>nL</sub>(V<sub>DD</sub> − V<sub>O</sub> − V<sub>TNL</sub>)<sup>2</sup><br>I<sub>D</sub> = (10)(5 − 0.349 − 1)<sup>2</sup> = <b>133 μA</b></div><div class="why">用 M<sub>L</sub> 的飽和式最好算。</div></li>
+        </ol>
+        <div class="wx-ans">V<sub>I</sub> = 5 V：V<sub>O</sub> = 0.349 V、I<sub>D</sub> = 133 μA（程式驗算過）</div>
+      </div>
+      <div class="wx">
+        <div class="wx-h"><span class="tag">EXAMPLE 3.9（參考）</span>同一電路，V<sub>I</sub> = 1.5 V</div>
+        <div class="wx-q has-fig"><div><p>V<sub>I</sub> = 1.5 V，求 V<sub>O</sub> 與電流。</p><p class="q-en">Since the threshold voltage of the driver transistor is V<sub>TN</sub> = 1 V, an input voltage of 1.5 V means the transistor current is going to be relatively small so the output voltage should be relatively large.</p><ul class="wx-gv"><li>V<sub>I</sub> = 1.5 V</li><li>其他同上</li></ul></div><div class="tf-fig" data-k3="eInv15"></div></div>
+        <ol class="wx-steps">
+          <li><div class="wt">假設：M<sub>L</sub> is always in saturation；M<sub>D</sub> SATURATION</div><div class="mx">I<sub>DD</sub> = I<sub>DL</sub><br>K<sub>nD</sub>[V<sub>GSD</sub> − V<sub>TND</sub>]<sup>2</sup> = K<sub>nL</sub>[V<sub>GSL</sub> − V<sub>TNL</sub>]<sup>2</sup></div><div class="why">輸入只比 V<sub>TN</sub> 大一點 → 電流小 → 輸出大 → 猜飽和。</div></li>
+          <li><div class="wt">電路關係代入（V<sub>GSD</sub> = V<sub>I</sub>、V<sub>GSL</sub> = V<sub>DSL</sub> = V<sub>DD</sub> − V<sub>O</sub>）</div><div class="mx">K<sub>nD</sub>[V<sub>I</sub> − V<sub>TND</sub>]<sup>2</sup> = K<sub>nL</sub>[V<sub>DD</sub> − V<sub>O</sub> − V<sub>TNL</sub>]<sup>2</sup></div></li>
+          <li><div class="wt">代數字、兩邊開根號</div><div class="mx">√50 [1.5 − 1] = √10 [5 − V<sub>O</sub> − 1] ⇒ <b>V<sub>O</sub> = 2.88 V</b></div><div class="why">兩邊都是平方，直接開根號（取正的）。</div></li>
+          <li><div class="wt">CHECK!!</div><div class="mx">V<sub>DSD</sub> = V<sub>O</sub> = 2.88 V &gt; V<sub>GSD</sub> − V<sub>TND</sub> = 1.5 − 1 = 0.5 V ✓</div><div class="why">M<sub>D</sub> 確實飽和。</div></li>
+          <li><div class="wt">電流</div><div class="mx">I<sub>D</sub> = K<sub>nD</sub>(V<sub>GSD</sub> − V<sub>TND</sub>)<sup>2</sup> = (50)(1.5 − 1)<sup>2</sup> = <b>12.5 μA</b></div></li>
+        </ol>
+        <div class="wx-ans">V<sub>I</sub> = 1.5 V：V<sub>O</sub> = 2.88 V、I<sub>D</sub> = 12.5 μA（程式驗算過）。Comment：這題是先猜 M<sub>D</sub> 在哪一區；下一節有更有系統的方法（轉態點）。</div>
+      </div>
+      <div class="pitfall">
+        <h4>常見錯誤</h4>
+        <ul>
+          <li><span class="x">✗</span> M<sub>L</sub> 也要判斷飽和或非飽和。<span class="o">✓ D、G 接一起，M<sub>L</sub> 永遠飽和</span></li>
+          <li><span class="x">✗</span> 二次式兩個根都留。<span class="o">✓ 7.65 V &gt; V<sub>DD</sub> 不合理，取 0.349 V</span></li>
+          <li><span class="x">✗</span> 算完不檢查。<span class="o">✓ 一定要 CHECK V<sub>DSD</sub> 跟 V<sub>GSD</sub> − V<sub>TND</sub> 比</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec" id="vtc">
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 FINAL2</span>06 · 投影片 3-131～3-136（3-131～3-135 參考）· Voltage Transfer Characteristics</div>
+      <h2>反相器的電壓轉移特性<span class="h2-en">VOLTAGE TRANSFER CHARACTERISTICS</span></h2>
+      <p class="lede">把輸入當橫軸、輸出當縱軸畫出來（<button class="tm" data-t="電壓轉移特性">VTC</button>）：輸入小 → 輸出大，輸入大 → 輸出小，中間那段斜坡就是能放大的地方。</p>
+      <details class="ref-fold"><summary>參考（3-131～3-135）：增強型負載反相器的 VTC、Why 4 V、轉態點公式 (3.25)、空乏型負載</summary>
+        <div class="tf">
+          <div class="tf-txt"><ul class="kp">
+            <li><b>Why 4 V?</b>（3-131）由電路圖 V<sub>I</sub> = 0 → i<sub>DL</sub> = 0；由 M<sub>L</sub> 特性曲線 i<sub>D</sub> = K<sub>n</sub>(V<sub>DSL</sub> − V<sub>TNL</sub>)<sup>2</sup> = 0 → V<sub>DSL</sub> = V<sub>TNL</sub> = 1 V → V<sub>O</sub> = V<sub>DD</sub> − V<sub>DSL</sub> = 5 − 1 = 4 V。</li>
+            <li>(1) 隨著 V<sub>GSD</sub>↑（即 V<sub>I</sub>↑），根據 M<sub>D</sub> 特性曲線由 cutoff → Sat. → Triode（nonsaturation）。</li>
+            <li>(2) 跟 VTC 曲線的趨勢是對應的；類似 inverter。</li>
+            <li>(3) 接下來求 Transition point（Sat. → Triode 的轉換點）V<sub>It</sub>。</li>
+          </ul></div>
+          <div class="tf-figs"><div class="tf-fig" data-k3="vtcE"></div></div>
+        </div>
+        <div class="derive">
+          <h4>轉態點 V<sub>It</sub>（3-133、3-134）</h4>
+          <ol>
+            <li><span class="d-eq">V<sub>DSD</sub>(sat) = V<sub>GSD</sub> − V<sub>TND</sub>　(3.22)</span>
+              <div class="why">轉態點就是 M<sub>D</sub> 剛好在飽和邊界。</div></li>
+            <li><span class="d-eq">K<sub>nD</sub>[V<sub>GSD</sub> − V<sub>TND</sub>]<sup>2</sup> = K<sub>nL</sub>[V<sub>GSL</sub> − V<sub>TNL</sub>]<sup>2</sup></span>
+              <div class="why">位於 Transition Point，假設 M<sub>D</sub> 位於飽和區（M<sub>L</sub> 本來就在飽和區），兩個電流相等。</div></li>
+            <li><span class="d-eq">√(K<sub>nD</sub>/K<sub>nL</sub>) (V<sub>I</sub> − V<sub>TND</sub>) = V<sub>DD</sub> − V<sub>O</sub> − V<sub>TNL</sub>　(3.24)</span>
+              <div class="why">代 V<sub>GSD</sub> = V<sub>I</sub>、V<sub>GSL</sub> = V<sub>DSL</sub> = V<sub>DD</sub> − V<sub>O</sub>，兩邊開根號。</div></li>
+            <li><span class="d-eq">V<sub>Ot</sub> = V<sub>DSD</sub>(sat) = V<sub>It</sub> − V<sub>TND</sub></span>
+              <div class="why">在轉態點，輸出剛好等於飽和邊界。</div></li>
+            <li><span class="d-eq hi">V<sub>It</sub> = <span class="fr"><span>V<sub>DD</sub> − V<sub>TNL</sub> + V<sub>TND</sub>(1 + √(K<sub>nD</sub>/K<sub>nL</sub>))</span><span>1 + √(K<sub>nD</sub>/K<sub>nL</sub>)</span></span>　(3.25)</span>
+              <div class="why">把 V<sub>Ot</sub> 代回 (3.24) 解 V<sub>I</sub>。Example 3.9 數字：√5 = 2.236 → V<sub>It</sub> = 2.24 V。V<sub>I</sub> = 1.5 V &lt; 2.24（飽和）、5 V &gt; 2.24（非飽和），跟上一節的假設都對。</div></li>
+          </ol>
+        </div>
+        <ul class="kp"><li>3-135 空乏型負載（Fig 3.39）：Please refer the textbook for more detail analysis（pp161）。VTC 轉得更陡。</li></ul>
+        <div class="bench">
+          <h4>🎛 拉 V<sub>I</sub>：M<sub>D</sub> 在哪一區？（Example 3.9 數字）</h4>
+          <div id="kb-vtc"></div>
+        </div>
+      </details>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp">
+          <li><b>3-136</b> 反相器（R<sub>D</sub> 負載）的輸入輸出特性曲線：v<sub>I</sub> = v<sub>GS</sub>、v<sub>O</sub> = v<sub>DS</sub>。</li>
+          <li>v<sub>GS</sub> 很小 → v<sub>DS</sub> 很大（cutoff，v<sub>O</sub> = V<sub>DD</sub>）。</li>
+          <li>中間斜坡：Sat. region（負載線上 Q 往左上走）。</li>
+          <li>v<sub>GS</sub> 很大 → v<sub>DS</sub> 很小（non-sat. region）。</li>
+        </ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="vtcR"></div></div>
+      </div>
+      <div class="cases"><div class="case"><div class="case-h">cutoff<small>v<sub>I</sub> &lt; V<sub>TN</sub></small></div><div class="tf-fig" data-k3="llC"></div><div class="case-r">i<sub>D</sub> = 0，v<sub>O</sub> = V<sub>DD</sub>（平的高段）</div></div><div class="case"><div class="case-h">Sat. region<small>斜坡</small></div><div class="tf-fig" data-k3="llS"></div><div class="case-r">v<sub>I</sub> 一變 v<sub>O</sub> 變很多 → 拿來放大</div></div><div class="case"><div class="case-h">non-sat. region<small>v<sub>I</sub> 很大</small></div><div class="tf-fig" data-k3="llN"></div><div class="case-r">v<sub>O</sub> 很小（平的低段）→ 拿來當開關的「ON」</div></div></div>
+      <div class="pitfall">
+        <h4>常見錯誤</h4>
+        <ul>
+          <li><span class="x">✗</span> VTC 平的那兩段可以放大。<span class="o">✓ 只有中間斜坡（飽和區）能放大</span></li>
+          <li><span class="x">✗</span> 增強型負載反相器 V<sub>I</sub> = 0 時 V<sub>O</sub> = V<sub>DD</sub>。<span class="o">✓ M<sub>L</sub> 還要吃掉 V<sub>TNL</sub>：V<sub>O</sub> = 4 V（參考）</span></li>
+        </ul>
+      </div>
+      <div class="cf-wrap" id="cf-vtc">
+        <h3>🧠 觀念填充 06（不用算，用選的）</h3>
+        <div class="hw-list" data-bank="__CH38C" data-sec="vtc"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="check">
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 FINAL2</span>Errata · 講義檢查結果</div>
+      <h2>講義與板書檢查（請確認）<span class="h2-en">ERRATA</span></h2>
+      <p class="lede">3-110～3-116、3-122～3-136 和 12/15 板書逐頁看過；板書兩題、Design Example 3.8、Example 3.9（兩種輸入）、轉態點 (3.25) 都用程式驗算過，答案都對。下面請確認：</p>
+      <div class="pitfall">
+        <h4>① 12/15 乙班板書 Note (4)「I<sub>DQ</sub> = 0.1 (A)」</h4>
+        <ul><li>應為 <span class="o">I<sub>DQ</sub> = 0.1 mA</span>（前面兩題都寫 0.1 (mA)）。</li></ul>
+      </div>
+      <div class="pitfall">
+        <h4>② 3-124（參考）「variation in V<sub>DSQ</sub> is ±0.87 percent」</h4>
+        <ul><li>4.709～4.781 V 對中心 4.743 V 是 <span class="o">約 ±0.76%</span>（程式算）。這是課本原文，不影響結論（V<sub>DSQ</sub> 變化很小），請確認。</li></ul>
+      </div>
+      <div class="pitfall">
+        <h4>③ 3-131（參考）圖上「V<sub>It</sub> = 2.25 V」</h4>
+        <ul><li>用 Example 3.9 的數字代 (3.25) 是 <span class="o">2.24 V</span>（√5 = 2.236）。圖是課本示意，讀圖差一點點正常。</li></ul>
+      </div>
+    </section>
+
+    <section class="sec" id="glossary">
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 FINAL2</span>Glossary · 中英對照</div>
+      <h2>名詞中英對照表<span class="h2-en">GLOSSARY</span></h2>
+      <div class="glossary">
+        <div class="gl-row"><b>中文</b><span>English</span><code>符號</code></div>
+        <div class="gl-row"><b>偏壓設計</b><span>bias design</span><code>R_1, R_2, R_D</code></div>
+        <div class="gl-row"><b>工作點</b><span>Q-point (operating point)</span><code>(V_DSQ, I_DQ)</code></div>
+        <div class="gl-row"><b>負載線</b><span>load line</span><code>V_DD − I_D·R_D − V_DS = 0</code></div>
+        <div class="gl-row"><b>截距</b><span>intercept</span><code>I_D(INT), V_DS(INT)</code></div>
+        <div class="gl-row"><b>候選點</b><span>candidate operating points</span><code>—</code></div>
+        <div class="gl-row"><b>擺幅</b><span>signal swing</span><code>—</code></div>
+        <div class="gl-row"><b>靜態功率</b><span>quiescent (static) power</span><code>P = I_DQ·V_DD</code></div>
+        <div class="gl-row"><b>定電流源偏壓</b><span>constant-current biasing</span><code>I_Q</code></div>
+        <div class="gl-row"><b>增強型負載元件</b><span>enhancement load device</span><code>M_L</code></div>
+        <div class="gl-row"><b>驅動電晶體</b><span>driver transistor</span><code>M_D</code></div>
+        <div class="gl-row"><b>反相器</b><span>inverter</span><code>—</code></div>
+        <div class="gl-row"><b>電壓轉移特性</b><span>voltage transfer characteristic</span><code>v_O–v_I</code></div>
+        <div class="gl-row"><b>轉態點</b><span>transition point</span><code>V_It</code></div>
+        <div class="gl-row"><b>空乏型負載</b><span>depletion load device</span><code>—</code></div>
+      </div>
+    </section>
+
+    <section class="sec" id="quiz-sec">
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 FINAL2</span>自我檢查</div>
+      <h2>觀念小測驗<span class="h2-en">QUIZ · 中英對照</span></h2>
+      <p class="lede">8 題，中英對照，選項順序每次打亂。</p>
+      <div class="quiz" id="quiz"></div>
+    </section>
+
+    <footer class="foot">
+      <p>教材依據：Donald A. Neamen, <em>Microelectronics: Circuit Analysis and Design</em>, 4th ed.（McGraw-Hill），Chapter 3；2026 Fall 課程原講義 CH3 FINAL2（3-110～3-136）、12/15 板書（乙班為主）。內容照講義與板書重新整理、重畫。</p>
+    </footer>
+  </main>
+</div>
+<script src="../shared/app.js"></script>
+<script src="../shared/terms.js"></script>
+<script src="../shared/story.js"></script>
+<script src="../shared/tpic.js"></script>
+<script src="assets/ch3-kit.js"></script>
+<script src="assets/ch3-figs2.js"></script>
+<script src="assets/ch3-figs3.js"></script>
+<script src="assets/ch3-figs4.js"></script>
+<script src="assets/ch3-common.js"></script>
+<script src="assets/ch3-part8-concept.js"></script>
+<script src="../shared/hw.js"></script>
+<script src="../shared/exbook.js"></script>
+<script>
+__EXB.picker(document.getElementById('sec-pick'), [
+  { id: 'flow', no: '01', name: '設計流程', count: '填 8' },
+  { id: 'curve2r', no: '02', name: '曲線 → 電阻', count: '板書例題・填 8' },
+  { id: 'r2ll', no: '03', name: '負載線找 Q', count: '板書例題 2・填 8' },
+  { id: 'ccs', no: '04', name: '定電流源（參考）', count: '例題' },
+  { id: 'eload', no: '05', name: '增強型負載（參考）', count: '例題 2' },
+  { id: 'vtc', no: '06', name: 'VTC', count: '填 8' }
+], { key: 'ch3-part8', alwaysAll: ['check', 'glossary', 'quiz-sec'] });
+</script>
+<script src="assets/ch3-part8.js"></script>
+<script src="assets/ch3-part8-story.js"></script>
+<script src="../shared/sync.js"></script>
+<script src="../shared/annot.js"></script>
+<script src="../shared/track.js"></script>
+</body>
+</html>

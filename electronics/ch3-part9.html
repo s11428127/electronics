@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MOSFET 應用：反相器、NOR 閘、放大器與多級電路</title>
+<meta name="description" content="電子學 CH3 PART 9（原講義 CH3 FINAL2 投影片 3-137～3-161）：3.3 MOSFET 應用（開關、NMOS 反相器 Ex 3.12、NOR 閘 Example 3.13、CMOS、小訊號放大器）與 3.5 多級電路（串接 Design Example 3.17、疊接 Design Example 3.18）。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/app.css">
+<link rel="stylesheet" href="../shared/story.css">
+</head>
+<body data-subject="electronics" data-look="clean">
+<div class="topbar">
+  <div class="topbar-in">
+    <nav class="crumbs" aria-label="所在位置">
+      <a href="../index.html">主頁</a><span>›</span><a href="index.html">電子學</a><span>›</span><b>CH3 PART 9</b>
+    </nav>
+    <span class="spacer"></span>
+    <button class="btn" id="theme-btn" type="button" aria-label="切換明暗主題">明 / 暗</button>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="rail" aria-label="章節導覽">
+    <div class="rail-title">CH3 PART 9</div>
+    <ol>
+      <li><a href="#story-sec"><i>▶</i>故事模式（先看這個）</a></li>
+      <li><a href="#terms-pic"><i>🖼</i>名詞圖鑑</a></li>
+      <li><a href="#inv"><i>01</i>開關與 NMOS 反相器</a></li>
+      <li><a href="#nor"><i>02</i>NOR 閘與 CMOS</a></li>
+      <li><a href="#amp"><i>03</i>小訊號放大器</a></li>
+      <li><a href="#multi"><i>04</i>多級：串接 Design 3.17</a></li>
+      <li><a href="#cascode"><i>05</i>疊接 Design 3.18（參考）</a></li>
+      <li><a href="#check"><i>!</i>講義勘誤</a></li>
+      <li><a href="#glossary"><i>★</i>名詞中英對照</a></li>
+      <li><a href="#quiz-sec"><i>✓</i>觀念小測驗</a></li>
+    </ol>
+  </nav>
+  <main>
+    <div class="hero">
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 FINAL2</span>Chapter 3 · 3.3、3.5 · 投影片 3-137～3-161</div>
+      <h1>MOSFET 應用：開關、邏輯閘、放大器、多級電路</h1>
+      <p class="sub">同一顆 MOSFET，放在<strong>截止／非飽和</strong>兩端切換＝開關、邏輯閘；放在<strong>飽和區</strong>中間＝放大器。多顆串起來就是多級放大器。</p>
+      <div class="hero-meta">
+        <span class="chip h">🎯 第 4 次（期末）考試範圍</span>
+        <span class="chip">17 個畫面的故事模式</span>
+        <span class="chip">每種情況一張圖</span>
+        <span class="chip">2 個互動模組</span>
+        <span class="chip">講義例題 4 題（照講義算式）</span>
+        <span class="chip">填充 32 題</span>
+      </div>
+      <div class="lec-links"><a href="ch3-part8.html">⏮ CH3 PART 8：偏壓設計、負載線三步驟</a><a href="ch4-part1.html">⏭ CH4 PART 1：小訊號參數 g<sub>m</sub>、r<sub>o</sub></a></div>
+      <p class="note">3-137～3-161 老師上課沒寫板書（12/16 直接進 CH4），這頁照講義的算式和過程整理。標「參考」的（3-144 CMOS NOR、3-155～3-161 疊接）照樣寫完，但不出觀念填充。</p>
+    </div>
+
+    <section class="sec" id="story-sec">
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 FINAL2</span>Story mode · 先看這段，再往下讀</div>
+      <h2>17 個畫面看懂這一段<span class="h2-en">THE STORY IN 17 SCENES</span></h2>
+      <p class="lede">點畫面（或往左滑）前進一步，點左邊四分之一退回。</p>
+      <div id="story"></div>
+    </section>
+
+    <section class="sec" id="terms-pic">
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 FINAL2</span>Picture glossary · 每個名詞一張圖</div>
+      <h2>名詞圖鑑：先看圖認名詞<span class="h2-en">TERMS IN PICTURES</span></h2>
+      <div class="tpic" data-set="e39"></div>
+    </section>
+
+    <div class="sec-pick" id="sec-pick"></div>
+
+    <section class="sec" id="inv">
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 FINAL2</span>01 · 投影片 3-137～3-139 · 3.3 基本 MOSFET 應用 · 3.3.1 NMOS 反相器 · Ex 3.12</div>
+      <h2>電晶體當開關：NMOS 反相器<span class="h2-en">TRANSISTOR SWITCH · NMOS INVERTER</span></h2>
+      <p class="lede">v<sub>I</sub> 低 → 截止、輸出 V<sub>DD</sub>；v<sub>I</sub> 高 → 非飽和、輸出趨近 0。輸入高輸出低，所以叫<button class="tm" data-t="反相器">反相器</button>。</p>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp">
+          <li><b>MOSFET 之應用</b>（3-137）：(a) 切換電流、電壓、功率（在<b>截止區／非飽和區</b>之間快速切換＝開／關）；(b) 執行數位邏輯功能；(c) 放大時變的小訊號（在<b>飽和區</b>工作點附近做線性放大）。</li>
+          <li>Transistor Switch：1. 反相器（類比開關概念）2. NMOS 傳輸閘 3. CMOS 傳輸閘（數位開關概念，CH16）。</li>
+          <li>電晶體開關：<b>高速、高可靠度</b>（相較機械式開關）。</li>
+          <li>GATE 電壓太大 → 電流太大 → V<sub>DS</sub> 會變小 → 不符合飽和條件 → 只能在非飽和區。</li>
+        </ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="invSw"></div></div>
+      </div>
+      <div class="cases"><div class="case"><div class="case-h">v<sub>I</sub> = 0 &lt; V<sub>TN</sub><small>(i.e. v<sub>I</sub> = V<sub>GS</sub>)</small></div><div class="tf-fig" data-k3="invOff"></div><div class="case-r">I<sub>D</sub> = 0，v<sub>O</sub> = V<sub>DS</sub> = V<sub>DD</sub>（在截止區）</div></div><div class="case"><div class="case-h">v<sub>I</sub> = V<sub>DD</sub><small>非飽和</small></div><div class="tf-fig" data-k3="invOn"></div><div class="case-r">v<sub>O</sub> = V<sub>DS</sub> = V<sub>DD</sub> − I<sub>D</sub>R<sub>D</sub>（很小，趨近 0）</div></div></div>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp">
+          <li><b>Fig 3.45 分析</b>（3-138）：</li>
+          <li>1. 若 v<sub>I</sub> &lt; V<sub>TN</sub> ⇒ NMOS cutoff ⇒ i<sub>D</sub> = 0、v<sub>O</sub> = V<sub>DD</sub> ⇒ P<sub>NMOS</sub> = 0（電晶體無功率消耗）。</li>
+          <li>2. v<sub>I</sub> &gt; V<sub>TN</sub> ⇒ NMOS turn on（Sat. region，∵ v<sub>DS</sub> &gt; v<sub>DS(sat)</sub> = V<sub>GS</sub> − V<sub>TN</sub>）；v<sub>I</sub>↑ → i<sub>D</sub>↑ → v<sub>DS</sub> = v<sub>O</sub>↓（最後會往 non-saturation 移動）。</li>
+          <li>3. v<sub>I</sub> = V<sub>DD</sub> ⇒ NMOS is belong to non-sat. ⇒ i<sub>D</sub> is maximum ⇒ v<sub>O</sub>（i.e. v<sub>DS</sub>）is minimum。</li>
+          <li>把 MOSFET 當開關使用：即輸入 v<sub>I</sub> = v<sub>GS</sub> 控制使 MOSFET 操作在截止區和非飽和區（實際上還是需要用數值判斷）。</li>
+        </ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="inv"></div></div>
+      </div>
+      <div class="fgrid"><div class="fcard key"><div class="mx">i<sub>D</sub> = K<sub>n</sub>[2(v<sub>I</sub> − V<sub>TN</sub>)v<sub>O</sub> − v<sub>O</sub><sup>2</sup>]</div><div class="fcap">非飽和（v<sub>GS</sub> = v<sub>I</sub>、v<sub>DS</sub> = v<sub>O</sub>）</div></div><div class="fcard key"><div class="mx">v<sub>O</sub> = V<sub>DD</sub> − i<sub>D</sub>R<sub>D</sub></div><div class="fcap">輸出迴路</div></div><div class="fcard"><div class="mx">v<sub>O</sub> = v<sub>DS</sub> &lt; v<sub>DS(sat)</sub> = V<sub>DD</sub> − V<sub>TN</sub></div><div class="fcap">NOTE：v<sub>I</sub> = V<sub>DD</sub> 時非飽和的條件</div></div></div>
+      <div class="wx">
+        <div class="wx-h"><span class="tag">Ex 3.12</span>NMOS 反相器：求 K<sub>n</sub> 與電晶體功率</div>
+        <div class="wx-q has-fig"><div><p>Fig 3.45 反相器，V<sub>DD</sub> = 5 V、R<sub>D</sub> = 500 Ω，V<sub>TN</sub> = 1 V。(a) 求導電參數 K<sub>n</sub>，使 v<sub>I</sub> = 5 V 時 v<sub>O</sub> = 0.2 V。(b) 電晶體消耗功率多少？</p><p class="q-en">For the MOS inverter circuit shown in Figure 3.45, assume the circuit values are V<sub>DD</sub> = 5 V and R<sub>D</sub> = 500 Ω. The threshold voltage of the transistor is V<sub>TN</sub> = 1 V. (a) Determine the value of the conduction parameter K<sub>n</sub> such that v<sub>O</sub> = 0.2 V when v<sub>I</sub> = 5 V. (b) What is the power dissipated in the transistor? (Ans. (a) K<sub>n</sub> = 6.15 mA/V<sup>2</sup>, (b) P = 1.92 mW)</p><ul class="wx-gv"><li>V<sub>DD</sub> = 5 V</li><li>R<sub>D</sub> = 500 Ω = 0.5 kΩ</li><li>V<sub>TN</sub> = 1 V</li><li>v<sub>I</sub> = 5 V → v<sub>O</sub> = 0.2 V</li></ul></div><div class="tf-fig" data-k3="invOn"></div></div>
+        <ol class="wx-steps">
+          <li><div class="wt">Transistor in nonsaturation（V<sub>DS</sub> = 0.2 V、V<sub>GS</sub> = 5 V）</div><div class="mx">i<sub>D</sub> = K<sub>n</sub>[2(v<sub>GS</sub> − V<sub>TN</sub>)v<sub>DS</sub> − v<sub>DS</sub><sup>2</sup>]</div><div class="why">0.2 V &lt; 5 − 1 = 4 V，一定是非飽和。</div></li>
+          <li><div class="wt">(a) 輸出迴路代入電流</div><div class="mx">V<sub>O</sub> = V<sub>DD</sub> − I<sub>D</sub>R<sub>D</sub> = V<sub>DD</sub> − K<sub>n</sub>R<sub>D</sub>[2(V<sub>GS</sub> − V<sub>TN</sub>)V<sub>DS</sub> − V<sub>DS</sub><sup>2</sup>]</div></li>
+          <li><div class="wt">代數字</div><div class="mx">0.2 = 5 − K<sub>n</sub>(0.5)[2(5 − 1)(0.2) − (0.2)<sup>2</sup>] ⇒ <b>K<sub>n</sub> = 6.154 mA/V<sup>2</sup></b></div><div class="why">中括號 = 1.6 − 0.04 = 1.56，K<sub>n</sub> = 4.8/(0.5 × 1.56)。R<sub>D</sub> 用 kΩ，K<sub>n</sub> 就是 mA/V<sup>2</sup>。</div></li>
+          <li><div class="wt">(b) 電流</div><div class="mx">I<sub>D</sub> = (6.154)[2(5 − 1)(0.2) − (0.2)<sup>2</sup>] = <b>9.60 mA</b></div></li>
+          <li><div class="wt">電晶體功率</div><div class="mx">P = I<sub>D</sub>V<sub>DS</sub> = (9.60)(0.2) = <b>1.92 mW</b></div><div class="why">電晶體兩端只有 0.2 V，功率很小；大部分功率在 R<sub>D</sub> 上。</div></li>
+        </ol>
+        <div class="wx-ans">答案：(a) K<sub>n</sub> = 6.15 mA/V<sup>2</sup>　(b) P = 1.92 mW（程式驗算過，跟課本答案一致）</div>
+      </div>
+      <div class="bench">
+        <h4>🎛 拉 v<sub>I</sub>：反相器輸出（Ex 3.12 數字）</h4>
+        <div id="kb-inv"></div>
+      </div>
+      <div class="howto">
+        <h4>反相器（開關）題</h4>
+        <ol>
+          <li>v<sub>I</sub> &lt; V<sub>TN</sub>：截止，v<sub>O</sub> = V<sub>DD</sub>。</li>
+          <li>v<sub>I</sub> = V<sub>DD</sub>（高）：假設非飽和，i<sub>D</sub> = K<sub>n</sub>[2(v<sub>I</sub> − V<sub>TN</sub>)v<sub>O</sub> − v<sub>O</sub><sup>2</sup>] 代進 v<sub>O</sub> = V<sub>DD</sub> − i<sub>D</sub>R<sub>D</sub>。</li>
+          <li>CHECK：v<sub>O</sub> &lt; v<sub>I</sub> − V<sub>TN</sub>。</li>
+          <li>電晶體功率 P = I<sub>D</sub>V<sub>DS</sub>。</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>常見錯誤</h4>
+        <ul>
+          <li><span class="x">✗</span> v<sub>I</sub> = V<sub>DD</sub> 時用飽和公式。<span class="o">✓ 閘極電壓大 → V<sub>DS</sub> 小 → 非飽和</span></li>
+          <li><span class="x">✗</span> 電晶體功率 = I<sub>D</sub> × V<sub>DD</sub>。<span class="o">✓ 只算電晶體兩端：I<sub>D</sub> × V<sub>DS</sub></span></li>
+          <li><span class="x">✗</span> 開關要用飽和區。<span class="o">✓ 開關＝截止和非飽和；飽和是放大用的</span></li>
+        </ul>
+      </div>
+      <div class="cf-wrap" id="cf-inv">
+        <h3>🧠 觀念填充 01（不用算，用選的）</h3>
+        <div class="hw-list" data-bank="__CH39C" data-sec="inv"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="nor">
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 FINAL2</span>02 · 投影片 3-140～3-144 · 3.3.2 數位邏輯閘 · Example 3.13 · CMOS</div>
+      <h2>NOR 閘與 CMOS<span class="h2-en">DIGITAL LOGIC GATE · NOR · CMOS</span></h2>
+      <p class="lede">兩個 NMOS 反相器並聯（Fig 3.46）：只要有一個輸入是高，那顆就導通把輸出拉低 → <button class="tm" data-t="邏輯閘">NOR 閘</button>。</p>
+      <div class="cases">
+        <div class="case"><div class="case-h">1. V<sub>1</sub> = V<sub>2</sub> = 0<small>M<sub>1</sub>、M<sub>2</sub> cut off</small></div><div class="tf-fig" data-k3="nor00"></div><div class="case-r">V<sub>O</sub> = V<sub>DD</sub>（High）</div></div>
+        <div class="case"><div class="case-h">2. V<sub>1</sub> = 5 V（High）、V<sub>2</sub> = 0<small>M<sub>1</sub> non-sat（I<sub>D1</sub> &gt; 0）、M<sub>2</sub> cut off</small></div><div class="tf-fig" data-k3="nor10"></div><div class="case-r">V<sub>O</sub> ≃ 0（Low）（∵ V<sub>DS1</sub> 很小）</div></div>
+        <div class="case"><div class="case-h">3. V<sub>1</sub> = 0、V<sub>2</sub> = 5 V（High）<small>M<sub>1</sub> cut off、M<sub>2</sub> non-sat（I<sub>D2</sub> &gt; 0）</small></div><div class="tf-fig" data-k3="nor01"></div><div class="case-r">V<sub>O</sub> ≃ 0（Low）（∵ V<sub>DS2</sub> 很小）</div></div>
+        <div class="case"><div class="case-h">4. V<sub>1</sub> = V<sub>2</sub> = 5 V（High）<small>M<sub>1</sub>、M<sub>2</sub> non-sat</small></div><div class="tf-fig" data-k3="nor11"></div><div class="case-r">V<sub>O</sub> ≃ 0（Low）（CHECK!! non-sat：V<sub>DS</sub> &lt; V<sub>GS</sub> − V<sub>TN</sub>）</div></div>
+      </div>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp">
+          <li><b>Table 3.2</b> 表示各種輸入對應的輸出：就正邏輯系統而言，該電路可執行反或閘（NOR Gate），稱為雙輸入 NOR 邏輯電路。</li>
+          <li>Remark：在實際的 NMOS 邏輯電路中，R<sub>D</sub> 可被另一個 NMOS 電晶體取代。</li>
+        </ul>
+          <div class="glossary"><div class="gl-row"><b>V<sub>1</sub> (V)</b><span>V<sub>2</sub> (V)</span><code>V_O (V)</code></div><div class="gl-row"><b>0</b><span>0</span><code>High</code></div><div class="gl-row"><b>5</b><span>0</span><code>Low</code></div><div class="gl-row"><b>0</b><span>5</span><code>Low</code></div><div class="gl-row"><b>5</b><span>5</span><code>Low</code></div></div>
+        </div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="nor"></div></div>
+      </div>
+      <div class="wx">
+        <div class="wx-h"><span class="tag">EXAMPLE 3.13</span>數位邏輯閘在各種輸入下的電流與電壓</div>
+        <div class="wx-q has-fig"><div><p>Fig 3.46 電路 R<sub>D</sub> = 20 kΩ，電晶體 K<sub>n</sub> = 0.1 mA/V<sup>2</sup>、V<sub>TN</sub> = 0.8 V、λ = 0。求各種輸入下的電流與輸出電壓。</p><p class="q-en">Determine the currents and voltages in a digital logic gate, for various input conditions. Consider the circuit shown in Figure 3.46 with circuit and transistor parameters R<sub>D</sub> = 20 kΩ, K<sub>n</sub> = 0.1 mA/V<sup>2</sup>, V<sub>TN</sub> = 0.8 V, and λ = 0.</p><ul class="wx-gv"><li>V<sub>DD</sub> = 5 V</li><li>R<sub>D</sub> = 20 kΩ</li><li>K<sub>n</sub> = 0.1 mA/V<sup>2</sup></li><li>V<sub>TN</sub> = 0.8 V</li></ul></div><div class="tf-fig" data-k3="nor10"></div></div>
+        <ol class="wx-steps">
+          <li><div class="wt">V<sub>1</sub> = V<sub>2</sub> = 0</div><div class="mx">M<sub>1</sub>、M<sub>2</sub> cut off ⇒ <b>V<sub>O</sub> = V<sub>DD</sub> = 5 V</b></div></li>
+          <li><div class="wt">V<sub>1</sub> = 5 V、V<sub>2</sub> = 0：M<sub>1</sub> biased in the nonsaturation region</div><div class="mx">I<sub>R</sub> = I<sub>D1</sub> = <span class="fr"><span>5 − V<sub>O</sub></span><span>R<sub>D</sub></span></span> = K<sub>n</sub>[2(V<sub>1</sub> − V<sub>TN</sub>)V<sub>O</sub> − V<sub>O</sub><sup>2</sup>]</div><div class="why">(CHECK!!) non-sat region：V<sub>DS</sub> &lt; V<sub>GS</sub> − V<sub>TN</sub>。R<sub>D</sub> 的電流全部流進 M<sub>1</sub>。</div></li>
+          <li><div class="wt">解 V<sub>O</sub></div><div class="mx">(5 − V<sub>O</sub>)/20 = 0.1[2(4.2)V<sub>O</sub> − V<sub>O</sub><sup>2</sup>] ⇒ <b>V<sub>O</sub> = 0.29 V</b></div><div class="why">整理成 2V<sub>O</sub><sup>2</sup> − 17.8V<sub>O</sub> + 5 = 0，取小的根（大的根 8.6 V 超過 V<sub>DD</sub>）。0.29 &lt; 4.2 ✓ 非飽和。</div></li>
+          <li><div class="wt">電流</div><div class="mx">I<sub>R</sub> = I<sub>D1</sub> = <span class="fr"><span>5 − 0.29</span><span>20</span></span> = <b>0.236 mA</b></div></li>
+          <li><div class="wt">V<sub>1</sub> = 0、V<sub>2</sub> = 5 V（相似）</div><div class="mx">V<sub>O</sub> = 0.29 V、I<sub>R</sub> = I<sub>D2</sub> = 0.236 mA</div><div class="why">兩顆一樣，換一顆導通結果相同。</div></li>
+          <li><div class="wt">V<sub>1</sub> = V<sub>2</sub> = 5 V：I<sub>R</sub> = I<sub>D1</sub> + I<sub>D2</sub></div><div class="mx"><span class="fr"><span>5 − V<sub>O</sub></span><span>R<sub>D</sub></span></span> = K<sub>n</sub>[2(V<sub>1</sub> − V<sub>TN</sub>)V<sub>O</sub> − V<sub>O</sub><sup>2</sup>] + K<sub>n</sub>[2(V<sub>2</sub> − V<sub>TN</sub>)V<sub>O</sub> − V<sub>O</sub><sup>2</sup>]<br>⇒ <b>V<sub>O</sub> = 0.147 V</b></div><div class="why">兩顆並聯分擔電流，輸出被拉得更低（4V<sub>O</sub><sup>2</sup> − 34.6V<sub>O</sub> + 5 = 0 取小根）。</div></li>
+          <li><div class="wt">電流</div><div class="mx">I<sub>R</sub> = <span class="fr"><span>5 − 0.147</span><span>20</span></span> = <b>0.243 mA</b>、I<sub>D1</sub> = I<sub>D2</sub> = <span class="fr"><span>I<sub>R</sub></span><span>2</span></span> = <b>0.121 mA</b></div></li>
+        </ol>
+        <div class="wx-ans">答案：00 → 5 V；10、01 → 0.29 V、0.236 mA；11 → 0.147 V、I<sub>R</sub> = 0.243 mA、各 0.121 mA（程式驗算過）。Remark：任一顆導通就在非飽和區，V<sub>DS</sub> &lt; V<sub>DS(sat)</sub>，V<sub>O</sub> is low state。實際 MOS 邏輯閘大多是 CMOS 做的。</div>
+      </div>
+      <div class="bench">
+        <h4>🎛 切輸入 V<sub>1</sub>、V<sub>2</sub>：NOR 閘（Example 3.13 數字）</h4>
+        <div id="kb-nor"></div>
+      </div>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp">
+          <li><b>SUMMARY（3-142）</b>老師的四個問題（答案是我照 3-137 補的 <span class="add">補</span>）：</li>
+          <li>(1) 當反相放大器操作在哪些區？→ <b>飽和區</b>。</li>
+          <li>(2) 當開關操作在哪些區？→ <b>截止區、非飽和區</b>（兩端切換）。</li>
+          <li>(3) 當反相閘邏輯電路操作在哪些區？→ <b>截止區、非飽和區</b>（High = 截止、Low = 非飽和）。</li>
+          <li>(4) 輸入 AC 變化 v<sub>i</sub>（要線性放大），工作點在哪一區？→ <b>飽和區</b>。</li>
+        </ul></div>
+      </div>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp">
+          <li><b>CMOS Inverter</b>（3-143）：p-channel enhancement-mode 電晶體也可以當負載元件，組成 complementary MOS（<button class="tm" data-t="CMOS">CMOS</button>）反相器；complementary 指同一電路裡 n 通道、p 通道都有用到。</li>
+          <li>CMOS technology is used extensively in both analog and digital electronic circuits.</li>
+        </ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="cmos"></div></div>
+      </div>
+      <details class="ref-fold"><summary>參考（3-144）：2-Input CMOS NOR Logic Gate</summary>
+        <ul class="kp"><li>NMOS 與 PMOS 成對出現！真值表跟 NMOS NOR 一樣：00 → High、10 → Low、01 → Low、11 → Low。</li><li>講義附的延伸：CMOS Logic Gate Design 影片、Electronics III 課程（電子學 III 會再教）。</li></ul>
+      </details>
+      <div class="pitfall">
+        <h4>常見錯誤</h4>
+        <ul>
+          <li><span class="x">✗</span> 兩個輸入都高時 V<sub>O</sub> 跟一個高時一樣。<span class="o">✓ 兩顆分擔電流，V<sub>O</sub> 更低（0.147 &lt; 0.29 V）</span></li>
+          <li><span class="x">✗</span> NOR 的 Low 是 0 V。<span class="o">✓ 只是「很小」（0.29 V），不是剛好 0</span></li>
+          <li><span class="x">✗</span> 兩顆都導通時 I<sub>R</sub> 加倍。<span class="o">✓ I<sub>R</sub> 只從 0.236 變 0.243 mA，兩顆各分一半</span></li>
+        </ul>
+      </div>
+      <div class="cf-wrap" id="cf-nor">
+        <h3>🧠 觀念填充 02（不用算，用選的）</h3>
+        <div class="hw-list" data-bank="__CH39C" data-sec="nor"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="amp">
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 FINAL2</span>03 · 投影片 3-145～3-147 · 3.3.3 MOSFET 小訊號放大器</div>
+      <h2>MOSFET 小訊號放大器<span class="h2-en">SMALL-SIGNAL AMPLIFIER</span></h2>
+      <p class="lede">MOSFET 配電阻、電容，就能把微小的時變訊號放大（Fig 3.47 共源極 CS）。v<sub>i</sub> 一變，Q 就沿著負載線上下走。</p>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp">
+          <li>v<sub>i</sub>：小訊號；C<sub>C</sub>：<button class="tm" data-t="耦合電容">耦合電容</button>（coupling capacitor）。</li>
+          <li>C<sub>C</sub> 之功能：隔離 v<sub>i</sub> 中之直流成分，將交流訊號耦合至 Gate，而不影響 NMOS 之偏壓情況。</li>
+          <li>R<sub>1</sub>、R<sub>2</sub>、R<sub>D</sub>：NMOS 之外部偏壓電阻，可決定直流工作點 Q。</li>
+        </ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="amp347"></div></div>
+      </div>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp">
+          <li>(b) 圖（3-146）：選定 R<sub>1</sub>、R<sub>2</sub> 後即可決定 V<sub>GS</sub>（V<sub>GSQ</sub>），和負載線相交點 Q 即為直流工作點。</li>
+          <li>As the v<sub>i</sub> changes over time, the Q-point will move up and down the line（3-147）。</li>
+          <li><b>Remark</b>：1. 負載線之斜率 = −1/R<sub>D</sub>（y = mx + c）。2. CS Amplifier 之 Input：Gate、Source；Output：Drain、Source。3. MOSFET 當放大器使用時<b>必需偏壓於 Sat. region</b>。4. 訊號增益由電晶體參數（小信號模型參數）、外部電阻 R<sub>1</sub>、R<sub>2</sub>、R<sub>D</sub> 所決定。</li>
+        </ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="ampLL"></div></div>
+      </div>
+      <div class="fgrid"><div class="fcard key"><div class="mx">斜率 = −<span class="fr"><span>1</span><span>R<sub>D</sub></span></span></div><div class="fcap">負載線 I<sub>D</sub> = −V<sub>DS</sub>/R<sub>D</sub> + V<sub>DD</sub>/R<sub>D</sub></div></div><div class="fcard"><div class="mx">輸入 G–S、輸出 D–S</div><div class="fcap">CS 放大器</div></div><div class="fcard"><div class="mx">V<sub>GS</sub> = V<sub>GSQ</sub> ± 小訊號</div><div class="fcap">Q 在 V<sub>GS</sub><sup>+</sup>、V<sub>GS</sub><sup>−</sup> 兩條曲線間擺</div></div></div>
+      <div class="howto">
+        <h4>看懂放大器的圖</h4>
+        <ol>
+          <li>直流：R<sub>1</sub>、R<sub>2</sub> 定 V<sub>GSQ</sub>，負載線定 Q（要在飽和區）。</li>
+          <li>交流：v<sub>i</sub> 經 C<sub>C</sub> 加到閘極，V<sub>GS</sub> 在 V<sub>GSQ</sub> 上下擺。</li>
+          <li>Q 沿負載線上下走：I<sub>D</sub> 在 I<sub>DQ</sub><sup>±</sup>、V<sub>DS</sub> 在 V<sub>DS</sub><sup>∓</sup> 之間（反相）。</li>
+          <li>增益怎麼算：CH4 小訊號模型（g<sub>m</sub>、r<sub>o</sub>）。</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>常見錯誤</h4>
+        <ul>
+          <li><span class="x">✗</span> 耦合電容是用來濾波的。<span class="o">✓ 是擋直流、讓交流過，不影響偏壓</span></li>
+          <li><span class="x">✗</span> 負載線斜率 −R<sub>D</sub>。<span class="o">✓ −1/R<sub>D</sub></span></li>
+          <li><span class="x">✗</span> V<sub>GS</sub> 變大時 V<sub>DS</sub> 也變大。<span class="o">✓ I<sub>D</sub>↑ → V<sub>DS</sub>↓，輸出反相</span></li>
+        </ul>
+      </div>
+      <div class="cf-wrap" id="cf-amp">
+        <h3>🧠 觀念填充 03（不用算，用選的）</h3>
+        <div class="hw-list" data-bank="__CH39C" data-sec="amp"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="multi">
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 FINAL2</span>04 · 投影片 3-148～3-154 · 3.5 多級 MOSFET 電路 · 串接 · Design Example 3.17</div>
+      <h2>多級電路：串接 CS + CD<span class="h2-en">MULTISTAGE · CASCADE · DESIGN EXAMPLE 3.17</span></h2>
+      <p class="lede">一級做不到全部（增益高、頻寬寬、阻抗對），就接兩級：<button class="tm" data-t="多級放大器">多級放大器</button>。前面 CS 放大、後面 CD 推負載（<button class="tm" data-t="串接">串接</button>）。</p>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp">
+          <li><b>多級放大器之功能</b>（3-148）：增益與頻寬呈反比，是電路與電晶體物理限制的結果。</li>
+          <li>1. 改善單級放大器頻率響應差之特性（單級無法同時兼顧<b>高增益</b>與<b>寬頻寬</b>）。</li>
+          <li>2. 改變總電壓增益（總電壓增益 = <b>各級增益的乘積</b>）。</li>
+          <li>3. 改變輸出或輸入阻抗（調整整體的輸入、輸出阻抗，讓電路之間正確匹配）。</li>
+          <li>兩級放大器（Fig 3.51）常見的有<b>串接</b>與<b>疊接</b>。</li>
+        </ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="stage2"></div></div>
+      </div>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp">
+          <li>3.5.1 串接組態（Cascade Configuration，3-149）：Fig 3.52 為 <b>CS + CD</b> 的串接電路。</li>
+          <li><b>CS</b>：高電壓增益，但高頻響應差（輸出阻抗偏大）。</li>
+          <li><b>CD</b>：電壓隨耦（A<sub>v</sub> ≈ 1），低輸出阻抗，故 A<sub>I</sub>（電流增益）甚高且高頻響應佳，常用於輸出級（output stage）。</li>
+          <li>分析方法與單一電晶體電路直流分析類似 → Example 3.17（老師說自行參考，下面照講義 3-150～3-154 寫完）。</li>
+        </ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="casc"></div></div>
+      </div>
+      <div class="derive">
+        <h4>KEYS FOR SOLUTION（3-150 板書）</h4>
+        <ol>
+          <li><span class="d-eq">V<sub>DS2</sub> 知 → V<sub>S2</sub> 可求 → 求出 R<sub>S2</sub></span>
+            <div class="why">M<sub>2</sub> 汲極直接接 V<sup>+</sup> = 5 V，V<sub>S2</sub> = 5 − 6 = −1 V。</div></li>
+          <li><span class="d-eq">I<sub>D2</sub> 知（飽和）→ V<sub>GS2</sub> 可求，再配合 V<sub>S2</sub> → 求出 V<sub>G2</sub>，且 V<sub>G2</sub> = V<sub>D1</sub> → 可求出 R<sub>D1</sub></span>
+            <div class="why">I<sub>D2</sub> = K<sub>n</sub>(V<sub>GS2</sub> − V<sub>TN</sub>)<sup>2</sup>；第一級汲極直接接第二級閘極。</div></li>
+          <li><span class="d-eq">V<sub>D1</sub> 被求出 → 可求 V<sub>S1</sub>（再配合 V<sub>DS1</sub> = 6 V），再配合 V<sup>−</sup> → 可求 R<sub>S1</sub></span>
+            <div class="why">R<sub>S1</sub> 下面接 V<sup>−</sup> = −5 V。</div></li>
+          <li><span class="d-eq">I<sub>D1</sub> 已知（飽和）→ V<sub>GS1</sub> 可求出，並配合 V<sub>S1</sub> → 可求出 V<sub>G1</sub></span>
+            <div class="why">最後用分壓式解 R<sub>1</sub>、R<sub>2</sub>。</div></li>
+          <li><span class="d-eq hi">(V<sup>+</sup> − V<sup>−</sup>) × <span class="fr"><span>R<sub>2</sub></span><span>R<sub>1</sub> + R<sub>2</sub></span></span> + V<sup>−</sup> = V<sub>G1</sub>　→　(V<sup>+</sup> − V<sup>−</sup>) × <span class="fr"><span>R<sub>1</sub>R<sub>2</sub></span><span>R<sub>1</sub> + R<sub>2</sub></span></span> × <span class="fr"><span>1</span><span>R<sub>1</sub></span></span> + V<sup>−</sup> = V<sub>G1</sub></span>
+            <div class="why">分壓從 V<sup>−</sup> 起算（不是從地）。又是「湊並聯」：R<sub>1</sub>∥R<sub>2</sub> = R<sub>i</sub> = 100 kΩ。</div></li>
+        </ol>
+      </div>
+      <div class="wx">
+        <div class="wx-h"><span class="tag">DESIGN EXAMPLE 3.17</span>2-Stage Cascade Amplifier（Bias Design）</div>
+        <div class="wx-q has-fig"><div><p>Fig 3.52，K<sub>n1</sub> = 500 μA/V<sup>2</sup>、K<sub>n2</sub> = 200 μA/V<sup>2</sup>、V<sub>TN1</sub> = V<sub>TN2</sub> = 1.2 V、λ = 0。設計使 I<sub>DQ1</sub> = 0.2 mA、I<sub>DQ2</sub> = 0.5 mA、V<sub>DSQ1</sub> = V<sub>DSQ2</sub> = 6 V、R<sub>i</sub> = R<sub>1</sub>∥R<sub>2</sub> = 100 kΩ，R<sub>Si</sub> = 4 kΩ。給兩個工作點，Find R<sub>S2</sub>、V<sub>GS2</sub>、V<sub>G2</sub>、V<sub>D1</sub>、R<sub>D1</sub>、R<sub>S1</sub>、V<sub>GS1</sub>、R<sub>1</sub>、R<sub>2</sub>。</p><p class="q-en">Objective: Design the biasing of a multistage MOSFET circuit to meet specific requirements. Consider the circuit shown in Figure 3.52 with transistor parameters K<sub>n1</sub> = 500 μA/V<sup>2</sup>, K<sub>n2</sub> = 200 μA/V<sup>2</sup>, V<sub>TN1</sub> = V<sub>TN2</sub> = 1.2 V, and λ<sub>1</sub> = λ<sub>2</sub> = 0. Design the circuit such that I<sub>DQ1</sub> = 0.2 mA, I<sub>DQ2</sub> = 0.5 mA, V<sub>DSQ1</sub> = V<sub>DSQ2</sub> = 6 V, and R<sub>i</sub> = 100 kΩ. Let R<sub>Si</sub> = 4 kΩ.</p><ul class="wx-gv"><li>V<sup>+</sup> = 5 V、V<sup>−</sup> = −5 V</li><li>I<sub>DQ1</sub> = 0.2 mA、I<sub>DQ2</sub> = 0.5 mA</li><li>V<sub>DSQ1</sub> = V<sub>DSQ2</sub> = 6 V</li><li>R<sub>1</sub>∥R<sub>2</sub> = 100 kΩ</li><li>K<sub>n1</sub> = 0.5、K<sub>n2</sub> = 0.2 mA/V<sup>2</sup></li><li>V<sub>TN</sub> = 1.2 V</li></ul></div><div class="tf-fig" data-k3="casc"></div></div>
+        <ol class="wx-steps">
+          <li><div class="wt">For output transistor M<sub>2</sub></div><div class="mx">V<sub>DSQ2</sub> = 5 − (−5) − I<sub>DQ2</sub>R<sub>S2</sub><br>6 = 10 − (0.5)R<sub>S2</sub> ⇒ <b>R<sub>S2</sub> = 8 kΩ</b></div><div class="why">M<sub>2</sub> 的迴路：V<sup>+</sup> → M<sub>2</sub> → R<sub>S2</sub> → V<sup>−</sup>，總共 10 V。</div></li>
+          <li><div class="wt">Assuming transistors are biased in the saturation region</div><div class="mx">I<sub>DQ2</sub> = K<sub>n2</sub>(V<sub>GS2</sub> − V<sub>TN2</sub>)<sup>2</sup><br>0.5 = 0.2(V<sub>GS2</sub> − 1.2)<sup>2</sup> ⇒ <b>V<sub>GS2</sub> = 2.78 V</b></div></li>
+          <li><div class="wt">Since V<sub>DSQ2</sub> = 6 V，V<sub>S2</sub> = −1 V</div><div class="mx">V<sub>G2</sub> = −1 + 2.78 = <b>1.78 V</b></div><div class="why">V<sub>S2</sub> = 5 − 6 = −1 V；閘極比源極高 V<sub>GS2</sub>。</div></li>
+          <li><div class="wt">The resistor R<sub>D1</sub>（V<sub>D1</sub> = V<sub>G2</sub>）</div><div class="mx">R<sub>D1</sub> = <span class="fr"><span>5 − 1.78</span><span>0.2</span></span> = <b>16.1 kΩ</b></div></li>
+          <li><div class="wt">For V<sub>DSQ1</sub> = 6 V，the source voltage of M<sub>1</sub></div><div class="mx">V<sub>S1</sub> = 1.78 − 6 = <b>−4.22 V</b></div></li>
+          <li><div class="wt">The resistor R<sub>S1</sub></div><div class="mx">R<sub>S1</sub> = <span class="fr"><span>−4.22 − (−5)</span><span>0.2</span></span> = <b>3.9 kΩ</b></div></li>
+          <li><div class="wt">For transistor M<sub>1</sub></div><div class="mx">I<sub>DQ1</sub> = K<sub>n1</sub>(V<sub>GS1</sub> − V<sub>TN1</sub>)<sup>2</sup><br>0.2 = 0.50(V<sub>GS1</sub> − 1.2)<sup>2</sup> ⇒ <b>V<sub>GS1</sub> = 1.83 V</b></div></li>
+          <li><div class="wt">To find R<sub>1</sub> and R<sub>2</sub></div><div class="mx">V<sub>GS1</sub> = (<span class="fr"><span>R<sub>2</sub></span><span>R<sub>1</sub> + R<sub>2</sub></span></span>)(10) − I<sub>DQ1</sub>R<sub>S1</sub></div><div class="why">V<sub>G1</sub> − V<sub>S1</sub>：分壓 10 V 起算自 −5 V，源極也起算自 −5 V，兩個 −5 互相抵掉。</div></li>
+          <li><div class="wt">Since（湊並聯）</div><div class="mx"><span class="fr"><span>R<sub>2</sub></span><span>R<sub>1</sub> + R<sub>2</sub></span></span> = <span class="fr"><span>1</span><span>R<sub>1</sub></span></span> · (<span class="fr"><span>R<sub>1</sub>R<sub>2</sub></span><span>R<sub>1</sub> + R<sub>2</sub></span></span>) = <span class="fr"><span>1</span><span>R<sub>1</sub></span></span> · R<sub>i</sub></div></li>
+          <li><div class="wt">the input resistance is specified to be 100 kΩ</div><div class="mx">1.83 = <span class="fr"><span>1</span><span>R<sub>1</sub></span></span>(100)(10) − (0.2)(3.9) ⇒ <b>R<sub>1</sub> = 383 kΩ</b><br>From R<sub>i</sub> = 100 kΩ ⇒ <b>R<sub>2</sub> = 135 kΩ</b></div><div class="why">1000/R<sub>1</sub> = 1.83 + 0.78 = 2.61；1/R<sub>2</sub> = 1/100 − 1/383。</div></li>
+        </ol>
+        <div class="wx-ans">答案：R<sub>S2</sub> = 8 kΩ、V<sub>GS2</sub> = 2.78 V、V<sub>G2</sub> = V<sub>D1</sub> = 1.78 V、R<sub>D1</sub> = 16.1 kΩ、V<sub>S1</sub> = −4.22 V、R<sub>S1</sub> = 3.9 kΩ、V<sub>GS1</sub> = 1.83 V、R<sub>1</sub> = 383 kΩ、R<sub>2</sub> = 135 kΩ（程式驗算過）。Comment：兩顆都在飽和區，這是下一章線性放大器要的。</div>
+      </div>
+      <div class="howto">
+        <h4>多級直流設計（照 KEYS）</h4>
+        <ol>
+          <li>從最後一級開始：V<sub>DS2</sub> → V<sub>S2</sub> → R<sub>S2</sub>。</li>
+          <li>I<sub>D2</sub> → V<sub>GS2</sub> → V<sub>G2</sub> = V<sub>D1</sub> → R<sub>D1</sub>。</li>
+          <li>V<sub>D1</sub> − V<sub>DS1</sub> = V<sub>S1</sub> → R<sub>S1</sub>（接 V<sup>−</sup>）。</li>
+          <li>I<sub>D1</sub> → V<sub>GS1</sub> → V<sub>G1</sub> → 湊並聯求 R<sub>1</sub>、R<sub>2</sub>。</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>常見錯誤</h4>
+        <ul>
+          <li><span class="x">✗</span> 分壓從地起算：V<sub>G1</sub> = 5R<sub>2</sub>/(R<sub>1</sub> + R<sub>2</sub>)。<span class="o">✓ 電源是 ±5 V：(V<sup>+</sup> − V<sup>−</sup>)R<sub>2</sub>/(R<sub>1</sub> + R<sub>2</sub>) + V<sup>−</sup></span></li>
+          <li><span class="x">✗</span> 從第一級開始設計。<span class="o">✓ 第一級的 V<sub>D1</sub> 要等第二級的 V<sub>G2</sub> 算出來才知道：從後面往前</span></li>
+          <li><span class="x">✗</span> R<sub>S1</sub> = |V<sub>S1</sub>|/I<sub>D1</sub>。<span class="o">✓ 下面接 −5 V：(V<sub>S1</sub> − (−5))/I<sub>D1</sub></span></li>
+        </ul>
+      </div>
+      <div class="cf-wrap" id="cf-multi">
+        <h3>🧠 觀念填充 04（不用算，用選的）</h3>
+        <div class="hw-list" data-bank="__CH39C" data-sec="multi"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="cascode">
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 FINAL2</span>05 · 投影片 3-155～3-161 · 參考 · 3.5.2 疊接組態 · Design Example 3.18</div>
+      <h2>疊接 CS + CG（參考）<span class="h2-en">CASCODE · DESIGN EXAMPLE 3.18</span></h2>
+      <p class="lede">老師標「參考」。兩顆上下疊、同一個電流（<button class="tm" data-t="疊接">疊接</button>）：M<sub>1</sub> 是 CS、M<sub>2</sub> 是 CG，特性是高頻響應佳。</p>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp">
+          <li>Fig 3.53：M<sub>1</sub>：CS；M<sub>2</sub>：CG。此電路之特性為<b>高頻響應佳</b>（The advantage of this type of circuit is a higher frequency response）。</li>
+          <li>直流時 C<sub>G</sub>、C<sub>C</sub>、C<sub>S</sub> 開路，R<sub>1</sub>、R<sub>2</sub>、R<sub>3</sub> 串成一條分壓：R<sub>3</sub> 下端接地。</li>
+          <li><b>KEYS</b>（3-158 板書）：① 由電路 → V<sub>D2</sub>、V<sub>S2</sub>、V<sub>D1</sub>、V<sub>S1</sub> → 可求 R<sub>D</sub>；② 由 I<sub>D</sub> 求 V<sub>GS1</sub>、V<sub>GS2</sub>（飽和公式），再用 V<sub>S1</sub>、V<sub>S2</sub> 可求出 V<sub>G1</sub>、V<sub>G2</sub>；③ By given R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub> = 300k，由 V<sub>G</sub> 列分壓：(V<sup>+</sup> − V<sub>G2</sub>)/R<sub>1</sub> = V<sub>G1</sub>/R<sub>3</sub> = (V<sub>G2</sub> − V<sub>G1</sub>)/R<sub>2</sub> → 可求 R<sub>1</sub>、R<sub>2</sub>、R<sub>3</sub>。</li>
+        </ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="cascode"></div></div>
+      </div>
+      <div class="wx">
+        <div class="wx-h"><span class="tag">DESIGN EXAMPLE 3.18（參考）</span>NMOS Cascode Circuit（DC Analysis）：Find all R</div>
+        <div class="wx-q has-fig"><div><p>Fig 3.53，V<sub>TN1</sub> = V<sub>TN2</sub> = 1.2 V、K<sub>n1</sub> = K<sub>n2</sub> = 0.8 mA/V<sup>2</sup>、λ = 0。R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub> = 300 kΩ、R<sub>S</sub> = 10 kΩ。設計使 I<sub>DQ</sub> = 0.4 mA、V<sub>DSQ1</sub> = V<sub>DSQ2</sub> = 2.5 V。</p><p class="q-en">Objective: Design the biasing of the cascode circuit to meet specific requirements. For the circuit shown in Figure 3.53, the transistor parameters are: V<sub>TN1</sub> = V<sub>TN2</sub> = 1.2 V, K<sub>n1</sub> = K<sub>n2</sub> = 0.8 mA/V<sup>2</sup>, and λ<sub>1</sub> = λ<sub>2</sub> = 0. Let R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub> = 300 kΩ and R<sub>S</sub> = 10 kΩ. Design the circuit such that I<sub>DQ</sub> = 0.4 mA and V<sub>DSQ1</sub> = V<sub>DSQ2</sub> = 2.5 V.</p><ul class="wx-gv"><li>V<sup>+</sup> = 5 V、V<sup>−</sup> = −5 V</li><li>I<sub>DQ</sub> = 0.4 mA</li><li>V<sub>DSQ1</sub> = V<sub>DSQ2</sub> = 2.5 V</li><li>R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub> = 300 kΩ</li><li>R<sub>S</sub> = 10 kΩ</li><li>K<sub>n</sub> = 0.8 mA/V<sup>2</sup>、V<sub>TN</sub> = 1.2 V</li></ul></div><div class="tf-fig" data-k3="cascode"></div></div>
+        <ol class="wx-steps">
+          <li><div class="wt">The dc voltage at the source of M<sub>1</sub></div><div class="mx">V<sub>S1</sub> = I<sub>DQ</sub>R<sub>S</sub> − 5 = (0.4)(10) − 5 = <b>−1 V</b></div></li>
+          <li><div class="wt">M<sub>1</sub>、M<sub>2</sub> 一樣、電流一樣 → V<sub>GS</sub> 一樣</div><div class="mx">I<sub>D</sub> = K<sub>n</sub>(V<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup><br>0.4 = 0.8(V<sub>GS</sub> − 1.2)<sup>2</sup> ⇒ <b>V<sub>GS</sub> = 1.907 V</b></div><div class="why">Since M<sub>1</sub> and M<sub>2</sub> are identical transistors, and the same current exists in the two transistors.</div></li>
+          <li><div class="wt">V<sub>G1</sub> 分壓</div><div class="mx">V<sub>G1</sub> = (<span class="fr"><span>R<sub>3</sub></span><span>R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub></span></span>)(5) = V<sub>GS</sub> + V<sub>S1</sub><br>(<span class="fr"><span>R<sub>3</sub></span><span>300</span></span>)(5) = 1.907 − 1 = 0.907 ⇒ <b>R<sub>3</sub> = 54.4 kΩ</b></div><div class="why">R<sub>3</sub> 下端接地，分壓從 0 起算。</div></li>
+          <li><div class="wt">The voltage at the source of M<sub>2</sub></div><div class="mx">V<sub>S2</sub> = V<sub>DSQ1</sub> + V<sub>S1</sub> = 2.5 − 1 = <b>1.5 V</b></div><div class="why">M<sub>2</sub> 的源極就是 M<sub>1</sub> 的汲極。</div></li>
+          <li><div class="wt">V<sub>G2</sub> 分壓</div><div class="mx">V<sub>G2</sub> = (<span class="fr"><span>R<sub>2</sub> + R<sub>3</sub></span><span>R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub></span></span>)(5) = V<sub>GS</sub> + V<sub>S2</sub><br>(<span class="fr"><span>R<sub>2</sub> + R<sub>3</sub></span><span>300</span></span>)(5) = 1.907 + 1.5 = 3.407 ⇒ R<sub>2</sub> + R<sub>3</sub> = 204.4 kΩ</div></li>
+          <li><div class="wt">R<sub>2</sub>、R<sub>1</sub></div><div class="mx"><b>R<sub>2</sub> = 150 kΩ</b>　Therefore <b>R<sub>1</sub> = 95.6 kΩ</b></div><div class="why">R<sub>2</sub> = 204.4 − 54.4；R<sub>1</sub> = 300 − 204.4。</div></li>
+          <li><div class="wt">The voltage at the drain of M<sub>2</sub></div><div class="mx">V<sub>D2</sub> = V<sub>DSQ2</sub> + V<sub>S2</sub> = 2.5 + 1.5 = <b>4 V</b></div></li>
+          <li><div class="wt">The drain resistor</div><div class="mx">R<sub>D</sub> = <span class="fr"><span>5 − V<sub>D2</sub></span><span>I<sub>DQ</sub></span></span> = <span class="fr"><span>5 − 4</span><span>0.4</span></span> = <b>2.5 kΩ</b></div></li>
+          <li><div class="wt">Comment：確認飽和</div><div class="mx">V<sub>DS</sub> = 2.5 V &gt; V<sub>GS</sub> − V<sub>TN</sub> = 1.91 − 1.2 = 0.71 V ✓</div><div class="why">each transistor is biased in the saturation region。</div></li>
+        </ol>
+        <div class="wx-ans">答案：R<sub>1</sub> = 95.6 kΩ、R<sub>2</sub> = 150 kΩ、R<sub>3</sub> = 54.4 kΩ、R<sub>D</sub> = 2.5 kΩ（程式驗算過）</div>
+      </div>
+      <div class="pitfall">
+        <h4>常見錯誤</h4>
+        <ul>
+          <li><span class="x">✗</span> V<sub>S2</sub> = V<sub>S1</sub>。<span class="o">✓ 疊起來：V<sub>S2</sub> = V<sub>DSQ1</sub> + V<sub>S1</sub> = 1.5 V</span></li>
+          <li><span class="x">✗</span> 兩顆 V<sub>GS</sub> 要分開算。<span class="o">✓ 同參數、同電流 → V<sub>GS</sub> 一樣</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec" id="check">
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 FINAL2</span>Errata · 講義檢查結果</div>
+      <h2>講義勘誤（請確認）<span class="h2-en">ERRATA</span></h2>
+      <p class="lede">3-137～3-161 逐頁看過。Ex 3.12、Example 3.13（四種輸入）、Design Example 3.17、3.18 都用程式驗算過，數字都對。下面請確認：</p>
+      <div class="pitfall">
+        <h4>① 3-152「I<sub>DQ2</sub> = K<sub>n2</sub>(K<sub>GS2</sub> − V<sub>TN2</sub>)<sup>2</sup>」</h4>
+        <ul><li>應為 <span class="o">(V<sub>GS2</sub> − V<sub>TN2</sub>)<sup>2</sup></span>（下一行 0.5 = 0.2(V<sub>GS2</sub> − 1.2)<sup>2</sup> 是對的）。課本原文的筆誤。</li></ul>
+      </div>
+      <div class="pitfall">
+        <h4>② 3-154 V<sub>GS1</sub> = 1.83 V 是四捨五入</h4>
+        <ul><li>精確值 1.832 V，R<sub>1</sub> 用 1.83 算是 383.1 kΩ、用 1.832 是 382.8 kΩ，都寫 383 kΩ 沒問題。只是提醒：中間值多留一位，最後才不會差。</li></ul>
+      </div>
+      <p class="note src">3-142 SUMMARY 的四個問題講義沒給答案，§02 的答案是我照 3-137 的「MOSFET 之應用」補的，有 <span class="add">補</span> 標記。</p>
+    </section>
+
+    <section class="sec" id="glossary">
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 FINAL2</span>Glossary · 中英對照</div>
+      <h2>名詞中英對照表<span class="h2-en">GLOSSARY</span></h2>
+      <div class="glossary">
+        <div class="gl-row"><b>中文</b><span>English</span><code>符號</code></div>
+        <div class="gl-row"><b>電晶體開關</b><span>transistor switch</span><code>—</code></div>
+        <div class="gl-row"><b>反相器</b><span>inverter</span><code>—</code></div>
+        <div class="gl-row"><b>傳輸閘</b><span>transmission gate</span><code>—</code></div>
+        <div class="gl-row"><b>數位邏輯閘</b><span>digital logic gate</span><code>—</code></div>
+        <div class="gl-row"><b>反或閘</b><span>NOR gate</span><code>—</code></div>
+        <div class="gl-row"><b>正邏輯</b><span>positive logic</span><code>High = 1</code></div>
+        <div class="gl-row"><b>互補式 MOS</b><span>complementary MOS</span><code>CMOS</code></div>
+        <div class="gl-row"><b>小訊號放大器</b><span>small-signal amplifier</span><code>—</code></div>
+        <div class="gl-row"><b>耦合電容</b><span>coupling capacitor</span><code>C_C</code></div>
+        <div class="gl-row"><b>共源極</b><span>common source</span><code>CS</code></div>
+        <div class="gl-row"><b>共汲極（源極隨耦器）</b><span>common drain (source follower)</span><code>CD</code></div>
+        <div class="gl-row"><b>共閘極</b><span>common gate</span><code>CG</code></div>
+        <div class="gl-row"><b>多級放大器</b><span>multistage amplifier</span><code>A_v = A_v1·A_v2</code></div>
+        <div class="gl-row"><b>串接組態</b><span>cascade configuration</span><code>CS + CD</code></div>
+        <div class="gl-row"><b>疊接組態</b><span>cascode configuration</span><code>CS + CG</code></div>
+        <div class="gl-row"><b>輸出級</b><span>output stage</span><code>—</code></div>
+        <div class="gl-row"><b>頻率響應</b><span>frequency response</span><code>—</code></div>
+      </div>
+    </section>
+
+    <section class="sec" id="quiz-sec">
+      <div class="eyebrow"><span class="part-tag">原講義 CH3 FINAL2</span>自我檢查</div>
+      <h2>觀念小測驗<span class="h2-en">QUIZ · 中英對照</span></h2>
+      <p class="lede">8 題，中英對照，選項順序每次打亂。</p>
+      <div class="quiz" id="quiz"></div>
+    </section>
+
+    <footer class="foot">
+      <p>教材依據：Donald A. Neamen, <em>Microelectronics: Circuit Analysis and Design</em>, 4th ed.（McGraw-Hill），Chapter 3；2026 Fall 課程原講義 CH3 FINAL2（3-137～3-161）。內容照講義重新整理、重畫。</p>
+    </footer>
+  </main>
+</div>
+<script src="../shared/app.js"></script>
+<script src="../shared/terms.js"></script>
+<script src="../shared/story.js"></script>
+<script src="../shared/tpic.js"></script>
+<script src="assets/ch3-kit.js"></script>
+<script src="assets/ch3-figs2.js"></script>
+<script src="assets/ch3-figs3.js"></script>
+<script src="assets/ch3-figs4.js"></script>
+<script src="assets/ch3-common.js"></script>
+<script src="assets/ch3-part9-concept.js"></script>
+<script src="../shared/hw.js"></script>
+<script src="../shared/exbook.js"></script>
+<script>
+__EXB.picker(document.getElementById('sec-pick'), [
+  { id: 'inv', no: '01', name: '反相器', count: '例題・填 8' },
+  { id: 'nor', no: '02', name: 'NOR、CMOS', count: '例題・填 8' },
+  { id: 'amp', no: '03', name: '放大器', count: '填 8' },
+  { id: 'multi', no: '04', name: '串接 3.17', count: '例題・填 8' },
+  { id: 'cascode', no: '05', name: '疊接（參考）', count: '例題' }
+], { key: 'ch3-part9', alwaysAll: ['check', 'glossary', 'quiz-sec'] });
+</script>
+<script src="assets/ch3-part9.js"></script>
+<script src="assets/ch3-part9-story.js"></script>
+<script src="../shared/sync.js"></script>
+<script src="../shared/annot.js"></script>
+<script src="../shared/track.js"></script>
+</body>
+</html>

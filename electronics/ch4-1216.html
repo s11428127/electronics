@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>12/16 上課筆記</title>
+<meta name="description" content="電子學 12/16 甲班板書：gm 與工作點位置有關、gm = id/vgs、gm 兩個公式、NMOS 剖面、由電路 AC + DC、閘極電容 Cx、AC 等效電路與小訊號模型。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/app.css">
+<link rel="stylesheet" href="../shared/story.css">
+</head>
+<body data-subject="electronics" data-look="clean" data-trk-sec="0">
+<div class="topbar">
+  <div class="topbar-in">
+    <nav class="crumbs" aria-label="所在位置">
+      <a href="../index.html">主頁</a><span>›</span><a href="index.html">電子學</a><span>›</span><a href="ch4-part1.html">CH4 PART 1</a><span>›</span><b>12/16 板書</b>
+    </nav>
+    <span class="spacer"></span>
+    <button class="btn" id="theme-btn" type="button" aria-label="切換明暗主題">明 / 暗</button>
+  </div>
+</div>
+<div class="shell">
+  <nav class="rail" aria-label="章節導覽">
+    <div class="rail-title">12/16 板書</div>
+    <ol>
+      <li><a href="#n1"><i>1</i>g<sub>m</sub> 與工作點位置有關</a></li>
+      <li><a href="#n2"><i>2</i>g<sub>m</sub> = i<sub>d</sub>/v<sub>gs</sub></a></li>
+      <li><a href="#n3"><i>3</i>g<sub>m</sub> 兩個公式</a></li>
+      <li><a href="#n4"><i>4</i>I<sub>DQ1</sub>、I<sub>DQ2</sub> 的切線</a></li>
+      <li><a href="#n5"><i>5</i>NMOS 剖面</a></li>
+      <li><a href="#n6"><i>6</i>由電路 AC + DC</a></li>
+      <li><a href="#n7"><i>7</i>閘極電容 C<sub>x</sub></a></li>
+      <li><a href="#n8"><i>8</i>AC 等效、小訊號模型</a></li>
+    </ol>
+  </nav>
+  <main>
+    <div class="hero">
+      <div class="eyebrow">電子學 · CH4 基本 FET 放大器 · 上課筆記</div>
+      <h1>12/16 上課筆記</h1>
+      <p class="sub">老師板書照順序整理，圖是照板書重畫的。<button class="fix" type="button" data-was="（示範）">更正</button> 是寫錯、已改成正確的地方，點一下看原本寫什麼；<span class="add">補</span> 是板書沒寫、我補上的。重點講解與互動在 <a href="ch4-part1.html">CH4 PART 1</a>。</p>
+    </div>
+
+    <section class="sec" id="n1">
+      <h2>1. g<sub>m</sub> 與工作點位置有關<span class="h2-en">g<sub>m</sub> DEPENDS ON Q</span></h2>
+      <div class="tf">
+        <div class="tf-txt">
+          <div class="board">
+        <span class="bl tx">i<sub>d</sub> = g<sub>m</sub>v<sub>gs</sub></span>
+        <span class="bl tx">i<sub>D</sub>–v<sub>GS</sub> 曲線上兩點：V<sub>GSQ1</sub>（g<sub>m1</sub>）、V<sub>GSQ2</sub>（g<sub>m2</sub>）</span>
+        <span class="bl tx in">V<sub>GSQ2</sub> &gt; V<sub>GSQ1</sub></span>
+        <span class="bl tx in">g<sub>m2</sub> &gt; g<sub>m1</sub></span>
+        <span class="bl tx">g<sub>m</sub> 與工作點位置有關</span>
+      </div>
+        </div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="gm2"></div></div>
+      </div>
+    </section>
+
+    <section class="sec" id="n2">
+      <h2>2. g<sub>m</sub> = i<sub>d</sub>/v<sub>gs</sub><span class="h2-en">SLOPE</span></h2>
+      <div class="tf">
+        <div class="tf-txt">
+          <div class="board">
+        <span class="bl tx">g<sub>m</sub>v<sub>gs</sub> = i<sub>d</sub></span>
+        <span class="bl tx">g<sub>m</sub> = <span class="fr"><span>i<sub>d</sub></span><span>v<sub>gs</sub></span></span></span>
+        <span class="bl tx">Δy = ⓜΔx</span>
+        <span class="bl tx">i<sub>d</sub> = Ⓖ<sub>m</sub>v<sub>gs</sub></span>
+        <span class="bl tx">（圖：輸入 v<sub>gs</sub> 弦波經曲線變成 i<sub>d</sub> 弦波）</span>
+      </div>
+        </div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="gmTan"></div></div>
+      </div>
+    </section>
+
+    <section class="sec" id="n3">
+      <h2>3. g<sub>m</sub> 兩個公式<span class="h2-en">TWO FORMULAS</span></h2>
+      <div class="board">
+        <span class="bl tx">g<sub>m</sub> = 2K<sub>n</sub>(V<sub>GSQ</sub> − V<sub>TN</sub>) = √(2<sup>2</sup>K<sub>n</sub><sup>2</sup>(V<sub>GSQ</sub> − V<sub>TN</sub>)<sup>2</sup>)</span>
+        <span class="bl tx">I<sub>DQ</sub> = K<sub>n</sub>(V<sub>GSQ</sub> − V<sub>TN</sub>)<sup>2</sup></span>
+        <span class="bl tx in">= √(2<sup>2</sup>K<sub>n</sub> · K<sub>n</sub>(V<sub>GSQ</sub> − V<sub>TN</sub>)<sup>2</sup>)</span>
+        <span class="bl tx in">= √(4K<sub>n</sub>I<sub>DQ</sub>)</span>
+        <span class="bl tx in">= 2√(K<sub>n</sub>I<sub>DQ</sub>)</span>
+      </div>
+    </section>
+
+    <section class="sec" id="n4">
+      <h2>4. I<sub>DQ1</sub>、I<sub>DQ2</sub> 的切線<span class="h2-en">TANGENTS</span></h2>
+      <div class="tf">
+        <div class="tf-txt">
+          <div class="board">
+        <span class="bl tx">I<sub>DQ2</sub>：g<sub>m2</sub></span>
+        <span class="bl tx">I<sub>DQ1</sub>：g<sub>m1</sub></span>
+      </div>
+        </div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="gm2"></div></div>
+      </div>
+    </section>
+
+    <section class="sec" id="n5">
+      <h2>5. NMOS 剖面<span class="h2-en">CROSS SECTION</span></h2>
+      <div class="tf">
+        <div class="tf-txt">
+          <div class="board">
+        <span class="bl tx">n<sup>+</sup>　n　n<sup>+</sup></span>
+        <span class="bl tx">少數 e<sup>−</sup></span>
+        <span class="bl tx">P-sub</span>
+      </div>
+        </div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="xsec"></div></div>
+      </div>
+    </section>
+
+    <section class="sec" id="n6">
+      <h2>6. 由電路（AC + DC）<span class="h2-en">AC + DC</span></h2>
+      <div class="tf">
+        <div class="tf-txt">
+          <div class="board">
+        <span class="bl tx">由電路　AC + DC</span>
+        <span class="bl tx in">V<sub>DD</sub> − i<sub>D</sub>R<sub>D</sub> − v<sub>DS</sub> = 0</span>
+        <span class="bl tx in">v<sub>DS</sub> = V<sub>DD</sub> − i<sub>D</sub>R<sub>D</sub></span>
+        <span class="bl tx">V<sub>O</sub> + v<sub>o</sub>：v<sub>O</sub> = V<sub>DD</sub> − (I<sub>DQ</sub> + i<sub>d</sub>)R<sub>D</sub></span>
+        <span class="bl tx in">直：V<sub>O</sub> = V<sub>DD</sub> − I<sub>DQ</sub>R<sub>D</sub></span>
+        <span class="bl tx in">交：v<sub>o</sub> = −i<sub>d</sub>R<sub>D</sub>（= v<sub>ds</sub>）</span>
+        <span class="bl tx">i<sub>D</sub> = K<sub>n</sub>(v<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup></span>
+        <span class="bl tx"><s>i<sub>d</sub> = K<sub>n</sub>(v<sub>gs</sub> − V<sub>TN</sub>)<sup>2</sup></s>　✗</span>
+        <span class="bl tx">i<sub>d</sub> = g<sub>m</sub>v<sub>gs</sub> = g<sub>m</sub>v<sub>i</sub></span>
+        <span class="bl tx">v<sub>o</sub> = −i<sub>d</sub>R<sub>D</sub></span>
+      </div>
+        </div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="f41"></div><div class="tf-fig" data-k3="f44"></div></div>
+      </div>
+    </section>
+
+    <section class="sec" id="n7">
+      <h2>7. 閘極電容 C<sub>x</sub><span class="h2-en">GATE CAPACITANCE</span></h2>
+      <div class="tf">
+        <div class="tf-txt">
+          <div class="board">
+        <span class="bl tx">C<sub>x</sub>：f 小 → 隔絕，但 f 高 → 會通</span>
+        <span class="bl tx">X<sub>C</sub> = <span class="fr"><span>1</span><span>jωC<sub>x</sub></span></span> → ∞</span>
+        <span class="bl tx">高頻時有路徑</span>
+      </div>
+        </div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="cgate"></div></div>
+      </div>
+    </section>
+
+    <section class="sec" id="n8">
+      <h2>8. AC 等效 → 小訊號模型<span class="h2-en">SMALL-SIGNAL MODEL</span></h2>
+      <div class="tf">
+        <div class="tf-txt">
+          <div class="board">
+        <span class="bl tx">v<sub>i</sub>，V<sub>GSQ</sub>，R<sub>D</sub>，V<sub>DD</sub> → AC 等效</span>
+        <span class="bl tx">G、S：g<sub>m</sub>v<sub>gs</sub>，r<sub>o</sub>，R<sub>D</sub></span>
+        <span class="bl tx">若有 R<sub>S</sub></span>
+      </div>
+        </div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="f47"></div></div>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="../shared/app.js"></script>
+<script src="../shared/terms.js"></script>
+<script src="../shared/story.js"></script>
+<script src="assets/ch3-kit.js"></script>
+<script src="assets/ch3-figs2.js"></script>
+<script src="assets/ch3-figs3.js"></script>
+<script src="assets/ch3-figs4.js"></script>
+<script src="assets/ch4-figs.js"></script>
+<script src="assets/ch3-common.js"></script>
+<script src="../shared/sync.js"></script>
+<script src="../shared/annot.js"></script>
+<script src="../shared/track.js"></script>
+</body>
+</html>

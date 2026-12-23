@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>12/15 上課筆記</title>
+<meta name="description" content="電子學 12/15 板書（乙班為主、甲班補一張）：由特性曲線設計偏壓電阻 R1、R2、RD；Load Line Plot 四步；選特性曲線找 Q；Note (1)～(5)；同一條負載線上的 Q1、Q2、Q3。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/app.css">
+<link rel="stylesheet" href="../shared/story.css">
+</head>
+<body data-subject="electronics" data-look="clean" data-trk-sec="0">
+<div class="topbar">
+  <div class="topbar-in">
+    <nav class="crumbs" aria-label="所在位置">
+      <a href="../index.html">主頁</a><span>›</span><a href="index.html">電子學</a><span>›</span><a href="ch3-part8.html">CH3 PART 8</a><span>›</span><b>12/15 板書</b>
+    </nav>
+    <span class="spacer"></span>
+    <button class="btn" id="theme-btn" type="button" aria-label="切換明暗主題">明 / 暗</button>
+  </div>
+</div>
+<div class="shell">
+  <nav class="rail" aria-label="章節導覽">
+    <div class="rail-title">12/15 板書</div>
+    <ol>
+      <li><a href="#n1"><i>1</i>由特性曲線設計偏壓電阻</a></li>
+      <li><a href="#n2"><i>2</i>Load Line Plot</a></li>
+      <li><a href="#n3"><i>3</i>選特性曲線 → Q</a></li>
+      <li><a href="#n4"><i>4</i>Note (1)～(5)</a></li>
+      <li><a href="#n5"><i>5</i>甲班：Q<sub>1</sub>、Q<sub>2</sub>、Q<sub>3</sub></a></li>
+    </ol>
+  </nav>
+  <main>
+    <div class="hero">
+      <div class="eyebrow">電子學 · CH3 場效電晶體 · 上課筆記</div>
+      <h1>12/15 上課筆記</h1>
+      <p class="sub">老師板書照順序整理（老師說建議看乙班板書，1～4 是乙班、5 是甲班），圖是照板書重畫的。<button class="fix" type="button" data-was="（示範）">更正</button> 是寫錯、已改成正確的地方，點一下看原本寫什麼；<span class="add">補</span> 是板書沒寫、我補上的。重點講解與互動在 <a href="ch3-part8.html">CH3 PART 8</a>。</p>
+    </div>
+
+    <section class="sec" id="n1">
+      <h2>1. 由特性曲線 → 設計偏壓電阻<span class="h2-en">BIAS DESIGN FROM CURVES</span></h2>
+      <div class="tf">
+        <div class="tf-txt">
+          <div class="board">
+        <span class="bl tx">求 R<sub>1</sub>、R<sub>2</sub> 設計</span>
+        <span class="bl tx">(1) 由特性曲線之工作點，若固定偏壓為 V<sub>DD</sub> = 5V，且 R<sub>1</sub> ∥ R<sub>2</sub> = 12KΩ，求 R<sub>1</sub> 與 R<sub>2</sub>？</span>
+        <span class="bl tx">讀 Q：V<sub>GSQ</sub> = 2(V)，I<sub>DQ</sub> = 0.1(mA)，V<sub>DSQ</sub> = 3(V)</span>
+        <span class="bl tx">V<sub>G</sub> = V<sub>GSQ</sub> = 2V = V<sub>DD</sub> × <span class="fr"><span>R<sub>2</sub></span><span>R<sub>1</sub>+R<sub>2</sub></span></span> = 5 × <span class="fr"><span>R<sub>2</sub></span><span>R<sub>1</sub>+R<sub>2</sub></span></span></span>
+        <span class="bl tx">由題意 R<sub>1</sub> ∥ R<sub>2</sub> = 12K</span>
+        <span class="bl tx in">① 5 × <span class="fr"><span>R<sub>2</sub></span><span>R<sub>1</sub>+R<sub>2</sub></span></span> = 2</span>
+        <span class="bl tx in">② <span class="fr"><span>R<sub>1</sub>R<sub>2</sub></span><span>R<sub>1</sub>+R<sub>2</sub></span></span> = 12K</span>
+        <span class="bl tx">由① 5 × <span class="fr"><span>R<sub>2</sub>R<sub>1</sub></span><span>R<sub>1</sub>+R<sub>2</sub></span></span> × <span class="fr"><span>1</span><span>R<sub>1</sub></span></span> = 2　（由②）</span>
+        <span class="bl tx in">5 × 12K × <span class="fr"><span>1</span><span>R<sub>1</sub></span></span> = 2</span>
+        <span class="bl tx in">⇒ R<sub>1</sub> = 30K，R<sub>2</sub> = 20K</span>
+        <span class="bl tx">(2) 求 R<sub>D</sub>，輸出迴路</span>
+        <span class="bl tx in">V<sub>DD</sub> − I<sub>D</sub>R<sub>D</sub> − V<sub>DS</sub> = 0</span>
+        <span class="bl tx in">5 − 0.1mA × R<sub>D</sub> − 3 = 0</span>
+        <span class="bl tx in">R<sub>D</sub> = 20K</span>
+      </div>
+        </div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="c111"></div><div class="tf-fig" data-k3="cs111"></div></div>
+      </div>
+    </section>
+
+    <section class="sec" id="n2">
+      <h2>2. Load Line Plot<span class="h2-en">LOAD LINE PLOT</span></h2>
+      <div class="tf">
+        <div class="tf-txt">
+          <div class="board">
+        <span class="bl tx">V<sub>DD</sub> = 5V，R<sub>1</sub> = 30k，R<sub>2</sub> = 20k，R<sub>D</sub> = 20K</span>
+        <span class="bl tx">(1) Load Line 方程式</span>
+        <span class="bl tx">(2) 求 I<sub>D</sub> 截距 I<sub>D(INT)</sub></span>
+        <span class="bl tx">(3) 求 V<sub>DS</sub> 截距 V<sub>DS(INT)</sub></span>
+        <span class="bl tx">(4) 畫出 Load Line</span>
+        <h3>(1) Load Line 方程式</h3>
+        <span class="bl tx in">由輸出迴路 V<sub>DD</sub> − I<sub>D</sub>R<sub>D</sub> − V<sub>DS</sub> = 0</span>
+        <span class="bl tx in">5 − I<sub>D</sub>(20K) − V<sub>DS</sub> = 0　（V<sub>DS</sub>, I<sub>D</sub>）</span>
+        <h3>(2) 求 I<sub>D(INT)</sub></h3>
+        <span class="bl tx in">(0, I<sub>D(INT)</sub>) 代入 Load Line 方程式</span>
+        <span class="bl tx in">5 − (20K)I<sub>D</sub> − 0 = 0</span>
+        <span class="bl tx in">I<sub>D(INT)</sub> = I<sub>D</sub> = <span class="fr"><span>5</span><span>20K</span></span> = <span class="fr"><span>V<sub>DD</sub></span><span>R<sub>D</sub></span></span></span>
+        <span class="bl tx in">I<sub>D(INT)</sub> = 0.25</span>
+        <h3>(3) 求 V<sub>DS(INT)</sub></h3>
+        <span class="bl tx in">(V<sub>DS(INT)</sub>, 0) 代入 Load Line 方程式</span>
+        <span class="bl tx in">5 − 20K · I<sub>D</sub> − V<sub>DS</sub> = 0</span>
+        <span class="bl tx in">V<sub>DS(INT)</sub> = V<sub>DS</sub> = 5(V) = V<sub>DD</sub></span>
+        <h3>(4) 畫出 Load Line</h3>
+      </div>
+        </div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="cs113"></div><div class="tf-fig" data-k3="llInt"></div></div>
+      </div>
+    </section>
+
+    <section class="sec" id="n3">
+      <h2>3. 選哪一條特性曲線 → 工作點<span class="h2-en">WHICH CURVE · Q-POINT</span></h2>
+      <div class="tf">
+        <div class="tf-txt">
+          <div class="board">
+        <span class="bl tx">(2) 要選哪一條特性曲線與負載線相交 ⇒ 工作點</span>
+        <span class="bl tx in">必需計算 V<sub>GSQ</sub></span>
+        <span class="bl tx">由電路</span>
+        <span class="bl tx in">V<sub>GSQ</sub> = V<sub>G</sub> = V<sub>DD</sub> × <span class="fr"><span>R<sub>2</sub></span><span>R<sub>1</sub>+R<sub>2</sub></span></span>　（5V，20K，30K）</span>
+        <span class="bl tx in">⇒ V<sub>GSQ</sub> = 2V</span>
+        <span class="bl tx">由圖又知 Q 對應</span>
+        <span class="bl tx in">V<sub>DSQ</sub> = 3V</span>
+        <span class="bl tx in">I<sub>DQ</sub> = 0.1(mA)</span>
+      </div>
+        </div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="llCand"></div></div>
+      </div>
+    </section>
+
+    <section class="sec" id="n4">
+      <h2>4. Note<span class="h2-en">NOTE</span></h2>
+      <div class="tf">
+        <div class="tf-txt">
+          <div class="board">
+        <span class="bl tx">Note：V<sub>DS(INT)</sub>、I<sub>D(INT)</sub></span>
+        <span class="bl tx">(1) 兩截距由外在電路（偏壓 V<sub>DD</sub> 和偏壓電阻 R<sub>D</sub>）決定</span>
+        <span class="bl tx">(2) 負載線與特性曲線會切出很多工作點，候選點</span>
+        <span class="bl tx">(3) 由 V<sub>GS</sub> 決定哪一個工作點：V<sub>GSQ</sub> = 2V（由電路）</span>
+        <span class="bl tx">(4) 由工作點位置，描點可得 I<sub>DQ</sub> = 0.1 mA<button class="fix" type="button" data-was="I_DQ = 0.1 (A)">更正</button>、V<sub>DSQ</sub> = 3V（不同 V<sub>GS</sub>）</span>
+        <span class="bl tx">(5) 這樣分析的好處：可預測交流工作狀況，和工作點變化</span>
+      </div>
+        </div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="llQ"></div></div>
+      </div>
+    </section>
+
+    <section class="sec" id="n5">
+      <h2>5. 甲班：同一條負載線上的 Q<sub>1</sub>、Q<sub>2</sub>、Q<sub>3</sub><span class="h2-en">Q1 · Q2 · Q3</span></h2>
+      <div class="tf">
+        <div class="tf-txt">
+          <div class="board">
+        <span class="bl tx">i<sub>D</sub>–v<sub>DS</sub> 圖，負載線上 Q<sub>1</sub>、Q<sub>2</sub>、Q<sub>3</sub></span>
+        <span class="bl tx in">Q<sub>1</sub>：靠 V<sub>DS(sat)</sub>（轉態點）</span>
+        <span class="bl tx in">Q<sub>2</sub>：中間</span>
+        <span class="bl tx in">Q<sub>3</sub>：靠 V<sub>DD</sub></span>
+        <span class="bl tx">下面畫 V<sub>DS</sub> 隨時間擺動的波形</span>
+      </div>
+        </div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="q123"></div></div>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="../shared/app.js"></script>
+<script src="../shared/terms.js"></script>
+<script src="../shared/story.js"></script>
+<script src="assets/ch3-kit.js"></script>
+<script src="assets/ch3-figs2.js"></script>
+<script src="assets/ch3-figs3.js"></script>
+<script src="assets/ch3-figs4.js"></script>
+<script src="assets/ch3-common.js"></script>
+<script src="../shared/sync.js"></script>
+<script src="../shared/annot.js"></script>
+<script src="../shared/track.js"></script>
+</body>
+</html>

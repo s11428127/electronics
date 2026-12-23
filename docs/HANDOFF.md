@@ -1,6 +1,6 @@
 # 交接筆記（新對話先讀這份）
 
-> 最後更新：12/20。對話中口頭講過、沒寫進其他檔的東西都在這裡。做完一件事就更新「現在狀態」和「待辦」。
+> 最後更新：12/23。對話中口頭講過、沒寫進其他檔的東西都在這裡。做完一件事就更新「現在狀態」和「待辦」。
 
 ## 現在狀態
 
@@ -8,6 +8,10 @@
 - 網站（artifact，同一個網址）：https://claude.ai/artifact/C1jbSvFB1hGPNceKabZ8MT ，最後發佈 v159（12/16 夜）。之後只改了 `CLAUDE.md` 和 `docs/`，網站內容沒變，不用重發。
 - 發佈方式：`Artifact` publish，`file_path = /home/user/electronics/index.html`，`root = /home/user/electronics`，`files` 帶改過的檔，**不要傳 `capabilities`**。若被擋「未讀過的檔」，用 `git show <上次發佈的 commit>:<檔> | sha256sum` 對過後用 `overwrite_unread`。
 - 本機測試：`cd /home/user/electronics && (setsid nohup npx http-server -p 8099 -s . >/dev/null 2>&1 &); sleep 4`，用 Playwright 在 320／390／680／1180 四寬度檢查（沒有 console 錯誤、沒有水平捲動）。上一個對話的 scratchpad 腳本（`vp.js` 等）**可能已經不在**，要用就重寫。
+
+## 12/23 做完的事
+
+- **電子學第 4 次（期末）範圍**：使用者給 CH3_FINAL2、CH4_PART1、12/15、12/16 板書。做了 `electronics/ch3-part8.html`、`ch3-part9.html`、`ch4-part1.html`、`ch3-1215.html`、`ch4-1216.html`，首頁加 `#ex4` 帶、錯題本加三頁＋三個填充庫。細節在 `docs/NOTES-electronics.md` 最後一條、`electronics/docs/CONTENT_MAP.md` 檔尾。
 
 ## 12/15～12/20 做完的事
 
@@ -18,6 +22,8 @@
 - **`CLAUDE.md` 精簡**：61.7k → 32k 字元，各科歷史原文搬到 `docs/NOTES-*.md`（沒刪內容，已驗證每一行都還在），`CLAUDE.md` 最上面有目錄。
 
 ## 待辦
+
+0. **電子學第 4 次範圍勘誤請使用者確認**（`electronics/docs/CONTENT_MAP.md` 檔尾）：12/15 乙班 Note (4)「0.1 (A)」、3-124 ±0.87%、3-152 K<sub>GS2</sub>、4-21 V<sub>DS</sub>(sat) 1.82 − 1。
 
 1. **CH14 勘誤請使用者確認**（列在 `circuits/docs/CONTENT_MAP.md`「CH14 14.4～14.12」）：Example 14.5 的 dB 少負號、圖 14.26 圖說、式 14.75 下標、PP 14.13 C₁C₂ 對調、Ex 14.12 的 Rᵢ、圖 14.48(b) mH、IF 445→455 kHz、Problem 14.82 轉角 0.5 rad/s、Problem 14.98 數字不吻合。
 2. **12/17 小考結果不知道**，有需要再問；老師沒說考哪一型，衝刺頁涵蓋六種題型。
