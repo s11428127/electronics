@@ -5,7 +5,7 @@
 ## 現在狀態
 
 - 分支：`claude/jolly-tesla-92d4pj`（12/20 起；之前是 `claude/eloquent-shannon-we2wx7`），最後 commit：「CLAUDE.md 故事模式一節再壓縮…」。**不要開 PR**，只 push 到這個分支。
-- 網站（artifact，同一個網址）：https://claude.ai/artifact/C1jbSvFB1hGPNceKabZ8MT ，最後發佈 v160（12/23，第 4 次範圍三頁＋兩份板書）。
+- 網站（artifact，同一個網址）：https://claude.ai/artifact/C1jbSvFB1hGPNceKabZ8MT ，最後發佈 v162（12/23，CH4 PART 2、3＋12/22、12/23 板書；v161 是別的對話發的電路學 CH15）。
 - 發佈方式：`Artifact` publish，`file_path = /home/user/electronics/index.html`，`root = /home/user/electronics`，`files` 帶改過的檔，**不要傳 `capabilities`**。若被擋「未讀過的檔」，用 `git show <上次發佈的 commit>:<檔> | sha256sum` 對過後用 `overwrite_unread`。
 - 本機測試：`cd /home/user/electronics && (setsid nohup npx http-server -p 8099 -s . >/dev/null 2>&1 &); sleep 4`，用 Playwright 在 320／390／680／1180 四寬度檢查（沒有 console 錯誤、沒有水平捲動）。上一個對話的 scratchpad 腳本（`vp.js` 等）**可能已經不在**，要用就重寫。
 
