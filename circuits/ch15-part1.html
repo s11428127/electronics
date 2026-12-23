@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>拉普拉斯轉換：定義與性質</title>
+<meta name="description" content="電路學 CH15 PART 1（15.1–15.3）：拉普拉斯轉換的定義、線性、時移、頻移、微分、積分、週期函數、初值與終值定理。故事模式＋推導＋互動＋可改數字例題＋課本 Example 15.1–15.7。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/app.css">
+<link rel="stylesheet" href="../shared/story.css">
+</head>
+<body data-subject="circuits" data-look="clean">
+<div class="topbar">
+  <div class="topbar-in">
+    <nav class="crumbs" aria-label="所在位置">
+      <a href="../index.html">主頁</a><span>›</span><a href="index.html">電路學</a><span>›</span><b>CH15 PART 1</b>
+    </nav>
+    <span class="spacer"></span>
+    <button class="btn" id="theme-btn" type="button" aria-label="切換明暗主題">明 / 暗</button>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="rail" aria-label="章節導覽">
+    <div class="rail-title">CH15 PART 1</div>
+    <ol>
+      <li><a href="#story-sec"><i>▶</i>故事模式（先看這個）</a></li>
+      <li><a href="#map"><i>00</i>課程地圖</a></li>
+      <li><a href="#def"><i>15.2</i>定義與基本款</a></li>
+      <li><a href="#prop"><i>15.3</i>基本性質</a></li>
+      <li><a href="#perd"><i>15.3 後半</i>週期函數、初值與終值</a></li>
+      <li><a href="#glossary"><i>★</i>名詞中英對照</a></li>
+      <li><a href="#quiz-sec"><i>✓</i>觀念小測驗</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <div class="hero">
+      <div class="eyebrow"><span class="part-tag">課本 CH15</span>Chapter 15 · Part 1 · 課本 p.673–690</div>
+      <h1>拉普拉斯轉換：定義與性質</h1>
+      <p class="sub"><button class="tm" data-t="拉普拉斯轉換">拉普拉斯轉換</button>是一台翻譯機：把微分方程翻成代數題，算完再翻回來。這一頁學「翻過去」：先用定義算出基本款，再用性質把複雜的波形拼出來。</p>
+      <div class="hero-meta">
+        <span class="chip h">✓ 期末考範圍（14.4 ～ CH15）</span>
+        <span class="chip">20 個畫面的故事模式</span>
+        <span class="chip">📘 課本 Example 7 題 ＋ Practice 7 題（每題都有 🎬 圖解故事）</span>
+        <span class="chip">4 個互動模組 ＋ 3 個可改數字例題</span>
+        <span class="chip">觀念填充 24 題 ＋ 10 題測驗</span>
+      </div>
+      <div class="lec-links"><a href="ch15-part2.html">CH15 PART 2 →</a><a href="ch15-problems.html">✏️ CH15 章末練習題</a><a href="ch15-review.html">🧠 CH15 觀念填充總複習</a></div>
+    </div>
+
+    <section class="sec" id="story-sec">
+      <div class="eyebrow"><span class="part-tag">課本 CH15</span>Story mode · 先看這段，再往下讀</div>
+      <h2>20 個畫面看懂拉普拉斯轉換<span class="h2-en">THE STORY IN 20 SCENES</span></h2>
+      <p class="lede">點畫面（或往左滑）前進一步，點左邊四分之一退回一步；也可以按「自動播放」。</p>
+      <div id="story"></div>
+    </section>
+
+    <div class="sec-pick" id="sec-pick"></div>
+
+    <section class="sec" id="map">
+      <div class="eyebrow"><span class="part-tag">課本 CH15</span>Course map</div>
+      <h2>CH15 走到哪了<span class="h2-en">COURSE MAP</span></h2>
+      <p class="lede">CH14 只看「穩定的弦波」。CH15 換一個更強的工具：任何輸入、任何初始條件，一次算完。</p>
+      <div class="outline">
+        <div class="outline-row done"><code>15.1–15.3</code><b>定義、基本性質、週期函數、初值終值 <span style="color:var(--ink-3);font-weight:400">← 這一頁</span></b><span class="dot"></span></div>
+        <div class="outline-row"><code>15.4</code><b><a href="ch15-part2.html">反拉普拉斯轉換（部分分式）</a> <span style="color:var(--ink-3);font-weight:400">PART 2</span></b><span class="dot"></span></div>
+        <div class="outline-row"><code>15.5</code><b><a href="ch15-part3.html">摺積</a> <span style="color:var(--ink-3);font-weight:400">PART 3</span></b><span class="dot"></span></div>
+        <div class="outline-row"><code>15.6</code><b><a href="ch15-part4.html">解微積分方程</a> <span style="color:var(--ink-3);font-weight:400">PART 4</span></b><span class="dot"></span></div>
+      </div>
+      <div class="derive">
+        <h4>先複習（這一頁直接拿來用）</h4>
+        <ol>
+          <li><span class="d-eq">e<sup>0</sup> = 1；e<sup>−∞</sup> = 0</span><div class="why">這一頁的積分上下限，十次有九次就是代這兩個。</div></li>
+          <li><span class="d-eq">u(t)：t &lt; 0 是 0，t &gt; 0 是 1；u(t − a)：晚 a 秒才打開</span><div class="why">CH7 的<button class="tm" data-t="單位步階函數">單位步階函數</button>。</div></li>
+          <li><span class="d-eq hi">δ(t)：只在 t = 0 出現，面積 1</span><p><button class="tm" data-t="單位脈衝">單位脈衝</button>。乘上它再積分，只會留下那一刻的值（<button class="tm" data-t="篩選性質">篩選性質</button>）。</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec" id="def">
+      <div class="eyebrow"><span class="part-tag">課本 CH15</span>15.1–15.2 · Definition of the Laplace Transform</div>
+      <h2>定義與基本款<span class="h2-en">DEFINITION</span></h2>
+      <p class="lede">把 f(t) 乘上一個會衰減的 e<sup>−st</sup>，從 0 積到 ∞，得到的面積就是 F(s)。每換一個 s 就有一個面積，所以 F 是 s 的函數。</p>
+      <div class="eq">F(s) = ℒ[f(t)] = ∫<sub>0<sup>−</sup></sub><sup>∞</sup> f(t)e<sup>−st</sup> dt　·　s = σ + jω</div>
+      <ul class="kp"><li>s 是<button class="tm" data-t="複頻率">複頻率</button>，單位 1/秒（st 要沒單位，才能放在 e 的上面）。</li><li>下限用 0<sup>−</sup>（0 的前一瞬間）：這樣 t = 0 的脈衝、跳躍才會算進去。</li><li>只看 t &gt; 0，所以叫<b>單邊</b>轉換；f(t) 都默認乘了 u(t)。</li><li>比相量強：可以處理<button class="tm" data-t="初始條件">初始條件</button>、不限弦波，一次給出全部響應（自然＋強迫）。</li></ul>
+      <div class="fgrid"><div class="fcard key"><div class="mx">δ(t) ⇔ 1</div><div class="fcap">脈衝</div></div><div class="fcard key"><div class="mx">u(t) ⇔ <span class="fr"><span>1</span><span>s</span></span></div><div class="fcap">步階</div></div><div class="fcard key"><div class="mx">e<sup>−at</sup> ⇔ <span class="fr"><span>1</span><span>s + a</span></span></div><div class="fcap">指數</div></div><div class="fcard"><div class="mx">t ⇔ <span class="fr"><span>1</span><span>s<sup>2</sup></span></span></div><div class="fcap">斜坡</div></div><div class="fcard"><div class="mx">t<sup>n</sup> ⇔ <span class="fr"><span>n!</span><span>s<sup>n+1</sup></span></span></div><div class="fcap">t 的次方</div></div><div class="fcard"><div class="mx">te<sup>−at</sup> ⇔ <span class="fr"><span>1</span><span>(s + a)<sup>2</sup></span></span></div><div class="fcap">斜坡 × 指數</div></div><div class="fcard key"><div class="mx">sin ωt ⇔ <span class="fr"><span>ω</span><span>s<sup>2</sup> + ω<sup>2</sup></span></span></div><div class="fcap">分子是 ω</div></div><div class="fcard key"><div class="mx">cos ωt ⇔ <span class="fr"><span>s</span><span>s<sup>2</sup> + ω<sup>2</sup></span></span></div><div class="fcap">分子是 s</div></div><div class="fcard"><div class="mx">e<sup>−at</sup> sin ωt ⇔ <span class="fr"><span>ω</span><span>(s + a)<sup>2</sup> + ω<sup>2</sup></span></span></div><div class="fcap">衰減的 sin</div></div><div class="fcard"><div class="mx">e<sup>−at</sup> cos ωt ⇔ <span class="fr"><span>s + a</span><span>(s + a)<sup>2</sup> + ω<sup>2</sup></span></span></div><div class="fcap">衰減的 cos：分子也要 + a</div></div></div>
+      <div class="derive">
+        <h4>步階、指數、脈衝（Example 15.1）</h4>
+        <ol>
+          <li><span class="d-eq">ℒ[u(t)] = ∫<sub>0</sub><sup>∞</sup> 1 · e<sup>−st</sup> dt = −<span class="fr"><span>1</span><span>s</span></span>e<sup>−st</sup> |<sub>0</sub><sup>∞</sup></span><div class="why">t &gt; 0 時 u(t) 就是 1，直接積 e<sup>−st</sup>。</div></li>
+          <li><span class="d-eq">= −<span class="fr"><span>1</span><span>s</span></span>(0 − 1) = <span class="fr"><span>1</span><span>s</span></span></span><div class="why">∞ 那端衰減到 0，0 那端是 1。</div></li>
+          <li><span class="d-eq">ℒ[e<sup>−at</sup>] = ∫<sub>0</sub><sup>∞</sup> e<sup>−(s + a)t</sup> dt = <span class="fr"><span>1</span><span>s + a</span></span></span><div class="why">指數相加，等於把上一題的 s 換成 s + a。</div></li>
+          <li><span class="d-eq hi">ℒ[δ(t)] = ∫<sub>0<sup>−</sup></sub><sup>∞</sup> δ(t)e<sup>−st</sup> dt = e<sup>0</sup> = 1</span><p>δ 只抓 t = 0 那一刻，e<sup>−st</sup> 在那裡是 1。</p></li>
+        </ol>
+      </div>
+      <div class="derive">
+        <h4>sin ωt（Example 15.2）</h4>
+        <ol>
+          <li><span class="d-eq">sin ωt = <span class="fr"><span>e<sup>jωt</sup> − e<sup>−jωt</sup></span><span>2j</span></span></span><div class="why">用<button class="tm" data-t="尤拉公式">尤拉公式</button>換成指數，因為指數的轉換剛剛會了。</div></li>
+          <li><span class="d-eq">F(s) = <span class="fr"><span>1</span><span>2j</span></span> ( <span class="fr"><span>1</span><span>s − jω</span></span> − <span class="fr"><span>1</span><span>s + jω</span></span> )</span><div class="why">套 1/(s + a)，a 是 ∓jω。</div></li>
+          <li><span class="d-eq hi">F(s) = <span class="fr"><span>1</span><span>2j</span></span> · <span class="fr"><span>2jω</span><span>s<sup>2</sup> + ω<sup>2</sup></span></span> = <span class="fr"><span>ω</span><span>s<sup>2</sup> + ω<sup>2</sup></span></span></span><p>通分後 s 抵消，只剩 ω。cos 是加號，所以留下的是 s。</p></li>
+        </ol>
+      </div>
+      <div class="derive">
+        <h4>什麼時候積分才有數字？（收斂）</h4>
+        <ol>
+          <li><span class="d-eq">|e<sup>−st</sup>| = e<sup>−σt</sup>|e<sup>−jωt</sup>| = e<sup>−σt</sup></span><div class="why">e<sup>−jωt</sup> 只是在轉圈，大小永遠是 1。真正會衰減的是 e<sup>−σt</sup>。</div></li>
+          <li><span class="d-eq">∫<sub>0</sub><sup>∞</sup> |f(t)|e<sup>−σt</sup> dt &lt; ∞</span><div class="why">σ 要大到壓得住 f(t)，面積才是有限的。</div></li>
+          <li><span class="d-eq hi">σ &gt; σ<sub>c</sub></span><p>這一塊叫<button class="tm" data-t="收斂區">收斂區</button>。電路裡用到的函數都有轉換，之後就不再寫它。</p></li>
+        </ol>
+      </div>
+      <div class="bench">
+        <div class="bench-head"><h3>面積機器：F(s) 就是綠色面積</h3><span class="spacer"></span></div>
+        <div class="seg" id="ar-seg" style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 14px 0"><button class="btn" type="button" data-v="u">u(t)</button><button class="btn" type="button" data-v="e">e<sup>−t</sup></button><button class="btn" type="button" data-v="s">sin 2t</button><button class="btn" type="button" data-v="t">t</button></div>
+        <div class="stage-wrap"><canvas id="cv-area" aria-label="f(t) 乘 e 的負 st 次方，底下面積等於 F(s)"></canvas></div>
+        <div class="controls">
+          <div class="ctrl"><label for="ar-s">選一個 s<output for="ar-s"></output></label><input type="range" id="ar-s" min="0.5" max="4" step="0.1" value="1"></div>
+        </div>
+        <dl class="readout">
+          <div><dt>F(s) 公式</dt><dd id="ar-f" style="color:var(--accent)">—</dd></div>
+          <div><dt>這個 s 的面積</dt><dd id="ar-v" style="color:var(--accent)">—</dd></div>
+        </dl>
+      </div>
+      <p class="note">把 s 拉大：e<sup>−st</sup> 掉得更快，面積變小——所以 F(s) 都是 s 越大越小。</p>
+      <div class="howto">
+        <h4>用定義算轉換</h4>
+        <ol>
+          <li>寫出 ∫<sub>0</sub><sup>∞</sup> f(t)e<sup>−st</sup> dt。</li>
+          <li>f(t) 有 e → <b>指數相加</b>；有 sin、cos → <b>換成指數</b>；有 t → <b>分部積分</b>；有 δ → <b>代那一刻</b>。</li>
+          <li>代上下限：∞ 那端是 0，0 那端是 1。</li>
+          <li>考試直接背上面那排卡片，用定義只有題目要求時才做。</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>定義的坑</h4>
+        <ul>
+          <li><span class="x">✗</span> e<sup>−3t</sup> ⇔ 1/(s − 3)。 <span class="o">✓ 是 1/(s + 3)，正負號跟指數相反。</span></li>
+          <li><span class="x">✗</span> sin 的分子寫 s。 <span class="o">✓ sin 的分子是 ω，cos 的才是 s。</span></li>
+          <li><span class="x">✗</span> ℒ[5] = 5。 <span class="o">✓ 常數 5 就是 5u(t)，轉換是 5/s；5δ(t) 才是 5。</span></li>
+        </ul>
+      </div>
+      <div class="exbook" data-bank="__CH15EX" data-sec="15.2"></div>
+      <div class="cf-wrap" id="cf-def">
+        <h3>🧠 觀念填充 · 定義（不用算，用選的）</h3>
+        <p>每格從下拉選單挑一個，按「對答案」看解釋。全部集中在 <a href="ch15-review.html">CH15 觀念填充總複習</a>。</p>
+        <div class="hw-list" data-bank="__CH15C" data-sec="def"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="prop">
+      <div class="eyebrow"><span class="part-tag">課本 CH15</span>15.3 · Properties of the Laplace Transform</div>
+      <h2>基本性質<span class="h2-en">PROPERTIES</span></h2>
+      <p class="lede">每題都積分太累。性質就是捷徑：波形做了什麼動作（延遲、衰減、微分），F(s) 就跟著做一個簡單的動作。</p>
+      <div class="fgrid"><div class="fcard"><div class="mx">a<sub>1</sub>f<sub>1</sub> + a<sub>2</sub>f<sub>2</sub> ⇔ a<sub>1</sub>F<sub>1</sub> + a<sub>2</sub>F<sub>2</sub></div><div class="fcap">線性：各轉各的再相加</div></div><div class="fcard key"><div class="mx">f(t − a)u(t − a) ⇔ e<sup>−as</sup>F(s)</div><div class="fcap">時移：晚 a 秒 → 乘 e<sup>−as</sup></div></div><div class="fcard key"><div class="mx">e<sup>−at</sup>f(t) ⇔ F(s + a)</div><div class="fcap">頻移：乘 e<sup>−at</sup> → s 換 s + a</div></div><div class="fcard"><div class="mx">f(at) ⇔ <span class="fr"><span>1</span><span>a</span></span>F(<span class="fr"><span>s</span><span>a</span></span>)</div><div class="fcap">縮放：時間壓縮、頻率變寬</div></div><div class="fcard key"><div class="mx">f′(t) ⇔ sF(s) − f(0<sup>−</sup>)</div><div class="fcap">時域微分</div></div><div class="fcard key"><div class="mx">f″(t) ⇔ s<sup>2</sup>F(s) − sf(0<sup>−</sup>) − f′(0<sup>−</sup>)</div><div class="fcap">微兩次</div></div><div class="fcard key"><div class="mx">∫<sub>0</sub><sup>t</sup> f dτ ⇔ <span class="fr"><span>F(s)</span><span>s</span></span></div><div class="fcap">時域積分：除以 s</div></div><div class="fcard key"><div class="mx">tf(t) ⇔ −<span class="fr"><span>dF</span><span>ds</span></span></div><div class="fcap">乘 t：對 s 微分加負號</div></div><div class="fcard"><div class="mx"><span class="fr"><span>f(t)</span><span>t</span></span> ⇔ ∫<sub>s</sub><sup>∞</sup> F(s) ds</div><div class="fcap">除以 t：對 s 積分</div></div></div>
+      <div class="derive">
+        <h4>時移：晚 a 秒 → 乘 e<sup>−as</sup></h4>
+        <ol>
+          <li><span class="d-eq">ℒ[f(t − a)u(t − a)] = ∫<sub>a</sub><sup>∞</sup> f(t − a)e<sup>−st</sup> dt</span><div class="why">t &lt; a 時是 0，所以從 a 開始積。</div></li>
+          <li><span class="d-eq">令 x = t − a：∫<sub>0</sub><sup>∞</sup> f(x)e<sup>−s(x + a)</sup> dx</span><div class="why">把時鐘撥成「開始後過了幾秒」。</div></li>
+          <li><span class="d-eq hi">= e<sup>−as</sup> ∫<sub>0</sub><sup>∞</sup> f(x)e<sup>−sx</sup> dx = e<sup>−as</sup>F(s)</span><p>e<sup>−as</sup> 跟 x 無關，提出去。注意 f 裡面和 u 裡面<b>延遲要一樣</b>：tu(t − 2) 要先寫成 (t − 2)u(t − 2) + 2u(t − 2)。</p></li>
+        </ol>
+      </div>
+      <div class="derive">
+        <h4>頻移：乘 e<sup>−at</sup> → s 換成 s + a</h4>
+        <ol>
+          <li><span class="d-eq">ℒ[e<sup>−at</sup>f(t)] = ∫<sub>0</sub><sup>∞</sup> f(t)e<sup>−(s + a)t</sup> dt</span><div class="why">兩個 e 併在一起。</div></li>
+          <li><span class="d-eq hi">= F(s + a)</span><p>跟原本的 F 長得一樣，只是 s 的位置變成 s + a。<b>每一個</b> s 都要換，分子也是。</p></li>
+        </ol>
+      </div>
+      <div class="derive">
+        <h4>微分：乘 s 減初值</h4>
+        <ol>
+          <li><span class="d-eq">ℒ[f′] = ∫<sub>0<sup>−</sup></sub><sup>∞</sup> f′(t)e<sup>−st</sup> dt = f(t)e<sup>−st</sup> |<sub>0<sup>−</sup></sub><sup>∞</sup> + s ∫<sub>0<sup>−</sup></sub><sup>∞</sup> f(t)e<sup>−st</sup> dt</span><div class="why">分部積分。</div></li>
+          <li><span class="d-eq">= 0 − f(0<sup>−</sup>) + sF(s)</span><div class="why">∞ 那端被 e<sup>−st</sup> 壓成 0。</div></li>
+          <li><span class="d-eq hi">ℒ[f″] = s[sF(s) − f(0<sup>−</sup>)] − f′(0<sup>−</sup>) = s<sup>2</sup>F(s) − sf(0<sup>−</sup>) − f′(0<sup>−</sup>)</span><p>再微一次就再套一次。<b>初始條件</b>就是從這裡進來的，PART 4 解方程全靠它。</p></li>
+        </ol>
+      </div>
+      <div class="derive">
+        <h4>積分：除以 s；乘 t：對 s 微分</h4>
+        <ol>
+          <li><span class="d-eq">令 g(t) = ∫<sub>0</sub><sup>t</sup> f dτ ⇒ g′ = f、g(0) = 0</span><div class="why">積分是微分的反動作。</div></li>
+          <li><span class="d-eq">sG(s) − 0 = F(s) ⇒ G(s) = <span class="fr"><span>F(s)</span><span>s</span></span></span><div class="why">例：u(t) 積分是 t，所以 1/s 再除 s = 1/s<sup>2</sup>。</div></li>
+          <li><span class="d-eq hi"><span class="fr"><span>dF</span><span>ds</span></span> = ∫<sub>0</sub><sup>∞</sup> f(t)(−t)e<sup>−st</sup> dt = −ℒ[tf(t)]</span><p>對 s 微分會掉下一個 −t。所以乘 t<sup>n</sup> 就微 n 次、乘 (−1)<sup>n</sup>。</p></li>
+        </ol>
+      </div>
+      <div class="bench">
+        <div class="bench-head"><h3>性質播放器：波形動一下，F(s) 跟著變什麼</h3><span class="spacer"></span></div>
+        <div class="seg" id="pr-seg" style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 14px 0"><button class="btn" type="button" data-v="shift">時移</button><button class="btn" type="button" data-v="freq">頻移</button><button class="btn" type="button" data-v="scale">縮放</button></div>
+        <div class="stage-wrap"><canvas id="cv-prop" aria-label="時移、頻移、縮放三種性質的波形變化"></canvas></div>
+        <div class="controls">
+          <div class="ctrl"><label for="pr-a">a<output for="pr-a"></output></label><input type="range" id="pr-a" min="0.3" max="3" step="0.1" value="1.5"></div>
+        </div>
+        <dl class="readout">
+          <div><dt>時域</dt><dd id="pr-t">—</dd></div>
+          <div><dt>s 域</dt><dd id="pr-s" style="color:var(--accent)">—</dd></div>
+          <div><dt>看到什麼</dt><dd id="pr-m">—</dd></div>
+        </dl>
+      </div>
+      <div id="ex-153"></div>
+      <div id="ex-155"></div>
+      <div class="howto">
+        <h4>波形圖 → F(s)</h4>
+        <ol>
+          <li>每個時刻問：<b>跳了多少？</b>（步階）<b>斜率變多少？</b>（斜坡）</li>
+          <li>寫成 u(t − a)、(t − a)u(t − a) 的相加減。</li>
+          <li>多出來的 t 湊成 (t − a) + a。</li>
+          <li>套時移：u(t − a) → e<sup>−as</sup>/s；(t − a)u(t − a) → e<sup>−as</sup>/s<sup>2</sup>。</li>
+          <li>檢查：s 代 0 應該等於波形總面積。</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>性質的坑</h4>
+        <ul>
+          <li><span class="x">✗</span> tu(t − 2) ⇔ e<sup>−2s</sup>/s<sup>2</sup>。 <span class="o">✓ 先湊成 (t − 2) + 2：e<sup>−2s</sup>(1/s<sup>2</sup> + 2/s)。</span></li>
+          <li><span class="x">✗</span> 頻移只換分母的 s。 <span class="o">✓ 分子的 s 也要換：e<sup>−2t</sup> cos 3t ⇔ (s + 2)/[(s + 2)<sup>2</sup> + 9]。</span></li>
+          <li><span class="x">✗</span> f(t)g(t) ⇔ F(s)G(s)。 <span class="o">✓ 相乘不能分開轉。F(s)G(s) 對應的是摺積（PART 3）。</span></li>
+          <li><span class="x">✗</span> f′ ⇔ sF(s) + f(0)。 <span class="o">✓ 是<b>減</b> f(0<sup>−</sup>)。</span></li>
+        </ul>
+      </div>
+      <div class="exbook" data-bank="__CH15EX" data-sec="15.3"></div>
+      <div class="cf-wrap" id="cf-prop">
+        <h3>🧠 觀念填充 · 基本性質（不用算，用選的）</h3>
+        <p>每格從下拉選單挑一個，按「對答案」看解釋。全部集中在 <a href="ch15-review.html">CH15 觀念填充總複習</a>。</p>
+        <div class="hw-list" data-bank="__CH15C" data-sec="prA"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="perd">
+      <div class="eyebrow"><span class="part-tag">課本 CH15</span>15.3 · Time Periodicity, Initial and Final Values</div>
+      <h2>週期函數、初值與終值<span class="h2-en">PERIODICITY · INITIAL AND FINAL VALUES</span></h2>
+      <p class="lede">會一直重複的波形，只要算第一個週期。另外兩個定理讓你不用轉回去，就能看出一開始和最後的值。</p>
+      <div class="fgrid"><div class="fcard key"><div class="mx">F(s) = <span class="fr"><span>F<sub>1</sub>(s)</span><span>1 − e<sup>−Ts</sup></span></span></div><div class="fcap">週期 T，F<sub>1</sub> 是第一個週期的轉換</div></div><div class="fcard key"><div class="mx">f(0<sup>+</sup>) = lim<sub>s→∞</sub> sF(s)</div><div class="fcap">初值定理</div></div><div class="fcard key"><div class="mx">f(∞) = lim<sub>s→0</sub> sF(s)</div><div class="fcap">終值定理：極點都要在左半平面</div></div></div>
+      <div class="derive">
+        <h4>週期函數</h4>
+        <ol>
+          <li><span class="d-eq">f(t) = f<sub>1</sub>(t) + f<sub>1</sub>(t − T)u(t − T) + f<sub>1</sub>(t − 2T)u(t − 2T) + ⋯</span><div class="why">每一個週期都是第一個的延遲。</div></li>
+          <li><span class="d-eq">F(s) = F<sub>1</sub>(s)[1 + e<sup>−Ts</sup> + e<sup>−2Ts</sup> + ⋯]</span><div class="why">時移：晚 T 就乘 e<sup>−Ts</sup>。</div></li>
+          <li><span class="d-eq hi">F(s) = <span class="fr"><span>F<sub>1</sub>(s)</span><span>1 − e<sup>−Ts</sup></span></span></span><p>無窮等比級數，公比 e<sup>−Ts</sup>：1 + x + x<sup>2</sup> + ⋯ = 1/(1 − x)。</p></li>
+        </ol>
+      </div>
+      <div class="bench">
+        <div class="bench-head"><h3>一個週期一個週期疊上去（Example 15.6）</h3><span class="spacer"></span></div>
+        <div class="stage-wrap"><canvas id="cv-per" aria-label="週期鋸齒波逐個週期疊加"></canvas></div>
+        <div class="controls">
+          <div class="ctrl"><label for="pe-n">疊幾個週期<output for="pe-n"></output></label><input type="range" id="pe-n" min="1" max="6" step="1" value="1"></div>
+        </div>
+        <dl class="readout">
+          <div><dt>目前的 F(s)</dt><dd id="pe-e">—</dd></div>
+          <div><dt>s = 1 時的數字</dt><dd id="pe-v">—</dd></div>
+          <div><dt>公式 F<sub>1</sub>/(1 − e<sup>−2s</sup>)</dt><dd id="pe-x" style="color:var(--accent)">—</dd></div>
+        </dl>
+      </div>
+      <div class="derive">
+        <h4>初值定理、終值定理</h4>
+        <ol>
+          <li><span class="d-eq">∫<sub>0<sup>−</sup></sub><sup>∞</sup> f′(t)e<sup>−st</sup> dt = sF(s) − f(0<sup>−</sup>)</span><div class="why">從微分性質出發。</div></li>
+          <li><span class="d-eq">s → ∞：左邊 → 0 ⇒ f(0) = lim<sub>s→∞</sub> sF(s)</span><div class="why">e<sup>−st</sup> 瞬間歸零，面積沒了。（有跳躍時得到的是 f(0<sup>+</sup>)。）</div></li>
+          <li><span class="d-eq hi">s → 0：∫<sub>0<sup>−</sup></sub><sup>∞</sup> f′(t) dt = f(∞) − f(0<sup>−</sup>) ⇒ f(∞) = lim<sub>s→0</sub> sF(s)</span><p>前提是 f(∞) 真的存在：sF(s) 的極點都在左半平面。唯一例外是 F(s) 在 s = 0 有一個<b>單一</b>極點（代表停在常數）。</p></li>
+        </ol>
+      </div>
+      <div class="bench">
+        <div class="bench-head"><h3>終值定理能不能用？拉極點看看</h3><span class="spacer"></span></div>
+        <div class="stage-wrap"><canvas id="cv-fvt" aria-label="極點位置與波形的最終值"></canvas></div>
+        <div class="controls">
+          <div class="ctrl"><label for="fv-a">極點實部 σ<output for="fv-a"></output></label><input type="range" id="fv-a" min="-2.5" max="0.8" step="0.1" value="-1"></div>
+          <div class="ctrl"><label for="fv-b">極點虛部 ω<output for="fv-b"></output></label><input type="range" id="fv-b" min="0" max="5" step="0.5" value="3"></div>
+        </div>
+        <dl class="readout">
+          <div><dt>終值定理</dt><dd id="fv-r" style="color:var(--accent)">—</dd></div>
+        </dl>
+      </div>
+      <p class="note">把實部拉到 0：波形一直晃，沒有終值。拉到正的：爆掉。這兩種硬代 s = 0 都會得到假的數字。</p>
+      <div id="ex-157"></div>
+      <div class="howto">
+        <h4>初值、終值題的寫法</h4>
+        <ol>
+          <li>先寫 sF(s)，把能約的 s 約掉。</li>
+          <li>初值：s → ∞，比最高次。分母次數高 → 0；一樣高 → 係數比。</li>
+          <li>終值：<b>先檢查極點</b>。有在右半平面、虛軸、或 s = 0 重複 → 寫「不存在」。</li>
+          <li>可以用才代 s = 0。</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>這一節的坑</h4>
+        <ul>
+          <li><span class="x">✗</span> 週期函數把所有週期都轉一次。 <span class="o">✓ 只轉第一個，除以 1 − e<sup>−Ts</sup>。</span></li>
+          <li><span class="x">✗</span> ℒ[sin t] 的終值 = 0。 <span class="o">✓ sin t 一直晃，沒有終值；極點在 ±j。</span></li>
+          <li><span class="x">✗</span> 初值 = F(0)。 <span class="o">✓ s 跟 t 是反的：t → 0 對應 s → ∞。</span></li>
+        </ul>
+      </div>
+      <div class="exbook" data-bank="__CH15EX" data-sec="15.3p"></div>
+      <div class="cf-wrap" id="cf-perd">
+        <h3>🧠 觀念填充 · 週期、初值終值（不用算，用選的）</h3>
+        <p>每格從下拉選單挑一個，按「對答案」看解釋。全部集中在 <a href="ch15-review.html">CH15 觀念填充總複習</a>。</p>
+        <div class="hw-list" data-bank="__CH15C" data-sec="prB"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="glossary">
+      <div class="eyebrow"><span class="part-tag">課本 CH15</span>Glossary · 中英對照</div>
+      <h2>名詞中英對照表<span class="h2-en">GLOSSARY</span></h2>
+      <div class="glossary">
+        <div class="gl-row"><b>中文</b><span>English</span><code>符號</code></div>
+        <div class="gl-row"><b>拉普拉斯轉換</b><span>Laplace transform</span><code>ℒ[f(t)]</code></div>
+        <div class="gl-row"><b>複頻率</b><span>complex frequency</span><code>s = σ + jω</code></div>
+        <div class="gl-row"><b>時域／s 域</b><span>time domain / s-domain</span><code>f(t) ⇔ F(s)</code></div>
+        <div class="gl-row"><b>單邊轉換</b><span>one-sided (unilateral) transform</span><code>∫<sub>0<sup>−</sup></sub><sup>∞</sup></code></div>
+        <div class="gl-row"><b>收斂區</b><span>region of convergence</span><code>σ &gt; σ<sub>c</sub></code></div>
+        <div class="gl-row"><b>單位脈衝</b><span>unit impulse</span><code>δ(t) ⇔ 1</code></div>
+        <div class="gl-row"><b>線性</b><span>linearity</span><code>—</code></div>
+        <div class="gl-row"><b>縮放</b><span>scaling</span><code>f(at)</code></div>
+        <div class="gl-row"><b>時移</b><span>time shift</span><code>e<sup>−as</sup>F(s)</code></div>
+        <div class="gl-row"><b>頻移</b><span>frequency shift</span><code>F(s + a)</code></div>
+        <div class="gl-row"><b>時域微分</b><span>time differentiation</span><code>sF(s) − f(0<sup>−</sup>)</code></div>
+        <div class="gl-row"><b>時域積分</b><span>time integration</span><code>F(s)/s</code></div>
+        <div class="gl-row"><b>頻率微分</b><span>frequency differentiation</span><code>−dF/ds</code></div>
+        <div class="gl-row"><b>週期</b><span>time periodicity</span><code>T</code></div>
+        <div class="gl-row"><b>初值定理</b><span>initial-value theorem</span><code>lim<sub>s→∞</sub> sF(s)</code></div>
+        <div class="gl-row"><b>終值定理</b><span>final-value theorem</span><code>lim<sub>s→0</sub> sF(s)</code></div>
+        <div class="gl-row"><b>閘函數（方波）</b><span>gate function</span><code>g(t)</code></div>
+      </div>
+    </section>
+
+    <section class="sec" id="quiz-sec">
+      <div class="eyebrow"><span class="part-tag">課本 CH15</span>自我檢查</div>
+      <h2>觀念小測驗<span class="h2-en">QUIZ · 中英對照</span></h2>
+      <p class="lede">10 題，中英對照。</p>
+      <div class="quiz" id="quiz"></div>
+    </section>
+
+    <footer class="foot">
+      <p>教材依據：Alexander &amp; Sadiku, <em>Fundamentals of Electric Circuits</em>, Chapter 15，15.1 Introduction、15.2 Definition、15.3 Properties（使用者 12/23 提供）。</p>
+      <p><a href="ch14-part5.html">← CH14 PART 5</a>　｜　<a href="index.html">回電路學首頁</a>　｜　<a href="ch15-part2.html">CH15 PART 2 →</a></p>
+    </footer>
+  </main>
+</div>
+<script src="../shared/app.js"></script>
+<script src="../shared/terms.js"></script>
+<script src="assets/ch15-dict.js"></script>
+<script src="../shared/schem.js"></script>
+<script src="../shared/story.js"></script>
+<script src="assets/ch12-kit.js"></script>
+<script src="assets/ch15-kit.js"></script>
+<script src="assets/ch15-ex.js"></script>
+<script src="assets/prob-story.js"></script>
+<script src="../shared/exbook.js"></script>
+<script src="assets/ch15-concept.js"></script>
+<script src="../shared/hw.js"></script>
+<script>
+__EXB.picker(document.getElementById('sec-pick'), [
+  { id: 'def', no: '15.2', name: '定義與基本款', count: '例 2 · 練 2' },
+  { id: 'prop', no: '15.3', name: '基本性質', count: '例 3 · 練 3' },
+  { id: 'perd', no: '15.3 後半', name: '週期函數、初值與終值', count: '例 2 · 練 2' }
+], { key: 'ch15-part1', alwaysAll: ['map', 'glossary', 'quiz-sec'] });
+</script>
+<script src="assets/ch12.js"></script>
+<script src="assets/ch15-bench.js"></script>
+<script src="assets/ch15-part1.js"></script>
+<script src="assets/ch15-part1-story.js"></script>
+<script src="../shared/sync.js"></script>
+<script src="../shared/annot.js"></script>
+<script src="../shared/track.js"></script>
+</body>
+</html>

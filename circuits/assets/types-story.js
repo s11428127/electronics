@@ -83,12 +83,12 @@
     const c = card(350, 100, 274, blocks, 'qc');
     const q = strip(it.q).replace(/<[^>]+>/g, '');
     return sc(title, en, (f0 ? figIn(f0, 12, 98, 330, 210, 'qf') : '') + c.svg,
-      [{ sub: s1, on: 'qf' }, { sub: '題目：' + q.slice(0, 46) + (q.length > 46 ? '…' : ''), on: 'qc' }].concat(more ? [{ sub: more }] : []));
+      [{ sub: s1, on: 'qf' }, { sub: '題目：' + (q.length > 46 ? q.slice(0, 46) + '…' : escLt(strip(it.q))), on: 'qc' }].concat(more ? [{ sub: more }] : []));
   }
   function fScene(t) {
     return sc(t.n + '：要背的公式', 'KEY FORMULAS',
       rows(60, 100, 520, t.f.map((r, j) => [r[0], 'f' + j, j === 0 ? 'ta' : 't', 15.5]), { lh: Math.min(36, 190 / t.f.length), title: '公式' }),
-      t.f.map((r, j) => ({ sub: r[1], on: 'f' + j })));
+      t.f.map((r, j) => ({ sub: r[1] || r[0], on: 'f' + j })));
   }
   /* 一步一步：每步換圖（figs[j+1]），右邊計算卡；fm[j] = 這一步用到的公式 */
   function stepScene(it, figs, f0, tag, fm) {
@@ -103,7 +103,9 @@
       const why = strip(s.why || '').replace(/<[^>]+>/g, '').split(/(?<=[。；])/)[0];
       const on = 'sc' + j + (fkey ? ' ' + fkey : '') + (j === 0 && !fkey && f0 ? ' sf0b' : '');
       const off = (j > 0 ? 'sc' + (j - 1) : '') + (fkey && lastKey ? ' ' + lastKey : '');
-      steps.push({ sub: (title + (why ? '　' + why : '')).slice(0, 70), on, off: off.trim() || undefined });
+      const whyH = strip(s.why || '').split(/(?<=[。；])/)[0], full = title + (why ? '　' + why : '');
+      /* 字幕保留上下標（標籤長度不算字數；太長要截斷時才退回純文字） */
+      steps.push({ sub: full.length > 70 ? full.slice(0, 70) : escLt(strip(s.t).replace(/^Step\s*\d+\s*/, '') || title) + (why ? '　' + escLt(whyH) : ''), on, off: off.trim() || undefined });
       if (fkey) lastKey = fkey; else if (j === 0 && f0) lastKey = 'sf0b';
     });
     if (!figs[1] && f0) svg = figIn(f0, 12, 98, 330, 210, 'sf0b') + svg;
@@ -151,7 +153,7 @@
       scenes.push(sc(t.n + '：寫法步驟', 'HOW TO SOLVE',
         rows(60, 98, 520, t.s.map((r, j) => [(j + 1) + '. ' + r[0], 's' + j, 't', 14.5]), { lh: slh, title: '拿到題目照這樣寫' }) +
         D.chip(320, 98 + 30 + sl * slh + 40, t.trap[0] + '　→　' + t.trap[1], null, 'tr', { fs: 13.5, acc: true }),
-        t.s.map((r, j) => ({ sub: r[1], on: 's' + j })).concat([{ sub: '最常錯：' + t.trap[2], on: 'tr' }])));
+        t.s.map((r, j) => ({ sub: r[1] || r[0], on: 's' + j })).concat([{ sub: '最常錯：' + t.trap[2], on: 'tr' }])));
     });
     scenes.push(sc('總整理', 'RECAP',
       rows(60, 100, 520, TY.map((t, i) => [t.n + '：' + t.key, 'r' + i, 't', 14]), { lh: Math.min(26, 170 / n), title: '每種題型一句話' }),

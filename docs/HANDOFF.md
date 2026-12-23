@@ -1,6 +1,6 @@
 # 交接筆記（新對話先讀這份）
 
-> 最後更新：12/20。對話中口頭講過、沒寫進其他檔的東西都在這裡。做完一件事就更新「現在狀態」和「待辦」。
+> 最後更新：12/23。對話中口頭講過、沒寫進其他檔的東西都在這裡。做完一件事就更新「現在狀態」和「待辦」。
 
 ## 現在狀態
 
@@ -8,6 +8,12 @@
 - 網站（artifact，同一個網址）：https://claude.ai/artifact/C1jbSvFB1hGPNceKabZ8MT ，最後發佈 v159（12/16 夜）。之後只改了 `CLAUDE.md` 和 `docs/`，網站內容沒變，不用重發。
 - 發佈方式：`Artifact` publish，`file_path = /home/user/electronics/index.html`，`root = /home/user/electronics`，`files` 帶改過的檔，**不要傳 `capabilities`**。若被擋「未讀過的檔」，用 `git show <上次發佈的 commit>:<檔> | sha256sum` 對過後用 `overwrite_unread`。
 - 本機測試：`cd /home/user/electronics && (setsid nohup npx http-server -p 8099 -s . >/dev/null 2>&1 &); sleep 4`，用 Playwright 在 320／390／680／1180 四寬度檢查（沒有 console 錯誤、沒有水平捲動）。上一個對話的 scratchpad 腳本（`vp.js` 等）**可能已經不在**，要用就重寫。
+
+## 12/23：電路學 CH15（分支 `claude/vibrant-gauss-oglenc`）
+
+- 新增 `circuits/ch15-part1～4.html`、`ch15-review.html`、`ch15-problems.html`，首頁卡片、錯題本、CH14 期末範圍標示都改好。這個分支已包含 `claude/jolly-tesla-92d4pj` 到 `2a31ec0` 的內容；**那個分支同時在做電子學 CH4**，兩邊之後要合併。
+- 發佈時只上傳 `circuits/` 改過的檔，沒有動 `shared/` 和主頁。
+- `prob-story.js`：攤平的分數後面直接黏字時自動加括號（½t² 不再變成 1/2t²）；`types-story.js` 字幕保留上下標、沒有說明時顯示算式。
 
 ## 12/15～12/20 做完的事
 
@@ -19,6 +25,7 @@
 
 ## 待辦
 
+0. **CH15 勘誤請使用者確認**（`circuits/docs/CONTENT_MAP.md`「CH15」）；期末如果還考 CH16，等使用者說。
 1. **CH14 勘誤請使用者確認**（列在 `circuits/docs/CONTENT_MAP.md`「CH14 14.4～14.12」）：Example 14.5 的 dB 少負號、圖 14.26 圖說、式 14.75 下標、PP 14.13 C₁C₂ 對調、Ex 14.12 的 Rᵢ、圖 14.48(b) mH、IF 445→455 kHz、Problem 14.82 轉角 0.5 rad/s、Problem 14.98 數字不吻合。
 2. **12/17 小考結果不知道**，有需要再問；老師沒說考哪一型，衝刺頁涵蓋六種題型。
 

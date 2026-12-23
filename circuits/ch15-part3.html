@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>摺積</title>
+<meta name="description" content="電路學 CH15 PART 3（15.5）：摺積積分、脈衝響應、圖解摺積四步驟。故事模式＋推導＋互動＋可改數字例題＋課本 Example 15.12–15.14。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/app.css">
+<link rel="stylesheet" href="../shared/story.css">
+</head>
+<body data-subject="circuits" data-look="clean">
+<div class="topbar">
+  <div class="topbar-in">
+    <nav class="crumbs" aria-label="所在位置">
+      <a href="../index.html">主頁</a><span>›</span><a href="index.html">電路學</a><span>›</span><b>CH15 PART 3</b>
+    </nav>
+    <span class="spacer"></span>
+    <button class="btn" id="theme-btn" type="button" aria-label="切換明暗主題">明 / 暗</button>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="rail" aria-label="章節導覽">
+    <div class="rail-title">CH15 PART 3</div>
+    <ol>
+      <li><a href="#story-sec"><i>▶</i>故事模式（先看這個）</a></li>
+      <li><a href="#map"><i>00</i>課程地圖</a></li>
+      <li><a href="#conv"><i>15.5</i>摺積在算什麼</a></li>
+      <li><a href="#graph"><i>15.5 後半</i>圖解摺積</a></li>
+      <li><a href="#glossary"><i>★</i>名詞中英對照</a></li>
+      <li><a href="#quiz-sec"><i>✓</i>觀念小測驗</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <div class="hero">
+      <div class="eyebrow"><span class="part-tag">課本 CH15</span>Chapter 15 · Part 3 · 課本 p.697–705</div>
+      <h1>摺積（卷積）</h1>
+      <p class="sub">輸入切成很多小片，每一片都激起一個反應，全部加起來就是輸出。這個「切片、反應、相加」就是<button class="tm" data-t="摺積">摺積</button>。只要知道系統被敲一下的反應（<button class="tm" data-t="脈衝響應">脈衝響應</button>），就能算任何輸入。</p>
+      <div class="hero-meta">
+        <span class="chip h">✓ 期末考範圍（14.4 ～ CH15）</span>
+        <span class="chip">18 個畫面的故事模式</span>
+        <span class="chip">📘 課本 Example 3 題 ＋ Practice 3 題（每題都有 🎬 圖解故事）</span>
+        <span class="chip">2 個互動模組 ＋ 2 個可改數字例題</span>
+        <span class="chip">觀念填充 16 題 ＋ 10 題測驗</span>
+      </div>
+      <div class="lec-links"><a href="ch15-part2.html">← CH15 PART 2</a><a href="ch15-part4.html">CH15 PART 4 →</a><a href="ch15-problems.html">✏️ CH15 章末練習題</a><a href="ch15-review.html">🧠 CH15 觀念填充總複習</a></div>
+    </div>
+
+    <section class="sec" id="story-sec">
+      <div class="eyebrow"><span class="part-tag">課本 CH15</span>Story mode · 先看這段，再往下讀</div>
+      <h2>18 個畫面看懂摺積<span class="h2-en">THE STORY IN 18 SCENES</span></h2>
+      <p class="lede">點畫面（或往左滑）前進一步，點左邊四分之一退回一步；也可以按「自動播放」。</p>
+      <div id="story"></div>
+    </section>
+
+    <div class="sec-pick" id="sec-pick"></div>
+
+    <section class="sec" id="map">
+      <div class="eyebrow"><span class="part-tag">課本 CH15</span>Course map</div>
+      <h2>CH15 走到哪了<span class="h2-en">COURSE MAP</span></h2>
+      <p class="lede">s 域裡 Y = HX 只是相乘。它回到時域是什麼？就是摺積。</p>
+      <div class="outline">
+        <div class="outline-row done"><code>15.1–15.3</code><b><a href="ch15-part1.html">定義、基本性質、週期函數、初值終值</a> <span style="color:var(--ink-3);font-weight:400">PART 1</span></b><span class="dot"></span></div>
+        <div class="outline-row done"><code>15.4</code><b><a href="ch15-part2.html">反拉普拉斯轉換（部分分式）</a> <span style="color:var(--ink-3);font-weight:400">PART 2</span></b><span class="dot"></span></div>
+        <div class="outline-row done"><code>15.5</code><b>摺積 <span style="color:var(--ink-3);font-weight:400">← 這一頁</span></b><span class="dot"></span></div>
+        <div class="outline-row"><code>15.6</code><b><a href="ch15-part4.html">解微積分方程</a> <span style="color:var(--ink-3);font-weight:400">PART 4</span></b><span class="dot"></span></div>
+      </div>
+      <div class="derive">
+        <h4>先複習（這一頁直接拿來用）</h4>
+        <ol>
+          <li><span class="d-eq">H(s) = Y(s)/X(s)</span><div class="why">CH14 的<button class="tm" data-t="轉移函數">轉移函數</button>：輸出 ÷ 輸入。</div></li>
+          <li><span class="d-eq">δ(t) ⇔ 1</span><div class="why">輸入是 δ(t) 時，Y(s) = H(s) × 1。</div></li>
+          <li><span class="d-eq hi">∫ e<sup>−λ</sup> dλ = −e<sup>−λ</sup></span><p>這一頁最常用的積分。</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec" id="conv">
+      <div class="eyebrow"><span class="part-tag">課本 CH15</span>15.5 · The Convolution Integral</div>
+      <h2>摺積在算什麼<span class="h2-en">THE CONVOLUTION INTEGRAL</span></h2>
+      <p class="lede">敲一下鐘，鐘會響一陣子。連續敲很多下，你現在聽到的，是每一下「還沒響完的部分」加起來。</p>
+      <div class="eq">y(t) = x(t) * h(t) = ∫<sub>0</sub><sup>t</sup> x(λ)h(t − λ) dλ　⇔　Y(s) = X(s)H(s)</div>
+      <div class="fgrid"><div class="fcard key"><div class="mx">h(t) = ℒ<sup>−1</sup>[H(s)]</div><div class="fcap">脈衝響應 = 轉移函數轉回時域</div></div><div class="fcard"><div class="mx">x * h = h * x</div><div class="fcap">交換律：挑簡單的那個翻</div></div><div class="fcard"><div class="mx">f * (x + y) = f * x + f * y</div><div class="fcap">分配律</div></div><div class="fcard key"><div class="mx">f(t) * δ(t) = f(t)</div><div class="fcap">跟 δ 摺積：原封不動</div></div><div class="fcard"><div class="mx">f(t) * δ(t − t<sub>o</sub>) = f(t − t<sub>o</sub>)</div><div class="fcap">跟延遲的 δ：只延遲</div></div><div class="fcard key"><div class="mx">f(t) * u(t) = ∫<sub>0</sub><sup>t</sup> f(λ) dλ</div><div class="fcap">跟步階摺積 = 積分</div></div></div>
+      <div class="derive">
+        <h4>摺積積分怎麼來的</h4>
+        <ol>
+          <li><span class="d-eq">輸入 δ(t) → 輸出 h(t)</span><div class="why">敲一下的反應。X(s) = 1，所以 Y(s) = H(s)。</div></li>
+          <li><span class="d-eq">輸入 x(λ)dλ · δ(t − λ) → 輸出 x(λ)dλ · h(t − λ)</span><div class="why">第 λ 秒的那一小片：力道是 x(λ)dλ，反應晚 λ 秒才開始。</div></li>
+          <li><span class="d-eq">y(t) = ∫<sub>−∞</sub><sup>∞</sup> x(λ)h(t − λ) dλ</span><div class="why">全部小片的反應加起來（系統是線性的才可以加）。</div></li>
+          <li><span class="d-eq hi">y(t) = ∫<sub>0</sub><sup>t</sup> x(λ)h(t − λ) dλ</span><p>x 從 0 開始 → 下限變 0；系統是<button class="tm" data-t="因果系統">因果</button>的（還沒敲不會響）→ 上限變 t。</p></li>
+        </ol>
+      </div>
+      <div class="derive">
+        <h4>為什麼到 s 域就變相乘</h4>
+        <ol>
+          <li><span class="d-eq">F<sub>1</sub>(s)F<sub>2</sub>(s) = ∫<sub>0</sub><sup>∞</sup> f<sub>1</sub>(λ) [F<sub>2</sub>(s)e<sup>−sλ</sup>] dλ</span><div class="why">把 F<sub>1</sub> 寫成積分，F<sub>2</sub> 搬進去。</div></li>
+          <li><span class="d-eq">F<sub>2</sub>(s)e<sup>−sλ</sup> = ℒ[f<sub>2</sub>(t − λ)u(t − λ)]</span><div class="why">時移性質。</div></li>
+          <li><span class="d-eq">= ∫<sub>0</sub><sup>∞</sup> [ ∫<sub>0</sub><sup>t</sup> f<sub>1</sub>(λ)f<sub>2</sub>(t − λ) dλ ] e<sup>−st</sup> dt</span><div class="why">交換積分順序。</div></li>
+          <li><span class="d-eq hi">F<sub>1</sub>(s)F<sub>2</sub>(s) = ℒ[f<sub>1</sub>(t) * f<sub>2</sub>(t)]</span><p>所以兩個分式相乘，反轉換是<b>摺積</b>，不是 f<sub>1</sub>(t) × f<sub>2</sub>(t)。</p></li>
+        </ol>
+      </div>
+      <div class="bench">
+        <div class="bench-head"><h3>切片相加：切越細越準</h3><span class="spacer"></span></div>
+        <div class="stage-wrap"><canvas id="cv-slice" aria-label="輸入切片，每片激起一個衰減反應，相加得到輸出"></canvas></div>
+        <div class="controls">
+          <div class="ctrl"><label for="sl-n">切幾片<output for="sl-n"></output></label><input type="range" id="sl-n" min="1" max="24" step="1" value="4"></div>
+        </div>
+      </div>
+      <p class="note">輸入是 Example 15.14 的方波，系統是 h(t) = e<sup>−t</sup>。切 1 片差很多，切到 20 片幾乎跟黑虛線重合；無限細就是積分。</p>
+      <div class="howto">
+        <h4>什麼時候用摺積</h4>
+        <ol>
+          <li>題目給波形圖（方波、三角波）→ 用圖解摺積（下一節）。</li>
+          <li>題目給 F(s) 是兩個分式相乘 → 可以各自轉回去再摺積（Problem 15.48），或直接部分分式。</li>
+          <li>題目給的 x、h 都有公式 → s 域相乘再反轉換通常最快，摺積拿來驗算。</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>觀念的坑</h4>
+        <ul>
+          <li><span class="x">✗</span> ℒ<sup>−1</sup>[F<sub>1</sub>F<sub>2</sub>] = f<sub>1</sub>(t)f<sub>2</sub>(t)。 <span class="o">✓ 是 f<sub>1</sub> * f<sub>2</sub>（摺積）。</span></li>
+          <li><span class="x">✗</span> u(t) * u(t) = u(t)。 <span class="o">✓ 是 tu(t)：(1/s)(1/s) = 1/s<sup>2</sup>。</span></li>
+          <li><span class="x">✗</span> x(t) * δ(t − 3) = x(3)。 <span class="o">✓ 那是「乘 δ 再積分」的篩選性質；摺積是 x(t − 3)，整個波形延遲。</span></li>
+        </ul>
+      </div>
+      <div class="cf-wrap" id="cf-conv">
+        <h3>🧠 觀念填充 · 摺積觀念（不用算，用選的）</h3>
+        <p>每格從下拉選單挑一個，按「對答案」看解釋。全部集中在 <a href="ch15-review.html">CH15 觀念填充總複習</a>。</p>
+        <div class="hw-list" data-bank="__CH15C" data-sec="cvA"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="graph">
+      <div class="eyebrow"><span class="part-tag">課本 CH15</span>15.5 · Graphical Convolution</div>
+      <h2>圖解摺積<span class="h2-en">GRAPHICAL CONVOLUTION</span></h2>
+      <p class="lede">不用怕那個 t − λ。它的意思只是：把一張圖左右翻面，再從左邊慢慢推過去，每推到一個位置就算重疊的面積。</p>
+      <div class="eq">① 翻面 h(−λ)　→　② 平移 h(t − λ)　→　③ 相乘 x(λ)h(t − λ)　→　④ 積分（算面積）</div>
+      <div class="derive">
+        <h4>四個步驟在做什麼</h4>
+        <ol>
+          <li><span class="d-eq">翻面（folding）：h(λ) → h(−λ)</span><div class="why">對縱軸照鏡子，左右相反。</div></li>
+          <li><span class="d-eq">平移（displacement）：h(−λ) → h(t − λ)</span><div class="why">t 就是「推到哪裡」。原本在 0 的那個邊，現在在 t。</div></li>
+          <li><span class="d-eq">相乘（multiplication）</span><div class="why">沒重疊的地方乘起來是 0，只看重疊的那段。</div></li>
+          <li><span class="d-eq hi">積分（integration）</span><p>重疊的面積就是「這個 t」的 y(t)。積分變數是 λ，t 當常數看。<b>邊緣碰到轉折就換下一段</b>。</p></li>
+        </ol>
+      </div>
+      <div class="bench">
+        <div class="bench-head"><h3>滑動摺積：拉 t，看面積變成 y(t)</h3><span class="spacer"></span><button class="btn" id="co-play" type="button">▶ 播放</button></div>
+        <div class="seg" id="co-seg" style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 14px 0"><button class="btn" type="button" data-v="a">Ex 15.12</button><button class="btn" type="button" data-v="b">PP 15.12</button><button class="btn" type="button" data-v="c">Ex 15.13</button><button class="btn" type="button" data-v="d">PP 15.13</button><button class="btn" type="button" data-v="e">Ex 15.14</button></div>
+        <div class="stage-wrap"><canvas id="cv-conv" aria-label="圖解摺積動畫：移動的方塊與固定波形重疊面積"></canvas></div>
+        <div class="controls">
+          <div class="ctrl"><label for="co-ts">t（推到哪裡）<output for="co-ts"></output></label><input type="range" id="co-ts" min="-0.5" max="5" step="0.05" value="1.5"></div>
+        </div>
+        <dl class="readout">
+          <div><dt>t</dt><dd id="co-t">—</dd></div>
+          <div><dt>y(t) = 面積</dt><dd id="co-y" style="color:var(--accent)">—</dd></div>
+          <div><dt>現在是哪一段</dt><dd id="co-s">—</dd></div>
+        </dl>
+      </div>
+      <p class="note">下面的 y(t) 跟上面共用同一條橫軸。看綠框的邊緣什麼時候碰到黑線的轉折：那就是要分段的時間。</p>
+      <div class="derive">
+        <h4>走一次 Example 15.12（兩個方波）</h4>
+        <ol>
+          <li><span class="d-eq">1 &lt; t &lt; 2：y = ∫<sub>1</sub><sup>t</sup> (2)(1) dλ = 2(t − 1)</span><div class="why">綠框右邊緣進到方塊裡，重疊從 1 到 t。</div></li>
+          <li><span class="d-eq">2 &lt; t &lt; 3：y = ∫<sub>t−1</sub><sup>t</sup> (2)(1) dλ = 2</span><div class="why">整個綠框都在裡面，寬度固定是 1。</div></li>
+          <li><span class="d-eq">3 &lt; t &lt; 4：y = ∫<sub>t−1</sub><sup>3</sup> (2)(1) dλ = 2(4 − t)</span><div class="why">左邊緣 t − 1 還沒出去，右邊已經超過 3。</div></li>
+          <li><span class="d-eq hi">其他時間：y = 0</span><p>升 → 平 → 降，兩個不同寬的方波摺積一定是<b>梯形</b>；一樣寬就變三角形。總寬度 = 兩個寬度相加（1 + 2 = 3 秒）。</p></li>
+        </ol>
+      </div>
+      <div id="ex-1512"></div>
+      <div id="ex-1514"></div>
+      <div class="note">📝 講義檢查（請確認）：Example 15.14 的式 15.14.6，中間那行印成 [u(t − 2) − u(t)]，正負號反了，應該是 [u(t) − u(t − 2)]（不然前 2 秒的電流會是負的）；同題「nonzero only for 0 &gt; 2」應是 λ &gt; 2；式 15.14.8 後面的「t ≥ 0」應是 t ≥ 2。最後答案沒錯。</div>
+      <div class="howto">
+        <h4>圖解摺積的標準流程</h4>
+        <ol>
+          <li>挑簡單的那個翻（通常是方波、步階）。</li>
+          <li>標出移動圖形的兩個邊緣：<b>t</b> 和 <b>t − 寬度</b>。</li>
+          <li>從左推到右，邊緣每碰到一個轉折就開新的一段。</li>
+          <li>每段寫：上下限 = 重疊的左右邊界，被積函數 = 兩個高度相乘。</li>
+          <li>檢查：相鄰兩段在交界要相等；總寬度 = 兩個寬度相加。</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>圖解摺積的坑</h4>
+        <ul>
+          <li><span class="x">✗</span> 上下限寫 0 到 t 就一路用到底。 <span class="o">✓ 每段都要重看重疊範圍。</span></li>
+          <li><span class="x">✗</span> 忘記翻面。 <span class="o">✓ 不對稱的圖（斜坡、階梯）不翻會整個錯。</span></li>
+          <li><span class="x">✗</span> 對 t 積分。 <span class="o">✓ 積分變數是 λ，t 是常數。</span></li>
+          <li><span class="x">✗</span> x(λ) 還寫成 x(t)。 <span class="o">✓ 搬進積分裡，自己的變數全部換成 λ。</span></li>
+        </ul>
+      </div>
+      <div class="exbook" data-bank="__CH15EX" data-sec="15.5"></div>
+      <div class="cf-wrap" id="cf-graph">
+        <h3>🧠 觀念填充 · 圖解摺積（不用算，用選的）</h3>
+        <p>每格從下拉選單挑一個，按「對答案」看解釋。全部集中在 <a href="ch15-review.html">CH15 觀念填充總複習</a>。</p>
+        <div class="hw-list" data-bank="__CH15C" data-sec="cvB"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="glossary">
+      <div class="eyebrow"><span class="part-tag">課本 CH15</span>Glossary · 中英對照</div>
+      <h2>名詞中英對照表<span class="h2-en">GLOSSARY</span></h2>
+      <div class="glossary">
+        <div class="gl-row"><b>中文</b><span>English</span><code>符號</code></div>
+        <div class="gl-row"><b>摺積（卷積）</b><span>convolution</span><code>x(t) * h(t)</code></div>
+        <div class="gl-row"><b>摺積積分</b><span>convolution integral</span><code>∫xh dλ</code></div>
+        <div class="gl-row"><b>脈衝響應</b><span>impulse response</span><code>h(t)</code></div>
+        <div class="gl-row"><b>轉移函數</b><span>transfer function</span><code>H(s)</code></div>
+        <div class="gl-row"><b>因果</b><span>causal</span><code>t < 0 為 0</code></div>
+        <div class="gl-row"><b>翻面</b><span>folding</span><code>h(−λ)</code></div>
+        <div class="gl-row"><b>平移</b><span>displacement</span><code>h(t − λ)</code></div>
+        <div class="gl-row"><b>相乘</b><span>multiplication</span><code>—</code></div>
+        <div class="gl-row"><b>積分</b><span>integration</span><code>—</code></div>
+        <div class="gl-row"><b>積分變數</b><span>dummy variable</span><code>λ</code></div>
+        <div class="gl-row"><b>激勵（輸入）</b><span>excitation</span><code>x(t)</code></div>
+        <div class="gl-row"><b>響應（輸出）</b><span>response</span><code>y(t)</code></div>
+      </div>
+    </section>
+
+    <section class="sec" id="quiz-sec">
+      <div class="eyebrow"><span class="part-tag">課本 CH15</span>自我檢查</div>
+      <h2>觀念小測驗<span class="h2-en">QUIZ · 中英對照</span></h2>
+      <p class="lede">10 題，中英對照。</p>
+      <div class="quiz" id="quiz"></div>
+    </section>
+
+    <footer class="foot">
+      <p>教材依據：Alexander &amp; Sadiku, <em>Fundamentals of Electric Circuits</em>, Chapter 15，15.5 The Convolution Integral（使用者 12/23 提供）。</p>
+      <p><a href="ch15-part2.html">← CH15 PART 2</a>　｜　<a href="index.html">回電路學首頁</a>　｜　<a href="ch15-part4.html">CH15 PART 4 →</a></p>
+    </footer>
+  </main>
+</div>
+<script src="../shared/app.js"></script>
+<script src="../shared/terms.js"></script>
+<script src="assets/ch15-dict.js"></script>
+<script src="../shared/schem.js"></script>
+<script src="../shared/story.js"></script>
+<script src="assets/ch12-kit.js"></script>
+<script src="assets/ch15-kit.js"></script>
+<script src="assets/ch15-ex.js"></script>
+<script src="assets/prob-story.js"></script>
+<script src="../shared/exbook.js"></script>
+<script src="assets/ch15-concept.js"></script>
+<script src="../shared/hw.js"></script>
+<script>
+__EXB.picker(document.getElementById('sec-pick'), [
+  { id: 'conv', no: '15.5', name: '摺積在算什麼', count: '（觀念）' },
+  { id: 'graph', no: '15.5 後半', name: '圖解摺積', count: '例 3 · 練 3' }
+], { key: 'ch15-part3', alwaysAll: ['map', 'glossary', 'quiz-sec'] });
+</script>
+<script src="assets/ch12.js"></script>
+<script src="assets/ch15-bench.js"></script>
+<script src="assets/ch15-part3.js"></script>
+<script src="assets/ch15-part3-story.js"></script>
+<script src="../shared/sync.js"></script>
+<script src="../shared/annot.js"></script>
+<script src="../shared/track.js"></script>
+</body>
+</html>

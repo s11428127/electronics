@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>用拉普拉斯解微積分方程</title>
+<meta name="description" content="電路學 CH15 PART 4（15.6）：把微分方程、微積分方程變成代數題。故事模式＋推導＋互動＋可改數字例題＋課本 Example 15.15–15.16。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/app.css">
+<link rel="stylesheet" href="../shared/story.css">
+</head>
+<body data-subject="circuits" data-look="clean">
+<div class="topbar">
+  <div class="topbar-in">
+    <nav class="crumbs" aria-label="所在位置">
+      <a href="../index.html">主頁</a><span>›</span><a href="index.html">電路學</a><span>›</span><b>CH15 PART 4</b>
+    </nav>
+    <span class="spacer"></span>
+    <button class="btn" id="theme-btn" type="button" aria-label="切換明暗主題">明 / 暗</button>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="rail" aria-label="章節導覽">
+    <div class="rail-title">CH15 PART 4</div>
+    <ol>
+      <li><a href="#story-sec"><i>▶</i>故事模式（先看這個）</a></li>
+      <li><a href="#map"><i>00</i>課程地圖</a></li>
+      <li><a href="#ode"><i>15.6</i>解微積分方程</a></li>
+      <li><a href="#glossary"><i>★</i>名詞中英對照</a></li>
+      <li><a href="#quiz-sec"><i>✓</i>觀念小測驗</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <div class="hero">
+      <div class="eyebrow"><span class="part-tag">課本 CH15</span>Chapter 15 · Part 4 · 課本 p.705–708</div>
+      <h1>解微積分方程</h1>
+      <p class="sub">前三頁的工具全部用上：微分變乘 s、積分變除 s、初始條件直接代進去，微分方程就變成國中代數。解出 Y(s)，部分分式，查表，收工。</p>
+      <div class="hero-meta">
+        <span class="chip h">✓ 期末考範圍（14.4 ～ CH15）</span>
+        <span class="chip">17 個畫面的故事模式</span>
+        <span class="chip">📘 課本 Example 2 題 ＋ Practice 2 題（每題都有 🎬 圖解故事）</span>
+        <span class="chip">1 個互動模組 ＋ 2 個可改數字例題</span>
+        <span class="chip">觀念填充 8 題 ＋ 10 題測驗</span>
+      </div>
+      <div class="lec-links"><a href="ch15-part3.html">← CH15 PART 3</a><a href="ch15-problems.html">✏️ CH15 章末練習題</a><a href="ch15-review.html">🧠 CH15 觀念填充總複習</a></div>
+    </div>
+
+    <section class="sec" id="story-sec">
+      <div class="eyebrow"><span class="part-tag">課本 CH15</span>Story mode · 先看這段，再往下讀</div>
+      <h2>17 個畫面看懂解微積分方程<span class="h2-en">THE STORY IN 17 SCENES</span></h2>
+      <p class="lede">點畫面（或往左滑）前進一步，點左邊四分之一退回一步；也可以按「自動播放」。</p>
+      <div id="story"></div>
+    </section>
+
+    <div class="sec-pick" id="sec-pick"></div>
+
+    <section class="sec" id="map">
+      <div class="eyebrow"><span class="part-tag">課本 CH15</span>Course map</div>
+      <h2>CH15 走到哪了<span class="h2-en">COURSE MAP</span></h2>
+      <p class="lede">最後一站。RLC 電路寫 KVL 就會長出微分和積分，這一頁把它解掉；CH16 會直接用在電路上。</p>
+      <div class="outline">
+        <div class="outline-row done"><code>15.1–15.3</code><b><a href="ch15-part1.html">定義、基本性質、週期函數、初值終值</a> <span style="color:var(--ink-3);font-weight:400">PART 1</span></b><span class="dot"></span></div>
+        <div class="outline-row done"><code>15.4</code><b><a href="ch15-part2.html">反拉普拉斯轉換（部分分式）</a> <span style="color:var(--ink-3);font-weight:400">PART 2</span></b><span class="dot"></span></div>
+        <div class="outline-row done"><code>15.5</code><b><a href="ch15-part3.html">摺積</a> <span style="color:var(--ink-3);font-weight:400">PART 3</span></b><span class="dot"></span></div>
+        <div class="outline-row done"><code>15.6</code><b>解微積分方程 <span style="color:var(--ink-3);font-weight:400">← 這一頁</span></b><span class="dot"></span></div>
+      </div>
+      <div class="derive">
+        <h4>先複習（這一頁直接拿來用）</h4>
+        <ol>
+          <li><span class="d-eq">f′ ⇔ sF(s) − f(0<sup>−</sup>)</span><div class="why">一次微分。</div></li>
+          <li><span class="d-eq">f″ ⇔ s<sup>2</sup>F(s) − sf(0<sup>−</sup>) − f′(0<sup>−</sup>)</span><div class="why">兩次微分，f(0) 陪一個 s。</div></li>
+          <li><span class="d-eq hi">∫<sub>0</sub><sup>t</sup> f dτ ⇔ <span class="fr"><span>F(s)</span><span>s</span></span></span><p>積分：除以 s。</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec" id="ode">
+      <div class="eyebrow"><span class="part-tag">課本 CH15</span>15.6 · Application to Integrodifferential Equations</div>
+      <h2>解微積分方程<span class="h2-en">INTEGRODIFFERENTIAL EQUATIONS</span></h2>
+      <p class="lede">同一條式子裡有微分又有積分，就叫<button class="tm" data-t="微積分方程">微積分方程</button>。用拉普拉斯，它們一起變成 s 的加減乘除。</p>
+      <div class="eq">微分方程　→（ℒ，代初值）→　代數方程　→（解 Y(s)）→　<span class="fr"><span>N(s)</span><span>D(s)</span></span>　→（部分分式、ℒ<sup>−1</sup>）→　y(t)</div>
+      <ul class="kp"><li>RLC 串聯寫 KVL：L<span class="fr"><span>di</span><span>dt</span></span> + Ri + <span class="fr"><span>1</span><span>C</span></span> ∫i dt = v<sub>s</sub>。<b>電感是微分、電容是積分</b>，所以會同時出現。</li><li>答案有兩部分：<b>強迫響應</b>（長得像輸入，來自輸入的極點）＋ <b>自然響應</b>（來自方程自己的極點）。</li><li>比古典解法好的地方：初始條件一開始就放進去，不用最後解聯立求常數。</li></ul>
+      <div class="derive">
+        <h4>走一次 Example 15.15：v″ + 6v′ + 8v = 2u(t)，v(0) = 1、v′(0) = −2</h4>
+        <ol>
+          <li><span class="d-eq">[s<sup>2</sup>V − s(1) − (−2)] + 6[sV − 1] + 8V = <span class="fr"><span>2</span><span>s</span></span></span><div class="why">每一項各自轉換，初值直接代。</div></li>
+          <li><span class="d-eq">(s<sup>2</sup> + 6s + 8)V = s + 4 + <span class="fr"><span>2</span><span>s</span></span> = <span class="fr"><span>s<sup>2</sup> + 4s + 2</span><span>s</span></span></span><div class="why">有 V 的留左邊，其他搬右邊：s − 2 + 6 = s + 4。</div></li>
+          <li><span class="d-eq">V = <span class="fr"><span>s<sup>2</sup> + 4s + 2</span><span>s(s + 2)(s + 4)</span></span> = <span class="fr"><span>1/4</span><span>s</span></span> + <span class="fr"><span>1/2</span><span>s + 2</span></span> + <span class="fr"><span>1/4</span><span>s + 4</span></span></span><div class="why">極點 0 是輸入帶來的，−2、−4 是方程自己的。蓋住法。</div></li>
+          <li><span class="d-eq hi">v(t) = <span class="fr"><span>1</span><span>4</span></span>(1 + 2e<sup>−2t</sup> + e<sup>−4t</sup>)u(t)</span><p>檢查：v(0) = 1。1/4 是強迫響應，後兩項是自然響應。</p></li>
+        </ol>
+      </div>
+      <div class="derive">
+        <h4>走一次 Example 15.16：y′ + 5y + 6∫<sub>0</sub><sup>t</sup> y dτ = u(t)，y(0) = 2</h4>
+        <ol>
+          <li><span class="d-eq">[sY − 2] + 5Y + <span class="fr"><span>6</span><span>s</span></span>Y = <span class="fr"><span>1</span><span>s</span></span></span><div class="why">微分乘 s 減初值；積分除以 s。</div></li>
+          <li><span class="d-eq">(s<sup>2</sup> + 5s + 6)Y = 1 + 2s</span><div class="why">兩邊<b>同乘 s</b>，分母的 s 全部消掉。左邊的 −2 搬過去變 2s。</div></li>
+          <li><span class="d-eq">Y = <span class="fr"><span>2s + 1</span><span>(s + 2)(s + 3)</span></span> = <span class="fr"><span>−3</span><span>s + 2</span></span> + <span class="fr"><span>5</span><span>s + 3</span></span></span><div class="why">蓋住法。</div></li>
+          <li><span class="d-eq hi">y(t) = (−3e<sup>−2t</sup> + 5e<sup>−3t</sup>)u(t)</span><p>檢查：y(0) = −3 + 5 = 2。</p></li>
+        </ol>
+      </div>
+      <div class="bench">
+        <div class="bench-head"><h3>二階方程：初值和輸入各管什麼</h3><span class="spacer"></span></div>
+        <div class="stage-wrap"><canvas id="cv-ode" aria-label="二階微分方程的解：全部響應、強迫響應、自然響應"></canvas></div>
+        <div class="controls">
+          <div class="ctrl"><label for="od-a">v′ 的係數<output for="od-a"></output></label><input type="range" id="od-a" min="0" max="8" step="0.5" value="6"></div>
+          <div class="ctrl"><label for="od-b">v 的係數<output for="od-b"></output></label><input type="range" id="od-b" min="1" max="25" step="1" value="8"></div>
+          <div class="ctrl"><label for="od-c">輸入<output for="od-c"></output></label><input type="range" id="od-c" min="0" max="20" step="1" value="2"></div>
+          <div class="ctrl"><label for="od-p">v(0)<output for="od-p"></output></label><input type="range" id="od-p" min="-3" max="3" step="0.5" value="1"></div>
+          <div class="ctrl"><label for="od-v">v′(0)<output for="od-v"></output></label><input type="range" id="od-v" min="-6" max="6" step="0.5" value="-2"></div>
+        </div>
+        <dl class="readout">
+          <div><dt>方程</dt><dd id="od-e">—</dd></div>
+          <div><dt>自己的極點</dt><dd id="od-r">—</dd></div>
+          <div><dt>種類</dt><dd id="od-k" style="color:var(--accent)">—</dd></div>
+          <div><dt>最後停在</dt><dd id="od-i" style="color:var(--accent)">—</dd></div>
+        </dl>
+      </div>
+      <p class="note">預設是 Example 15.15。把 v′ 的係數拉到 0（沒有電阻）→ 一直晃。改初值只會改變一開始的樣子，最後停的地方不變（只要會衰減）。</p>
+      <div id="ex-1515"></div>
+      <div id="ex-1516"></div>
+      <div class="note">📝 講義檢查（請確認）：式 15.46（p.692）印成 f(s)，應該是大寫 F(s)；Problem 15.8(c) 印成 u(t − t)，應該是 u(t − τ)。</div>
+      <div class="howto">
+        <h4>解微（積）分方程的四步驟</h4>
+        <ol>
+          <li><b>轉換：</b>每一項取 ℒ，初值馬上代進去。</li>
+          <li><b>有積分項就同乘 s</b>，把 1/s 清掉。</li>
+          <li><b>解 Y(s)：</b>左邊 (s<sup>2</sup> + as + b)Y，右邊通分成一個分式。</li>
+          <li><b>反轉換：</b>看極點種類，部分分式，查表。</li>
+          <li><b>檢查：</b>代 t = 0，要等於題目給的初值。</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>解方程的坑</h4>
+        <ul>
+          <li><span class="x">✗</span> v″ ⇔ s<sup>2</sup>V − v(0) − sv′(0)。 <span class="o">✓ 是 s<sup>2</sup>V − s<b>v(0)</b> − v′(0)，s 陪的是 v(0)。</span></li>
+          <li><span class="x">✗</span> v(0) = −1 寫成 sV − 1。 <span class="o">✓ 減負的變加：sV + 1。</span></li>
+          <li><span class="x">✗</span> 6v′ 的初值忘了乘 6。 <span class="o">✓ 6[sV − v(0)] = 6sV − 6v(0)。</span></li>
+          <li><span class="x">✗</span> 同乘 s 時漏掉初值那項。 <span class="o">✓ 左邊每一項都要乘，−2 會變成 −2s。</span></li>
+          <li><span class="x">✗</span> 輸入寫 2 就轉成 2。 <span class="o">✓ 常數輸入是 2u(t) → 2/s；δ(t) 才是 1。</span></li>
+        </ul>
+      </div>
+      <div class="exbook" data-bank="__CH15EX" data-sec="15.6"></div>
+      <div class="cf-wrap" id="cf-ode">
+        <h3>🧠 觀念填充 · 微積分方程（不用算，用選的）</h3>
+        <p>每格從下拉選單挑一個，按「對答案」看解釋。全部集中在 <a href="ch15-review.html">CH15 觀念填充總複習</a>。</p>
+        <div class="hw-list" data-bank="__CH15C" data-sec="ode"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="glossary">
+      <div class="eyebrow"><span class="part-tag">課本 CH15</span>Glossary · 中英對照</div>
+      <h2>名詞中英對照表<span class="h2-en">GLOSSARY</span></h2>
+      <div class="glossary">
+        <div class="gl-row"><b>中文</b><span>English</span><code>符號</code></div>
+        <div class="gl-row"><b>微積分方程</b><span>integrodifferential equation</span><code>—</code></div>
+        <div class="gl-row"><b>微分方程</b><span>differential equation</span><code>v″、v′</code></div>
+        <div class="gl-row"><b>初始條件</b><span>initial conditions</span><code>v(0)、v′(0)</code></div>
+        <div class="gl-row"><b>代數方程</b><span>algebraic equation</span><code>—</code></div>
+        <div class="gl-row"><b>強迫響應</b><span>forced response</span><code>輸入的極點</code></div>
+        <div class="gl-row"><b>自然響應</b><span>natural response</span><code>方程的極點</code></div>
+        <div class="gl-row"><b>全響應</b><span>complete (total) response</span><code>強迫＋自然</code></div>
+        <div class="gl-row"><b>二階</b><span>second-order</span><code>s<sup>2</sup></code></div>
+      </div>
+    </section>
+
+    <section class="sec" id="quiz-sec">
+      <div class="eyebrow"><span class="part-tag">課本 CH15</span>自我檢查</div>
+      <h2>觀念小測驗<span class="h2-en">QUIZ · 中英對照</span></h2>
+      <p class="lede">10 題，中英對照。</p>
+      <div class="quiz" id="quiz"></div>
+    </section>
+
+    <footer class="foot">
+      <p>教材依據：Alexander &amp; Sadiku, <em>Fundamentals of Electric Circuits</em>, Chapter 15，15.6 Application to Integrodifferential Equations、15.7 Summary（使用者 12/23 提供）。</p>
+      <p><a href="ch15-part3.html">← CH15 PART 3</a>　｜　<a href="index.html">回電路學首頁</a>　｜　<a href="ch15-problems.html">CH15 章末練習題 →</a></p>
+    </footer>
+  </main>
+</div>
+<script src="../shared/app.js"></script>
+<script src="../shared/terms.js"></script>
+<script src="assets/ch15-dict.js"></script>
+<script src="../shared/schem.js"></script>
+<script src="../shared/story.js"></script>
+<script src="assets/ch12-kit.js"></script>
+<script src="assets/ch15-kit.js"></script>
+<script src="assets/ch15-ex.js"></script>
+<script src="assets/prob-story.js"></script>
+<script src="../shared/exbook.js"></script>
+<script src="assets/ch15-concept.js"></script>
+<script src="../shared/hw.js"></script>
+<script>
+__EXB.picker(document.getElementById('sec-pick'), [
+  { id: 'ode', no: '15.6', name: '解微積分方程', count: '例 2 · 練 2' }
+], { key: 'ch15-part4', alwaysAll: ['map', 'glossary', 'quiz-sec'] });
+</script>
+<script src="assets/ch12.js"></script>
+<script src="assets/ch15-bench.js"></script>
+<script src="assets/ch15-part4.js"></script>
+<script src="assets/ch15-part4-story.js"></script>
+<script src="../shared/sync.js"></script>
+<script src="../shared/annot.js"></script>
+<script src="../shared/track.js"></script>
+</body>
+</html>
