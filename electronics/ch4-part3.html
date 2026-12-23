@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CH4 PART 3：源極隨耦器 CD、共閘極 CG、三種放大器比較、多級放大器</title>
+<meta name="description" content="電子學 CH4 PART 3（原講義 CH4 PART3 投影片 4-75～4-115）：源極隨耦器（CD）A_v、R_i、R_o、Example 4.7、電壓緩衝器；共閘極（CG）A_v、A_i、R_i、R_o、Example 4.10、電流緩衝器；三種基本放大器比較；多級串接 Example 4.16。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/app.css">
+<link rel="stylesheet" href="../shared/story.css">
+</head>
+<body data-subject="electronics" data-look="clean">
+<div class="topbar">
+  <div class="topbar-in">
+    <nav class="crumbs" aria-label="所在位置">
+      <a href="../index.html">主頁</a><span>›</span><a href="index.html">電子學</a><span>›</span><b>CH4 PART 3</b>
+    </nav>
+    <span class="spacer"></span>
+    <button class="btn" id="theme-btn" type="button" aria-label="切換明暗主題">明 / 暗</button>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="rail" aria-label="章節導覽">
+    <div class="rail-title">CH4 PART 3</div>
+    <ol>
+      <li><a href="#story-sec"><i>▶</i>故事模式（先看這個）</a></li>
+      <li><a href="#terms-pic"><i>🖼</i>名詞圖鑑</a></li>
+      <li><a href="#cd"><i>01</i>源極隨耦器 CD</a></li>
+      <li><a href="#cg"><i>02</i>共閘極 CG</a></li>
+      <li><a href="#cmp"><i>03</i>緩衝器、三種比較</a></li>
+      <li><a href="#multi"><i>04</i>多級：Example 4.16</a></li>
+      <li><a href="#check"><i>!</i>講義勘誤</a></li>
+      <li><a href="#glossary"><i>★</i>名詞中英對照</a></li>
+      <li><a href="#quiz-sec"><i>✓</i>觀念小測驗</a></li>
+    </ol>
+  </nav>
+  <main>
+    <div class="hero">
+      <div class="eyebrow"><span class="part-tag">原講義 CH4 PART3</span>Chapter 4 · 4.4～4.6、4.9 · 投影片 4-75～4-115</div>
+      <h1>CH4 PART 3：源極隨耦器、共閘極、多級放大器</h1>
+      <p class="sub">CS 增益大，但輸出電阻也大，推不動小負載。這一段換另外兩種接法：<strong>CD</strong>（A<sub>v</sub> ≈ 1、輸出電阻很小）和 <strong>CG</strong>（A<sub>i</sub> ≈ 1、輸入電阻很小），最後把 CS 跟 CD 串起來。</p>
+      <div class="hero-meta">
+        <span class="chip h">🎯 第 4 次（期末）考試範圍</span>
+        <span class="chip">17 個畫面的故事模式</span>
+        <span class="chip">1 個互動模組</span>
+        <span class="chip">例題 3 題</span>
+        <span class="chip">填充 32 題</span>
+      </div>
+      <div class="lec-links"><a href="ch4-part2.html">⏮ CH4 PART 2：CS 的 A<sub>v</sub>、R<sub>i</sub>、R<sub>o</sub></a><a href="ch3-part9.html#multi">↩ Design 3.17／3.18（DC，在 CH3 PART 9）</a></div>
+    </div>
+
+    <section class="sec" id="story-sec">
+      <div class="eyebrow"><span class="part-tag">原講義 CH4 PART3</span>Story mode · 先看這段，再往下讀</div>
+      <h2>17 個畫面看懂這一段<span class="h2-en">THE STORY IN 17 SCENES</span></h2>
+      <p class="lede">點畫面（或往左滑）前進一步，點左邊四分之一退回。</p>
+      <div id="story"></div>
+    </section>
+
+    <section class="sec" id="terms-pic">
+      <div class="eyebrow"><span class="part-tag">原講義 CH4 PART3</span>Picture glossary · 每個名詞一張圖</div>
+      <h2>名詞圖鑑：先看圖認名詞<span class="h2-en">TERMS IN PICTURES</span></h2>
+      <div class="tpic" data-set="e43"></div>
+    </section>
+
+    <div class="sec-pick" id="sec-pick"></div>
+
+    <section class="sec" id="cd">
+      <div class="eyebrow"><span class="part-tag">原講義 CH4 PART3</span>01 · 投影片 4-75～4-82 · NMOS Source-Follower or Common Drain Amplifier（CD）· EXAMPLE 4.7</div>
+      <h2>源極隨耦器（共汲極 CD）<span class="h2-en">SOURCE FOLLOWER · COMMON DRAIN</span></h2>
+      <p class="lede">CD：輸入與輸出共用 D 極（D 接 V<sub>DD</sub>＝訊號接地），訊號從 G 進、從 S 出。輸出電壓（源極）跟著輸入電壓（閘極）走，所以叫<button class="tm" data-t="源極隨耦器">源極隨耦器</button>。</p>
+      <div class="cases">
+        <div class="case"><div class="case-h">Fig 4.26 電路<small>沒有 R<sub>D</sub>，輸出從 S 經 C<sub>C</sub> 拿</small></div><div class="tf-fig" data-k3="f426"></div><div class="case-r">D 直接接 V<sub>DD</sub>：交流時 D 接地</div></div>
+        <div class="case"><div class="case-h">小訊號等效電路（4-76）<small>NMOS 電流從 D 到 S</small></div><div class="tf-fig" data-k3="ssCD"></div><div class="case-r">g<sub>m</sub>V<sub>gs</sub>、R<sub>S</sub>、r<sub>o</sub> 都從 S 接到地（並聯）</div></div>
+      </div>
+      <div class="derive">
+        <h4>Find A<sub>v</sub>（KEY：A<sub>v</sub> 求法，想辦法把 v<sub>i</sub> 與 v<sub>o</sub> 關係連上關係）</h4>
+        <ol>
+          <li><span class="d-eq">V<sub>o</sub> = (g<sub>m</sub>V<sub>gs</sub>)(R<sub>S</sub> ∥ r<sub>o</sub>)</span>
+            <div class="why">受控電流從 D 流到 S，再全部流過 R<sub>S</sub> ∥ r<sub>o</sub> 到地；輸出就是 S 點電壓，所以沒有負號。</div></li>
+          <li><span class="d-eq">V<sub>in</sub> = V<sub>gs</sub> + V<sub>o</sub> = V<sub>gs</sub> + g<sub>m</sub>V<sub>gs</sub>(R<sub>S</sub> ∥ r<sub>o</sub>)</span>
+            <div class="why">Writing a KVL equation from input to output：G 到地 = (G 到 S) + (S 到地)。</div></li>
+          <li><span class="d-eq">V<sub>gs</sub> = <span class="fr"><span>V<sub>in</sub></span><span>1 + g<sub>m</sub>(R<sub>S</sub> ∥ r<sub>o</sub>)</span></span> = [<span class="fr"><span>1/g<sub>m</sub></span><span>1/g<sub>m</sub> + (R<sub>S</sub> ∥ r<sub>o</sub>)</span></span>] · V<sub>in</sub></span>
+            <div class="why">Therefore, the gate-to-source voltage is：上下同除 g<sub>m</sub>，看得出是 1/g<sub>m</sub> 跟 R<sub>S</sub> ∥ r<sub>o</sub> 的分壓。</div></li>
+          <li><span class="d-eq">V<sub>in</sub> = (<span class="fr"><span>R<sub>i</sub></span><span>R<sub>i</sub> + R<sub>Si</sub></span></span>) · V<sub>i</sub></span>
+            <div class="why">輸入端還是 R<sub>Si</sub> 跟 R<sub>i</sub> = R<sub>1</sub> ∥ R<sub>2</sub> 分壓。</div></li>
+          <li><span class="d-eq hi">A<sub>v</sub> = <span class="fr"><span>V<sub>o</sub></span><span>V<sub>i</sub></span></span> = <span class="fr"><span>R<sub>S</sub> ∥ r<sub>o</sub></span><span>1/g<sub>m</sub> + R<sub>S</sub> ∥ r<sub>o</sub></span></span> · (<span class="fr"><span>R<sub>i</sub></span><span>R<sub>i</sub> + R<sub>Si</sub></span></span>) ≅ 1</span>
+            <div class="why">兩個括號都 &lt; 1（大小關係見例題 4-7），所以 A<sub>v</sub> 略小於 1、而且是正的。</div></li>
+        </ol>
+      </div>
+      <div class="tf">
+        <div class="tf-txt">
+          <div class="derive">
+            <h4>R<sub>i</sub>（講義 4-77 手寫）</h4>
+            <ol>
+              <li><span class="d-eq">求 R<sub>i</sub> → 移除 V<sub>i</sub> + R<sub>Si</sub> → 加入 V<sub>x</sub> Test 電源</span>
+                <div class="why">測試源法。</div></li>
+              <li><span class="d-eq">V<sub>x</sub> = i<sub>x</sub> × (R<sub>1</sub> ∥ R<sub>2</sub>)</span>
+                <div class="why">閘極不吃電流，i<sub>x</sub> 全部流過 R<sub>1</sub> ∥ R<sub>2</sub>。</div></li>
+              <li><span class="d-eq hi">⇒ R<sub>i</sub> = <span class="fr"><span>V<sub>x</sub></span><span>i<sub>x</sub></span></span> = (R<sub>1</sub> ∥ R<sub>2</sub>)</span>
+                <div class="why">跟 CS 一樣：R<sub>i</sub> = R<sub>1</sub> ∥ R<sub>2</sub>。</div></li>
+            </ol>
+          </div>
+        </div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="cdRi"></div></div>
+      </div>
+      <div class="tf">
+        <div class="tf-txt">
+          <div class="derive">
+            <h4>Determining Output Impedance（4-78）</h4>
+            <ol>
+              <li><span class="d-eq">R<sub>o</sub> = <span class="fr"><span>V<sub>x</sub></span><span>I<sub>x</sub></span></span>　（V<sub>i</sub> 歸零、輸出端接 V<sub>x</sub>）</span>
+                <div class="why">測試源法。</div></li>
+              <li><span class="d-eq">I<sub>x</sub> + g<sub>m</sub>V<sub>gs</sub> = <span class="fr"><span>V<sub>x</sub></span><span>R<sub>S</sub></span></span> + <span class="fr"><span>V<sub>x</sub></span><span>r<sub>o</sub></span></span>　(4.35)</span>
+                <div class="why">Writing a KCL equation at the output source terminal produces：流進 S 點 = 流出 S 點。</div></li>
+              <li><span class="d-eq">V<sub>gs</sub> = −V<sub>x</sub></span>
+                <div class="why">Since there is no current in the input portion of the circuit：G 經 R<sub>Si</sub> ∥ R<sub>1</sub> ∥ R<sub>2</sub> 接地、沒有電流 → V<sub>G</sub> = 0，V<sub>gs</sub> = 0 − V<sub>x</sub>。</div></li>
+              <li><span class="d-eq">I<sub>x</sub> = V<sub>x</sub>(g<sub>m</sub> + <span class="fr"><span>1</span><span>R<sub>S</sub></span></span> + <span class="fr"><span>1</span><span>r<sub>o</sub></span></span>)　or　<span class="fr"><span>I<sub>x</sub></span><span>V<sub>x</sub></span></span> = <span class="fr"><span>1</span><span>R<sub>o</sub></span></span> = g<sub>m</sub> + <span class="fr"><span>1</span><span>R<sub>S</sub></span></span> + <span class="fr"><span>1</span><span>r<sub>o</sub></span></span></span>
+                <div class="why">Therefore, Equation (4.35) becomes：−g<sub>m</sub>V<sub>gs</sub> = +g<sub>m</sub>V<sub>x</sub> 移到右邊。</div></li>
+              <li><span class="d-eq hi">R<sub>o</sub> = <span class="fr"><span>1</span><span>g<sub>m</sub></span></span> ∥ R<sub>S</sub> ∥ r<sub>o</sub>　(4.37)</span>
+                <div class="why">三個電導相加 = 三個電阻並聯（R<sub>eq</sub> = 1/(1/R<sub>1</sub> + 1/R<sub>2</sub> + … + 1/R<sub>n</sub>)）。NOTE：亦可直覺觀察 R<sub>o</sub>：受控源 g<sub>m</sub>V<sub>gs</sub> = −g<sub>m</sub>V<sub>x</sub> 就像一顆 1/g<sub>m</sub> 的電阻。</div></li>
+            </ol>
+          </div>
+        </div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="cdRo"></div><div class="tf-fig" data-k3="cdRoEq"></div></div>
+      </div>
+      <div class="fgrid">
+        <div class="fcard key"><div class="mx">A<sub>v</sub> = <span class="fr"><span>g<sub>m</sub>(R<sub>S</sub> ∥ r<sub>o</sub>)</span><span>1 + g<sub>m</sub>(R<sub>S</sub> ∥ r<sub>o</sub>)</span></span> · <span class="fr"><span>R<sub>i</sub></span><span>R<sub>i</sub> + R<sub>Si</sub></span></span></div><div class="fcap">≅ 1、正的（同相）</div></div>
+        <div class="fcard key"><div class="mx">R<sub>i</sub> = R<sub>1</sub> ∥ R<sub>2</sub></div><div class="fcap">很大</div></div>
+        <div class="fcard key"><div class="mx">R<sub>o</sub> = <span class="fr"><span>1</span><span>g<sub>m</sub></span></span> ∥ R<sub>S</sub> ∥ r<sub>o</sub></div><div class="fcap">很小（1/g<sub>m</sub> 通常不到 1 kΩ）</div></div>
+      </div>
+      <p class="note src">4-78 NOTE：CD 特色可作為電壓放大電路兩級不匹配時之電壓緩衝器，主要利用其輸入阻抗很大，輸出阻抗很小，A<sub>v</sub> ≈ 1（參見後面講義說明）。講義另附影片：含有相依電源電路的 R<sub>th</sub> 求法。</p>
+      <div class="wx">
+        <div class="wx-h"><span class="tag">EXAMPLE 4.7</span>NMOS Source-Follower（CD）</div>
+        <div class="wx-q has-fig"><div><p>求 Fig 4.26 源極隨耦器的小訊號電壓增益。V<sub>DD</sub> = 12 V、R<sub>1</sub> = 162 kΩ、R<sub>2</sub> = 463 kΩ、R<sub>S</sub> = 0.75 kΩ；電晶體 V<sub>TN</sub> = 1.5 V、K<sub>n</sub> = 4 mA/V<sup>2</sup>、λ = 0.01 V<sup>−1</sup>；R<sub>Si</sub> = 4 kΩ。</p><p class="q-en">Objective: Calculate the small-signal voltage gain of the source-follower circuit in Figure 4.26. Assume the circuit parameters are V<sub>DD</sub> = 12 V, R<sub>1</sub> = 162 kΩ, R<sub>2</sub> = 463 kΩ, and R<sub>S</sub> = 0.75 kΩ, and the transistor parameters are V<sub>TN</sub> = 1.5 V, K<sub>n</sub> = 4 mA/V<sup>2</sup>, and λ = 0.01 V<sup>−1</sup>. Also assume R<sub>Si</sub> = 4 kΩ.</p><ul class="wx-gv"><li>V<sub>DD</sub> = 12 V</li><li>R<sub>1</sub> = 162 kΩ</li><li>R<sub>2</sub> = 463 kΩ</li><li>R<sub>S</sub> = 0.75 kΩ</li><li>V<sub>TN</sub> = 1.5 V</li><li>K<sub>n</sub> = 4 mA/V<sup>2</sup></li><li>λ = 0.01 V<sup>−1</sup></li><li>R<sub>Si</sub> = 4 kΩ</li></ul></div><div class="tf-fig" data-k3="ex47c"></div></div>
+        <ol class="wx-steps">
+          <li><div class="wt">Solution：The dc analysis results are</div><div class="mx">I<sub>DQ</sub> = 7.97 mA　and　V<sub>GSQ</sub> = 2.91 V</div><div class="why">講義直接給。驗算：V<sub>G</sub> = 463/625 × 12 = 8.89 V，8.89 = V<sub>GS</sub> + 0.75 × 4(V<sub>GS</sub> − 1.5)<sup>2</sup> → V<sub>GS</sub> = 2.91 V、I<sub>D</sub> = 7.97 mA ✓（<span class="add">補</span>）。</div></li>
+          <li><div class="wt">The small-signal transconductance is therefore</div><div class="mx">g<sub>m</sub> = 2K<sub>n</sub>(V<sub>GSQ</sub> − V<sub>TN</sub>) = 2(4)(2.91 − 1.5) = <b>11.3 mA/V</b></div></li>
+          <li><div class="wt">and the small-signal transistor resistance is</div><div class="mx">r<sub>o</sub> ≅ [λI<sub>DQ</sub>]<sup>−1</sup> = [(0.01)(7.97)]<sup>−1</sup> = <b>12.5 kΩ</b></div></li>
+          <li><div class="wt">The amplifier input resistance is</div><div class="mx">R<sub>i</sub> = R<sub>1</sub> ∥ R<sub>2</sub> = 162 ∥ 463 = <b>120 kΩ</b></div></li>
+          <li><div class="wt">The small-signal voltage gain then becomes</div><div class="mx">A<sub>v</sub> = <span class="fr"><span>g<sub>m</sub>(R<sub>S</sub> ∥ r<sub>o</sub>)</span><span>1 + g<sub>m</sub>(R<sub>S</sub> ∥ r<sub>o</sub>)</span></span> · <span class="fr"><span>R<sub>i</sub></span><span>R<sub>i</sub> + R<sub>Si</sub></span></span> = <span class="fr"><span>(11.3)(0.75 ∥ 12.5)</span><span>1 + (11.3)(0.75 ∥ 12.5)</span></span> · <span class="fr"><span>120</span><span>120 + 4</span></span> = <b>+0.860</b></div><div class="why">0.75 ∥ 12.5 = 0.708 kΩ；第一個括號 0.889、第二個 0.968。</div></li>
+        </ol>
+        <div class="wx-ans">答案：g<sub>m</sub> = 11.3 mA/V、r<sub>o</sub> = 12.5 kΩ、R<sub>i</sub> = 120 kΩ、A<sub>v</sub> = +0.860（程式驗算過）。順便：R<sub>o</sub> = 1/11.3 ∥ 0.75 ∥ 12.5 = 78.8 Ω（講義沒算，<span class="add">補</span>）。Comment：The magnitude of the small-signal voltage gain is less than 1. … the voltage gain is positive, which means that the output signal voltage is in phase with the input signal voltage. Since the output signal is essentially equal to the input signal, the circuit is called a source follower（電壓隨耦器，A<sub>v</sub> ≈ 1）。</div>
+      </div>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp">
+          <li><b><button class="tm" data-t="電壓緩衝器">電壓緩衝器</button>（Voltage Buffer）</b>（4-82）：上一級 CS 電路（電壓放大器）有大輸出阻抗、下一級是小輸入阻抗 → 上下級阻抗銜接不佳（Poor Impedance Interfacing）。</li>
+          <li>加入電壓緩衝電路（CD）：CD 對上一級是<b>大大輸入阻抗</b>、對下一級是<b>小小輸出阻抗</b>，A<sub>v</sub> ≈ 1，電壓訊號幾乎全部傳過去。</li>
+        </ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="vBuf"></div></div>
+      </div>
+      <div class="bench">
+        <h4>🎛 CS 直接推 R<sub>L</sub> vs 中間插一顆 CD（CS：A<sub>v</sub> = −10、R<sub>o</sub> = 10 kΩ；CD：R<sub>o</sub> = 78.8 Ω、A<sub>v</sub> ≈ 0.89）</h4>
+        <div id="kb-buf"></div>
+      </div>
+      <div class="howto">
+        <h4>CD 題目怎麼做</h4>
+        <ol>
+          <li>DC：V<sub>G</sub> = 分壓 = V<sub>GS</sub> + I<sub>D</sub>R<sub>S</sub>，代平方律求 V<sub>GSQ</sub>、I<sub>DQ</sub>。</li>
+          <li>g<sub>m</sub>、r<sub>o</sub>；R<sub>i</sub> = R<sub>1</sub> ∥ R<sub>2</sub>。</li>
+          <li>A<sub>v</sub> = g<sub>m</sub>(R<sub>S</sub> ∥ r<sub>o</sub>)/(1 + g<sub>m</sub>(R<sub>S</sub> ∥ r<sub>o</sub>)) × R<sub>i</sub>/(R<sub>i</sub> + R<sub>Si</sub>)。有 R<sub>L</sub> 就把 R<sub>L</sub> 也並進 R<sub>S</sub> ∥ r<sub>o</sub>。</li>
+          <li>R<sub>o</sub> = 1/g<sub>m</sub> ∥ R<sub>S</sub> ∥ r<sub>o</sub>（KCL 在 S 點，V<sub>gs</sub> = −V<sub>x</sub>）。</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>常見錯誤</h4>
+        <ul>
+          <li><span class="x">✗</span> CD 的 A<sub>v</sub> 有負號。<span class="o">✓ 輸出在 S，跟輸入同相：A<sub>v</sub> 為正、略小於 1</span></li>
+          <li><span class="x">✗</span> 求 R<sub>o</sub> 時 V<sub>gs</sub> = 0、受控源開路。<span class="o">✓ CD 的 S 就是輸出端：V<sub>gs</sub> = −V<sub>x</sub> ≠ 0，受控源變成 1/g<sub>m</sub></span></li>
+          <li><span class="x">✗</span> CD 拿來放大電壓。<span class="o">✓ A<sub>v</sub> ≈ 1，它是緩衝器：讓大 R<sub>o</sub> 的前級推得動小 R<sub>L</sub></span></li>
+        </ul>
+      </div>
+      <div class="cf-wrap" id="cf-cd">
+        <h3>🧠 觀念填充 01（不用算，用選的）</h3>
+        <div class="hw-list" data-bank="__CH43C" data-sec="cd"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="cg">
+      <div class="eyebrow"><span class="part-tag">原講義 CH4 PART3</span>02 · 投影片 4-83～4-94 · Common-Gate Circuit（CG）· EXAMPLE 4.10</div>
+      <h2>共閘極（CG）：輸入電阻 1/g<sub>m</sub>、電流增益 ≈ 1<span class="h2-en">COMMON GATE</span></h2>
+      <p class="lede">CG：輸入與輸出共用 G 極（G 接地），訊號從 S 進、從 D 出。輸入電阻只有 1/g<sub>m</sub>，很適合吃<b>電流訊號</b>。</p>
+      <div class="cases">
+        <div class="case"><div class="case-h">Fig 4.32 電路<small>DC constant current I<sub>Q</sub> 偏壓</small></div><div class="tf-fig" data-k3="f432"></div><div class="case-r">電晶體小信號模型，不考慮 r<sub>o</sub>（不考慮通道調變效應）</div></div>
+        <div class="case"><div class="case-h">小訊號等效電路（4-84）<small>S 進、D 出、G 接地</small></div><div class="tf-fig" data-k3="f433"></div><div class="case-r">g<sub>m</sub>V<sub>gs</sub> 從 D 流向 S（橫放）</div></div>
+      </div>
+      <div class="derive">
+        <h4>Find A<sub>v</sub>（4-85：建議看這邊算法!!）</h4>
+        <ol>
+          <li><span class="d-eq">V<sub>o</sub> = −g<sub>m</sub>V<sub>gs</sub>(R<sub>D</sub> ∥ R<sub>L</sub>)</span>
+            <div class="why">受控電流從 D 往 S 流，R<sub>D</sub> ∥ R<sub>L</sub> 上的電流方向跟 V<sub>o</sub> 參考方向相反。</div></li>
+          <li><span class="d-eq">由電路圖知：I<sub>i</sub> = −g<sub>m</sub>V<sub>gs</sub></span>
+            <div class="why">S 點 KCL：閘極不吃電流，S 點只有 I<sub>i</sub>（流進）和受控電流 g<sub>m</sub>V<sub>gs</sub>（從 D 流進 S）兩條，加起來 = 0。</div></li>
+          <li><span class="d-eq">V<sub>i</sub> = I<sub>i</sub>R<sub>Si</sub> − V<sub>gs</sub> = (−g<sub>m</sub>V<sub>gs</sub>)R<sub>Si</sub> + (−V<sub>gs</sub>)</span>
+            <div class="why">Writing the KVL equation around the input：V<sub>i</sub> 經 R<sub>Si</sub> 到 S，再從 S 到 G（接地）= −V<sub>gs</sub>。</div></li>
+          <li><span class="d-eq">V<sub>gs</sub> = <span class="fr"><span>−V<sub>i</sub></span><span>1 + g<sub>m</sub>R<sub>Si</sub></span></span></span>
+            <div class="why">The gate-to-source voltage can then be written。</div></li>
+          <li><span class="d-eq hi">A<sub>v</sub> = <span class="fr"><span>V<sub>o</sub></span><span>V<sub>i</sub></span></span> = <span class="fr"><span>−g<sub>m</sub>V<sub>gs</sub>(R<sub>D</sub> ∥ R<sub>L</sub>)</span><span>−g<sub>m</sub>V<sub>gs</sub>R<sub>Si</sub> − V<sub>gs</sub></span></span> = <span class="fr"><span>g<sub>m</sub>(R<sub>D</sub> ∥ R<sub>L</sub>)</span><span>1 + g<sub>m</sub>R<sub>Si</sub></span></span></span>
+            <div class="why">V<sub>gs</sub> 上下消掉；正的 → 同相。A<sub>v</sub> &gt; 1（R<sub>Si</sub> 小的時候）。</div></li>
+        </ol>
+      </div>
+      <div class="tf">
+        <div class="tf-txt">
+          <ul class="kp">
+            <li>In many cases, the signal input to a common-gate circuit is a current（4-86）。NOTE：因為 CG 一般做為<button class="tm" data-t="電流緩衝器">電流緩衝器</button>，故需要探討 A<sub>i</sub>。</li>
+            <li>戴維寧諾頓轉換（Thévenin–Norton Transformation）：V<sub>i</sub> 串 R<sub>Si</sub> → I<sub>i</sub> 並 R<sub>Si</sub>（Fig 4.34）。</li>
+          </ul>
+          <div class="derive">
+            <h4>Find A<sub>i</sub>（4-90，Fig 4.34）</h4>
+            <ol>
+              <li><span class="d-eq">Current divider rule：I<sub>o</sub> = (<span class="fr"><span>R<sub>D</sub></span><span>R<sub>D</sub> + R<sub>L</sub></span></span>)(−g<sub>m</sub>V<sub>gs</sub>)</span>
+                <div class="why">−g<sub>m</sub>V<sub>gs</sub> 在 R<sub>D</sub>、R<sub>L</sub> 之間分流，R<sub>L</sub> 拿到的那份是 I<sub>o</sub>。</div></li>
+              <li><span class="d-eq">KCL（this node）：I<sub>i</sub> + g<sub>m</sub>V<sub>gs</sub> + <span class="fr"><span>V<sub>gs</sub></span><span>R<sub>Si</sub></span></span> = 0</span>
+                <div class="why">S 點：I<sub>i</sub> 流進來，受控電流和 R<sub>Si</sub> 上的電流流出去。</div></li>
+              <li><span class="d-eq">V<sub>gs</sub> = −I<sub>i</sub>(<span class="fr"><span>R<sub>Si</sub></span><span>1 + g<sub>m</sub>R<sub>Si</sub></span></span>)</span>
+                <div class="why">or：把 V<sub>gs</sub> 提出來。</div></li>
+              <li><span class="d-eq hi">A<sub>i</sub> = <span class="fr"><span>I<sub>o</sub></span><span>I<sub>i</sub></span></span> = (<span class="fr"><span>R<sub>D</sub></span><span>R<sub>D</sub> + R<sub>L</sub></span></span>) · (<span class="fr"><span>g<sub>m</sub>R<sub>Si</sub></span><span>1 + g<sub>m</sub>R<sub>Si</sub></span></span>)</span>
+                <div class="why">The small-signal current gain is then。R<sub>D</sub> ≫ R<sub>L</sub> and g<sub>m</sub>R<sub>Si</sub> ≫ 1 ⇒ A<sub>i</sub> ≈ 1。</div></li>
+            </ol>
+          </div>
+        </div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="f434"></div></div>
+      </div>
+      <div class="tf">
+        <div class="tf-txt">
+          <div class="derive">
+            <h4>R<sub>i</sub>（4-88、4-89：利用 V<sub>x</sub> 求 R<sub>i</sub>）</h4>
+            <ol>
+              <li><span class="d-eq">Remove V<sub>i</sub>、R<sub>Si</sub>，S 端接 V<sub>x</sub>、流進 i<sub>x</sub></span>
+                <div class="why">R<sub>i</sub> 是從 R<sub>Si</sub> 右邊（S 點）往裡看。</div></li>
+              <li><span class="d-eq">由圖知：i<sub>x</sub> = −g<sub>m</sub>V<sub>gs</sub>、V<sub>x</sub> = −V<sub>gs</sub></span>
+                <div class="why">i<sub>x</sub> 只能走受控源那條路；G 接地 → V<sub>x</sub> = V<sub>S</sub> = −V<sub>gs</sub>。</div></li>
+              <li><span class="d-eq hi">⇒ R<sub>i</sub> = <span class="fr"><span>V<sub>x</sub></span><span>i<sub>x</sub></span></span> = <span class="fr"><span>−V<sub>gs</sub></span><span>−g<sub>m</sub>V<sub>gs</sub></span></span> = <span class="fr"><span>1</span><span>g<sub>m</sub></span></span></span>
+                <div class="why">講義 4-88 也寫成 R<sub>i</sub> = −V<sub>gs</sub>/I<sub>i</sub>，Since I<sub>i</sub> = −g<sub>m</sub>V<sub>gs</sub>，R<sub>i</sub> = 1/g<sub>m</sub>：很小（幾百 Ω）。</div></li>
+            </ol>
+          </div>
+        </div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="cgRi"></div></div>
+      </div>
+      <div class="tf">
+        <div class="tf-txt">
+          <div class="derive">
+            <h4>R<sub>o</sub> Method 1：加 V<sub>x</sub>（4-89 手寫，Remove R<sub>L</sub>）</h4>
+            <ol>
+              <li><span class="d-eq">V<sub>i</sub> short，D 端接 V<sub>x</sub>；By KCL：i<sub>x</sub> = <span class="fr"><span>V<sub>x</sub></span><span>R<sub>D</sub></span></span> + g<sub>m</sub>V<sub>gs</sub></span>
+                <div class="why">i<sub>x</sub> 流進 D：一部分走 R<sub>D</sub>，一部分走受控源。</div></li>
+              <li><span class="d-eq">由圖知 when V<sub>i</sub> short ⇒ V<sub>gs</sub> = 0</span>
+                <div class="why">方框：V<sub>gs</sub> = 0 − v<sub>s</sub> = −g<sub>m</sub>v<sub>gs</sub>R<sub>Si</sub>；因為 g<sub>m</sub>、R<sub>Si</sub> 皆大於 0，故除非 v<sub>gs</sub> = 0。</div></li>
+              <li><span class="d-eq hi">⇒ i<sub>x</sub> = <span class="fr"><span>V<sub>x</sub></span><span>R<sub>D</sub></span></span>　⇒　R<sub>o</sub> = <span class="fr"><span>V<sub>x</sub></span><span>i<sub>x</sub></span></span> = R<sub>D</sub></span>
+                <div class="why">受控源變 0，只剩 R<sub>D</sub>。</div></li>
+            </ol>
+          </div>
+          <div class="derive">
+            <h4>R<sub>o</sub> Method 2：V<sub>oc</sub>/I<sub>sc</sub></h4>
+            <ol>
+              <li><span class="d-eq">由圖知：V<sub>oc</sub> = −g<sub>m</sub>V<sub>gs</sub>R<sub>D</sub>、I<sub>sc</sub> = −g<sub>m</sub>V<sub>gs</sub></span>
+                <div class="why">輸出開路：受控電流全部流過 R<sub>D</sub>；短路：全部走短路線。</div></li>
+              <li><span class="d-eq hi">⇒ R<sub>o</sub> = <span class="fr"><span>V<sub>oc</sub></span><span>I<sub>sc</sub></span></span> = <span class="fr"><span>−g<sub>m</sub>V<sub>gs</sub>R<sub>D</sub></span><span>−g<sub>m</sub>V<sub>gs</sub></span></span> = R<sub>D</sub></span>
+                <div class="why">兩個方法答案一樣：R<sub>o</sub> = R<sub>D</sub>（中到高）。</div></li>
+            </ol>
+          </div>
+        </div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="cgRo"></div></div>
+      </div>
+      <div class="fgrid">
+        <div class="fcard key"><div class="mx">A<sub>v</sub> = <span class="fr"><span>g<sub>m</sub>(R<sub>D</sub> ∥ R<sub>L</sub>)</span><span>1 + g<sub>m</sub>R<sub>Si</sub></span></span></div><div class="fcap">A<sub>v</sub> &gt; 1、同相</div></div>
+        <div class="fcard key"><div class="mx">A<sub>i</sub> = (<span class="fr"><span>R<sub>D</sub></span><span>R<sub>D</sub> + R<sub>L</sub></span></span>)(<span class="fr"><span>g<sub>m</sub>R<sub>Si</sub></span><span>1 + g<sub>m</sub>R<sub>Si</sub></span></span>)</div><div class="fcap">A<sub>i</sub> ≈ 1</div></div>
+        <div class="fcard key"><div class="mx">R<sub>i</sub> = 1/g<sub>m</sub>　R<sub>o</sub> = R<sub>D</sub></div><div class="fcap">輸入很小、輸出中到高</div></div>
+      </div>
+      <p class="note src">4-88 NOTE：CG 特色可作為電流放大電路，兩級不匹配時之電流緩衝器，主要利用其輸入阻抗很小，輸出阻抗很大，A<sub>i</sub> ≈ 1（參見後面講義說明）。</p>
+      <div class="wx">
+        <div class="wx-h"><span class="tag">EXAMPLE 4.10</span>Common-Gate（輸入為電流）</div>
+        <div class="wx-q has-fig"><div><p>求共閘極電路在給定輸入電流下的輸出電壓。Fig 4.32、4.34：I<sub>Q</sub> = 1 mA、V<sup>+</sup> = 5 V、V<sup>−</sup> = −5 V、R<sub>G</sub> = 100 kΩ、R<sub>D</sub> = 4 kΩ、R<sub>L</sub> = 10 kΩ；V<sub>TN</sub> = 1 V、K<sub>n</sub> = 1 mA/V<sup>2</sup>、λ = 0。Fig 4.34 輸入電流 100 sin ωt μA，R<sub>Si</sub> = 50 kΩ。</p><p class="q-en">Objective: For the common-gate circuit, determine the output voltage for a given input current. For the circuits shown in Figures 4.32 and 4.34, the circuit parameters are: I<sub>Q</sub> = 1 mA, V<sup>+</sup> = 5 V, V<sup>−</sup> = −5 V, R<sub>G</sub> = 100 kΩ, R<sub>D</sub> = 4 kΩ, and R<sub>L</sub> = 10 kΩ. The transistor parameters are: V<sub>TN</sub> = 1 V, K<sub>n</sub> = 1 mA/V<sup>2</sup>, and λ = 0. Assume the input current in Figure 4.34 is 100 sin ωt μA and assume R<sub>Si</sub> = 50 kΩ.</p><ul class="wx-gv"><li>I<sub>Q</sub> = 1 mA</li><li>R<sub>D</sub> = 4 kΩ</li><li>R<sub>L</sub> = 10 kΩ</li><li>R<sub>Si</sub> = 50 kΩ</li><li>V<sub>TN</sub> = 1 V</li><li>K<sub>n</sub> = 1 mA/V<sup>2</sup></li><li>λ = 0</li><li>i<sub>i</sub> = 100 sin ωt μA</li></ul></div><div class="tf-fig" data-k3="f432"></div></div>
+        <ol class="wx-steps">
+          <li><div class="wt">Solution：The quiescent gate-to-source voltage is determined from</div><div class="mx">I<sub>Q</sub> = I<sub>DQ</sub> = K<sub>n</sub>(V<sub>GSQ</sub> − V<sub>TN</sub>)<sup>2</sup>　or　1 = 1(V<sub>GSQ</sub> − 1)<sup>2</sup>　which yields V<sub>GSQ</sub> = <b>2 V</b></div><div class="why">電流源 I<sub>Q</sub> 直接定死汲極電流。</div></li>
+          <li><div class="wt">The small-signal transconductance is</div><div class="mx">g<sub>m</sub> = 2K<sub>n</sub>(V<sub>GSQ</sub> − V<sub>TN</sub>) = 2(1)(2 − 1) = <b>2 mA/V</b></div></li>
+          <li><div class="wt">From Equation (4.45), we can write the output current as</div><div class="mx">I<sub>o</sub> = I<sub>i</sub>(<span class="fr"><span>R<sub>D</sub></span><span>R<sub>D</sub> + R<sub>L</sub></span></span>) · (<span class="fr"><span>g<sub>m</sub>R<sub>Si</sub></span><span>1 + g<sub>m</sub>R<sub>Si</sub></span></span>)</div></li>
+          <li><div class="wt">The output voltage is V<sub>o</sub> = I<sub>o</sub>R<sub>L</sub>, so we find</div><div class="mx">V<sub>o</sub> = I<sub>i</sub>(<span class="fr"><span>R<sub>L</sub>R<sub>D</sub></span><span>R<sub>D</sub> + R<sub>L</sub></span></span>) · (<span class="fr"><span>g<sub>m</sub>R<sub>Si</sub></span><span>1 + g<sub>m</sub>R<sub>Si</sub></span></span>) = [<span class="fr"><span>(10)(4)</span><span>4 + 10</span></span>] · [<span class="fr"><span>(2)(50)</span><span>1 + (2)(50)</span></span>] · (0.1) sin ωt</div><div class="why">100 μA = 0.1 mA；kΩ × mA = V。2.857 × 0.990 × 0.1。</div></li>
+          <li><div class="wt">or</div><div class="mx">V<sub>o</sub> = <b>0.283 sin ωt V</b></div></li>
+        </ol>
+        <div class="wx-ans">答案：V<sub>GSQ</sub> = 2 V、g<sub>m</sub> = 2 mA/V、V<sub>o</sub> = 0.283 sin ωt V（程式驗算過）。Comment：The MOSFET common-gate amplifier is useful if the input signal is a current。</div>
+      </div>
+      <div class="howto">
+        <h4>CG 題目怎麼做</h4>
+        <ol>
+          <li>DC：I<sub>Q</sub> = K<sub>n</sub>(V<sub>GSQ</sub> − V<sub>TN</sub>)<sup>2</sup> → V<sub>GSQ</sub> → g<sub>m</sub>。</li>
+          <li>輸入是電壓源：A<sub>v</sub> = g<sub>m</sub>(R<sub>D</sub> ∥ R<sub>L</sub>)/(1 + g<sub>m</sub>R<sub>Si</sub>)。</li>
+          <li>輸入是電流源（諾頓）：A<sub>i</sub> = 分流 × g<sub>m</sub>R<sub>Si</sub>/(1 + g<sub>m</sub>R<sub>Si</sub>)；V<sub>o</sub> = I<sub>o</sub>R<sub>L</sub>。</li>
+          <li>R<sub>i</sub> = 1/g<sub>m</sub>；R<sub>o</sub> = R<sub>D</sub>（V<sub>i</sub> 短路 → V<sub>gs</sub> = 0，或 V<sub>oc</sub>/I<sub>sc</sub>）。</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>常見錯誤</h4>
+        <ul>
+          <li><span class="x">✗</span> CG 的 R<sub>i</sub> 跟 CS 一樣很大。<span class="o">✓ 訊號從 S 進：R<sub>i</sub> = 1/g<sub>m</sub>，只有幾百 Ω</span></li>
+          <li><span class="x">✗</span> CG 的 A<sub>v</sub> 有負號。<span class="o">✓ 兩個負號抵消：A<sub>v</sub> = +g<sub>m</sub>(R<sub>D</sub> ∥ R<sub>L</sub>)/(1 + g<sub>m</sub>R<sub>Si</sub>)</span></li>
+          <li><span class="x">✗</span> Example 4.10 把 100 μA 當 100 代。<span class="o">✓ 0.1 mA（kΩ 配 mA 出 V）</span></li>
+        </ul>
+      </div>
+      <div class="cf-wrap" id="cf-cg">
+        <h3>🧠 觀念填充 02（不用算，用選的）</h3>
+        <div class="hw-list" data-bank="__CH43C" data-sec="cg"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="cmp">
+      <div class="eyebrow"><span class="part-tag">原講義 CH4 PART3</span>03 · 投影片 4-91～4-98 · 電流緩衝器 · 放大器模型 · CG 與 CD 應用時機 · Comparison of 3 Basic Amplifiers</div>
+      <h2>緩衝器、三種基本放大器比較<span class="h2-en">BUFFERS · COMPARISON</span></h2>
+      <p class="lede">CD 是電壓的中繼站、CG 是電流的中繼站。上下兩級阻抗不搭的時候，中間插一顆對的緩衝器。</p>
+      <div class="tf">
+        <div class="tf-txt">
+          <ul class="kp">
+            <li><b>電流緩衝器（Current Buffer）</b>（4-92）：主要功能是降低電流訊號傳遞時的電流負載效應，使輸入電流有效傳遞至負載端。A<sub>i</sub> × i<sub>in</sub> ≈ 1 × i<sub>in</sub> = i<sub>in</sub>。</li>
+            <li>上一級（電流放大器，小輸出阻抗）→ 下一級（大輸入阻抗）：上下級阻抗銜接不佳 → 加入電流緩衝電路（CG）：<b>小小輸入阻抗</b>、<b>大大輸出阻抗</b>、A<sub>i</sub> = 1。</li>
+          </ul>
+          <div class="tbl-wrap"><table class="lab-tbl"><thead><tr><th>特性</th><th>電流緩衝器（CG）</th></tr></thead><tbody>
+            <tr><td>輸入阻抗</td><td class="hi">低</td></tr><tr><td>輸出阻抗</td><td class="hi">高</td></tr><tr><td>增益特性</td><td class="hi">A<sub>i</sub> ≈ 1</td></tr><tr><td>傳遞對象</td><td class="hi">電流訊號</td></tr><tr><td>設計目的</td><td class="hi">降低電流負載效應</td></tr>
+          </tbody></table></div>
+        </div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="iBuf"></div></div>
+      </div>
+      <div class="cases">
+        <div class="case"><div class="case-h">電壓放大器模型（4-95）<small>來源 → 電壓放大器 → 負載</small></div><div class="tf-fig" data-k3="vAmp"></div><div class="case-r">R<sub>in</sub> 大、R<sub>out</sub> 小</div></div>
+        <div class="case"><div class="case-h">電流放大器模型（4-95，參考 SECTION 6.3）<small>來源 → 電流放大器 → 負載</small></div><div class="tf-fig" data-k3="iAmp"></div><div class="case-r">R<sub>i</sub> 小、R<sub>o</sub> 大</div></div>
+      </div>
+      <ul class="kp">
+        <li><b>上下級不匹配時 CG 與 CD 應用時機</b>（4-96、4-97）：電壓放大器上一級（大輸出阻抗）接下一級（小輸入阻抗）→ 插 CD（電壓緩衝電路）：大大輸入阻抗、小小輸出阻抗。</li>
+        <li>電流放大器上一級（小輸出阻抗）接下一級（大輸入阻抗）→ 插 CG（電流緩衝器）：小小輸入阻抗、大大輸出阻抗。</li>
+      </ul>
+      <h3>Comparison of 3 Basic Amplifiers（4-98）</h3>
+      <div class="tbl-wrap"><table class="lab-tbl"><thead><tr><th>Configuration</th><th>Voltage Gain</th><th>Current Gain</th><th>Input Resistance</th><th>Output Resistance</th></tr></thead><tbody>
+        <tr><td>Common Source</td><td class="hi">|A<sub>v</sub>| &gt; 1，A<sub>v</sub> &lt; 0</td><td>—</td><td class="hi">R<sub>TH</sub></td><td class="hi">Moderate to high</td></tr>
+        <tr><td>Source Follower</td><td class="hi">A<sub>v</sub> ≈ 1</td><td>—</td><td class="hi">R<sub>TH</sub></td><td class="hi">Low</td></tr>
+        <tr><td>Common Gate</td><td class="hi">A<sub>v</sub> &gt; 1</td><td class="hi">A<sub>i</sub> ≈ 1</td><td class="hi">Low</td><td class="hi">Moderate to high</td></tr>
+      </tbody></table></div>
+      <p class="note src">However, the input resistance of these discrete amplifiers is the Thevenin equivalent resistance R<sub>TH</sub> of the bias resistors. In contrast, the input resistance to the common-gate circuit is generally in the range of only a few hundred ohms。（R<sub>TH</sub> 就是 R<sub>1</sub> ∥ R<sub>2</sub>。）</p>
+      <div class="howto">
+        <h4>看到「兩級接不好」怎麼選</h4>
+        <ol>
+          <li>傳的是電壓 → 要 R<sub>in</sub> 大、R<sub>out</sub> 小 → CD（源極隨耦器）。</li>
+          <li>傳的是電流 → 要 R<sub>in</sub> 小、R<sub>out</sub> 大 → CG。</li>
+          <li>要電壓增益 → CS（唯一反相的）。</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>常見錯誤</h4>
+        <ul>
+          <li><span class="x">✗</span> 三種的電壓增益都是負的。<span class="o">✓ 只有 CS 反相；CD、CG 同相</span></li>
+          <li><span class="x">✗</span> CD 的 R<sub>in</sub> 是 1/g<sub>m</sub>。<span class="o">✓ CD、CS 都是 R<sub>TH</sub>（R<sub>1</sub> ∥ R<sub>2</sub>）；只有 CG 是 Low</span></li>
+          <li><span class="x">✗</span> 電壓緩衝器用 CG。<span class="o">✓ 電壓用 CD、電流用 CG</span></li>
+        </ul>
+      </div>
+      <div class="cf-wrap" id="cf-cmp">
+        <h3>🧠 觀念填充 03（不用算，用選的）</h3>
+        <div class="hw-list" data-bank="__CH43C" data-sec="cmp"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="multi">
+      <div class="eyebrow"><span class="part-tag">原講義 CH4 PART3</span>04 · 投影片 4-99～4-114 · Multistage Amplifier · Design Example 3.17／3.18（DC）· EXAMPLE 4.16（AC）</div>
+      <h2>多級放大器：CS 串 CD<span class="h2-en">MULTISTAGE · CASCADE</span></h2>
+      <p class="lede">一顆電晶體通常沒辦法同時滿足增益、輸入電阻、輸出電阻的規格，所以把放大器串起來（cascaded）：CS 負責放大，CD 負責低輸出阻抗。</p>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp">
+          <li>Objective：Analyze multi-transistor or multistage amplifiers；Understand the advantages of these circuits over single-transistor amplifiers（4-99）。</li>
+          <li>In most applications, a single-transistor amplifier will not be able to meet the combined specifications of a given amplification factor, input resistance, and output resistance. Transistor amplifier circuits can be connected in series, or cascaded（4-100）。</li>
+          <li>2-Stage Cascade Amplifier（4-101）：Common-source（M<sub>1</sub>）＋ Source follower（CD，M<sub>2</sub>）；Source follower：provide low output impedance。</li>
+          <li><b>DC 分析（Design Example 3.17）、Cascode（Design Example 3.18）</b>：4-102～4-110 跟 CH3 講義 3-148～3-161 一樣，已經整理在 <a href="ch3-part9.html#multi">CH3 PART 9 §04、§05</a>，這裡不重複（結果：R<sub>S2</sub> = 8 kΩ、R<sub>D1</sub> = 16.1 kΩ、R<sub>S1</sub> = 3.9 kΩ、R<sub>1</sub> = 383 kΩ、R<sub>2</sub> = 135 kΩ）。Cascode：The advantage of this type of circuit is a higher frequency response which is provided by CB（CG）。</li>
+        </ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="casc"></div></div>
+      </div>
+      <div class="wx">
+        <div class="wx-h"><span class="tag">EXAMPLE 4.16</span>Multistage Amplifier: Cascade Circuit（AC Analysis）</div>
+        <div class="wx-q has-fig"><div><p>求 Fig 4.49 多級串接電路的小訊號電壓增益。K<sub>n1</sub> = 0.5 mA/V<sup>2</sup>、K<sub>n2</sub> = 0.2 mA/V<sup>2</sup>、V<sub>TN1</sub> = V<sub>TN2</sub> = 1.2 V、λ<sub>1</sub> = λ<sub>2</sub> = 0；靜態汲極電流 I<sub>D1</sub> = 0.2 mA、I<sub>D2</sub> = 0.5 mA。（R<sub>Si</sub> = 4 kΩ、R<sub>1</sub> = 383 kΩ、R<sub>2</sub> = 135 kΩ、R<sub>D1</sub> = 16.1 kΩ、R<sub>S1</sub> = 3.9 kΩ（有 C<sub>S</sub>）、R<sub>S2</sub> = 8 kΩ、R<sub>L</sub> = 4 kΩ）</p><p class="q-en">Objective: Determine the small-signal voltage gain of a multistage cascade circuit. Consider the circuit shown in Figure 4.49. The transistor parameters are K<sub>n1</sub> = 0.5 mA/V<sup>2</sup>, K<sub>n2</sub> = 0.2 mA/V<sup>2</sup>, V<sub>TN1</sub> = V<sub>TN2</sub> = 1.2 V, and λ<sub>1</sub> = λ<sub>2</sub> = 0. The quiescent drain currents are I<sub>D1</sub> = 0.2 mA and I<sub>D2</sub> = 0.5 mA.</p><ul class="wx-gv"><li>K<sub>n1</sub> = 0.5 mA/V<sup>2</sup></li><li>K<sub>n2</sub> = 0.2 mA/V<sup>2</sup></li><li>I<sub>D1</sub> = 0.2 mA</li><li>I<sub>D2</sub> = 0.5 mA</li><li>R<sub>i</sub> = 100 kΩ</li><li>R<sub>Si</sub> = 4 kΩ</li><li>R<sub>D1</sub> = 16.1 kΩ</li><li>R<sub>S2</sub> = 8 kΩ</li><li>R<sub>L</sub> = 4 kΩ</li></ul></div><div class="tf-fig" data-k3="f450"></div></div>
+        <ol class="wx-steps">
+          <li><div class="wt">Solution：The small-signal equivalent circuit is shown in Figure 4.50（C<sub>S</sub> 把 R<sub>S1</sub> 交流短路、V<sup>+</sup>、V<sup>−</sup> 接地）。The small-signal transconductance parameters are</div><div class="mx">g<sub>m1</sub> = 2√(K<sub>n1</sub>I<sub>D1</sub>) = 2√((0.5)(0.2)) = <b>0.632 mA/V</b><br>g<sub>m2</sub> = 2√(K<sub>n2</sub>I<sub>D2</sub>) = 2√((0.2)(0.5)) = <b>0.632 mA/V</b></div><div class="why">剛好一樣大。</div></li>
+          <li><div class="wt">The output voltage is</div><div class="mx">V<sub>o</sub> = g<sub>m2</sub>V<sub>gs2</sub>(R<sub>S2</sub> ∥ R<sub>L</sub>)</div><div class="why">第二級是 CD：受控電流流過 R<sub>S2</sub> ∥ R<sub>L</sub>。反過來：V<sub>gs2</sub> = V<sub>o</sub>/(g<sub>m2</sub>(R<sub>S2</sub> ∥ R<sub>L</sub>))。</div></li>
+          <li><div class="wt">Also,</div><div class="mx">V<sub>gs2</sub> + V<sub>o</sub> = −g<sub>m1</sub>V<sub>gs1</sub>R<sub>D1</sub></div><div class="why">M<sub>2</sub> 的閘極接在 M<sub>1</sub> 的汲極：V<sub>G2</sub> = −g<sub>m1</sub>V<sub>gs1</sub>R<sub>D1</sub> = V<sub>gs2</sub> + V<sub>S2</sub>。</div></li>
+          <li><div class="wt">where</div><div class="mx">V<sub>gs1</sub> = (<span class="fr"><span>R<sub>i</sub></span><span>R<sub>i</sub> + R<sub>Si</sub></span></span>) · V<sub>i</sub></div></li>
+          <li><div class="wt">Then</div><div class="mx">V<sub>gs2</sub> = −g<sub>m1</sub>R<sub>D1</sub>(<span class="fr"><span>R<sub>i</sub></span><span>R<sub>i</sub> + R<sub>Si</sub></span></span>) · V<sub>i</sub> − V<sub>o</sub></div></li>
+          <li><div class="wt">Therefore</div><div class="mx">V<sub>o</sub> = g<sub>m2</sub>[−g<sub>m1</sub>R<sub>D1</sub>(<span class="fr"><span>R<sub>i</sub></span><span>R<sub>i</sub> + R<sub>Si</sub></span></span>) · V<sub>i</sub> − V<sub>o</sub>](R<sub>S2</sub> ∥ R<sub>L</sub>)</div><div class="why">把 V<sub>gs2</sub> 代進 V<sub>o</sub> 的式子；V<sub>o</sub> 兩邊都有，移到左邊合併。</div></li>
+          <li><div class="wt">The small-signal voltage gain is then</div><div class="mx">A<sub>v</sub> = <span class="fr"><span>V<sub>o</sub></span><span>V<sub>i</sub></span></span> = <span class="fr"><span>−g<sub>m1</sub>g<sub>m2</sub>R<sub>D1</sub>(R<sub>S2</sub> ∥ R<sub>L</sub>)</span><span>1 + g<sub>m2</sub>(R<sub>S2</sub> ∥ R<sub>L</sub>)</span></span> · (<span class="fr"><span>R<sub>i</sub></span><span>R<sub>i</sub> + R<sub>Si</sub></span></span>)</div><div class="why">= (CS 增益 −g<sub>m1</sub>R<sub>D1</sub>) × (CD 增益) × (分壓比)。</div></li>
+          <li><div class="wt">or</div><div class="mx">A<sub>v</sub> = <span class="fr"><span>−(0.632)(0.632)(16.1)(8 ∥ 4)</span><span>1 + (0.632)(8 ∥ 4)</span></span> · (<span class="fr"><span>100</span><span>100 + 4</span></span>) = <b>−6.14</b></div><div class="why">8 ∥ 4 = 2.667 kΩ；CD 那段 = 1.685/2.685 = 0.628；CS 那段 = −10.18。</div></li>
+        </ol>
+        <div class="wx-ans">答案：g<sub>m1</sub> = g<sub>m2</sub> = 0.632 mA/V、A<sub>v</sub> = −6.14（程式驗算過）。Comment：Since the small-signal voltage gain of the source follower is slightly less than 1, the overall gain is due essentially to the common-source input stage. Also, as shown previously, the output resistance of the source follower is small, which is desirable in many applications。</div>
+      </div>
+      <div class="howto">
+        <h4>多級放大器 AC 分析</h4>
+        <ol>
+          <li>DC 每一級各自算 I<sub>D</sub> → 各自的 g<sub>m</sub>。</li>
+          <li>畫整張小訊號等效電路（每顆換模型，C 短路、電源接地）。</li>
+          <li>從輸出往回寫：V<sub>o</sub> 用 V<sub>gs2</sub> 表示，V<sub>gs2</sub> 用第一級輸出（−g<sub>m1</sub>V<sub>gs1</sub>R<sub>D1</sub>）表示，V<sub>gs1</sub> 用 V<sub>i</sub> 分壓表示。</li>
+          <li>總增益 ≈ 各級增益相乘（後一級的輸入電阻已經算進前一級的負載時）。</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>常見錯誤</h4>
+        <ul>
+          <li><span class="x">✗</span> 第二級的 V<sub>gs2</sub> = −g<sub>m1</sub>V<sub>gs1</sub>R<sub>D1</sub>。<span class="o">✓ 那是 V<sub>G2</sub>；V<sub>gs2</sub> = V<sub>G2</sub> − V<sub>o</sub></span></li>
+          <li><span class="x">✗</span> R<sub>S1</sub> 也出現在 AC 等效電路。<span class="o">✓ 有 C<sub>S</sub>：交流短路，M<sub>1</sub> 的 S 接地</span></li>
+          <li><span class="x">✗</span> 串了 CD 增益變更大。<span class="o">✓ CD 的 A<sub>v</sub> &lt; 1；總增益主要來自 CS</span></li>
+        </ul>
+      </div>
+      <div class="cf-wrap" id="cf-multi">
+        <h3>🧠 觀念填充 04（不用算，用選的）</h3>
+        <div class="hw-list" data-bank="__CH43C" data-sec="multi"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="check">
+      <div class="eyebrow"><span class="part-tag">原講義 CH4 PART3</span>Errata · 講義檢查結果</div>
+      <h2>講義勘誤<span class="h2-en">ERRATA</span></h2>
+      <p class="lede">4-75～4-115 逐頁看過；Example 4.7、4.10、4.16 用程式驗算，都跟講義一致，沒有找到錯。</p>
+      <p class="note src">驗算值：Example 4.7：V<sub>G</sub> = 8.89 V → V<sub>GSQ</sub> = 2.91 V、I<sub>DQ</sub> = 7.97 mA、g<sub>m</sub> = 11.28、r<sub>o</sub> = 12.55 kΩ、R<sub>i</sub> = 120.0 kΩ、A<sub>v</sub> = 0.860；Example 4.10：V<sub>o</sub> = 2.857 × 0.990 × 0.1 = 0.283 V；Example 4.16：g<sub>m1</sub> = g<sub>m2</sub> = 0.6325、A<sub>v</sub> = −6.14。小提醒：4-76 右下的 R<sub>o</sub> = 1/(g<sub>m</sub> + 1/R<sub>S</sub> + 1/r<sub>o</sub>) 跟 4-78 的 (4.37) 1/g<sub>m</sub> ∥ R<sub>S</sub> ∥ r<sub>o</sub> 是同一個東西。</p>
+    </section>
+
+    <section class="sec" id="glossary">
+      <div class="eyebrow"><span class="part-tag">原講義 CH4 PART3</span>Glossary · 中英對照</div>
+      <h2>名詞中英對照表<span class="h2-en">GLOSSARY</span></h2>
+      <div class="glossary">
+        <div class="gl-row"><b>中文</b><span>English</span><code>符號</code></div>
+        <div class="gl-row"><b>源極隨耦器</b><span>source follower</span><code>CD</code></div>
+        <div class="gl-row"><b>共汲極放大器</b><span>common-drain amplifier</span><code>CD</code></div>
+        <div class="gl-row"><b>共閘極放大器</b><span>common-gate amplifier</span><code>CG</code></div>
+        <div class="gl-row"><b>電壓隨耦器</b><span>voltage follower</span><code>A_v ≈ 1</code></div>
+        <div class="gl-row"><b>電壓緩衝器</b><span>voltage buffer</span><code>CD</code></div>
+        <div class="gl-row"><b>電流緩衝器</b><span>current buffer</span><code>CG</code></div>
+        <div class="gl-row"><b>電流增益</b><span>current gain</span><code>A_i = I_o/I_i</code></div>
+        <div class="gl-row"><b>分流定則</b><span>current divider rule</span><code>—</code></div>
+        <div class="gl-row"><b>戴維寧諾頓轉換</b><span>Thévenin–Norton transformation</span><code>—</code></div>
+        <div class="gl-row"><b>同相</b><span>in phase</span><code>A_v &gt; 0</code></div>
+        <div class="gl-row"><b>阻抗銜接不佳</b><span>poor impedance interfacing</span><code>—</code></div>
+        <div class="gl-row"><b>多級放大器</b><span>multistage amplifier</span><code>—</code></div>
+        <div class="gl-row"><b>串接</b><span>cascade</span><code>CS + CD</code></div>
+        <div class="gl-row"><b>疊接</b><span>cascode</span><code>CS + CG</code></div>
+        <div class="gl-row"><b>戴維寧等效電阻</b><span>Thévenin equivalent resistance</span><code>R_TH</code></div>
+      </div>
+    </section>
+
+    <section class="sec" id="quiz-sec">
+      <div class="eyebrow"><span class="part-tag">原講義 CH4 PART3</span>自我檢查</div>
+      <h2>觀念小測驗<span class="h2-en">QUIZ · 中英對照</span></h2>
+      <p class="lede">8 題，中英對照，選項順序每次打亂。</p>
+      <div class="quiz" id="quiz"></div>
+    </section>
+
+    <footer class="foot">
+      <p>教材依據：Donald A. Neamen, <em>Microelectronics: Circuit Analysis and Design</em>, 4th ed.（McGraw-Hill），Chapter 4；2026 Fall 課程原講義 CH4 PART3（4-75～4-115）。內容照講義重新整理、重畫。</p>
+    </footer>
+  </main>
+</div>
+<script src="../shared/app.js"></script>
+<script src="../shared/terms.js"></script>
+<script src="../shared/story.js"></script>
+<script src="../shared/tpic.js"></script>
+<script src="assets/ch3-kit.js"></script>
+<script src="assets/ch3-figs2.js"></script>
+<script src="assets/ch3-figs3.js"></script>
+<script src="assets/ch3-figs4.js"></script>
+<script src="assets/ch4-figs.js"></script>
+<script src="assets/ch4-figs2.js"></script>
+<script src="assets/ch3-common.js"></script>
+<script src="assets/ch4-part3-concept.js"></script>
+<script src="../shared/hw.js"></script>
+<script src="../shared/exbook.js"></script>
+<script>
+__EXB.picker(document.getElementById('sec-pick'), [
+  { id: 'cd', no: '01', name: '源極隨耦器', count: '例題・填 8' },
+  { id: 'cg', no: '02', name: '共閘極', count: '例題・填 8' },
+  { id: 'cmp', no: '03', name: '緩衝器比較', count: '填 8' },
+  { id: 'multi', no: '04', name: '多級 4.16', count: '例題・填 8' }
+], { key: 'ch4-part3', alwaysAll: ['check', 'glossary', 'quiz-sec'] });
+</script>
+<script src="assets/ch4-part3.js"></script>
+<script src="assets/ch4-part3-story.js"></script>
+<script src="../shared/sync.js"></script>
+<script src="../shared/annot.js"></script>
+<script src="../shared/track.js"></script>
+</body>
+</html>

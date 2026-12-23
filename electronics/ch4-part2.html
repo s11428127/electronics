@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CH4 PART 2：共源極放大器 A_v、R_i、R_o、DC 偏壓、源極電阻</title>
+<meta name="description" content="電子學 CH4 PART 2（原講義 CH4 PART2／PART3 投影片 4-24～4-74＋12/22、12/23 板書）：PMOS 模型、三種組態、放大器模型、耦合電容、負載效應、A_v／R_i／R_o 求法、Example 4.3、DC 負載線、Design Example 4.4、CS 含 R_S、Exercise 4.5。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/app.css">
+<link rel="stylesheet" href="../shared/story.css">
+</head>
+<body data-subject="electronics" data-look="clean">
+<div class="topbar">
+  <div class="topbar-in">
+    <nav class="crumbs" aria-label="所在位置">
+      <a href="../index.html">主頁</a><span>›</span><a href="index.html">電子學</a><span>›</span><b>CH4 PART 2</b>
+    </nav>
+    <span class="spacer"></span>
+    <button class="btn" id="theme-btn" type="button" aria-label="切換明暗主題">明 / 暗</button>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="rail" aria-label="章節導覽">
+    <div class="rail-title">CH4 PART 2</div>
+    <ol>
+      <li><a href="#story-sec"><i>▶</i>故事模式（先看這個）</a></li>
+      <li><a href="#terms-pic"><i>🖼</i>名詞圖鑑</a></li>
+      <li><a href="#pmos"><i>01</i>PMOS 模型、本體效應（參考）</a></li>
+      <li><a href="#config"><i>02</i>三種組態、放大器模型</a></li>
+      <li><a href="#cs"><i>03</i>耦合電容、負載效應</a></li>
+      <li><a href="#avrio"><i>04</i>A<sub>v</sub>、R<sub>i</sub>、R<sub>o</sub> 怎麼求</a></li>
+      <li><a href="#ex1222"><i>05</i>12/22 板書例題：v<sub>O</sub></a></li>
+      <li><a href="#ex43"><i>06</i>Example 4.3 分壓偏壓</a></li>
+      <li><a href="#bias"><i>07</i>DC 負載線、Design 4.4</a></li>
+      <li><a href="#rs"><i>08</i>CS 含 R<sub>S</sub>、旁路電容</a></li>
+      <li><a href="#check"><i>!</i>講義／板書勘誤</a></li>
+      <li><a href="#glossary"><i>★</i>名詞中英對照</a></li>
+      <li><a href="#quiz-sec"><i>✓</i>觀念小測驗</a></li>
+    </ol>
+  </nav>
+  <main>
+    <div class="hero">
+      <div class="eyebrow"><span class="part-tag">原講義 CH4 PART2</span>Chapter 4 · 4.1.2～4.3.2 · 投影片 4-24～4-74（PART3 版）</div>
+      <h1>CH4 PART 2：共源極放大器：A<sub>v</sub>、R<sub>i</sub>、R<sub>o</sub></h1>
+      <p class="sub">PART 1 會算 A<sub>v</sub> 了。這一段把電路做成真的樣子：分壓偏壓、耦合電容、訊號源內阻 R<sub>Si</sub>，再學<strong>輸入、輸出電阻</strong>怎麼求，最後加上 R<sub>S</sub> 穩定 Q 點。</p>
+      <div class="hero-meta">
+        <span class="chip h">🎯 第 4 次（期末）考試範圍</span>
+        <span class="chip">19 個畫面的故事模式</span>
+        <span class="chip">12/22、12/23 板書推導照抄</span>
+        <span class="chip">2 個互動模組</span>
+        <span class="chip">例題 4 題</span>
+        <span class="chip">填充 56 題</span>
+      </div>
+      <div class="lec-links"><a href="ch4-1222.html">📝 12/22 上課筆記（純板書）</a><a href="ch4-1223.html">📝 12/23 上課筆記（純板書）</a><a href="ch4-part1.html">⏮ CH4 PART 1：g<sub>m</sub>、小訊號模型</a><a href="ch4-part3.html">⏭ CH4 PART 3：CD、CG、多級</a></div>
+    </div>
+
+    <section class="sec" id="story-sec">
+      <div class="eyebrow"><span class="part-tag">原講義 CH4 PART2</span>Story mode · 先看這段，再往下讀</div>
+      <h2>19 個畫面看懂這一段<span class="h2-en">THE STORY IN 19 SCENES</span></h2>
+      <p class="lede">點畫面（或往左滑）前進一步，點左邊四分之一退回。</p>
+      <div id="story"></div>
+    </section>
+
+    <section class="sec" id="terms-pic">
+      <div class="eyebrow"><span class="part-tag">原講義 CH4 PART2</span>Picture glossary · 每個名詞一張圖</div>
+      <h2>名詞圖鑑：先看圖認名詞<span class="h2-en">TERMS IN PICTURES</span></h2>
+      <div class="tpic" data-set="e42"></div>
+    </section>
+
+    <div class="sec-pick" id="sec-pick"></div>
+
+    <section class="sec" id="pmos">
+      <div class="eyebrow"><span class="part-tag">原講義 CH4 PART2</span>01 · 投影片 4-24～4-28 · 4.1.2 Equivalent P-Channel · 4.1.3 Body Effect · 參考</div>
+      <h2>PMOS 小訊號模型、本體效應（參考）<span class="h2-en">P-CHANNEL MODEL · BODY EFFECT</span></h2>
+      <p class="lede">講義這幾頁標「參考」。重點只有一句：<b>PMOS 除了電流方向、電壓極性全部反過來，等效電路跟 NMOS 一樣。</b></p>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp">
+          <li>Fig 4.8(a) PMOS 之 CS 電路：相較於 NMOS，v<sub>DS</sub> → v<sub>SD</sub>、v<sub>GS</sub> → v<sub>SG</sub>，電流 i<sub>D</sub> <b>流出</b> Drain（4-24）。</li>
+          <li>Fig 4.8(b) 為交流等效電路，PMOS 可用 Fig 4.9 之等效電路取代。</li>
+          <li>Remark：除了所有的電流方向與電壓極性相反外，PMOS 與 NMOS 之等效電路均相同（4-25）。</li>
+        </ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="pmCmp"></div></div>
+      </div>
+      <details class="ref-fold"><summary>參考（4-26、4-27）：Fig 4.10 PMOS 共源極的 A<sub>v</sub></summary>
+        <div class="derive">
+          <h4>From Fig 4.10</h4>
+          <ol>
+            <li><span class="d-eq">V<sub>o</sub> = g<sub>m</sub>V<sub>sg</sub>(r<sub>o</sub> ∥ R<sub>D</sub>)</span>
+              <div class="why">PMOS 的受控源 g<sub>m</sub>V<sub>sg</sub> 箭頭朝上，電流往上流過 r<sub>o</sub> ∥ R<sub>D</sub>，所以這裡沒有負號。</div></li>
+            <li><span class="d-eq">V<sub>sg</sub> = −V<sub>i</sub></span>
+              <div class="why">控制電壓 V<sub>sg</sub> 以輸入訊號電壓之形式為：V<sub>i</sub> 接在 G（正）與 S 之間，方向跟 V<sub>sg</sub> 相反。</div></li>
+            <li><span class="d-eq hi">A<sub>v</sub> = <span class="fr"><span>V<sub>o</sub></span><span>V<sub>i</sub></span></span> = −g<sub>m</sub>(r<sub>o</sub> ∥ R<sub>D</sub>)</span>
+              <div class="why">負號從 V<sub>sg</sub> = −V<sub>i</sub> 來。結果跟 NMOS 一模一樣。</div></li>
+          </ol>
+        </div>
+        <ul class="kp">
+          <li>Fig 4.11 Remark：1. 若再 v<sub>SG</sub> → v<sub>GS</sub>，電流方向也會相反，如此 PMOS 與 NMOS 小信號模型會變成一模一樣。2. 建議同學還是使用 Fig 4.9，因為其與 PMOS 的電壓極性和電流方向一致（雖然分析結果相同，建議還是使用 PMOS 電晶體之小信號模型）。</li>
+          <li><b>4.1.3 本體效應模型（4-28）</b>：Fig 4.13 多一顆 g<sub>mb</sub>v<sub>bs</sub>。The back-gate transconductance：g<sub>mb</sub> = −(−g<sub>m</sub>)·(η) = g<sub>m</sub>η，其中 ∂i<sub>D</sub>/∂V<sub>TN</sub> = −2K<sub>n</sub>(v<sub>GS</sub> − V<sub>TN</sub>) = −g<sub>m</sub>、∂V<sub>TN</sub>/∂v<sub>SB</sub> = γ/(2√(2φ<sub>f</sub> + v<sub>SB</sub>)) ≡ η。</li>
+          <li>NOTE：PSpice 模擬會考慮此 MODEL，一般手算分析則不會。</li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="sec" id="config">
+      <div class="eyebrow"><span class="part-tag">原講義 CH4 PART2</span>02 · 投影片 4-29～4-32 · 4.2 Basic Transistor Amplifier Configurations</div>
+      <h2>三種基本組態、電壓／電流放大器模型<span class="h2-en">THREE CONFIGURATIONS · AMPLIFIER MODELS</span></h2>
+      <p class="lede">MOSFET 有三隻腳，挑一隻當<b>訊號接地</b>（輸入輸出共用），就有三種放大器。</p>
+      <div class="fgrid">
+        <div class="fcard key"><div class="mx">Common Source</div><div class="fcap"><button class="tm" data-t="共源極">C.S. Amplifier 共源極放大器</button>：G 進、D 出</div></div>
+        <div class="fcard key"><div class="mx">Common Drain</div><div class="fcap">（<button class="tm" data-t="源極隨耦器">Source Follower</button>）C.D. Amplifier 共汲極放大器：G 進、S 出</div></div>
+        <div class="fcard key"><div class="mx">Common Gate</div><div class="fcap"><button class="tm" data-t="共閘極">C.G. Amplifier 共閘極放大器</button>：S 進、D 出</div></div>
+      </div>
+      <ul class="kp">
+        <li>Three basic single-transistor amplifier configurations can be formed, depending on which of the three transistor terminals is used as signal ground（4-29）。</li>
+        <li>將分析幾種基本的 CS Amp，並求出小訊號<b>電壓增益</b>及<b>輸入、輸出阻抗</b>。</li>
+        <li>Topics（4-32）：1. 輸入、輸出阻抗。2. 電壓、電流增益。3. 電阻式偏壓設計（IC 中採全電晶體式偏壓（用電晶體形成電阻））。</li>
+      </ul>
+      <div class="cases">
+        <div class="case"><div class="case-h">電壓放大器模型（4-30）<small>來源 → 電壓放大器 → 負載</small></div><div class="tf-fig" data-k3="vAmp"></div><div class="case-r">輸入阻抗越大越好 R<sub>in</sub> ≫ R<sub>s</sub>；輸出阻抗越小越好 R<sub>out</sub> ≪ R<sub>L</sub></div></div>
+        <div class="case"><div class="case-h">電流放大器模型（4-31）<small>來源 → 電流放大器 → 負載</small></div><div class="tf-fig" data-k3="iAmp"></div><div class="case-r">輸入阻抗越小越好 R<sub>i</sub> ≪ R<sub>S</sub>；輸出阻抗越大越好 R<sub>o</sub> ≫ R<sub>L</sub></div></div>
+      </div>
+      <div class="howto">
+        <h4>電壓、電流放大器的條件怎麼記</h4>
+        <ol>
+          <li>電壓訊號：串聯分壓 → 要讓「大的那顆」在放大器那邊：R<sub>in</sub> ≫ R<sub>s</sub>，V<sub>in</sub> 才 ≈ V<sub>s</sub>。</li>
+          <li>輸出也一樣：R<sub>out</sub> 跟 R<sub>L</sub> 分壓 → R<sub>out</sub> ≪ R<sub>L</sub>，V<sub>out</sub> 才 ≈ A<sub>v</sub>V<sub>in</sub>。</li>
+          <li>電流訊號：並聯分流 → 小的那顆搶到電流：R<sub>i</sub> ≪ R<sub>S</sub>、R<sub>o</sub> ≫ R<sub>L</sub>。</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>常見錯誤</h4>
+        <ul>
+          <li><span class="x">✗</span> 電流放大器也要輸入阻抗越大越好。<span class="o">✓ 電流放大器反過來：R<sub>i</sub> ≪ R<sub>S</sub>、R<sub>o</sub> ≫ R<sub>L</sub></span></li>
+          <li><span class="x">✗</span> 共汲極＝輸出從 D 拿。<span class="o">✓ 「共」的那隻是接地的；CD 的 D 接地，輸出從 S 拿</span></li>
+        </ul>
+      </div>
+      <div class="cf-wrap" id="cf-config">
+        <h3>🧠 觀念填充 02（不用算，用選的）</h3>
+        <div class="hw-list" data-bank="__CH42C" data-sec="config"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="cs">
+      <div class="eyebrow"><span class="part-tag">原講義 CH4 PART2</span>03 · 投影片 4-33～4-37 · 4.3.1 A Basic Common-Source Configuration · 負載效應 · 阻抗銜接</div>
+      <h2>分壓偏壓、耦合電容、負載效應<span class="h2-en">COUPLING CAPACITOR · LOADING EFFECT</span></h2>
+      <p class="lede">真的放大器：R<sub>1</sub>、R<sub>2</sub> 分壓給偏壓，訊號經過<button class="tm" data-t="耦合電容">耦合電容</button> C<sub>C1</sub> 進來。問題是訊號源本身有內阻 R<sub>Si</sub>，會吃掉一部分訊號。</p>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp">
+          <li>Fig 4.14 為透過 R<sub>1</sub>、R<sub>2</sub> 電壓分壓完成偏壓設計（工作點設計）的 CS Amp（4-33）。</li>
+          <li>其中 v<sub>i</sub> 為待放大之小訊號，R<sub>Si</sub> 為信號內阻。</li>
+          <li>C<sub>C1</sub> 為耦合電容（Coupling Capacitor）（耦合交流，隔離直流）：之主要目的為作為放大器和信號源 v<sub>i</sub> 之直流阻隔，讓電晶體的直流偏壓完全由 R<sub>1</sub>、R<sub>2</sub> 所決定，且不受 v<sub>i</sub> 之直流成分影響。</li>
+        </ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="f414"></div></div>
+      </div>
+      <div class="derive">
+        <h4>C<sub>C1</sub> 之分析（4-34）</h4>
+        <ol>
+          <li><span class="d-eq">|Z<sub>C</sub>| = <span class="fr"><span>1</span><span>2πfC</span></span></span>
+            <div class="why">若小訊號 v<sub>i</sub> 之頻率為 f，則電阻抗大小為 |Z<sub>C</sub>|。NOTE：而且頻率 f 越高 |Z<sub>C</sub>| 越小。</div></li>
+          <li><span class="d-eq">假設 C<sub>C1</sub> = 10 μF、f = 2 kHz</span>
+            <div class="why">講義給的數字。</div></li>
+          <li><span class="d-eq hi">|Z<sub>C</sub>| = <span class="fr"><span>1</span><span>2π(2 × 10<sup>3</sup>)(10 × 10<sup>−6</sup>)</span></span> ≅ 8 Ω</span>
+            <div class="why">8 Ω 比 R<sub>Si</sub>（幾 kΩ）小很多（程式驗算 7.96 Ω）。</div></li>
+          <li><span class="d-eq">一般要求 |Z<sub>C</sub>| ≪ R<sub>Si</sub>；故 f → ∞ → |Z<sub>C</sub>| = 0 Ω 稱為交流短路</span>
+            <div class="why">訊號頻率夠大，耦合電容就可以直接畫成導線。</div></li>
+          <li><span class="d-eq">如 Fig 4.14 之電路，假設 NMOS 經由 R<sub>1</sub>、R<sub>2</sub> 偏壓在 Sat.，訊號頻率也夠大，使得耦合電容可視為交流短路，且 R<sub>Si</sub> ≪ (R<sub>1</sub> ∥ R<sub>2</sub>)，故負載效應可降至最低。</span>
+            <div class="why">NOTE：CS Amp circuit：R<sub>Si</sub> 一般幾 kΩ，R<sub>1</sub> 數十 kΩ（AC 負載效應）。</div></li>
+        </ol>
+      </div>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp">
+          <li><b><button class="tm" data-t="負載效應">負載效應</button>（Load Effect）</b>（4-35）：負載效應就是後級阻抗太低使前級輸出變弱。設計上要讓後級輸入阻抗 ≫ 前級輸出阻抗。</li>
+          <li>減少電壓放大電路之間的負載效應，阻抗銜接應使前級輸出阻抗低、後級輸入阻抗高，以維持電壓訊號的有效傳遞。</li>
+          <li>NOTE：負載效應是指：僅當由於負載的變化而引起輸出穩定量的變化的效應稱為負載效應（4-34）。</li>
+        </ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="ldEff"></div></div>
+      </div>
+      <p class="note src">4-35、4-36 講義上手寫算了六種情況（V<sub>i</sub> = 10 V，V<sub>gs</sub> = <span class="fr"><span>R<sub>1</sub> ∥ R<sub>2</sub></span><span>(R<sub>1</sub> ∥ R<sub>2</sub>) + R<sub>Si</sub></span></span> V<sub>i</sub>），程式驗算過：</p>
+      <div class="tbl-wrap"><table class="lab-tbl"><thead><tr><th>R<sub>Si</sub></th><th>R<sub>in</sub> = R<sub>1</sub> ∥ R<sub>2</sub></th><th>算式</th><th>V<sub>gs</sub></th></tr></thead><tbody>
+        <tr><td>1 k</td><td>1 k</td><td>1k/(1k + 1k) × 10</td><td class="hi">5 V</td></tr>
+        <tr><td>1 k</td><td>10 k</td><td>10k/(10k + 1k) × 10</td><td class="hi">9.09 V</td></tr>
+        <tr><td>1 k</td><td>100 k</td><td>100k/(100k + 1k) × 10</td><td class="hi">9.9 V</td></tr>
+        <tr><td>0</td><td>100 k</td><td>100/(100 + 0) × 10</td><td class="hi">10 V</td></tr>
+        <tr><td>20 k</td><td>100 k</td><td>100/(100 + 20) × 10</td><td class="hi">8.33 V</td></tr>
+      </tbody></table></div>
+      <ul class="kp">
+        <li>Note（4-35 手寫）：(1) V<sub>gs</sub> 為 (R<sub>1</sub> ∥ R<sub>2</sub>) 之輸入阻抗分壓。(2) 當 R<sub>in</sub>（R<sub>1</sub> ∥ R<sub>2</sub>）越大，V<sub>gs</sub> → V<sub>in</sub>，負載效應越小。(3) 故 R<sub>in</sub> = (R<sub>1</sub> ∥ R<sub>2</sub>) ≫ R<sub>Si</sub>，V<sub>gs</sub> → V<sub>in</sub>，負載效應越小。</li>
+        <li>4-36 結論：若 R<sub>i</sub> = R<sub>1</sub> ∥ R<sub>2</sub> 很小，V<sub>in</sub> 完全傳給 V<sub>gs</sub>（R<sub>Si</sub> = 0 時）；當 R<sub>Si</sub> 越大，負載效應會明顯。</li>
+      </ul>
+      <div class="bench">
+        <h4>🎛 負載效應：拉 R<sub>Si</sub>、R<sub>in</sub>，看 V<sub>gs</sub> 剩多少（V<sub>i</sub> = 10 V）</h4>
+        <div id="kb-ld"></div>
+      </div>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp">
+          <li><b><button class="tm" data-t="阻抗銜接">阻抗銜接</button>（Impedance Interfacing）</b>是電路設計的手段，其主要目的是降低負載效應（Loading Effect），以確保電壓訊號的有效傳遞（4-37）。</li>
+          <li>前級放大電路（V<sub>oc</sub>、R<sub>o1</sub>）接後級放大電路（R<sub>i2</sub>）：阻抗銜接處產生負載效應。</li>
+        </ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="intf"></div></div>
+      </div>
+      <div class="howto">
+        <h4>判斷負載效應</h4>
+        <ol>
+          <li>把訊號源內阻（或前級輸出阻抗）跟放大器輸入阻抗畫成串聯分壓。</li>
+          <li>V<sub>gs</sub> = R<sub>in</sub>/(R<sub>in</sub> + R<sub>Si</sub>) · V<sub>i</sub>：這個比例越接近 1，負載效應越小。</li>
+          <li>設計：R<sub>in</sub> ≫ R<sub>Si</sub>（前級輸出阻抗低、後級輸入阻抗高）。</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>常見錯誤</h4>
+        <ul>
+          <li><span class="x">✗</span> 耦合電容在直流也是短路。<span class="o">✓ 直流開路（隔離直流），只有頻率夠高時交流才短路</span></li>
+          <li><span class="x">✗</span> R<sub>in</sub> 越小越好。<span class="o">✓ 電壓放大器：R<sub>in</sub> 越大，V<sub>gs</sub> 越接近 V<sub>i</sub></span></li>
+          <li><span class="x">✗</span> 頻率越高 |Z<sub>C</sub>| 越大。<span class="o">✓ |Z<sub>C</sub>| = 1/(2πfC)：f 越高越小</span></li>
+        </ul>
+      </div>
+      <div class="cf-wrap" id="cf-cs">
+        <h3>🧠 觀念填充 03（不用算，用選的）</h3>
+        <div class="hw-list" data-bank="__CH42C" data-sec="cs"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="avrio">
+      <div class="eyebrow"><span class="part-tag">原講義 CH4 PART2</span>04 · 投影片 4-38～4-54 · Find A<sub>v</sub>、R<sub>i</sub> and R<sub>o</sub> · 12/23 板書 Basic CS Analysis</div>
+      <h2>A<sub>v</sub>、R<sub>i</sub>、R<sub>o</sub> 怎麼求<span class="h2-en">FIND A<sub>v</sub>, R<sub>i</sub>, R<sub>o</sub></span></h2>
+      <p class="lede">CS：輸入與輸出共用 S 極。先 DC 找 Q 點（求 g<sub>m</sub>、r<sub>o</sub>），再 AC 畫小訊號等效電路，最後在同一張圖上求三樣東西。</p>
+      <div class="cases">
+        <div class="case"><div class="case-h">DC analysis<small>Coupling capacitor is assumed to be open</small></div><div class="tf-fig" data-k3="f414dc"></div><div class="case-r">電路直流分析：電容開路、獨立交流電壓源短路、獨立交流電流源開路</div></div>
+        <div class="case"><div class="case-h">AC analysis（Fig 4.15）<small>Coupling capacitor is assumed to be a short. DC voltage supply is set to zero volts</small></div><div class="tf-fig" data-k3="f415"></div><div class="case-r">電路交流分析：電容短路、獨立直流電壓源短路、獨立直流電流源開路</div></div>
+      </div>
+      <div class="derive">
+        <h4>Find A<sub>v</sub>（講義 4-40）</h4>
+        <ol>
+          <li><span class="d-eq">V<sub>o</sub> = −g<sub>m</sub>V<sub>gs</sub>(r<sub>o</sub> ∥ R<sub>D</sub>)</span>
+            <div class="why">由於 Source 接地所以無本體效應，輸出電壓 V<sub>o</sub> 為受控電流流過 r<sub>o</sub> ∥ R<sub>D</sub>。Remark：V<sub>o</sub> = V<sub>ds</sub> = −I<sub>d</sub>(r<sub>o</sub> ∥ R<sub>D</sub>)。</div></li>
+          <li><span class="d-eq">V<sub>gs</sub> = <span class="fr"><span>R<sub>i</sub></span><span>R<sub>i</sub> + R<sub>Si</sub></span></span> V<sub>i</sub></span>
+            <div class="why">輸入閘一源極電壓 V<sub>gs</sub>：R<sub>Si</sub> 跟 R<sub>i</sub> = R<sub>1</sub> ∥ R<sub>2</sub> 分壓。</div></li>
+          <li><span class="d-eq hi">A<sub>V</sub> = <span class="fr"><span>V<sub>o</sub></span><span>V<sub>i</sub></span></span> = −g<sub>m</sub>(r<sub>o</sub> ∥ R<sub>D</sub>)(<span class="fr"><span>R<sub>i</sub></span><span>R<sub>i</sub> + R<sub>Si</sub></span></span>)</span>
+            <div class="why">故小訊號電壓增益 A<sub>V</sub> 為兩段相乘：分壓比 × CS 本身的增益。</div></li>
+        </ol>
+      </div>
+      <div class="derive">
+        <h4>12/23 板書：Basic CS Analysis（考慮 λ &gt; 0）(1) A<sub>v</sub>（照老師寫法）</h4>
+        <ol>
+          <li><span class="d-eq">① 弦波輸入 G 進（輸出從 D 出）⇒ 兩者共用 S 極</span>
+            <div class="why">板書左下角的兩點說明。② 若不求直流參數，可以先求 AC 等效參數（請確認：這行字寫得很斜）。</div></li>
+          <li><span class="d-eq">X<sub>C</sub> = <span class="fr"><span>1</span><span>jωC</span></span>：ω = 0，X<sub>C</sub> → ∞；ω 很大，X<sub>C</sub> → 0</span>
+            <div class="why">直流（ω = 0）電容開路；交流（ω 很大）電容短路。</div></li>
+          <li><span class="d-eq">直流參數 → V<sub>GSQ</sub>、I<sub>DQ</sub>、V<sub>DSQ</sub>：I<sub>D</sub> = K<sub>n</sub>(V<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup>、V<sub>DD</sub> − I<sub>D</sub>R<sub>D</sub> − V<sub>DS</sub> = 0</span>
+            <div class="why">直流等效電路：電容開路，只剩 R<sub>1</sub>、R<sub>2</sub>、R<sub>D</sub>。</div></li>
+          <li><span class="d-eq">交流參數（A<sub>v</sub>、R<sub>o</sub>、R<sub>i</sub>）：AC 等效 → 小訊號等效（g<sub>m</sub>V<sub>gs</sub>、r<sub>o</sub>、R<sub>D</sub>）</span>
+            <div class="why">V<sub>DD</sub> 接地、C<sub>i</sub> 短路，R<sub>1</sub>、R<sub>2</sub> 變成 R<sub>1</sub> ∥ R<sub>2</sub>。</div></li>
+          <li><span class="d-eq">A<sub>v</sub> = <span class="fr"><span>v<sub>o</sub></span><span>v<sub>i</sub></span></span> = <span class="fr"><span>−g<sub>m</sub>V<sub>gs</sub>(r<sub>o</sub> ∥ R<sub>D</sub>)</span><span><span class="fr"><span>R<sub>Si</sub> + (R<sub>1</sub> ∥ R<sub>2</sub>)</span><span>(R<sub>1</sub> ∥ R<sub>2</sub>)</span></span> V<sub>gs</sub></span></span></span>
+            <div class="why">分子是輸出；分母把 v<sub>i</sub> 用 V<sub>gs</sub> 表示（下一步）。</div></li>
+          <li><span class="d-eq">其中：V<sub>gs</sub> = <span class="fr"><span>(R<sub>1</sub> ∥ R<sub>2</sub>)</span><span>R<sub>Si</sub> + (R<sub>1</sub> ∥ R<sub>2</sub>)</span></span> × v<sub>i</sub>　⇒　v<sub>i</sub> = <span class="fr"><span>R<sub>Si</sub> + (R<sub>1</sub> ∥ R<sub>2</sub>)</span><span>(R<sub>1</sub> ∥ R<sub>2</sub>)</span></span> V<sub>gs</sub></span>
+            <div class="why">分壓公式反過來寫，代回上一步的分母。</div></li>
+          <li><span class="d-eq hi">A<sub>v</sub> = <span class="fr"><span>−g<sub>m</sub>(r<sub>o</sub> ∥ R<sub>D</sub>)(R<sub>1</sub> ∥ R<sub>2</sub>)</span><span>R<sub>Si</sub> + (R<sub>1</sub> ∥ R<sub>2</sub>)</span></span></span>
+            <div class="why">V<sub>gs</sub> 上下消掉。跟講義 4-40 同一個式子。</div></li>
+        </ol>
+      </div>
+      <h3>一、輸入電阻 R<sub>i</sub> 的求法（4-41、4-44）</h3>
+      <div class="cases">
+        <div class="case"><div class="case-h">方法一：觀察法（課本方法）<small>放大器題目最常用，對簡單電路 OK</small></div><div class="tf-fig" data-k3="f415"></div><div class="case-r">拿掉外部交流電源後，關閉所有獨立源，保留受控電源，求看進去阻抗：閘極開路 → R<sub>i</sub> = R<sub>1</sub> ∥ R<sub>2</sub></div></div>
+        <div class="case"><div class="case-h">方法二：<button class="tm" data-t="測試源法">測試源法</button>（Suggested）<small>常用於含相依電源或複雜輸入端</small></div><div class="tf-fig" data-k3="riTest"></div><div class="case-r">在輸入端接一個測試源，估算測試電流與電壓：R<sub>i</sub> = V<sub>test</sub>/I<sub>test</sub></div></div>
+      </div>
+      <div class="derive">
+        <h4>12/23 板書 (2) R<sub>i</sub>（照老師寫法）</h4>
+        <ol>
+          <li><span class="d-eq">輸入端接 V<sub>x</sub>、流進 i<sub>x</sub>；i<sub>x</sub> 只流過 R<sub>1</sub> ∥ R<sub>2</sub></span>
+            <div class="why">閘極不吃電流，右邊 g<sub>m</sub>V<sub>gs</sub>、r<sub>o</sub>、R<sub>D</sub> 跟輸入端沒有電流相連。</div></li>
+          <li><span class="d-eq hi">R<sub>i</sub> = <span class="fr"><span>V<sub>x</sub></span><span>i<sub>x</sub></span></span> = <span class="fr"><span>i<sub>x</sub>(R<sub>1</sub> ∥ R<sub>2</sub>)</span><span>i<sub>x</sub></span></span> = R<sub>1</sub> ∥ R<sub>2</sub></span>
+            <div class="why">i<sub>x</sub> 消掉。講義 4-44 Method2 同：R<sub>i</sub> = v<sub>it</sub>/i<sub>it</sub> = v<sub>it</sub>/(v<sub>it</sub>/(R<sub>1</sub> ∥ R<sub>2</sub>)) = R<sub>1</sub> ∥ R<sub>2</sub>。</div></li>
+        </ol>
+      </div>
+      <h3>二、輸出電阻 R<sub>o</sub> 的求法（4-42、4-43、4-45）</h3>
+      <div class="fgrid">
+        <div class="fcard key"><div class="mx">方法一：<button class="tm" data-t="獨立電源歸零法">獨立電源歸零法</button></div><div class="fcap">（最常用）適用：線性電路。1. 把負載拿掉 2. 關閉所有獨立源，但保留受控電源（電壓源 → 短路、電流源 → 開路）3. 從「輸出端」往電路內看，算等效電阻。NOTE：若有受控源 → 要用方法二</div></div>
+        <div class="fcard key"><div class="mx">方法二：測試源法</div><div class="fcap">（最通用）適用：含相依電源的電路。1. 拿掉負載 2. 關閉獨立源，但保留受控電源 3. 在輸出端接一個測試電壓源 V<sub>test</sub> 或測試電流源 I<sub>test</sub> 4. 計算另一個量 R<sub>o</sub> = V<sub>test</sub>/I<sub>test</sub>。NOTE：這是最保險的方法</div></div>
+        <div class="fcard key"><div class="mx">方法三：<button class="tm" data-t="戴維寧等效">戴維寧等效</button>求法</div><div class="fcap">R<sub>O</sub> = R<sub>th</sub> = R<sub>out</sub>；R<sub>th</sub> 有兩法：短路電流法 R<sub>th</sub> = V<sub>oc</sub>/I<sub>sc</sub>、測試電源法 R<sub>th</sub> = V<sub>x</sub>/I<sub>x</sub></div></div>
+      </div>
+      <div class="derive">
+        <h4>獨立電源歸零法（講義 4-45，Textbook Method）</h4>
+        <ol>
+          <li><span class="d-eq">(1) 無 R<sub>L</sub>　(2) 短路獨立電壓源 v<sub>i</sub></span>
+            <div class="why">移除負載；關閉所有獨立電源（電壓源視為短路）。</div></li>
+          <li><span class="d-eq">(3) 造成 v<sub>gs</sub> = 0</span>
+            <div class="why">v<sub>i</sub> 短路後，R<sub>Si</sub> 跟 R<sub>1</sub> ∥ R<sub>2</sub> 上都沒有電壓。</div></li>
+          <li><span class="d-eq">(4) g<sub>m</sub>v<sub>gs</sub> = 0，相依電流源兩端開路</span>
+            <div class="why">NOTE：不能直接是電流源直接開路，是因為 v<sub>gs</sub> = 0（受控源不能自己關，要靠它的控制量變 0）。</div></li>
+          <li><span class="d-eq hi">(5) 從輸出端看入為 r<sub>o</sub> ∥ R<sub>D</sub></span>
+            <div class="why">只剩兩顆電阻並聯。</div></li>
+        </ol>
+      </div>
+      <div class="tf">
+        <div class="tf-txt">
+          <div class="derive">
+            <h4>12/23 板書 (3) R<sub>o</sub>（照老師寫法）</h4>
+            <ol>
+              <li><span class="d-eq">由迴路 ①：v<sub>i</sub> 短路（R<sub>Si</sub> 與 R<sub>1</sub> ∥ R<sub>2</sub> 並在一起）→ ② V<sub>gs</sub> = 0</span>
+                <div class="why">輸入端沒有任何電源，閘極電壓為 0。</div></li>
+              <li><span class="d-eq">③ g<sub>m</sub>V<sub>gs</sub> = 0（受控源打叉 → 開路）</span>
+                <div class="why">控制量 V<sub>gs</sub> = 0，受控源的電流也是 0。</div></li>
+              <li><span class="d-eq">輸出端接 V<sub>x</sub>，i<sub>x</sub> 流進 r<sub>o</sub> ∥ R<sub>D</sub></span>
+                <div class="why">板書右下把剩下的 r<sub>o</sub>、R<sub>D</sub>、V<sub>x</sub> 重畫成一張小圖。</div></li>
+              <li><span class="d-eq hi">R<sub>o</sub> = <span class="fr"><span>V<sub>x</sub></span><span>i<sub>x</sub></span></span> = <span class="fr"><span>i<sub>x</sub>(r<sub>o</sub> ∥ R<sub>D</sub>)</span><span>i<sub>x</sub></span></span> = r<sub>o</sub> ∥ R<sub>D</sub></span>
+                <div class="why">i<sub>x</sub> 消掉。</div></li>
+            </ol>
+          </div>
+        </div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="roTest"></div><div class="tf-fig" data-k3="roSimp"></div></div>
+      </div>
+      <div class="tf">
+        <div class="tf-txt">
+          <ul class="kp">
+            <li>為何可以用戴維寧等效求輸出阻抗 R<sub>O</sub>？（因為：求 R<sub>O</sub> 與求 R<sub>th</sub> 方法相同）（4-48）</li>
+            <li>「以負載端作戴維寧等效，且在求 R<sub>O</sub> 時將輸入獨立源歸零（V<sub>s</sub> = 0 ⇒ V<sub>in</sub> = 0），則輸出端戴維寧電阻 R<sub>th</sub> 即為放大器輸出電阻，故 R<sub>O</sub> = R<sub>th</sub> = R<sub>out</sub>。」</li>
+            <li>戴維寧等效電壓 V<sub>th</sub> = V<sub>oc</sub>：也就是 A–B 端開路（open-circuit）時的端電壓（4-49）。</li>
+          </ul>
+          <div class="derive">
+            <h4>戴維寧短路電流法（4-50）</h4>
+            <ol>
+              <li><span class="d-eq">(1) V<sub>OC</sub> = −g<sub>m</sub>v<sub>gs</sub>(r<sub>o</sub> ∥ R<sub>D</sub>)</span>
+                <div class="why">輸出開路：受控電流全部流過 r<sub>o</sub> ∥ R<sub>D</sub>。</div></li>
+              <li><span class="d-eq">(2) I<sub>SC</sub> = −g<sub>m</sub>v<sub>gs</sub></span>
+                <div class="why">輸出短路：r<sub>o</sub>、R<sub>D</sub> 被短掉，受控電流全部走短路線。</div></li>
+              <li><span class="d-eq hi">(3) R<sub>O</sub> = <span class="fr"><span>V<sub>OC</sub></span><span>I<sub>SC</sub></span></span> = <span class="fr"><span>−g<sub>m</sub>v<sub>gs</sub>(r<sub>o</sub> ∥ R<sub>D</sub>)</span><span>−g<sub>m</sub>v<sub>gs</sub></span></span> = r<sub>o</sub> ∥ R<sub>D</sub></span>
+                <div class="why">跟前兩種方法答案一樣。</div></li>
+            </ol>
+          </div>
+        </div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="thevBox"></div><div class="tf-fig" data-k3="thev"></div></div>
+      </div>
+      <details class="ref-fold"><summary>參考（4-51～4-53）：含有相依電源的電路 R<sub>th</sub> 求法</summary>
+        <ul class="kp">
+          <li>如果電路中含有相依電源，則無法使用「關電源、拔負載」的方式求 R<sub>th</sub>。解決方式有二：</li>
+          <li>方法一：R<sub>th</sub> = V<sub>oc</sub>/I<sub>sc</sub>。NOTE：保留獨立電壓源狀況下分析。CS 例：v<sub>oc</sub> = −g<sub>m</sub>v<sub>gs</sub>(r<sub>o</sub> ∥ R<sub>D</sub>)、I<sub>sc</sub> = −g<sub>m</sub>v<sub>gs</sub> → R<sub>o</sub> = r<sub>o</sub> ∥ R<sub>D</sub>。</li>
+          <li>方法二（測試電源）：在「關電源、拔負載」的動作之後，外加激勵源 V<sub>x</sub> 來驅動相依電源，則 R<sub>th</sub> = V<sub>x</sub>/I<sub>x</sub>。</li>
+          <li>講義附的影片：含有相依電源電路的 R<sub>th</sub> 求法。</li>
+        </ul>
+      </details>
+      <div class="fgrid">
+        <div class="fcard key"><div class="mx">A<sub>v</sub> = −g<sub>m</sub>(r<sub>o</sub> ∥ R<sub>D</sub>)<span class="fr"><span>R<sub>i</sub></span><span>R<sub>i</sub> + R<sub>Si</sub></span></span></div><div class="fcap">R<sub>Si</sub> = 0 時回到 −g<sub>m</sub>(r<sub>o</sub> ∥ R<sub>D</sub>)</div></div>
+        <div class="fcard key"><div class="mx">R<sub>i</sub> = R<sub>1</sub> ∥ R<sub>2</sub></div><div class="fcap">輸入電阻</div></div>
+        <div class="fcard key"><div class="mx">R<sub>o</sub> = R<sub>D</sub> ∥ r<sub>o</sub></div><div class="fcap">輸出電阻</div></div>
+      </div>
+      <p class="note src">4-55 NOTE：CS 特色共源（CS）放大電路輸出阻抗 R<sub>o</sub> 較大，此特性不好，故需要搭配 CD 當緩衝接到其他下一級（參見 PART 3）。</p>
+      <div class="howto">
+        <h4>CS 放大器：A<sub>v</sub>、R<sub>i</sub>、R<sub>o</sub> 標準流程</h4>
+        <ol>
+          <li>DC：電容開路 → 求 V<sub>GSQ</sub>、I<sub>DQ</sub>、V<sub>DSQ</sub>，確認 Sat.。</li>
+          <li>小訊號參數：g<sub>m</sub> = 2√(K<sub>n</sub>I<sub>DQ</sub>)、r<sub>o</sub> = 1/(λI<sub>DQ</sub>)。</li>
+          <li>AC：電容短路、V<sub>DD</sub> 接地 → 畫 Fig 4.15。</li>
+          <li>A<sub>v</sub>：V<sub>o</sub> 用 V<sub>gs</sub> 寫、V<sub>i</sub> 也用 V<sub>gs</sub> 寫，相除。</li>
+          <li>R<sub>i</sub>：輸入端接 v<sub>x</sub>（閘極不吃電流）。R<sub>o</sub>：V<sub>i</sub> 短路 → V<sub>gs</sub> = 0 → 受控源開路，輸出端接 v<sub>x</sub>。</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>常見錯誤</h4>
+        <ul>
+          <li><span class="x">✗</span> 求 R<sub>o</sub> 時直接把受控電流源開路。<span class="o">✓ 受控源不能直接關；是因為 v<sub>gs</sub> = 0 它才等於 0</span></li>
+          <li><span class="x">✗</span> 求 R<sub>o</sub> 時把 R<sub>L</sub> 算進去。<span class="o">✓ 第一步就是把負載拿掉</span></li>
+          <li><span class="x">✗</span> A<sub>v</sub> 忘了乘 R<sub>i</sub>/(R<sub>i</sub> + R<sub>Si</sub>)。<span class="o">✓ 有 R<sub>Si</sub> 時 V<sub>gs</sub> ≠ V<sub>i</sub></span></li>
+          <li><span class="x">✗</span> R<sub>i</sub> 把 R<sub>Si</sub> 也算進去。<span class="o">✓ R<sub>i</sub> 從 R<sub>Si</sub> 右邊（虛線）往放大器看：只有 R<sub>1</sub> ∥ R<sub>2</sub></span></li>
+        </ul>
+      </div>
+      <div class="cf-wrap" id="cf-avrio">
+        <h3>🧠 觀念填充 04（不用算，用選的）</h3>
+        <div class="hw-list" data-bank="__CH42C" data-sec="avrio"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="ex1222">
+      <div class="eyebrow"><span class="part-tag">12/22 板書</span>05 · 板書例題（Fig 4.1 ＋ 輸出耦合電容 C<sub>o</sub>）· 數字同 Example 4.2</div>
+      <h2>12/22 板書例題：A<sub>v</sub>、R<sub>i</sub>、R<sub>o</sub>、v<sub>O</sub><span class="h2-en">BOARD EXAMPLE · DC + AC</span></h2>
+      <p class="lede">老師把 PART 1 的 Example 4.2 從頭做一遍，再多問兩件事：輸出 v<sub>O</sub> 長什麼樣？輸出端接上耦合電容 C<sub>o</sub> 又變怎樣？</p>
+      <div class="wx">
+        <div class="wx-h"><span class="tag">12/22 板書</span>直流分析求 I<sub>DQ</sub>、V<sub>GSQ</sub>、V<sub>DSQ</sub>；交流分析求 A<sub>v</sub>、R<sub>i</sub>、R<sub>o</sub>；若輸入 v<sub>i</sub> = 0.1 mV · sin ωt 求 v<sub>O</sub></div>
+        <div class="wx-q has-fig"><div><p>V<sub>DD</sub> = 5 V、R<sub>D</sub> = 2.5 kΩ、V<sub>GSQ</sub> = 2.12 V（given），V<sub>TN</sub> = 1 V、K<sub>n</sub> = 0.8 mA/V<sup>2</sup>、λ = 0.02 V<sup>−1</sup>（r<sub>o</sub> = 1/(λI<sub>DQ</sub>)）。(1)～(5) 求 I<sub>DQ</sub>、V<sub>DSQ</sub>、A<sub>v</sub>、R<sub>i</sub>、R<sub>o</sub>；若輸入 v<sub>i</sub> = 0.1 mV · sin ωt 求 v<sub>O</sub>（(6) 無 C<sub>o</sub>）；（若輸出端接上耦合電容求 v<sub>O</sub>（(7) 有 C<sub>o</sub>））。</p><p class="q-en">Board problem (Fig 4.1 with an output coupling capacitor C<sub>o</sub>): dc analysis for I<sub>DQ</sub>, V<sub>GSQ</sub>, V<sub>DSQ</sub>; ac analysis for A<sub>v</sub>, R<sub>i</sub>, R<sub>o</sub>; for v<sub>i</sub> = 0.1 mV sin ωt find v<sub>O</sub> without and with C<sub>o</sub>.</p><ul class="wx-gv"><li>V<sub>DD</sub> = 5 V</li><li>R<sub>D</sub> = 2.5 kΩ</li><li>V<sub>GSQ</sub> = 2.12 V</li><li>V<sub>TN</sub> = 1 V</li><li>K<sub>n</sub> = 0.8 mA/V<sup>2</sup></li><li>λ = 0.02 V<sup>−1</sup></li></ul></div><div class="tf-fig" data-k3="c1222"></div></div>
+        <ol class="wx-steps">
+          <li><div class="wt">DC：X<sub>C</sub> = 1/(jωC)，ω = 0 → X<sub>C</sub> → ∞（開路）；AC：X<sub>C</sub> = 1/(jωC) → 0（短路）</div><div class="why">板書左上角先寫這兩行：C<sub>o</sub> 直流開路、交流短路。</div></li>
+          <li><div class="wt">Sol. (1) 假設操作在 Sat，求 I<sub>DQ</sub>（直流等效電路：V<sub>GSQ</sub> = 2.12 V 直接接閘極）</div><div class="mx">I<sub>DQ</sub> = I<sub>D</sub> = K<sub>n</sub>(V<sub>GSQ</sub> − V<sub>TN</sub>)<sup>2</sup> = 0.8(2.12 − 1)<sup>2</sup> = <b>1 (mA)</b></div><div class="why">0.8 × 1.12<sup>2</sup> = 1.0035 ≈ 1 mA。</div></li>
+          <li><div class="wt">(2) 求 V<sub>DSQ</sub></div><div class="mx">V<sub>DD</sub> − I<sub>D</sub>R<sub>D</sub> − V<sub>DSQ</sub> = 0　→　5 − 1(mA)(2.5K) − V<sub>DSQ</sub> = 0　→　V<sub>DSQ</sub> = <b>2.5 (V)</b></div><div class="why">輸出迴路 KVL。</div></li>
+          <li><div class="wt">Check 在 Sat：V<sub>GS</sub> &gt; V<sub>TN</sub>（垂）、V<sub>DS</sub> &gt; (V<sub>DS(sat)</sub> = V<sub>GS</sub> − V<sub>TN</sub>)（水平）</div><div class="mx">2.12 &gt; 1 ✓　　2.5 V &gt; (2.12 − 1) ✓　⇒ 在 Sat 無誤，以上分析正確</div><div class="why">垂直電場建通道、水平電場夠大才夾止。</div></li>
+          <li><div class="wt">交流參數</div><div class="mx">g<sub>m</sub> = 2K<sub>n</sub>(V<sub>GS</sub> − V<sub>TN</sub>) = 2 × 0.8(2.12 − 1) = <b>1.79 mA/V</b><br>r<sub>o</sub> = <span class="fr"><span>1</span><span>λI<sub>DQ</sub></span></span> = <span class="fr"><span>1</span><span>0.02 × 1</span></span> = <b>50 (kΩ)</b></div><div class="why">r<sub>o</sub> 旁邊老師補單位：λI<sub>DQ</sub> = 0.02 × 1 × 10<sup>−3</sup>（板書寫成 = 2 × 10<sup>−2</sup>，應為 2 × 10<sup>−5</sup>，見勘誤；答案 50 kΩ 不受影響）。</div></li>
+          <li><div class="wt">交流等效電路 → 小訊號等效電路</div><div class="mx">V<sub>DD</sub> 接地、C<sub>o</sub> 短路；MOSFET 換成 g<sub>m</sub>V<sub>gs</sub> ∥ r<sub>o</sub>（並 R<sub>D</sub>）</div><div class="why">v<sub>i</sub> 直接接在 G、S 之間：V<sub>gs</sub> = v<sub>i</sub>。</div></li>
+          <li><div class="wt">(3) 求 A<sub>v</sub></div><div class="mx">A<sub>v</sub> = <span class="fr"><span>V<sub>o</sub></span><span>V<sub>i</sub></span></span> = <span class="fr"><span>−g<sub>m</sub>V<sub>gs</sub>(r<sub>o</sub> ∥ R<sub>D</sub>)</span><span>V<sub>gs</sub></span></span> = −g<sub>m</sub>(r<sub>o</sub> ∥ R<sub>D</sub>) = <b>−4.26</b></div><div class="why">−1.79 × (50 ∥ 2.5) = −1.79 × 2.381 = −4.26。</div></li>
+          <li><div class="wt">(4) R<sub>i</sub>：輸入端接 v<sub>x</sub></div><div class="mx">R<sub>i</sub> = <span class="fr"><span>v<sub>x</sub></span><span>i<sub>x</sub></span></span> = <span class="fr"><span>v<sub>x</sub></span><span>0</span></span> → <b>∞</b></div><div class="why">這題沒有 R<sub>1</sub>、R<sub>2</sub>（閘極直接接 V<sub>GSQ</sub>），閘極不吃電流 → i<sub>x</sub> = 0。</div></li>
+          <li><div class="wt">(5) R<sub>o</sub>：開路（v<sub>i</sub> = 0 → V<sub>gs</sub> = 0 → g<sub>m</sub>V<sub>gs</sub> 打叉）</div><div class="mx">R<sub>o</sub> = <span class="fr"><span>v<sub>x</sub></span><span>i<sub>x</sub></span></span> = <span class="fr"><span>i<sub>x</sub>(r<sub>o</sub> ∥ R<sub>D</sub>)</span><span>i<sub>x</sub></span></span> = <b>r<sub>o</sub> ∥ R<sub>D</sub></b></div><div class="why">= 2.38 kΩ（數字板書沒寫，<span class="add">補</span>）。</div></li>
+          <li><div class="wt">(6) 無 C<sub>o</sub> 下：DC + AC</div><div class="mx">v<sub>O</sub> = V<sub>DSQ</sub> + A<sub>v</sub> × v<sub>i</sub> = <button class="fix" type="button" data-was="0.82 + (−4.26) × 0.1 mV（= 820 mV）">更正</button> 2.5 V + (−4.26) × 0.1 mV sin ωt = <b>2.5 V − 0.426 sin ωt (mV)</b></div><div class="why">板書直流項寫 0.82（820 mV），但 (2) 自己算出 V<sub>DSQ</sub> = 2.5 V，這裡應該用 2.5 V（請確認）。交流振幅 0.426 mV 正確。</div></li>
+          <li><div class="wt">(7) 有 C<sub>o</sub> 下（直流不拉出）</div><div class="mx">v<sub>O</sub> = A<sub>v</sub> × v<sub>i</sub> = <b>−0.426 sin ωt (mV)</b></div><div class="why">C<sub>o</sub> 擋住直流，輸出只剩繞著 0 擺的交流，振幅 0.426 mV。</div></li>
+        </ol>
+        <div class="wx-ans">答案：I<sub>DQ</sub> = 1 mA、V<sub>DSQ</sub> = 2.5 V、g<sub>m</sub> = 1.79 mA/V、r<sub>o</sub> = 50 kΩ、A<sub>v</sub> = −4.26、R<sub>i</sub> → ∞、R<sub>o</sub> = r<sub>o</sub> ∥ R<sub>D</sub>；無 C<sub>o</sub>：v<sub>O</sub> = 2.5 V − 0.426 sin ωt mV；有 C<sub>o</sub>：v<sub>O</sub> = −0.426 sin ωt mV（程式驗算過）。</div>
+      </div>
+      <div class="tf-fig" data-k3="vo1222"></div>
+      <div class="howto">
+        <h4>求 v<sub>O</sub>（DC + AC）</h4>
+        <ol>
+          <li>DC 部分：V<sub>DSQ</sub>（直流分析算出來的）。</li>
+          <li>AC 部分：A<sub>v</sub> × v<sub>i</sub>（負號＝反相）。</li>
+          <li>輸出端沒有電容：兩個加起來；有耦合電容：直流被擋掉，只剩 AC。</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>常見錯誤</h4>
+        <ul>
+          <li><span class="x">✗</span> v<sub>O</sub> 的直流用 V<sub>DS(sat)</sub> 或 V<sub>GS</sub> − V<sub>TN</sub>。<span class="o">✓ 直流部分是 V<sub>DSQ</sub> = 2.5 V</span></li>
+          <li><span class="x">✗</span> 有 C<sub>o</sub> 時輸出還有 2.5 V。<span class="o">✓ 耦合電容直流開路：直流不拉出</span></li>
+          <li><span class="x">✗</span> 0.1 mV × 4.26 = 0.426 V。<span class="o">✓ 單位是 mV：0.426 mV</span></li>
+        </ul>
+      </div>
+      <div class="cf-wrap" id="cf-ex1222">
+        <h3>🧠 觀念填充 05（不用算，用選的）</h3>
+        <div class="hw-list" data-bank="__CH42C" data-sec="ex1222"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="ex43">
+      <div class="eyebrow"><span class="part-tag">原講義 CH4 PART2</span>06 · 投影片 4-55～4-58 · EXAMPLE 4.3 分壓偏壓分析題</div>
+      <h2>Example 4.3：分壓偏壓 CS 的 A<sub>v</sub>、R<sub>i</sub>、R<sub>o</sub><span class="h2-en">EXAMPLE 4.3</span></h2>
+      <p class="lede">Fig 4.14 帶數字跑一遍：直流分析 → 小訊號電壓增益 → 輸入與輸出電阻 → 看負載效應吃掉多少。</p>
+      <div class="wx">
+        <div class="wx-h"><span class="tag">EXAMPLE 4.3</span>分壓偏壓分析題</div>
+        <div class="wx-q has-fig"><div><p>Fig 4.14：V<sub>DD</sub> = 3.3 V、R<sub>D</sub> = 10 kΩ、R<sub>1</sub> = 140 kΩ、R<sub>2</sub> = 60 kΩ、R<sub>Si</sub> = 4 kΩ。電晶體 V<sub>TN</sub> = 0.4 V、K<sub>n</sub> = 0.5 mA/V<sup>2</sup>、λ = 0.02 V<sup>−1</sup>。求小訊號電壓增益與輸入、輸出電阻。</p><p class="q-en">Objective: Determine the small-signal voltage gain and input and output resistances of a common-source amplifier. For the circuit shown in Figure 4.14, the parameters are: V<sub>DD</sub> = 3.3 V, R<sub>D</sub> = 10 kΩ, R<sub>1</sub> = 140 kΩ, R<sub>2</sub> = 60 kΩ, and R<sub>Si</sub> = 4 kΩ. The transistor parameters are: V<sub>TN</sub> = 0.4 V, K<sub>n</sub> = 0.5 mA/V<sup>2</sup>, and λ = 0.02 V<sup>−1</sup>.</p><ul class="wx-gv"><li>V<sub>DD</sub> = 3.3 V</li><li>R<sub>D</sub> = 10 kΩ</li><li>R<sub>1</sub> = 140 kΩ</li><li>R<sub>2</sub> = 60 kΩ</li><li>R<sub>Si</sub> = 4 kΩ</li><li>V<sub>TN</sub> = 0.4 V</li><li>K<sub>n</sub> = 0.5 mA/V<sup>2</sup></li><li>λ = 0.02 V<sup>−1</sup></li></ul></div><div class="tf-fig" data-k3="ex43c"></div></div>
+        <ol class="wx-steps">
+          <li><div class="wt">Solution（直流分析 dc calculations）：The dc or quiescent gate-to-source voltage is</div><div class="mx">V<sub>GSQ</sub> = (<span class="fr"><span>R<sub>2</sub></span><span>R<sub>1</sub> + R<sub>2</sub></span></span>)(V<sub>DD</sub>) = (<span class="fr"><span>60</span><span>140 + 60</span></span>)(3.3) = <b>0.99 V</b></div><div class="why">閘極不吃電流，R<sub>1</sub>、R<sub>2</sub> 直接分壓。</div></li>
+          <li><div class="wt">The quiescent drain current is</div><div class="mx">I<sub>DQ</sub> = K<sub>n</sub>(V<sub>GSQ</sub> − V<sub>TN</sub>)<sup>2</sup> = (0.5)(0.99 − 0.4)<sup>2</sup> = <b>0.174 mA</b></div></li>
+          <li><div class="wt">and the quiescent drain-to-source voltage is</div><div class="mx">V<sub>DSQ</sub> = V<sub>DD</sub> − I<sub>DQ</sub>R<sub>D</sub> = 3.3 − (0.174)(10) = <b>1.56 V</b></div><div class="why">Since V<sub>DSQ</sub> &gt; V<sub>GSQ</sub> − V<sub>TN</sub>，the transistor is biased in the saturation region。</div></li>
+          <li><div class="wt">小信號電壓增益 Small-signal Voltage Gain：The small-signal transconductance g<sub>m</sub> is then</div><div class="mx">g<sub>m</sub> = 2√(K<sub>n</sub>I<sub>DQ</sub>) = 2√((0.5)(0.174)) = <b>0.590 mA/V</b></div></li>
+          <li><div class="wt">and the small-signal output resistance is</div><div class="mx">r<sub>o</sub> = <span class="fr"><span>1</span><span>λI<sub>Q</sub></span></span> = <span class="fr"><span>1</span><span>(0.02)(0.174)</span></span> = <b>287 kΩ</b></div></li>
+          <li><div class="wt">The input resistance to the amplifier is</div><div class="mx">R<sub>i</sub> = R<sub>1</sub> ∥ R<sub>2</sub> = 140 ∥ 60 = <b>42 kΩ</b></div></li>
+          <li><div class="wt">From Figure 4.15 and Equation (4.29), the small-signal voltage gain is</div><div class="mx">A<sub>v</sub> = −g<sub>m</sub>(r<sub>o</sub> ∥ R<sub>D</sub>)(<span class="fr"><span>R<sub>i</sub></span><span>R<sub>i</sub> + R<sub>Si</sub></span></span>) = −(0.59)(287 ∥ 10)(<span class="fr"><span>42</span><span>42 + 4</span></span>)　or　A<sub>v</sub> = <b>−5.21</b></div><div class="why">287 ∥ 10 = 9.66 kΩ；42/46 = 0.913。</div></li>
+          <li><div class="wt">輸入與輸出電阻 Input and Output Resistances：As already calculated, the amplifier input resistance is R<sub>i</sub> = R<sub>1</sub> ∥ R<sub>2</sub> = 140 ∥ 60 = 42 kΩ，and the amplifier output resistance is</div><div class="mx">R<sub>o</sub> = R<sub>D</sub> ∥ r<sub>o</sub> = 10 ∥ 287 = <b>9.66 kΩ</b></div></li>
+          <li><div class="wt">Discussion：The small-signal input gate-to-source voltage is</div><div class="mx">V<sub>gs</sub> = (<span class="fr"><span>R<sub>i</sub></span><span>R<sub>i</sub> + R<sub>Si</sub></span></span>) · V<sub>i</sub> = (<span class="fr"><span>42</span><span>42 + 4</span></span>) · V<sub>i</sub> = (0.913) · V<sub>i</sub></div><div class="why">Since R<sub>Si</sub> is not zero, the amplifier input signal V<sub>gs</sub> is approximately 91 percent of the signal voltage. This is called a loading effect。</div></li>
+        </ol>
+        <div class="wx-ans">答案：V<sub>GSQ</sub> = 0.99 V、I<sub>DQ</sub> = 0.174 mA、V<sub>DSQ</sub> = 1.56 V、g<sub>m</sub> = 0.590 mA/V、r<sub>o</sub> = 287 kΩ、R<sub>i</sub> = 42 kΩ、A<sub>v</sub> = −5.21、R<sub>o</sub> = 9.66 kΩ（程式驗算過）。</div>
+      </div>
+      <ul class="kp">
+        <li><b>Comment</b>：The resulting Q-point is not in the center of the saturation region. Therefore, this circuit does not achieve the maximum symmetrical output voltage swing in this case。Remark：V<sub>DSQ</sub> = 1.56 V ≅ ½V<sub>DD</sub>，故 Q 點落於負載線中央，而不是飽和區中心位置 ⇒ 電路無法達到最大的對稱輸出電壓擺幅。</li>
+        <li>Even though the input resistance to the gate of the transistor is essentially infinite, the <b>bias resistors greatly influence the amplifier input resistance and loading effect</b>。This loading effect can be eliminated, or minimized when current source biasing is considered。</li>
+        <li>負載效應可以用電流源偏壓解決（電流源偏壓可見第四版 EXAMPLE 3-8，教科書或第三章講義皆有）。</li>
+      </ul>
+      <div class="pitfall">
+        <h4>常見錯誤</h4>
+        <ul>
+          <li><span class="x">✗</span> A<sub>v</sub> = −g<sub>m</sub>(r<sub>o</sub> ∥ R<sub>D</sub>) = −5.70。<span class="o">✓ 有 R<sub>Si</sub> = 4 k：還要乘 42/46 = 0.913 → −5.21</span></li>
+          <li><span class="x">✗</span> V<sub>DSQ</sub> ≈ ½V<sub>DD</sub> 就是最佳 Q 點。<span class="o">✓ 那是負載線中央，不是飽和區中心（見 §07）</span></li>
+        </ul>
+      </div>
+      <div class="cf-wrap" id="cf-ex43">
+        <h3>🧠 觀念填充 06（不用算，用選的）</h3>
+        <div class="hw-list" data-bank="__CH42C" data-sec="ex43"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="bias">
+      <div class="eyebrow"><span class="part-tag">原講義 CH4 PART2</span>07 · 投影片 4-47、4-59～4-67 · DC Load Line · WHY DC BIAS · DESIGN EXAMPLE 4.4</div>
+      <h2>DC 負載線、Q 點放中間、Design Example 4.4<span class="h2-en">DC LOAD LINE · Q-POINT DESIGN</span></h2>
+      <p class="lede">Q 點放哪裡決定輸出能擺多大。放在飽和區中間（<button class="tm" data-t="轉換點">轉換點</button>和 V<sub>DD</sub> 的中點），上下才擺得一樣多。</p>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp">
+          <li>Output Equation：V<sub>DD</sub> − I<sub>D</sub>R<sub>D</sub> − V<sub>DS</sub> = 0（4-59），I<sub>D</sub>(max) = V<sub>DD</sub>/R<sub>D</sub>。</li>
+          <li>Fig 4.16 為直流負載線、轉換點（transition point），及落於 Sat. 之 Q 點。</li>
+          <li>(1) Q-point near the middle of the saturation region for maximum symmetrical output voltage swing。(2) Small AC input signal for output response to be linear。</li>
+          <li>Remark（4-47）：為使在輸出端得到最大不失真對稱之輸出電壓擺幅，Q 點必需接近於飽和區的中間，同時輸入信號必需夠小。此圖 V<sub>DSQ</sub> = ½V<sub>DD</sub>，但還不是最佳，最好取 <b>V<sub>DSQ</sub> = ½(V<sub>DS(t)</sub> + V<sub>DD</sub>)</b>，可以得到最大且對稱擺幅。</li>
+        </ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="ll416"></div></div>
+      </div>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp">
+          <li><b>FET 放大器工作原理：有直流偏壓之線性放大</b>（4-60）：1. v<sub>gs</sub> 夠小時，ab 兩點區域近似直線，則可得到線性放大，否則輸出為非線性放大。2. 若輸出直流工作點 Q 靠近歐姆區（非飽和區）或截止區時，將造成輸出信號被截波掉而失真。</li>
+          <li>NOTE：不同工作點，電晶體功率靜態消耗也有不同。</li>
+          <li><b>WHY DC BIAS？</b>（4-61）：大信號 v<sub>gs</sub> → 有直流偏壓的非線性放大（i<sub>d</sub> 上下不對稱）。</li>
+          <li>4-62 NOTE：轉換特性曲線（V<sub>GS</sub> − I<sub>D</sub>）與輸出特性曲線（V<sub>DS</sub> − I<sub>D</sub>）：v<sub>i</sub>（輸入信號）經 A<sub>v</sub> 變成 v<sub>o</sub>（輸出信號），Q 在飽和區。</li>
+        </ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="whyBias"></div></div>
+      </div>
+      <div class="wx">
+        <div class="wx-h"><span class="tag">DESIGN EXAMPLE 4.4</span>分壓偏壓設計題（Q-point is biased in the middle of the saturation region）（上一章已教授過）</div>
+        <div class="wx-q has-fig"><div><p>設計 Fig 4.17 MOSFET 電路的偏壓，使 Q 點在飽和區中間。Find V<sub>DSt</sub>、V<sub>DSQ</sub>、R<sub>D</sub>、V<sub>GSQ</sub>、R<sub>1</sub>、R<sub>2</sub>。規格：R<sub>1</sub> ∥ R<sub>2</sub> = 100 kΩ、I<sub>DQ</sub> = 2 mA、Q 點在飽和區中間（工作點設計於飽和區中心位置；並要求設計：輸入端 R<sub>1</sub>、R<sub>2</sub>，與輸出端 R<sub>D</sub>）。V<sub>DD</sub> = 12 V，k′<sub>n</sub> = 0.080 mA/V<sup>2</sup>、W/L = 25、V<sub>TN</sub> = 1 V、λ = 0.015 V<sup>−1</sup>。</p><p class="q-en">Objective: Design the bias of a MOSFET circuit such that the Q-point is in the middle of the saturation region. Specifications: The circuit to be designed has the configuration shown in Figure 4.17. Let R<sub>1</sub> ∥ R<sub>2</sub> = 100 kΩ. Design the circuit such that the Q-point is I<sub>DQ</sub> = 2 mA and the Q-point is in the middle of the saturation region.</p><ul class="wx-gv"><li>V<sub>DD</sub> = 12 V</li><li>R<sub>1</sub> ∥ R<sub>2</sub> = 100 kΩ</li><li>I<sub>DQ</sub> = 2 mA</li><li>k′<sub>n</sub> = 0.080 mA/V<sup>2</sup></li><li>W/L = 25</li><li>V<sub>TN</sub> = 1 V</li><li>λ = 0.015 V<sup>−1</sup></li></ul></div><div class="tf-fig" data-k3="ex44c"></div></div>
+        <ol class="wx-steps">
+          <li><div class="wt">解題思維（講義手寫）：直流分析</div><div class="mx">i<sub>D</sub> = K<sub>n</sub>(v<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup>（飽和電流公式）、V<sub>DS(sat)</sub> = V<sub>GS</sub> − V<sub>TN</sub>（飽和臨界式）<br>I<sub>Dt</sub> → V<sub>GSt</sub> → V<sub>DSt</sub> → 決定 V<sub>DSQ</sub>（規格）→ 由輸出迴路 → R<sub>D</sub>；→ V<sub>GSQ</sub> → R<sub>1</sub>、R<sub>2</sub></div><div class="why">交流分析：由 Q 點 I<sub>DQ</sub> → 可求小信號參數 g<sub>m</sub> 與 r<sub>o</sub> → 代交流等效電路 → 可求 A<sub>v</sub>。相似三角形定理：a/b = a′/b′。</div></li>
+          <li><div class="wt">Solution（dc design）：The load line and the desired Q-point are given in Figure 4.18. If the Q-point is to be in the middle of the saturation region, the current at the transition point must be 4 mA</div><div class="mx">相似三角形：<span class="fr"><span>2 mA</span><span>I<sub>Dt</sub></span></span> = <span class="fr"><span>1</span><span>2</span></span> → I<sub>Dt</sub> = 4 mA</div><div class="why">Q 在轉換點到 V<sub>DD</sub> 的中點，負載線是直線 → 電流也剛好一半。</div></li>
+          <li><div class="wt">The conductivity parameter is</div><div class="mx">K<sub>n</sub> = <span class="fr"><span>k′<sub>n</sub></span><span>2</span></span> · <span class="fr"><span>W</span><span>L</span></span> = (<span class="fr"><span>0.080</span><span>2</span></span>)(25) = <b>1 mA/V<sup>2</sup></b></div></li>
+          <li><div class="wt">We can now calculate V<sub>DS</sub>(sat) at the transition point. The subscript t indicates transition point values. To determine V<sub>GSt</sub>, we use</div><div class="mx">I<sub>Dt</sub> = 4 = K<sub>n</sub>(V<sub>GSt</sub> − V<sub>TN</sub>)<sup>2</sup> = 1(V<sub>GSt</sub> − 1)<sup>2</sup>　which yields V<sub>GSt</sub> = <b>3 V</b></div></li>
+          <li><div class="wt">Therefore</div><div class="mx">V<sub>DSt</sub> = V<sub>GSt</sub> − V<sub>TN</sub> = 3 − 1 = <b>2 V</b></div></li>
+          <li><div class="wt">If the Q-point is in the middle of the saturation region, then V<sub>DSQ</sub> = 7 V, which would yield a 10 V peak-to-peak symmetrical output voltage. From Figure 4.17, we can write</div><div class="mx">V<sub>DSQ</sub> = V<sub>DD</sub> − I<sub>DQ</sub>R<sub>D</sub>　or　R<sub>D</sub> = <span class="fr"><span>V<sub>DD</sub> − V<sub>DSQ</sub></span><span>I<sub>DQ</sub></span></span> = <span class="fr"><span>12 − 7</span><span>2</span></span> = <b>2.5 kΩ</b></div><div class="why">(2 + 12)/2 = 7 V：轉換點到 V<sub>DD</sub> 的中點。</div></li>
+          <li><div class="wt">We can determine the required quiescent gate-to-source voltage from the current equation（由 I<sub>D</sub> 求 V<sub>GS</sub>）</div><div class="mx">I<sub>DQ</sub> = 2 = K<sub>n</sub>(V<sub>GSQ</sub> − V<sub>TN</sub>)<sup>2</sup> = (1)(V<sub>GSQ</sub> − 1)<sup>2</sup>　or　V<sub>GSQ</sub> = <b>2.41 V</b></div></li>
+          <li><div class="wt">Then（湊成並聯式子 simultaneous equations，R<sub>1</sub> ∥ R<sub>2</sub> = 100 kΩ）</div><div class="mx">V<sub>GSQ</sub> = 2.41 = (<span class="fr"><span>R<sub>2</sub></span><span>R<sub>1</sub> + R<sub>2</sub></span></span>)(V<sub>DD</sub>) = (<span class="fr"><span>1</span><span>R<sub>1</sub></span></span>)(<span class="fr"><span>R<sub>1</sub>R<sub>2</sub></span><span>R<sub>1</sub> + R<sub>2</sub></span></span>)(V<sub>DD</sub>) = <span class="fr"><span>R<sub>i</sub></span><span>R<sub>1</sub></span></span> · V<sub>DD</sub> = <span class="fr"><span>(100)(12)</span><span>R<sub>1</sub></span></span></div><div class="why">上下同乘 R<sub>1</sub>，把分壓比改寫成 R<sub>1</sub> ∥ R<sub>2</sub>/R<sub>1</sub>，就能用已知的 100 kΩ。</div></li>
+          <li><div class="wt">which yields</div><div class="mx">R<sub>1</sub> = <b>498 kΩ</b>　and　R<sub>2</sub> = <b>125 kΩ</b></div><div class="why">R<sub>2</sub> 由 1/R<sub>2</sub> = 1/100 − 1/498 求得。</div></li>
+          <li><div class="wt">直流偏壓設計好後（EX 4-4），作 AC 分析。Solution（ac analysis）：The small-signal transistor parameters are</div><div class="mx">g<sub>m</sub> = 2√(K<sub>n</sub>I<sub>DQ</sub>) = 2√((1)(2)) = <b>2.83 mA/V</b>　and　r<sub>o</sub> = <span class="fr"><span>1</span><span>λI<sub>DQ</sub></span></span> = <span class="fr"><span>1</span><span>(0.015)(2)</span></span> = <b>33.3 kΩ</b></div></li>
+          <li><div class="wt">The small-signal equivalent circuit is the same as shown in Figure 4.7. The small-signal voltage gain is</div><div class="mx">A<sub>v</sub> = <span class="fr"><span>V<sub>o</sub></span><span>V<sub>i</sub></span></span> = −g<sub>m</sub>(r<sub>o</sub> ∥ R<sub>D</sub>) = −(2.83)(33.3 ∥ 2.5)　or　A<sub>v</sub> = <b>−6.58</b></div><div class="why">見前面分析：輸入阻抗 R<sub>i</sub> = R<sub>1</sub> ∥ R<sub>2</sub>、輸出阻抗 R<sub>O</sub> = R<sub>D</sub> ∥ r<sub>o</sub>。</div></li>
+        </ol>
+        <div class="wx-ans">答案：V<sub>DSt</sub> = 2 V、V<sub>DSQ</sub> = 7 V、R<sub>D</sub> = 2.5 kΩ、V<sub>GSQ</sub> = 2.41 V、R<sub>1</sub> = 498 kΩ、R<sub>2</sub> = 125 kΩ、g<sub>m</sub> = 2.83 mA/V、r<sub>o</sub> = 33.3 kΩ、A<sub>v</sub> = −6.58（程式驗算過）。Comment：Establishing the Q-point in the middle of the saturation region allows the maximum symmetrical swing in the output voltage, while keeping the transistor biased in the saturation region。</div>
+      </div>
+      <div class="tf-fig" data-k3="ll418"></div>
+      <div class="howto">
+        <h4>Q 點放在飽和區中間的設計步驟</h4>
+        <ol>
+          <li>相似三角形：I<sub>Dt</sub> = 2I<sub>DQ</sub>。</li>
+          <li>I<sub>Dt</sub> = K<sub>n</sub>(V<sub>GSt</sub> − V<sub>TN</sub>)<sup>2</sup> → V<sub>GSt</sub> → V<sub>DSt</sub> = V<sub>GSt</sub> − V<sub>TN</sub>。</li>
+          <li>V<sub>DSQ</sub> = ½(V<sub>DSt</sub> + V<sub>DD</sub>) → R<sub>D</sub> = (V<sub>DD</sub> − V<sub>DSQ</sub>)/I<sub>DQ</sub>。</li>
+          <li>I<sub>DQ</sub> → V<sub>GSQ</sub> → V<sub>GSQ</sub> = (R<sub>i</sub>/R<sub>1</sub>)V<sub>DD</sub> → R<sub>1</sub>，再由 R<sub>1</sub> ∥ R<sub>2</sub> → R<sub>2</sub>。</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>常見錯誤</h4>
+        <ul>
+          <li><span class="x">✗</span> Q 點中間＝V<sub>DSQ</sub> = ½V<sub>DD</sub> = 6 V。<span class="o">✓ 飽和區是 V<sub>DSt</sub> 到 V<sub>DD</sub>：½(2 + 12) = 7 V</span></li>
+          <li><span class="x">✗</span> 轉換點電流 = I<sub>DQ</sub>。<span class="o">✓ 相似三角形：I<sub>Dt</sub> = 2I<sub>DQ</sub> = 4 mA</span></li>
+          <li><span class="x">✗</span> 沒有直流偏壓也能線性放大。<span class="o">✓ 沒有 V<sub>GSQ</sub>，訊號低於 V<sub>TN</sub> 的那半邊被截掉</span></li>
+        </ul>
+      </div>
+      <div class="cf-wrap" id="cf-bias">
+        <h3>🧠 觀念填充 07（不用算，用選的）</h3>
+        <div class="hw-list" data-bank="__CH42C" data-sec="bias"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="rs">
+      <div class="eyebrow"><span class="part-tag">原講義 CH4 PART2</span>08 · 投影片 4-68～4-74 · 4.3.2 CS Amplifier with Source Resistor · EXERCISE 4.5 · 12/23 板書（含 R<sub>S</sub>）</div>
+      <h2>CS 含 R<sub>S</sub>：穩定 Q 點、增益變小、旁路電容救回來<span class="h2-en">SOURCE RESISTOR · BYPASS CAPACITOR</span></h2>
+      <p class="lede">在源極加一顆<button class="tm" data-t="源極電阻">R<sub>S</sub></button>：直流上它是自動煞車（Q 不亂飄），交流上它卻把增益除以 (1 + g<sub>m</sub>R<sub>S</sub>)。解法：並一顆<button class="tm" data-t="旁路電容">旁路電容 C<sub>S</sub></button>。</p>
+      <div class="tf">
+        <div class="tf-txt"><ul class="kp">
+          <li><b>直流偏壓觀點</b>（4-68）：1. 分壓偏壓只需要一個 V<sub>DD</sub> = 5 V，不需要額外加偏壓源。2. 若 K<sub>n</sub> 或 V<sub>TN</sub> 隨溫度變化，或隨製程不同，造成直流工作點變化，透過 R<sub>S</sub>，回饋至 V<sub>GS</sub>，使工作點不會飄。</li>
+          <li>A source resistor R<sub>S</sub> tends to stabilize the Q-point（DC）against variations in transistor parameters（Figure 4.19）。R<sub>S</sub> 幫助回授電流過大的訊息，透過在 SOURCE 極之 V<sub>S</sub> 電壓。</li>
+          <li><b>製程因素</b>（若溫度不變；換不同的 FET 時的狀況，不同製程，K<sub>n</sub> 不同，造成工作點飄移）：K<sub>n</sub> ↑ → I<sub>D</sub> ↑ → I<sub>D</sub>R<sub>S</sub> ↑ → V<sub>GS</sub> ↓ → I<sub>D</sub> ↓（K<sub>n</sub> = μ<sub>n</sub>C<sub>ox</sub>W/(2L)）。</li>
+          <li><b>溫度因素</b>：T ↑ → V<sub>TN</sub> ↓ → I<sub>D</sub> ↑ → I<sub>D</sub>R<sub>S</sub> ↑ → V<sub>GS</sub> ↓ → I<sub>D</sub> ↓ → T ↓。溫度升高再造成溫度升高，造成熱跑脫，故要加 R<sub>S</sub> 穩定不造成熱跑脫。</li>
+          <li>However, a source resistor（R<sub>S</sub>）also reduces the signal gain（Solution by a bypass capacitor）。</li>
+        </ul></div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="f419"></div></div>
+      </div>
+      <div class="cases">
+        <div class="case"><div class="case-h">CS 含 R<sub>S</sub>（無 C<sub>S</sub>）<small>12/23 板書：考慮 λ = 0、亦無 R<sub>Si</sub></small></div><div class="tf-fig" data-k3="csRs"></div><div class="case-r">直流等效電路：R<sub>1</sub>、R<sub>2</sub>、R<sub>D</sub>、R<sub>S</sub>（電容開路）</div></div>
+        <div class="case"><div class="case-h">CS 含 R<sub>S</sub> 與 C<sub>S</sub><small>C<sub>S</sub>：直流開路、交流短路</small></div><div class="tf-fig" data-k3="csRsCs"></div><div class="case-r">直流等效電路一樣有 R<sub>S</sub>；交流時 S 接地</div></div>
+      </div>
+      <div class="tf">
+        <div class="tf-txt">
+          <div class="derive">
+            <h4>12/23 板書：無 C<sub>S</sub> (1) 求 A<sub>v</sub>（照老師寫法）</h4>
+            <ol>
+              <li><span class="d-eq">AC 分析：R<sub>1</sub> ∥ R<sub>2</sub>、g<sub>m</sub>V<sub>gs</sub> 從 D 流到 S，S 經 R<sub>S</sub> 接地</span>
+                <div class="why">MOSFET 換成小訊號模型；S 不再直接接地，中間多了 R<sub>S</sub>。</div></li>
+              <li><span class="d-eq">由電路：V<sub>i</sub> = V<sub>gs</sub> + V<sub>S</sub></span>
+                <div class="why">輸入迴路 KVL：V<sub>i</sub> 從 G 到地 = (G 到 S) + (S 到地)。</div></li>
+              <li><span class="d-eq">= V<sub>gs</sub> + g<sub>m</sub>V<sub>gs</sub>R<sub>S</sub> = V<sub>gs</sub>(1 + g<sub>m</sub>R<sub>S</sub>)</span>
+                <div class="why">流過 R<sub>S</sub> 的就是受控電流 g<sub>m</sub>V<sub>gs</sub>（閘極不吃電流）。</div></li>
+              <li><span class="d-eq hi">A<sub>v</sub> = <span class="fr"><span>V<sub>o</sub></span><span>V<sub>i</sub></span></span> = <span class="fr"><span>−g<sub>m</sub>V<sub>gs</sub>R<sub>D</sub></span><span>(1 + g<sub>m</sub>R<sub>S</sub>)V<sub>gs</sub></span></span> = <span class="fr"><span>−g<sub>m</sub>R<sub>D</sub></span><span>(1 + g<sub>m</sub>R<sub>S</sub>)</span></span></span>
+                <div class="why">輸出 V<sub>o</sub> = −g<sub>m</sub>V<sub>gs</sub>R<sub>D</sub>；V<sub>gs</sub> 消掉。</div></li>
+              <li><span class="d-eq">Note：A<sub>v</sub> 為 −g<sub>m</sub>R<sub>D</sub> 除以大於 1 之 (1 + g<sub>m</sub>R<sub>S</sub>)，所以 |A<sub>v</sub>| &lt; |−g<sub>m</sub>R<sub>D</sub>|</span>
+                <div class="why">A<sub>v</sub> 較小（相較下一題之增益 A<sub>v</sub> = −g<sub>m</sub>R<sub>D</sub>）。板書寫「A<sub>v</sub> &lt; (−g<sub>m</sub>R<sub>D</sub>)」指的是大小。</div></li>
+            </ol>
+          </div>
+        </div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="ssRs"></div></div>
+      </div>
+      <div class="tf">
+        <div class="tf-txt">
+          <div class="derive">
+            <h4>(3) 求 R<sub>i</sub>（講義 4-70；板書寫「參見講義」）</h4>
+            <ol>
+              <li><span class="d-eq">於輸入端加入測試電壓源 v<sub>x</sub>，量測測試電流 i<sub>x</sub></span>
+                <div class="why">測試源法。</div></li>
+              <li><span class="d-eq">由於 MOSFET 閘極小訊號電流為零：i<sub>x</sub> = <span class="fr"><span>v<sub>x</sub></span><span>R<sub>1</sub> ∥ R<sub>2</sub></span></span></span>
+                <div class="why">R<sub>S</sub> 在閘極後面，看不到。</div></li>
+              <li><span class="d-eq hi">R<sub>i</sub> = <span class="fr"><span>v<sub>x</sub></span><span>i<sub>x</sub></span></span> = R<sub>1</sub> ∥ R<sub>2</sub></span>
+                <div class="why">故輸入阻抗為 R<sub>1</sub> ∥ R<sub>2</sub>，有沒有 R<sub>S</sub> 都一樣。</div></li>
+            </ol>
+          </div>
+        </div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="ssRsRi"></div></div>
+      </div>
+      <div class="tf">
+        <div class="tf-txt">
+          <div class="derive">
+            <h4>12/23 板書：(2) 求 R<sub>o</sub>（KCL，照老師寫法）</h4>
+            <ol>
+              <li><span class="d-eq">R<sub>o</sub> = <span class="fr"><span>V<sub>x</sub></span><span>i<sub>x</sub></span></span> = <span class="fr"><span>i<sub>x</sub>R<sub>D</sub> − g<sub>m</sub>V<sub>gs</sub>R<sub>D</sub></span><span>i<sub>x</sub></span></span></span>
+                <div class="why">V<sub>i</sub> 歸零、輸出端接 V<sub>x</sub>。分子由下一步來。</div></li>
+              <li><span class="d-eq">其中 V<sub>x</sub> = (i<sub>x</sub> − g<sub>m</sub>V<sub>gs</sub>)R<sub>D</sub> = i<sub>x</sub>R<sub>D</sub> − g<sub>m</sub>V<sub>gs</sub>R<sub>D</sub></span>
+                <div class="why">D 點 KCL：i<sub>x</sub> 流進來，g<sub>m</sub>V<sub>gs</sub> 從 D 往 S 流走，剩下的流過 R<sub>D</sub>。</div></li>
+              <li><span class="d-eq">由電路圖：0 − V<sub>gs</sub> = V<sub>S</sub> = g<sub>m</sub>V<sub>gs</sub>R<sub>S</sub></span>
+                <div class="why">G 接地（V<sub>i</sub> = 0），V<sub>G</sub> − V<sub>S</sub> = V<sub>gs</sub>；S 點電壓 = 受控電流 × R<sub>S</sub>。</div></li>
+              <li><span class="d-eq">g<sub>m</sub>V<sub>gs</sub>R<sub>S</sub> + V<sub>gs</sub> = 0 → V<sub>gs</sub>(g<sub>m</sub>R<sub>S</sub> + 1) = 0</span>
+                <div class="why">移項。</div></li>
+              <li><span class="d-eq">(g<sub>m</sub>R<sub>S</sub> + 1) 不可能為 0 ⇒ V<sub>gs</sub> = 0</span>
+                <div class="why">g<sub>m</sub>、R<sub>S</sub> 都是正的。</div></li>
+              <li><span class="d-eq hi">故 V<sub>x</sub> = i<sub>x</sub>R<sub>D</sub> − 0 = i<sub>x</sub>R<sub>D</sub>　→　R<sub>o</sub> = <span class="fr"><span>V<sub>x</sub></span><span>i<sub>x</sub></span></span> = <span class="fr"><span>i<sub>x</sub>R<sub>D</sub></span><span>i<sub>x</sub></span></span> = R<sub>D</sub></span>
+                <div class="why">λ = 0（沒有 r<sub>o</sub>），輸出電阻就是 R<sub>D</sub>。</div></li>
+            </ol>
+          </div>
+        </div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="ssRsRo"></div></div>
+      </div>
+      <div class="tf">
+        <div class="tf-txt">
+          <div class="derive">
+            <h4>12/23 板書：有 C<sub>S</sub>（照老師寫法）</h4>
+            <ol>
+              <li><span class="d-eq">C<sub>S</sub>：直流開路、交流短路 → 交流等效電路 S 直接接地</span>
+                <div class="why">直流等效電路還是有 R<sub>S</sub>（穩定工作點的好處留著）。</div></li>
+              <li><span class="d-eq hi">(1) A<sub>v</sub> = <span class="fr"><span>V<sub>o</sub></span><span>V<sub>i</sub></span></span> = <span class="fr"><span>−g<sub>m</sub>V<sub>gs</sub>R<sub>D</sub></span><span>V<sub>gs</sub></span></span> = −g<sub>m</sub>R<sub>D</sub>（大）</span>
+                <div class="why">S 接地 → V<sub>gs</sub> = V<sub>i</sub>。比較前一題（有 R<sub>S</sub> 無 C<sub>S</sub> 時）A<sub>v</sub> = −g<sub>m</sub>R<sub>D</sub>/(1 + g<sub>m</sub>R<sub>S</sub>)。</div></li>
+              <li><span class="d-eq">(2) R<sub>i</sub> = <span class="fr"><span>V<sub>x</sub></span><span>i<sub>x</sub></span></span> = <span class="fr"><span>i<sub>x</sub>(R<sub>1</sub> ∥ R<sub>2</sub>)</span><span>i<sub>x</sub></span></span> = R<sub>1</sub> ∥ R<sub>2</sub></span>
+                <div class="why">輸入端接 V<sub>x</sub>，i<sub>x</sub> 只流過 R<sub>1</sub> ∥ R<sub>2</sub>。</div></li>
+              <li><span class="d-eq">(3) R<sub>o</sub>：① V<sub>gs</sub> = 0（V<sub>i</sub> 短路）② g<sub>m</sub>V<sub>gs</sub> = 0（開路）→ R<sub>o</sub> = <span class="fr"><span>V<sub>x</sub></span><span>i<sub>x</sub></span></span> = <span class="fr"><span>i<sub>x</sub>R<sub>D</sub></span><span>i<sub>x</sub></span></span> = R<sub>D</sub></span>
+                <div class="why">剩下 R<sub>D</sub> 跟 V<sub>x</sub>。</div></li>
+            </ol>
+          </div>
+        </div>
+        <div class="tf-figs"><div class="tf-fig" data-k3="ssRsCs"></div></div>
+      </div>
+      <h3>12/23 板書：In Summary（Comparison）</h3>
+      <div class="tbl-wrap"><table class="lab-tbl"><thead><tr><th></th><th>CS 含 R<sub>S</sub></th><th>CS 含 R<sub>S</sub> 與 C<sub>S</sub></th></tr></thead><tbody>
+        <tr><td>A<sub>v</sub></td><td class="hi">A<sub>v</sub> = −g<sub>m</sub>R<sub>D</sub>/(1 + g<sub>m</sub>R<sub>S</sub>)（小）</td><td class="hi">A<sub>v</sub> = −g<sub>m</sub>R<sub>D</sub>（大）</td></tr>
+        <tr><td>直流等效電路（皆具穩定工作點效用）</td><td>有 R<sub>S</sub></td><td>有 R<sub>S</sub></td></tr>
+        <tr><td>R<sub>i</sub>、R<sub>o</sub></td><td>R<sub>1</sub> ∥ R<sub>2</sub>、R<sub>D</sub></td><td>R<sub>1</sub> ∥ R<sub>2</sub>、R<sub>D</sub></td></tr>
+      </tbody></table></div>
+      <p class="note src">第三列（R<sub>i</sub>、R<sub>o</sub>）是我從前面兩段板書整理的，板書表格只有前兩列。4-73、4-74 講義：DC：有 R<sub>S</sub> 幫助回授電流過大的訊息，穩定工作點與防止熱跑脫，若無 C<sub>S</sub>，只有 R<sub>S</sub> 但會造成增益下降成 A<sub>v</sub> = −g<sub>m</sub>R<sub>D</sub>/(1 + g<sub>m</sub>R<sub>S</sub>)。AC：加上 C<sub>S</sub> Bypass 電容後（X<sub>S</sub> = 1/(jωC) → 0，(X<sub>S</sub> ∥ R<sub>S</sub>) → 0，會在交流等效電路看不到 R<sub>S</sub>），故根據等效電路，無 R<sub>S</sub> 時 A<sub>v</sub> 再回到 −g<sub>m</sub>R<sub>D</sub>。上述電路：DC 好處也要（防熱跑脫，與穩定工作點），AC 交流也要增益也要不要變為 −g<sub>m</sub>R<sub>D</sub>。</p>
+      <p class="note src">4-69 NOTE：4.3.2 Fig 4.19 與 EXERCISE 4.5（下頁推導），4.3.3 EX4.6 請自行研讀。<b>4-74：自行研讀，必考，會再加考如何提升電壓增益（即加旁路電容，加後電壓增益變為 A<sub>v</sub> = −g<sub>m</sub>R<sub>D</sub>）。</b></p>
+      <div class="bench">
+        <h4>🎛 拉 R<sub>S</sub>、切 C<sub>S</sub>：增益被吃掉多少（Exercise 4.5 數字：g<sub>m</sub> = 1.406 mA/V、R<sub>D</sub> = 7 kΩ）</h4>
+        <div id="kb-rs"></div>
+      </div>
+      <div class="wx">
+        <div class="wx-h"><span class="tag">EXERCISE 4.5</span>CS 含 R<sub>S</sub>（自行研讀，必考）</div>
+        <div class="wx-q has-fig"><div><p>Fig 4.19 電路，電晶體參數 V<sub>TN</sub> = 0.8 V、K<sub>n</sub> = 1 mA/V<sup>2</sup>、λ = 0。(a) 由 dc analysis 求 I<sub>DQ</sub> 與 V<sub>DSQ</sub>。(b) 求小訊號電壓增益。（Ans. (a) I<sub>DQ</sub> = 0.494 mA、V<sub>DSQ</sub> = 6.30 V；(b) A<sub>v</sub> = −5.78）</p><p class="q-en">Ex 4.5: For the circuit shown in Figure 4.19, the transistor parameters are V<sub>TN</sub> = 0.8 V, K<sub>n</sub> = 1 mA/V<sup>2</sup>, and λ = 0. (a) From the dc analysis, find I<sub>DQ</sub> and V<sub>DSQ</sub>. (b) Determine the small-signal voltage gain. (Ans. (a) I<sub>DQ</sub> = 0.494 mA, V<sub>DSQ</sub> = 6.30 V; (b) A<sub>v</sub> = −5.78).</p><ul class="wx-gv"><li>+5 V／−5 V</li><li>R<sub>1</sub> = 165 kΩ</li><li>R<sub>2</sub> = 35 kΩ</li><li>R<sub>D</sub> = 7 kΩ</li><li>R<sub>S</sub> = 0.5 kΩ</li><li>V<sub>TN</sub> = 0.8 V</li><li>K<sub>n</sub> = 1 mA/V<sup>2</sup></li><li>λ = 0</li></ul></div><div class="tf-fig" data-k3="f419"></div></div>
+        <ol class="wx-steps">
+          <li><div class="wt">(a) DC Equivalent Circuit：閘極分壓（R<sub>2</sub> 下端接地、整串接 +5 V 與 −5 V 之間）</div><div class="mx">V<sub>G</sub> = (<span class="fr"><span>35</span><span>35 + 165</span></span>)(10) − 5 = <b>−3.25 V</b></div><div class="why">講義算式：10 V 是 +5 到 −5 的總壓差，再扣掉 5 V 換成對地電壓。</div></li>
+          <li><div class="wt">閘極迴路</div><div class="mx">V<sub>G</sub> = V<sub>GS</sub> + I<sub>D</sub>R<sub>S</sub> − 5</div><div class="why">從 G 經 S、R<sub>S</sub> 走到 −5 V。</div></li>
+          <li><div class="wt">So</div><div class="mx">5 − 3.25 = V<sub>GS</sub> + K<sub>n</sub>R<sub>S</sub>(V<sub>GS</sub> − V<sub>TN</sub>)<sup>2</sup><br>1.75 = V<sub>GS</sub> + (1)(0.5)(V<sub>GS</sub><sup>2</sup> − 1.6V<sub>GS</sub> + 0.64)</div><div class="why">I<sub>D</sub> 換成平方律。</div></li>
+          <li><div class="wt">or</div><div class="mx">0.5V<sub>GS</sub><sup>2</sup> + 0.2V<sub>GS</sub> − 1.43 = 0 ⇒ V<sub>GS</sub> = <b>1.503 V</b></div><div class="why">取大於 V<sub>TN</sub> 的根。</div></li>
+          <li><div class="wt">Then</div><div class="mx">I<sub>DQ</sub> = (1)(1.503 − 0.8)<sup>2</sup> = <b>0.4942 mA</b><br>V<sub>DSQ</sub> = 10 − (0.4942)(7 + 0.5) = <b>6.29 V</b></div><div class="why">Ans. 寫 6.30 V，解答寫 6.29 V：6.294 四捨五入的差別。</div></li>
+          <li><div class="wt">(b) AC Equivalent Circuit</div><div class="mx">g<sub>m</sub> = 2√(K<sub>n</sub>I<sub>DQ</sub>) = 2√((1)(0.4942)) = <b>1.406 mA/V</b></div></li>
+          <li><div class="wt">增益</div><div class="mx">A<sub>v</sub> = <span class="fr"><span>−g<sub>m</sub>R<sub>D</sub></span><span>1 + g<sub>m</sub>R<sub>S</sub></span></span> = <span class="fr"><span>−(1.406)(7)</span><span>1 + (1.406)(0.5)</span></span> = <b>−5.78</b></div><div class="why">加上 C<sub>S</sub> 就會變成 −g<sub>m</sub>R<sub>D</sub> = −9.84（<span class="add">補</span>）。</div></li>
+        </ol>
+        <div class="wx-ans">答案：(a) I<sub>DQ</sub> = 0.494 mA、V<sub>DSQ</sub> = 6.29（6.30）V；(b) A<sub>v</sub> = −5.78（程式驗算過）。</div>
+      </div>
+      <div class="howto">
+        <h4>CS 含 R<sub>S</sub>：拿到題目怎麼做</h4>
+        <ol>
+          <li>DC：閘極分壓 → V<sub>G</sub> = V<sub>GS</sub> + I<sub>D</sub>R<sub>S</sub>（+ 負電源）→ 代平方律解二次式，取 &gt; V<sub>TN</sub> 的根。</li>
+          <li>g<sub>m</sub> = 2√(K<sub>n</sub>I<sub>DQ</sub>)。</li>
+          <li>看有沒有 C<sub>S</sub>：沒有 → A<sub>v</sub> = −g<sub>m</sub>R<sub>D</sub>/(1 + g<sub>m</sub>R<sub>S</sub>)；有 → A<sub>v</sub> = −g<sub>m</sub>R<sub>D</sub>。</li>
+          <li>R<sub>i</sub> = R<sub>1</sub> ∥ R<sub>2</sub>、R<sub>o</sub> = R<sub>D</sub>（λ = 0）。</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>常見錯誤</h4>
+        <ul>
+          <li><span class="x">✗</span> 有 R<sub>S</sub> 時 V<sub>gs</sub> = V<sub>i</sub>。<span class="o">✓ V<sub>i</sub> = V<sub>gs</sub>(1 + g<sub>m</sub>R<sub>S</sub>)：R<sub>S</sub> 分走一部分</span></li>
+          <li><span class="x">✗</span> 加了 C<sub>S</sub>，直流的 R<sub>S</sub> 也不見了。<span class="o">✓ C<sub>S</sub> 直流開路：直流等效電路照樣有 R<sub>S</sub></span></li>
+          <li><span class="x">✗</span> 求 R<sub>o</sub> 時看到 R<sub>S</sub> 就算進去。<span class="o">✓ V<sub>gs</sub>(1 + g<sub>m</sub>R<sub>S</sub>) = 0 → V<sub>gs</sub> = 0 → R<sub>o</sub> = R<sub>D</sub></span></li>
+          <li><span class="x">✗</span> 二次式兩個根都可以。<span class="o">✓ 要 V<sub>GS</sub> &gt; V<sub>TN</sub>（另一根是負的）</span></li>
+        </ul>
+      </div>
+      <div class="cf-wrap" id="cf-rs">
+        <h3>🧠 觀念填充 08（不用算，用選的）</h3>
+        <div class="hw-list" data-bank="__CH42C" data-sec="rs"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="check">
+      <div class="eyebrow"><span class="part-tag">原講義 CH4 PART2</span>Errata · 講義、板書檢查結果</div>
+      <h2>講義／板書勘誤（請確認）<span class="h2-en">ERRATA</span></h2>
+      <p class="lede">4-24～4-74 逐頁看過；Example 4.3、Design 4.4、Exercise 4.5、12/22 板書例題、4-35～4-36 手寫表格都用程式驗算過。</p>
+      <div class="pitfall">
+        <h4>① 12/22 板書 (6)「v<sub>O</sub> = 0.82 + (−4.26) × 0.1 mV（820 mV）」</h4>
+        <ul><li>v<sub>O</sub> = V<sub>DSQ</sub> + A<sub>v</sub>v<sub>i</sub>，而 (2) 算出 V<sub>DSQ</sub> = 2.5 V，直流項應為 <span class="o">2.5 V</span>（0.82 可能是看到 PART 1 講義 4-21 那個筆誤的 0.82）。波形圖上的 820 mV 也應為 2.5 V；交流振幅 0.426 mV 沒錯。</li></ul>
+      </div>
+      <div class="pitfall">
+        <h4>② 12/22 板書 r<sub>o</sub> 旁的單位換算「0.02 × 1 × 10<sup>−3</sup> = 2 × 10<sup>−2</sup>」</h4>
+        <ul><li>0.02 × 1 × 10<sup>−3</sup> = <span class="o">2 × 10<sup>−5</sup></span>（1/Ω），倒數 = 50 kΩ。最後答案 50 kΩ 正確（請確認：板書指數字跡不清楚）。</li></ul>
+      </div>
+      <div class="pitfall">
+        <h4>③ Exercise 4.5 V<sub>DSQ</sub>：Ans. 6.30 V、解答 6.29 V</h4>
+        <ul><li>10 − 0.4942 × 7.5 = 6.294 V，兩個都是四捨五入，沒有錯。</li></ul>
+      </div>
+      <p class="note src">其他都驗算一致：|Z<sub>C</sub>| = 7.96 ≅ 8 Ω；Example 4.3 的 0.99 V、0.174 mA、1.56 V、0.590 mA/V、287 kΩ、42 kΩ、−5.21、9.66 kΩ、0.913；Design 4.4 的 4 mA、3 V、2 V、7 V、2.5 kΩ、2.41 V、498 kΩ（497.1）、125 kΩ、2.83 mA/V、33.3 kΩ、−6.58。12/22 板書 (6) 的波形：A<sub>v</sub> &lt; 0，所以 v<sub>o</sub> = −0.426 sin ωt，t = 0 之後先往下（本頁的圖照這個畫）。</p>
+    </section>
+
+    <section class="sec" id="glossary">
+      <div class="eyebrow"><span class="part-tag">原講義 CH4 PART2</span>Glossary · 中英對照</div>
+      <h2>名詞中英對照表<span class="h2-en">GLOSSARY</span></h2>
+      <div class="glossary">
+        <div class="gl-row"><b>中文</b><span>English</span><code>符號</code></div>
+        <div class="gl-row"><b>共源極放大器</b><span>common-source amplifier</span><code>CS</code></div>
+        <div class="gl-row"><b>共汲極（源極隨耦器）</b><span>common drain (source follower)</span><code>CD</code></div>
+        <div class="gl-row"><b>共閘極放大器</b><span>common-gate amplifier</span><code>CG</code></div>
+        <div class="gl-row"><b>電壓放大器模型</b><span>voltage amplifier model</span><code>A_v V_in</code></div>
+        <div class="gl-row"><b>電流放大器模型</b><span>current amplifier model</span><code>A_i i_in</code></div>
+        <div class="gl-row"><b>耦合電容</b><span>coupling capacitor</span><code>C_C</code></div>
+        <div class="gl-row"><b>交流短路</b><span>ac short circuit</span><code>|Z_C| → 0</code></div>
+        <div class="gl-row"><b>訊號內阻</b><span>signal source resistance</span><code>R_Si</code></div>
+        <div class="gl-row"><b>負載效應</b><span>loading effect</span><code>—</code></div>
+        <div class="gl-row"><b>阻抗銜接</b><span>impedance interfacing</span><code>R_i2 ≫ R_o1</code></div>
+        <div class="gl-row"><b>輸入電阻</b><span>input resistance</span><code>R_i</code></div>
+        <div class="gl-row"><b>輸出電阻</b><span>output resistance</span><code>R_o</code></div>
+        <div class="gl-row"><b>測試源法</b><span>test source method</span><code>v_x / i_x</code></div>
+        <div class="gl-row"><b>獨立電源歸零法</b><span>zeroing independent sources</span><code>—</code></div>
+        <div class="gl-row"><b>戴維寧等效</b><span>Thévenin equivalent</span><code>V_oc / I_sc</code></div>
+        <div class="gl-row"><b>開路電壓／短路電流</b><span>open-circuit voltage / short-circuit current</span><code>V_oc、I_sc</code></div>
+        <div class="gl-row"><b>直流負載線</b><span>dc load line</span><code>slope −1/R_D</code></div>
+        <div class="gl-row"><b>轉換點</b><span>transition point</span><code>V_DSt</code></div>
+        <div class="gl-row"><b>最大對稱擺幅</b><span>maximum symmetrical swing</span><code>—</code></div>
+        <div class="gl-row"><b>源極電阻</b><span>source resistor</span><code>R_S</code></div>
+        <div class="gl-row"><b>旁路電容</b><span>bypass capacitor</span><code>C_S</code></div>
+        <div class="gl-row"><b>熱跑脫</b><span>thermal runaway</span><code>—</code></div>
+        <div class="gl-row"><b>本體效應</b><span>body effect</span><code>g_mb = g_m η</code></div>
+      </div>
+    </section>
+
+    <section class="sec" id="quiz-sec">
+      <div class="eyebrow"><span class="part-tag">原講義 CH4 PART2</span>自我檢查</div>
+      <h2>觀念小測驗<span class="h2-en">QUIZ · 中英對照</span></h2>
+      <p class="lede">8 題，中英對照，選項順序每次打亂。</p>
+      <div class="quiz" id="quiz"></div>
+    </section>
+
+    <footer class="foot">
+      <p>教材依據：Donald A. Neamen, <em>Microelectronics: Circuit Analysis and Design</em>, 4th ed.（McGraw-Hill），Chapter 4；2026 Fall 課程原講義 CH4 PART2／PART3（4-24～4-74）與 12/22、12/23 板書。內容照講義重新整理、重畫。</p>
+    </footer>
+  </main>
+</div>
+<script src="../shared/app.js"></script>
+<script src="../shared/terms.js"></script>
+<script src="../shared/story.js"></script>
+<script src="../shared/tpic.js"></script>
+<script src="assets/ch3-kit.js"></script>
+<script src="assets/ch3-figs2.js"></script>
+<script src="assets/ch3-figs3.js"></script>
+<script src="assets/ch3-figs4.js"></script>
+<script src="assets/ch4-figs.js"></script>
+<script src="assets/ch4-figs2.js"></script>
+<script src="assets/ch3-common.js"></script>
+<script src="assets/ch4-part2-concept.js"></script>
+<script src="../shared/hw.js"></script>
+<script src="../shared/exbook.js"></script>
+<script>
+__EXB.picker(document.getElementById('sec-pick'), [
+  { id: 'pmos', no: '01', name: 'PMOS（參考）', count: '參考' },
+  { id: 'config', no: '02', name: '三種組態', count: '填 8' },
+  { id: 'cs', no: '03', name: '負載效應', count: '填 8' },
+  { id: 'avrio', no: '04', name: 'Av、Ri、Ro', count: '填 8' },
+  { id: 'ex1222', no: '05', name: '12/22 例題', count: '例題・填 8' },
+  { id: 'ex43', no: '06', name: 'Example 4.3', count: '例題・填 8' },
+  { id: 'bias', no: '07', name: '負載線 4.4', count: '例題・填 8' },
+  { id: 'rs', no: '08', name: '含 RS', count: '例題・填 8' }
+], { key: 'ch4-part2', alwaysAll: ['check', 'glossary', 'quiz-sec'] });
+</script>
+<script src="assets/ch4-part2.js"></script>
+<script src="assets/ch4-part2-story.js"></script>
+<script src="../shared/sync.js"></script>
+<script src="../shared/annot.js"></script>
+<script src="../shared/track.js"></script>
+</body>
+</html>

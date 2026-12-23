@@ -466,3 +466,18 @@ item 有 `zh` → `shared/hw.js` 以英文題幹為主，中文收在「中文�
 | CH4 PART 1 | intro／gm／aceq／model／gain | 4-1～4-23 | Example 4.1（1.25、1.41 mA/V）、Example 4.2（1.0 mA、2.5 V、1.79、50k、−4.26）；4-14 漂移 0.144／0.100／0.064 mA |
 
 - 勘誤：12/15 乙班 Note (4)「0.1 (A)」→ mA；3-124 ±0.87% 我算 ±0.76%；3-152「K<sub>GS2</sub>」→ V<sub>GS2</sub>；4-21「1.82 − 1 = 0.82」→ 2.12 − 1 = 1.12。
+
+## 12/23（續）：CH4 PART2／PART3（4-24～4-115）＋ 12/22、12/23 板書
+
+- 原講義 CH4_PART3 ⊇ CH4_PART2（1～69 頁相同，47、58 頁 PART3 版小改；PART3 多 4-70、4-71 與 4-72～4-115）；4-1～4-23 同 PART 1。網頁照 PART3 版。
+- 新頁：`ch4-part2.html`（4-24～4-74＋兩份板書推導照抄）、`ch4-part3.html`（4-75～4-115）；純板書 `ch4-1222.html`、`ch4-1223.html`。4-102～4-110（Design 3.17／3.18 DC）跟 CH3 3-148～3-161 相同 → 連到 `ch3-part9.html#multi`，不重複。
+- 圖：`assets/ch4-figs2.js`（掛 `__K3.F`；`K.F4D.ldc`、`K.F4E` 小訊號工具 ss／ssRs／ssCD／ssCG／csDiv；名詞圖鑑 e42、e43）。
+- 填充：`ch4-part2-concept.js`（`__CH42C` ch42c：config cs avrio ex1222 ex43 bias rs，56 題；§01 PMOS／本體效應標參考不出題）、`ch4-part3-concept.js`（`__CH43C` ch43c：cd cg cmp multi，32 題）。
+- 故事：`ch4-part2-story.js`（ch4p2，19 幕，謎題 −5.70 vs −5.21）、`ch4-part3-story.js`（ch4p3，17 幕，謎題 CS 推 200 Ω）。互動：`ch4-part2.js`（kb-ld 負載效應、kb-rs R<sub>S</sub>／C<sub>S</sub>）、`ch4-part3.js`（kb-buf 插 CD）。
+
+| 網頁 | 節 | 原講義 | 例題（全部程式驗算） |
+|---|---|---|---|
+| CH4 PART 2 | pmos（參考）／config／cs／avrio／ex1222／ex43／bias／rs | 4-24～4-74 | 12/22 板書（1 mA、2.5 V、1.79、50k、−4.26、R<sub>i</sub> → ∞、r<sub>o</sub> ∥ R<sub>D</sub>、v<sub>O</sub>）、Ex 4.3（0.99、0.174、1.56、0.590、287k、42k、−5.21、9.66k、0.913）、Design 4.4（4 mA、3、2、7 V、2.5k、2.41、498k、125k、2.83、33.3k、−6.58）、Ex 4.5（−3.25、1.503、0.4942、6.29、1.406、−5.78）；負載效應表 5／9.09／9.9／10／8.33 V |
+| CH4 PART 3 | cd／cg／cmp／multi | 4-75～4-115 | Ex 4.7（11.3、12.5k、120k、+0.860；R<sub>o</sub> 78.8 Ω 補）、Ex 4.10（V<sub>GSQ</sub> 2 V、g<sub>m</sub> 2、0.283 sin ωt V）、Ex 4.16（0.632、0.632、−6.14） |
+
+- 勘誤（請確認）：12/22 板書 (6) v<sub>O</sub> 直流項「0.82／820 mV」→ V<sub>DSQ</sub> = 2.5 V；12/22 r<sub>o</sub> 旁「0.02 × 1 × 10<sup>−3</sup> = 2 × 10<sup>−2</sup>」→ 2 × 10<sup>−5</sup>；12/23 板書 ② 字跡（讀成「若不求直流參數，可以先求 AC 參數」）；12/23「Aanlysis」拼字。Ex 4.5 V<sub>DSQ</sub> 6.29／6.30、Design 4.4 R<sub>1</sub> 497／498 只是四捨五入。
