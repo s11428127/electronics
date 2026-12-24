@@ -1,0 +1,18 @@
+/* 期末（傅立葉）四頁＋期末例題總整理共用：直式積分、Σ、lim、頻譜圖 */
+.ig, .sg, .lm { display: inline-flex; align-items: center; vertical-align: middle; white-space: nowrap; margin: 0 .1em; }
+.ig > i { font-family: 'STIX Two Math', 'Times New Roman', serif; font-style: normal; font-size: 1.5em; line-height: 1; }
+.ig > span { display: inline-flex; flex-direction: column; justify-content: space-between; font-size: .66em; line-height: 1.2; min-height: 2.7em; margin-left: .05em; }
+.sg, .lm { flex-direction: column; line-height: 1.05; }
+.sg > i { font-style: normal; font-size: 1.35em; }
+.sg > small, .lm > small { font-size: .64em; line-height: 1.15; }
+.xb-steps .d-eq, .derive .d-eq { line-height: 2.15; font-family: var(--font-serif, 'Noto Serif TC', serif); font-size: 1.12em; }
+.ffig { display: block; width: 100%; max-width: 460px; height: auto; margin: 0 auto; }
+.fbox { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 8px; min-width: 0; }
+.case .ffig { padding: 8px; box-sizing: border-box; }
+.fb-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.fb-row .btn[aria-pressed="true"] { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+.fb-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 10px; }
+.fb-in { padding: 14px; display: grid; gap: 12px; }
+.fb-say { font-size: 14px; line-height: 1.75; color: var(--ink-2); }
+.fb-say b { color: var(--accent); }
+.four .case-r { line-height: 2.2; }

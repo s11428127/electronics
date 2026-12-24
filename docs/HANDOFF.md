@@ -1,6 +1,6 @@
 # 交接筆記（新對話先讀這份）
 
-> 最後更新：12/20。對話中口頭講過、沒寫進其他檔的東西都在這裡。做完一件事就更新「現在狀態」和「待辦」。
+> 最後更新：12/24。對話中口頭講過、沒寫進其他檔的東西都在這裡。做完一件事就更新「現在狀態」和「待辦」。
 
 ## 現在狀態
 
@@ -8,6 +8,12 @@
 - 網站（artifact，同一個網址）：https://claude.ai/artifact/C1jbSvFB1hGPNceKabZ8MT ，最後發佈 v159（12/16 夜）。之後只改了 `CLAUDE.md` 和 `docs/`，網站內容沒變，不用重發。
 - 發佈方式：`Artifact` publish，`file_path = /home/user/electronics/index.html`，`root = /home/user/electronics`，`files` 帶改過的檔，**不要傳 `capabilities`**。若被擋「未讀過的檔」，用 `git show <上次發佈的 commit>:<檔> | sha256sum` 對過後用 `overwrite_unread`。
 - 本機測試：`cd /home/user/electronics && (setsid nohup npx http-server -p 8099 -s . >/dev/null 2>&1 &); sleep 4`，用 Playwright 在 320／390／680／1180 四寬度檢查（沒有 console 錯誤、沒有水平捲動）。上一個對話的 scratchpad 腳本（`vp.js` 等）**可能已經不在**，要用就重寫。
+
+## 12/24 做完的事（分支 `claude/vibrant-johnson-msqg1s`）
+
+- **工程數學期末（考試 1/11）傅立葉**：`engineering-math/fourier1～4.html`＋`final.html`（老師例題 14 題＋仿題 11 題），檔案說明與筆記勘誤在 `engineering-math/docs/CONTENT_MAP.md`。使用者說考古題＝老師上課例題；拉普拉斯只整理公式。
+- **⚠ 三個分支還沒合併**：電子學 CH3 PART 8、9／CH4 在 `claude/jolly-tesla-92d4pj`，電路學 CH15 在 `claude/vibrant-gauss-oglenc`，工數期末在這個分支；線上版＝三個合起來。發佈前先用 `list_files` 的 sha256 比對，只帶自己改的檔。`shared/terms.js` 這個分支已含 jolly-tesla 的名詞。
+- p.28 內積積分上限（t 還是 T）等使用者確認。
 
 ## 12/15～12/20 做完的事
 
