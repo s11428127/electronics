@@ -1,7 +1,7 @@
 /* 課文快讀＋單字卡（english/read.html） */
 (function () {
   'use strict';
-  const host = document.getElementById('rd-host'), R = window.__ENGREAD || [];
+  const host = document.getElementById('rd-host'), CF = window.__RDCFG || {}, R = CF.read || window.__ENGREAD || [];
   let h = '';
   R.forEach(r => {
     h += '<section class="sec rd-sec" id="' + r.id + '"><div class="eyebrow">Unit ' + r.unit + (r.by ? ' · by ' + r.by : '') + '</div><h2>' + r.title + '<span class="h2-en">' + r.zh + '</span></h2>' +
@@ -14,16 +14,21 @@
   tg('tg-en', 'hide-en', '只看中文', '中英都看');
   tg('tg-zh', 'hide-zh', '只看英文', '中英都看');
 
+  /* ── 單字總表（期末版：字＋定義＋中文＋聯想） ── */
+  const vt = document.getElementById('vt-host');
+  if (vt && CF.V) vt.innerHTML = CF.units.filter(u => u[0] !== 'all').map((u, k) => '<details class="en-grp"' + (k ? '' : ' open') + '><summary>' + u[1] + '（' + CF.V[u[0]].length + ' 字）</summary><div class="vt">' +
+    CF.V[u[0]].map(x => '<div class="vt-r"><div><b>' + x[0] + '</b> <i>' + (window.__ENPOS[x[0]] || '') + '</i><span class="vz">' + window.__ENGZH[x[0]] + '</span></div><div class="vd">' + x[1] + '</div><div class="vm">💡 ' + window.__ENGMEM[x[0]] + '</div></div>').join('') + '</div></details>').join('');
+
   /* ── 單字卡 ── */
-  const V = window.__ENV || {}, Z = window.__ENGZH || {};
-  const UN = [['1A', '1A'], ['1B', '1B'], ['2A', '2A'], ['2B', '2B'], ['3A', '3A'], ['x1', 'Unit 1 補充'], ['x2', 'Unit 2 補充＋影片'], ['all', '紅字全部']];
-  const LS = 'ee-fc-eng';
-  let st = { u: '1A', front: 'w', weak: false, bad: {} };
+  const V = CF.V || window.__ENV || {}, Z = window.__ENGZH || {}, MEM = CF.V && window.__ENGMEM || {}, LAB = CF.lab || { x1: 'Unit 1 補充', x2: 'Unit 2 補充' };
+  const UN = CF.units || [['1A', '1A'], ['1B', '1B'], ['2A', '2A'], ['2B', '2B'], ['3A', '3A'], ['x1', 'Unit 1 補充'], ['x2', 'Unit 2 補充＋影片'], ['all', '紅字全部']];
+  const LS = CF.ls || 'ee-fc-eng';
+  let st = { u: CF.first || '1A', front: 'w', weak: false, bad: {} };
   try { Object.assign(st, JSON.parse(localStorage.getItem(LS) || '{}')); } catch (e) {}
   const save = () => { try { localStorage.setItem(LS, JSON.stringify(st)); } catch (e) {} };
   let deck = [], i = 0;
   const build = () => {
-    const src = st.u === 'all' ? ['1A', '1B', '2A', '2B', '3A'] : [st.u];
+    const src = st.u === 'all' ? (CF.all || ['1A', '1B', '2A', '2B', '3A']) : [st.u];
     deck = []; src.forEach(u => (V[u] || []).forEach(x => deck.push({ w: x[0], d: x[1], u })));
     if (st.weak) deck = deck.filter(c => st.bad[c.w]);
     i = 0; show();
@@ -32,10 +37,10 @@
   const show = () => {
     if (!card) return; card.classList.remove('flip');
     if (!deck.length) { F.innerHTML = '<div class="u">這一組沒有「不熟」的卡 👍</div>'; B.innerHTML = ''; prog.textContent = ''; return; }
-    const c = deck[i], z = Z[c.w] || '', lab = c.u === 'x1' ? 'Unit 1 補充' : c.u === 'x2' ? 'Unit 2 補充' : 'Unit ' + c.u;
+    const c = deck[i], z = Z[c.w] || '', lab = LAB[c.u] || 'Unit ' + c.u, mem = MEM[c.w] ? '<div class="m">💡 ' + MEM[c.w] + '</div>' : '';
     const wHTML = '<div class="w">' + c.w + '</div><div class="u">' + lab + (st.bad[c.w] ? ' · 😵 不熟' : '') + '</div>';
-    const dHTML = '<div class="d">' + c.d + '</div>' + (z ? '<div class="z">' + z + '</div>' : '') + '<div class="u">' + lab + '</div>';
-    if (st.front === 'w') { F.innerHTML = wHTML; B.innerHTML = dHTML; } else { F.innerHTML = dHTML.replace(/<div class="z">.*?<\/div>/, ''); B.innerHTML = wHTML + (z ? '<div class="z">' + z + '</div>' : ''); }
+    const dHTML = '<div class="d">' + c.d + '</div>' + (z ? '<div class="z">' + z + '</div>' : '') + mem + '<div class="u">' + lab + '</div>';
+    if (st.front === 'w') { F.innerHTML = wHTML; B.innerHTML = dHTML; } else { F.innerHTML = dHTML.replace(/<div class="[zm]">.*?<\/div>/g, ''); B.innerHTML = wHTML + (z ? '<div class="z">' + z + '</div>' : '') + mem; }
     const nb = Object.keys(st.bad).filter(k => st.bad[k]).length;
     prog.textContent = (i + 1) + ' / ' + deck.length + '　·　不熟：' + nb + ' 個';
   };

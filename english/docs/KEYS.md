@@ -190,3 +190,8 @@ nationwide      (adj.)   including or involving all parts of a nation
 
 optimistic      (adj.)   having or showing hope for the future
 ```
+
+
+## 期末（Unit 3B、4、5A）
+
+老師 answer key 已直接編進 `english/assets/final-bank.js`（`tag` 是「課本原題」的都照 answer key）。3A 因果配對新版答案卷：2＝e、3＝b。

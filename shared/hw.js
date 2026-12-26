@@ -3,6 +3,7 @@
    用法：<div class="hw-list" data-bank="__HW1" data-hw="1,2,4" data-sims="1"></div>
          題庫放在 window.__HW1 = { items: [...] }（例：electronics/assets/hw1-bank.js）
    每一題：{ id, hw, kind:'hw'|'sim'|'cf'（觀念填充，用 data-sec 掛）, sec, no, how, en（英文題幹）, title, q:'含 {0} {1} 空格的題幹', b:[空格…], ex:'解釋', fig, link }
+   另外：bdg＝自訂標籤文字（英文期末用「課本原題／自編」）；keep:true＝選項不打亂（字框、配對題，選項照字母排）
    空格：{ o:['選項',…], a: 正解 index }（下拉選單）或 { f:'參考答案' }（自己寫，按「對答案」才顯示）
    作業原題的選項照作業原本的順序；仿作業的選項每次打亂（正解在題庫裡都寫第一個也沒關係）。
    ============================================================ */
@@ -86,6 +87,8 @@
     el.dataset.trkDoc = (seg.length > 1 ? seg[seg.length - 2] : 'root') + '/' + String(bankName).toLowerCase();
     const badge = it.kind === 'hw'
       ? '<span class="hw-badge hw">📝 ' + bankName + ' 第 ' + it.hw + ' 題 · 作業原題</span>'
+      : it.bdg
+      ? '<span class="hw-badge sim">' + it.bdg + ' ' + it.no + '</span>'
       : it.kind === 'cf'
       ? '<span class="hw-badge sim">觀念填充 ' + it.no + (it.calc ? ' · 計算' : it.how ? ' · 解法' : ' · 觀念') + (it.zh ? ' · EN' : '') + '</span>'
       : '<span class="hw-badge sim">仿作業 ' + it.hw + '-' + it.n + ' · 自編練習</span>';
@@ -93,7 +96,7 @@
     it.b.forEach((b, i) => {
       let w;
       if (b.o) {
-        const ord = it.kind !== 'hw' ? shuffle(b.o.length) : b.o.map((_, k) => k);
+        const ord = it.kind !== 'hw' && !it.keep ? shuffle(b.o.length) : b.o.map((_, k) => k);
         w = '<select class="hw-sel" data-i="' + i + '" aria-label="第 ' + (i + 1) + ' 格"><option value="">（選）</option>' +
           ord.map(k => '<option value="' + k + '">' + strip(b.o[k]) + '</option>').join('') + '</select>';
       } else {

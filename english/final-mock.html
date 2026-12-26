@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>英文期末模擬考</title>
+<meta name="description" content="英文期末模擬考：60 分鐘倒數，照老師五大題配分抽題，交卷自動計分並標出正解。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/app.css">
+<link rel="stylesheet" href="assets/final.css">
+</head>
+<body data-subject="english" data-look="clean" data-trk-sec="0">
+<div class="topbar">
+  <div class="topbar-in">
+    <nav class="crumbs" aria-label="所在位置">
+      <a href="../index.html">主頁</a><span>›</span><a href="index.html">英文</a><span>›</span><a href="final.html">期末考</a><span>›</span><b>期末模擬考</b>
+    </nav>
+    <span class="spacer"></span>
+    <button class="btn" id="theme-btn" type="button" aria-label="切換明暗主題">明 / 暗</button>
+  </div>
+</div>
+<div class="shell">
+  <nav class="rail" aria-label="目錄">
+    <div class="rail-title">模擬考</div>
+    <ol>
+      <li><a href="#mk"><i>⏱</i>考卷</a></li>
+      <li><a href="#rec"><i>📈</i>成績紀錄</a></li>
+      <li><a href="final.html"><i>↩</i>五大題練習</a></li>
+    </ol>
+  </nav>
+  <main>
+    <div class="hero">
+      <div class="eyebrow">Mock exam · 60 min</div>
+      <h1>英文期末模擬考</h1>
+      <p class="sub">50 格、100 分、60 分鐘，題型和配分照老師公布的（影片 10% 是推算）。題目從<a href="final.html">五大題練習</a>隨機抽。</p>
+    </div>
+    <div id="mk"></div>
+    <section class="sec" id="rec">
+      <div class="eyebrow">Record</div>
+      <h2>成績紀錄<span class="h2-en">YOUR SCORES</span></h2>
+      <div id="mk-hist"></div>
+    </section>
+    <footer class="foot"><p>自編模擬考，不是老師的考卷；題目來自課本練習、課文和影片。</p></footer>
+  </main>
+</div>
+<script src="../shared/app.js"></script>
+<script src="assets/read-data.js"></script>
+<script src="assets/mid-bank.js"></script>
+<script src="assets/final-data.js"></script>
+<script src="assets/final-bank.js"></script>
+<script>
+(function () {
+  var btn = document.getElementById('theme-btn');
+  if (btn) btn.addEventListener('click', function () {
+    var cur = document.documentElement.getAttribute('data-theme');
+    var isDark = cur ? cur === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    try { localStorage.setItem('ee-theme', isDark ? 'light' : 'dark'); } catch (e) {}
+  });
+  try { var t = localStorage.getItem('ee-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+})();
+</script>
+<script src="../shared/sync.js"></script>
+<script src="assets/final-mock.js"></script>
+<script src="../shared/track.js"></script>
+</body>
+</html>

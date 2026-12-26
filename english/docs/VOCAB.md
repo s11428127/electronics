@@ -32,5 +32,9 @@ invertebrate: an animal without a backbone · clone: to make a copy of something
 compulsory (adj) required by law or a rule · confine (v) to keep within a certain area · contaminate (v) to make something dirty or harmful because of dirt, chemicals, or radiation · determine (v) to discover the facts or truth about something · digestion (n) the body's system of breaking down food · feasible (adj) possible; able to be done · infect (v) to affect with disease-producing germs · integral (adj) being an essential part of something · nationwide (adj) happening or existing in all parts of a country · optimistic (adj) hopeful and confident about the future
 （Answer key PDF 第 2 頁另一版定義：confine to keep (someone) within limits；contaminate to make (something) dangerous, dirty；infect communicate a disease to；integral very important and necessary；nationwide including or involving all parts of a nation；optimistic having or showing hope for the future）
 
-## Unit 3 Reading 2（不在範圍，備查）
+## Unit 3 Reading 2（期末範圍）
 allergic · alternative · conventional · deficiency · diminish · modify · notwithstanding · nutritional · revolution · trait
+
+## 期末單字
+
+Unit 3B、4A、4B、5A 與補充字、影片字的定義（老師單字表原文）、中文、聯想都在 `english/assets/final-data.js`（`__ENV_F`、`__ENGZH`、`__ENGMEM`）。

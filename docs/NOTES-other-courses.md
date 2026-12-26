@@ -28,6 +28,8 @@
 ## 英文（`english/`，11/8 新科目）
 
 - 主色 `#1f6f9a`（暗 `#7cc4ea`），`<body data-subject="english">`。不做故事模式。期中考 `review.html`：題庫 `assets/mid-bank.js`（`__ENG1` name `eng-mid1`，hw.js 卡片）＝老師單字表英英定義（雙向）＋課本練習（照 answer key）＋課文原句挖空。資料在 `english/docs/`（EXAM、VOCAB、KEYS）；課本照片不放進 repo。
+- **期末考（12/28）三頁**：`final-read.html`（`read.js`＋`__RDCFG` 換資料，`final-data.js`；影片當成一篇 v3／v4；`#vt-host` 單字總表）、`final.html`（`final-bank.js` → `__ENG2` name `eng-final`，420 題；sec＝s/c 句子、p 段落、m 配對、v/d 單字、r 閱讀、e 影片）、`final-mock.html`（`final-mock.js`：從 `__ENG2` 抽 50 格，進行中存 `ee-mock-eng2`，成績 `__SYNC.open('eng_final_mock')`）。樣式都在 `assets/final.css`。
+- `shared/hw.js` 的 item 可加 `bdg`（自訂標籤，如「課本原題」）、`keep:true`（選項不打亂，字框／配對題用）。
 
 ## 電動車（`ev/`，11/5 新課）
 

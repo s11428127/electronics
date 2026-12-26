@@ -1,8 +1,12 @@
 # 交接筆記（新對話先讀這份）
 
-> 最後更新：12/20。對話中口頭講過、沒寫進其他檔的東西都在這裡。做完一件事就更新「現在狀態」和「待辦」。
+> 最後更新：12/26。對話中口頭講過、沒寫進其他檔的東西都在這裡。做完一件事就更新「現在狀態」和「待辦」。
 
 ## 現在狀態
+
+- **12/26 英文期末考（12/28）三頁做好並發佈**，在分支 `claude/amazing-shannon-vhlusm`。考試資訊見 `english/docs/EXAM.md`。
+- ⚠ 線上的主頁 `index.html` 與 `engineering-math/`（傅立葉、期末）比這個分支新（另一個對話發佈的）：**不要用這個分支的主頁整份蓋掉線上版**，只用 `edit_version` 改需要的那一段。
+- 以下是 12/20 的狀態：
 
 - 分支：`claude/eloquent-shannon-we2wx7`，最後 commit：「精簡 CLAUDE.md…」（e2549bf）。**不要開 PR**，只 push 到這個分支。
 - 網站（artifact，同一個網址）：https://claude.ai/artifact/C1jbSvFB1hGPNceKabZ8MT ，最後發佈 v159（12/16 夜）。之後只改了 `CLAUDE.md` 和 `docs/`，網站內容沒變，不用重發。
