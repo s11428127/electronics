@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>英文期末課文</title>
+<meta name="description" content="英文期末考課文 3A～5A 與兩支影片：完整版、精簡版，英文與中文翻譯，標出老師的單字。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/app.css">
+<link rel="stylesheet" href="assets/final-text.css">
+</head>
+<body data-subject="english" data-look="clean" data-trk-sec="0">
+<div class="topbar">
+  <div class="topbar-in">
+    <nav class="crumbs" aria-label="所在位置">
+      <a href="../index.html">主頁</a><span>›</span><a href="index.html">英文</a><span>›</span><b>期末課文</b>
+    </nav>
+    <span class="spacer"></span>
+    <button class="btn" id="theme-btn" type="button" aria-label="切換明暗主題">明 / 暗</button>
+  </div>
+</div>
+<div class="home">
+  <main>
+    <div class="hero">
+      <div class="eyebrow">Unit 3 · Unit 4 · Unit 5 Reading 1</div>
+      <h1>期末課文＋翻譯</h1>
+      <p class="sub"><b>精簡版</b>＝刪掉不重要的句子，老師的單字全部留著，課本練習考到的句子也盡量留。<b style="color:var(--bad)">紅字</b>＝老師單字表，<u>底線</u>＝老師補充的字。</p>
+    </div>
+    <div class="tx-bar"><div class="tx-row" id="tx-pick"></div><div class="tx-row" id="tx-opt"></div></div>
+    <div id="tx-host"></div>
+    <footer class="foot"><p>英文照課本照片和影片字幕打的；中文翻譯和精簡是自編。精簡版只刪整句，沒有改寫原文。</p></footer>
+  </main>
+</div>
+<script src="../shared/app.js"></script>
+<script src="assets/final-text-data.js"></script>
+<script src="assets/final-text.js"></script>
+<script>
+(function () {
+  var btn = document.getElementById('theme-btn');
+  if (btn) btn.addEventListener('click', function () {
+    var cur = document.documentElement.getAttribute('data-theme');
+    var isDark = cur ? cur === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    try { localStorage.setItem('ee-theme', isDark ? 'light' : 'dark'); } catch (e) {}
+  });
+  try { var t = localStorage.getItem('ee-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+})();
+</script>
+<script src="../shared/sync.js"></script>
+<script src="../shared/track.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+/* 期末課文：完整版／精簡版（final-text.html） */
+.tx-bar { position: sticky; top: 47px; z-index: 20; background: var(--paper); padding: 10px 0; border-bottom: 1px solid var(--line); display: grid; gap: 8px; }
+.tx-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.tx-row .btn { padding: 6px 12px; }
+.tx-row .btn.on { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.tx-meta { color: var(--ink-3); font-size: 13.5px; margin: 14px 0 4px; }
+.tx-h { font-size: 13px; font-weight: 700; color: var(--accent); margin: 26px 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line-soft); }
+.tx-p { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 0 8px; margin: 0 0 16px; }
+.tx-p > i { font-style: normal; font-weight: 700; color: var(--ink-3); font-size: 14px; padding-top: 4px; }
+.tx-en { font-family: Georgia, 'Times New Roman', serif; font-size: 17.5px; line-height: 1.85; color: var(--ink); overflow-wrap: anywhere; }
+.tx-zh { font-size: 16.5px; line-height: 1.9; color: var(--ink); }
+.tx-pair .tx-zh { grid-column: 2; margin-top: 6px; color: var(--ink-2); font-size: 15.5px; }
+.tx-en b { color: var(--bad); }
+.tx-en u { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: var(--accent); }
+.tx-zh b { color: var(--bad); font-weight: 700; }
+.tx-gl .tx-en [data-g]::after { content: '（' attr(data-g) '）'; font-family: var(--font-sans, sans-serif); font-size: .74em; font-weight: 500; color: var(--ink-3); }
+.tx-nav { display: flex; justify-content: space-between; gap: 10px; margin: 26px 0; }
+.h2-en { display: block; font-size: 13px; font-weight: 500; color: var(--ink-3); margin-top: 4px; }
+@media (min-width: 1200px) { .tx-en { font-size: 20px; } .tx-zh { font-size: 19px; } .tx-pair .tx-zh { font-size: 17.5px; } .tx-meta, .tx-h { font-size: 15px; } }
+@media (max-width: 760px) { .tx-row .btn { padding: 5px 9px; font-size: 13.5px; } .tx-p { grid-template-columns: 20px minmax(0, 1fr); gap: 0 6px; } }
