@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>工數期末：老師例題總整理</title>
+<meta name="description" content="工程數學期末考：老師上課講過的 14 題例題全部整理，分五種題型，附解題流程、公式小抄與 11 題仿題。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/app.css">
+<link rel="stylesheet" href="../shared/story.css">
+<link rel="stylesheet" href="assets/fourier.css">
+</head>
+<body data-subject="math" data-look="clean">
+<div class="topbar">
+  <div class="topbar-in">
+    <nav class="crumbs" aria-label="所在位置">
+      <a href="../index.html">主頁</a><span>›</span><a href="index.html">工程數學</a><span>›</span><b>期末例題總整理</b>
+    </nav>
+    <span class="spacer"></span>
+    <button class="btn" id="theme-btn" type="button" aria-label="切換明暗主題">明 / 暗</button>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="rail" aria-label="章節導覽">
+    <div class="rail-title">期末例題總整理</div>
+    <ol>
+      <li><a href="#map"><i>01</i>五種題型，怎麼分</a></li>
+      <li><a href="#sheet"><i>02</i>公式小抄</a></li>
+      <li><a href="#e1"><i>03</i>級數：照定義算</a></li>
+      <li><a href="#e2"><i>04</i>奇偶判斷</a></li>
+      <li><a href="#e3"><i>05</i>級數：用奇偶算</a></li>
+      <li><a href="#e4"><i>06</i>傅立葉積分</a></li>
+      <li><a href="#e5"><i>07</i>傅立葉轉換，跟拉普拉斯比</a></li>
+      <li><a href="#check"><i>!</i>筆記要改的地方</a></li>
+    </ol>
+  </nav>
+
+  <main class="main">
+    <div class="hero">
+      <div class="eyebrow">工程數學 · 期末考範圍</div>
+      <h1>期末例題總整理</h1>
+      <p class="sub">老師說考古題就是上課例題，所以<b>筆記裡的 14 題全部在這裡</b>，照題型排。每題先看題目自己想下一步，再按「看下一步」。</p>
+      <div class="hero-meta"><span class="chip h">期末考 1/11</span><span class="chip">老師例題 14 題</span><span class="chip">仿題 11 題</span><span class="chip">答案都用程式驗算過</span></div>
+      <div class="lec-links"><a href="fourier1.html">① ℒ 公式與系統</a><a href="fourier2.html">② 傅立葉級數</a><a href="fourier3.html">③ 傅立葉積分</a><a href="fourier4.html">④ 傅立葉轉換</a></div>
+    </div>
+    <div class="sec-pick" id="sec-pick"></div>
+
+<section class="sec" id="map"><div class="eyebrow">Overview · 拿到題目先看這個</div><h2>五種題型，怎麼分<span class="h2-en">WHICH TYPE IS IT</span></h2><p class="lede">先問「會不會重複」，再問「左右對不對稱」。</p><div class="cases"><div class="case"><div class="case-h">題型 1　級數，照定義算<small>會重複，沒叫你用奇偶</small></div><div class="case-r">a<sub>0</sub>、a<sub>n</sub>、b<sub>n</sub> 全部積<br><small>老師例題 1～3</small></div></div><div class="case"><div class="case-h">題型 2　奇偶判斷<small>問 even 還是 odd</small></div><div class="case-r">t 換成 −t，數負號<br><small>老師例題 4、5</small></div></div><div class="case"><div class="case-h">題型 3　級數，用奇偶<small>會重複，左右對稱</small></div><div class="case-r">先寫 0，剩下積一半乘 2<br><small>老師例題 6～9</small></div></div><div class="case"><div class="case-h">題型 4　傅立葉積分<small>只出現一次</small></div><div class="case-r">求 A(ω)、B(ω)，畫連續頻譜<br><small>老師例題 10、11</small></div></div><div class="case"><div class="case-h">題型 5　傅立葉轉換<small>求 F(ω)、F(s)</small></div><div class="case-r">看 t &lt; 0 有沒有東西<br><small>老師例題 12～14</small></div></div></div>
+<div class="howto"><h4>建議的讀法</h4><ol><li>先看 ② 傅立葉級數的故事，再做題型 1～3。這裡最多題，先練熟。</li><li>接著 ③、④ 的故事，做題型 4、5。</li><li>老師例題看懂之後，隔天<b>不看詳解</b>自己重寫一次。</li><li>仿題當模擬考：寫在手寫板上，再對答案。錯的會自動進錯題本。</li></ol></div></section>
+
+<section class="sec" id="sheet"><div class="eyebrow">Cheat sheet · 全部公式</div><h2>公式小抄<span class="h2-en">ALL FORMULAS</span></h2><p class="lede">考前最後看這一塊。拉普拉斯的公式在<a href="fourier1.html#sheet">① 公式總表</a>。</p><h3 class="sub-h">傅立葉級數（會重複）</h3>
+<div class="fgrid"><div class="fcard"><div class="mx">ω<sub>0</sub> = <span class="fr"><span>2π</span><span>T</span></span></div><div class="fcap">基本角頻率。T = 2π 時是 1</div></div><div class="fcard key"><div class="mx">f(t) = a<sub>0</sub> + <span class="sg"><small>∞</small><i>Σ</i><small>n=1</small></span> a<sub>n</sub> cos nω<sub>0</sub>t + <span class="sg"><small>∞</small><i>Σ</i><small>n=1</small></span> b<sub>n</sub> sin nω<sub>0</sub>t</div><div class="fcap">傅立葉級數</div></div><div class="fcard"><div class="mx">a<sub>0</sub> = <span class="fr"><span>1</span><span>T</span></span><span class="ig"><i>∫</i><span><span>T/2</span><span>−T/2</span></span></span> f(t) dt</div><div class="fcap">平均高度</div></div><div class="fcard"><div class="mx">a<sub>n</sub> = <span class="fr"><span>2</span><span>T</span></span><span class="ig"><i>∫</i><span><span>T/2</span><span>−T/2</span></span></span> f(t) cos nω<sub>0</sub>t dt</div><div class="fcap">cos 放多少</div></div><div class="fcard"><div class="mx">b<sub>n</sub> = <span class="fr"><span>2</span><span>T</span></span><span class="ig"><i>∫</i><span><span>T/2</span><span>−T/2</span></span></span> f(t) sin nω<sub>0</sub>t dt</div><div class="fcap">sin 放多少</div></div></div>
+<div class="cases"><div class="case"><div class="case-h">偶函數 even<small>f(−t) = f(t)，左右照鏡子</small></div><div data-ff="even"></div><div class="case-r"><b>b<sub>n</sub> = 0</b><br>a<sub>0</sub> = <span class="fr"><span>2</span><span>T</span></span><span class="ig"><i>∫</i><span><span>T/2</span><span>0</span></span></span> f(t) dt<br>a<sub>n</sub> = <span class="fr"><span>4</span><span>T</span></span><span class="ig"><i>∫</i><span><span>T/2</span><span>0</span></span></span> f(t) cos nω<sub>0</sub>t dt</div></div><div class="case"><div class="case-h">奇函數 odd<small>f(−t) = −f(t)，左右差負號</small></div><div data-ff="odd"></div><div class="case-r"><b>a<sub>0</sub> = 0，a<sub>n</sub> = 0</b><br>b<sub>n</sub> = <span class="fr"><span>4</span><span>T</span></span><span class="ig"><i>∫</i><span><span>T/2</span><span>0</span></span></span> f(t) sin nω<sub>0</sub>t dt</div></div></div>
+<h3 class="sub-h">單位圓</h3>
+<div class="cases"><div class="case"><div class="case-h">cos nπ<small>轉 n 個半圈</small></div><div data-ff="cos"></div><div class="case-r">奇方波用。1 − cos nπ = 0（偶）、2（奇）</div></div><div class="case"><div class="case-h">sin(nπ/2)<small>每次轉 90°</small></div><div data-ff="sin"></div><div class="case-r">偶脈波用。+1、0、−1、0 輪流</div></div></div>
+<h3 class="sub-h">傅立葉積分（不重複）</h3>
+<div class="fgrid"><div class="fcard key"><div class="mx">f(t) = <span class="ig"><i>∫</i><span><span>∞</span><span>0</span></span></span> A(ω) cos ωt dω + <span class="ig"><i>∫</i><span><span>∞</span><span>0</span></span></span> B(ω) sin ωt dω</div><div class="fcap">傅立葉積分（不重複的波）</div></div><div class="fcard"><div class="mx">A(ω) = <span class="fr"><span>1</span><span>π</span></span><span class="ig"><i>∫</i><span><span>∞</span><span>−∞</span></span></span> f(t) cos ωt dt</div><div class="fcap">偶函數：<span class="fr"><span>2</span><span>π</span></span><span class="ig"><i>∫</i><span><span>∞</span><span>0</span></span></span></div></div><div class="fcard"><div class="mx">B(ω) = <span class="fr"><span>1</span><span>π</span></span><span class="ig"><i>∫</i><span><span>∞</span><span>−∞</span></span></span> f(t) sin ωt dt</div><div class="fcap">奇函數：<span class="fr"><span>2</span><span>π</span></span><span class="ig"><i>∫</i><span><span>∞</span><span>0</span></span></span></div></div></div>
+<h3 class="sub-h">傅立葉轉換</h3>
+<div class="fgrid"><div class="fcard key"><div class="mx">F(ω) = <span class="ig"><i>∫</i><span><span>∞</span><span>−∞</span></span></span> f(t) e<sup>−jωt</sup> dt</div><div class="fcap">傅立葉轉換</div></div><div class="fcard"><div class="mx">f(t) = <span class="fr"><span>1</span><span>2π</span></span><span class="ig"><i>∫</i><span><span>∞</span><span>−∞</span></span></span> F(ω) e<sup>jωt</sup> dω</div><div class="fcap">反轉換，前面有 1/2π</div></div><div class="fcard key"><div class="mx">F(ω) = πA(ω) − jπB(ω)</div><div class="fcap">A、B 和 F 的橋</div></div></div>
+<div class="fgrid"><div class="fcard"><div class="mx"><span class="fr"><span>1</span><span>j</span></span> = −j</div><div class="fcap">上下乘 j</div></div><div class="fcard"><div class="mx">j<sup>2</sup> = −1，j<sup>3</sup> = −j，j<sup>4</sup> = 1</div><div class="fcap">四個一輪</div></div><div class="fcard"><div class="mx">e<sup>jθ</sup> = cos θ + j sin θ</div><div class="fcap">e<sup>−jθ</sup> = cos θ − j sin θ</div></div><div class="fcard"><div class="mx">cos θ = <span class="fr"><span>e<sup>jθ</sup> + e<sup>−jθ</sup></span><span>2</span></span></div><div class="fcap">相加，除以 2</div></div><div class="fcard key"><div class="mx">sin θ = <span class="fr"><span>e<sup>jθ</sup> − e<sup>−jθ</sup></span><span>2j</span></span></div><div class="fcap">相減，除以 <b>2j</b>（筆記漏了 j）</div></div></div></section>
+
+<section class="sec" id="e1"><div class="eyebrow">題型 1 · 筆記 p.28–30</div><h2>級數：照定義算<span class="h2-en">SERIES BY DEFINITION</span></h2><p class="lede">三個係數都積。f(t) 有幾段，積分就切幾段。</p><div class="exbook" data-bank="__EMFIN" data-ids="t1,t2,t3" data-title="📘 老師例題 1～3"></div></section>
+
+<section class="sec" id="e2"><div class="eyebrow">題型 2 · 筆記 p.30–31</div><h2>奇偶判斷<span class="h2-en">EVEN OR ODD</span></h2><p class="lede">把 t 換成 −t，數負號。</p><div class="exbook" data-bank="__EMFIN" data-ids="t4,t5" data-title="📘 老師例題 4、5"></div>
+<div class="exbook" data-bank="__EMFIN" data-ids="q3" data-title="✍ 仿題"></div></section>
+
+<section class="sec" id="e3"><div class="eyebrow">題型 3 · 筆記 p.32–35</div><h2>級數：用奇偶算<span class="h2-en">SERIES USING SYMMETRY</span></h2><p class="lede">最可能考的一型。四題其實只有兩種波：<b>奇方波</b>和<b>偶脈波</b>，改高度、改週期而已。</p><div class="howto"><h4>傅立葉級數：每題都這六步</h4><ol><li>找 T，算 <b>ω<sub>0</sub> = 2π/T</b>，寫出展開式。</li><li>看奇偶：偶 → b<sub>n</sub> = 0；奇 → a<sub>0</sub> = a<sub>n</sub> = 0。</li><li>剩下的積<b>右半邊、乘 2</b>。f = 0 的地方不用積，上限縮小。</li><li>積出來，代上下限。</li><li>cos nπ 或 sin(nπ/2) 用單位圓化簡，分 n 奇偶寫。</li><li>代回級數，寫出前三、四項，畫頻譜。</li></ol></div>
+<div class="fgrid"><div class="fcard key"><div class="mx">奇方波：b<sub>n</sub> = <span class="fr"><span>4A</span><span>nπ</span></span>（n 奇數）</div><div class="fcap">A 是<b>右半邊</b>的高度，負的就帶負號</div></div><div class="fcard key"><div class="mx">偶脈波：a<sub>0</sub> = <span class="fr"><span>A</span><span>2</span></span>，a<sub>n</sub> = <span class="fr"><span>2A</span><span>nπ</span></span> sin <span class="fr"><span>nπ</span><span>2</span></span></div><div class="fcap">寬度剛好是半個週期時才能用</div></div></div>
+<div class="note">上面兩條拿來<b>驗算</b>用，跟週期 T 無關。考試還是要把過程寫出來。</div>
+<div class="exbook" data-bank="__EMFIN" data-ids="t6,t7,t8,t9" data-title="📘 老師例題 6～9"></div>
+<div class="exbook" data-bank="__EMFIN" data-ids="q1,q2,q4,q5" data-title="✍ 仿題"></div></section>
+
+<section class="sec" id="e4"><div class="eyebrow">題型 4 · 筆記 p.38–39</div><h2>傅立葉積分<span class="h2-en">FOURIER INTEGRAL</span></h2><p class="lede">算完還要會畫頻譜。</p><div class="howto"><h4>傅立葉積分：每題都這四步</h4><ol><li>看奇偶：偶 → B(ω) = 0；奇 → A(ω) = 0。</li><li>剩下的積右半邊、乘 2：<b><span class="fr"><span>2</span><span>π</span></span></b>，∞ 換成 f(t) 結束的地方。</li><li>積出來就停，不要代 cos nπ（ω 是任何數）。</li><li>畫頻譜：ω → 0 用羅必達、ω → ∞ 是 0、分子 = 0 找零點。</li></ol></div>
+<div class="exbook" data-bank="__EMFIN" data-ids="t10,t11" data-title="📘 老師例題 10、11"></div>
+<div class="exbook" data-bank="__EMFIN" data-ids="q6,q7" data-title="✍ 仿題"></div></section>
+
+<section class="sec" id="e5"><div class="eyebrow">題型 5 · 筆記 p.42–43</div><h2>傅立葉轉換，跟拉普拉斯比<span class="h2-en">FOURIER TRANSFORM</span></h2><p class="lede">三題各有一個重點：過橋、可以互換、不能互換。</p><div class="howto"><h4>傅立葉轉換：先問兩件事</h4><ol><li>要算 F(ω)：直接積 ∫ f(t) e<sup>−jωt</sup> dt；或 f 有奇偶 → 先算 A、B 再過橋。</li><li>要算 F(s)：看 t &lt; 0 有沒有東西。</li><li>沒有 → jω 和 s 直接互換，<b>要寫出條件</b>。</li><li>有 → 分開算，F(s) 只積 t ≥ 0。</li></ol></div>
+<div class="exbook" data-bank="__EMFIN" data-ids="t12,t13,t14" data-title="📘 老師例題 12～14"></div>
+<div class="exbook" data-bank="__EMFIN" data-ids="q8,q9,q10,q11" data-title="✍ 仿題"></div></section>
+
+<section class="sec" id="check"><div class="eyebrow">Errata · 筆記檢查結果</div><h2>筆記要改的地方<span class="h2-en">ERRATA</span></h2><p class="lede">例題答案全部用程式驗算過，都對。要改的是這幾處：</p><div class="pitfall"><h4>改這裡</h4><ul><li><b>p.27</b>　<span class="x">✗</span> ℒ(f(t)/t) = ∫<sub>0</sub><sup>∞</sup> F(s) ds　<span class="o">✓</span> ∫<sub><b>s</b></sub><sup>∞</sup> F(s) ds</li><li><b>p.27</b>　<span class="x">✗</span> 「Let y(0) = 0」指到積分器　<span class="o">✓</span> 這是<b>微分器</b>的條件：ℒ(y′) = sY(s) − y(0)</li><li><b>p.27</b>　<span class="x">✗</span> y(t) 的轉換寫成 F(s)　<span class="o">✓</span> 用同一個字母：y(t) ↔ <b>Y(s)</b></li><li><b>p.28</b>　<span class="x">✗</span> 黃字內積 ⟨f, g⟩ = ∫<sub>0</sub><sup>t</sup> f g dt（請確認）　<span class="o">✓</span> 上限是 <b>T</b>，前面還要乘 1/T 或 2/T</li><li><b>p.38</b>　<span class="x">✗</span> |∫ f(t) dt| &lt; 0　<span class="o">✓</span> &lt; <b>∞</b>（嚴格說是 ∫ |f(t)| dt &lt; ∞）</li><li><b>p.38</b>　<span class="x">✗</span> 1 − cos 10ω &gt; 0　<span class="o">✓</span> <b>≥</b> 0，ω = nπ/5 時等於 0</li><li><b>p.41</b>　<span class="x">✗</span> sin θ = <span class="fr"><span>1</span><span>2</span></span>(e<sup>jθ</sup> − e<sup>−jθ</sup>)　<span class="o">✓</span> <span class="fr"><span>1</span><span><b>2j</b></span></span>(e<sup>jθ</sup> − e<sup>−jθ</sup>)</li><li><b>p.42</b>　<span class="x">✗</span> 題目圖的橫軸寫 ω　<span class="o">✓</span> 是 <b>t</b>，這張是 f(t) 的圖</li></ul></div></section>
+
+    <footer class="foot"><p>內容依據：課堂手寫筆記 p.27–43（補充拉普拉斯、傅立葉），重新整理、重畫。例題答案以程式數值積分驗算。</p></footer>
+  </main>
+</div>
+
+<script src="../shared/app.js"></script>
+<script src="../shared/terms.js"></script>
+<script src="../shared/story.js"></script>
+<script src="assets/fourier-kit.js"></script>
+<script src="assets/fourier-ex.js"></script>
+<script src="../shared/exbook.js"></script>
+<script>
+__EXB.picker(document.getElementById('sec-pick'), [{"id":"e1","no":"題型 1","name":"級數：照定義","count":"3 題"},{"id":"e2","no":"題型 2","name":"奇偶判斷","count":"2＋1 題"},{"id":"e3","no":"題型 3","name":"級數：用奇偶","count":"4＋4 題"},{"id":"e4","no":"題型 4","name":"傅立葉積分","count":"2＋2 題"},{"id":"e5","no":"題型 5","name":"傅立葉轉換","count":"3＋4 題"}], { key: 'em-final', alwaysAll: ["map","sheet","check"] });
+</script>
+<script src="assets/fourier.js"></script>
+<script src="assets/fourier-story.js"></script>
+<script src="../shared/sync.js"></script>
+<script src="../shared/annot.js"></script>
+<script src="../shared/track.js"></script>
+</body>
+</html>
