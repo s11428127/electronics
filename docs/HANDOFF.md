@@ -1,6 +1,6 @@
 # 交接筆記（新對話先讀這份）
 
-> 最後更新：12/23。對話中口頭講過、沒寫進其他檔的東西都在這裡。做完一件事就更新「現在狀態」和「待辦」。
+> 最後更新：12/29。對話中口頭講過、沒寫進其他檔的東西都在這裡。做完一件事就更新「現在狀態」和「待辦」。
 
 ## 現在狀態
 
@@ -13,6 +13,13 @@
 
 - **三科的故事模式都改成「會動」版**，做法在 `.claude/skills/live-story/SKILL.md`（舊規格已蓋掉）。
 - 電路學期末範圍（CH14 PART 2～5、CH15 PART 1～4）已全部改完並更新網站（`claude/vibrant-gauss-oglenc`）；**電子學、工程數學由各自的對話改**，先改考試範圍。
+
+## 12/29：電子學期末範圍故事改「會動」版（這個對話）
+
+- 使用者選「五頁一次做完、照新做法重寫劇本」：`ch3-part8`、`ch3-part9`、`ch4-part1`、`ch4-part2`、`ch4-part3` 的 `assets/<頁>-story.js` 全部重寫（舊 `__Story` 劇本已蓋掉，id／title／after 沿用）。每頁 18～20 幕、80～83 步，都有「先整理一下」和「⚠ 最常錯的」幕（HW5 錯過的：r<sub>o</sub>／V<sub>o</sub> 大小寫、比增益比大小、有 R<sub>S</sub> 求 R<sub>o</sub> 要寫 V<sub>gs</sub> = 0）。
+- 新零件 `electronics/assets/fet-live.js`（`__LF`）：`iD`、`mos`、`cs`（分壓偏壓 CS／CD，電流點 `id`）、`ssm`（小訊號等效電路，受控源電流點 `ig`）、`st(q, 名, 字串)`（會變的字也有上下標）。頁面載入順序 `story.js → live.js → … → fet-live.js → <頁>-story.js`。
+- **踩過的坑**：`card()` 的列、`tx()` 在 SVG 裡 **`[[a|b]]` 分數和 `√{}` 不能用**（會變 HTML span，後面的元素全壞）→ 寫成 `a/(b)`、`√(…)`；要上下分數用 `frac()`。`card()` 外面不要再包 `g('a', …)`（字幕沒開 `a` 就整張不見）；step 指到不存在的陣列索引會出 NaN（用 `Math.min(j, n)`）。
+- `live-check.js` 一頁約 100 秒，Bash 預設 120 秒 timeout，一次只跑一頁。
 
 ## 12/23：電路學 CH15（分支 `claude/vibrant-gauss-oglenc`）
 

@@ -54,3 +54,4 @@
 - 版面：標題卡蓋到約 y 92、字幕從約 y 312 起、最後一幕按鈕在 y 285 以下 →
   **內容放 y 100～305，最後一幕到 270 為止**。
 - 各章劇本檔名、上面各條規則的原始案例（補課、實物、題目先、名詞圖鑑）：`docs/NOTES-story-history.md`。
+- 電子學 CH3 PART 8、9，CH4 PART 1～3（12/29）：改「會動」版，劇本仍是 `electronics/assets/<頁>-story.js`，零件 `electronics/assets/fet-live.js`（`__LF`）。
