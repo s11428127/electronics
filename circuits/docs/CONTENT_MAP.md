@@ -184,3 +184,25 @@ QC   = Q1 − Q2 = P(tan θ1 − tan θ2)；C = QC / (ω V²rms)
   - 圖 14.48(b)「24.35 H」應為 mH；超外差中頻寫 445 kHz，應為 455 kHz。
   - Problem 14.82：圖 14.99 轉角其實是 1/(2 × 1) = 0.5 rad/s（題目說 1 rad/s）；照「放大 200 倍」縮放答案 5 kΩ、10 kΩ、1 μF 不變。
   - Problem 14.98：Q × B = 440 Hz，但 √(432 × 454) = 442.9 Hz，題目數字不完全一致；照題意用 Q。
+
+## CH15 拉普拉斯轉換（12/23，期末考範圍 14.4 ～ CH15）
+
+使用者提供課本 CH15 p.673–712，說「講義照舊、照 14 章的一樣」「期末考範圍是 14-4 包含之後」。15.1 導言併進 15.2；MATLAB 不做。
+
+| 頁面 | 範圍 | 故事 | 例題（`__CH15EX`，`ch15-ex.js`） | 互動 | 填充（`__CH15C` name `ch15c`） |
+|---|---|---|---|---|---|
+| `ch15-part1.html` | 15.1–15.3（`#def #prop #perd`） | 20 畫面：2～3 秒方波為什麼是 (10/s)(e<sup>−2s</sup> − e<sup>−3s</sup>) | Ex／PP 15.1–15.7 | `#cv-area #cv-prop #cv-per #cv-fvt`；`#ex-153 #ex-155 #ex-157` | def、prA、prB 各 8 |
+| `ch15-part2.html` | 15.4（`#simple #multi`） | 18 畫面：表上查不到的分式（拆樂高、蓋住法） | Ex／PP 15.8–15.11 | `#cv-stack #cv-pole`；`#ex-159 #ex-1510 #ex-1511` | ivA、ivB 各 8 |
+| `ch15-part3.html` | 15.5（`#conv #graph`） | 18 畫面：兩個方波變梯形（敲鐘、推過去） | Ex／PP 15.12–15.14 | `#cv-slice #cv-conv`；`#ex-1512 #ex-1514` | cvA、cvB 各 8 |
+| `ch15-part4.html` | 15.6（`#ode`） | 17 畫面：只用加減乘除解微分方程 | Ex／PP 15.15–15.16 | `#cv-ode`；`#ex-1515 #ex-1516` | ode 8 |
+| `ch15-review.html` | 觀念填充 64 題 | | | | |
+| `ch15-problems.html` | 題型故事 7 型（`ch15-types.js`）＋ RQ 10 ＋ Problems 53（`ch15-prob1～2.js` → `__CH15PB`） | | | | |
+
+- 工具 `assets/ch15-kit.js`（`__L15`）：`M('e^{-2t}')` 簡寫轉 HTML、`G` 座標圖、`sp` s 平面、`fig` 完整 svg；先載 `ch12-kit.js` 才有故事工具。互動 `ch15-bench.js`（`__B15`）。名詞在 `assets/ch15-dict.js`（沒放進 `shared/terms.js`）。
+- 章末題跳過（e⁷d）：15.4、15.17、15.20、15.24、15.28、15.42、15.54、15.57。
+- 答案用程式把 f(t) 數值積分對回 F(s)，摺積也用數值積分對過。
+- 勘誤／請確認：
+  - Review Question 15.8：課本附答案印 (c) 0，算出來是 (d) 1。
+  - Example 15.14：式 15.14.6 中間那行正負號反了；「0 &gt; 2」應為 λ &gt; 2；式 15.14.8 的 t ≥ 0 應為 t ≥ 2。
+  - 式 15.46 的 f(s) 應為 F(s)。
+  - Problem 15.8(c)：u(t − t) 應為 u(t − τ)。

@@ -9,6 +9,17 @@
 - 發佈方式：`Artifact` publish，`file_path = /home/user/electronics/index.html`，`root = /home/user/electronics`，`files` 帶改過的檔，**不要傳 `capabilities`**。若被擋「未讀過的檔」，用 `git show <上次發佈的 commit>:<檔> | sha256sum` 對過後用 `overwrite_unread`。
 - 本機測試：`cd /home/user/electronics && (setsid nohup npx http-server -p 8099 -s . >/dev/null 2>&1 &); sleep 4`，用 Playwright 在 320／390／680／1180 四寬度檢查（沒有 console 錯誤、沒有水平捲動）。上一個對話的 scratchpad 腳本（`vp.js` 等）**可能已經不在**，要用就重寫。
 
+## 12/29：故事模式改「會動」版（電路學期末範圍全部做完）
+
+- **三科的故事模式都改成「會動」版**，做法在 `.claude/skills/live-story/SKILL.md`（舊規格已蓋掉）。
+- 電路學期末範圍（CH14 PART 2～5、CH15 PART 1～4）已全部改完並更新網站（`claude/vibrant-gauss-oglenc`）；**電子學、工程數學由各自的對話改**，先改考試範圍。
+
+## 12/23：電路學 CH15（分支 `claude/vibrant-gauss-oglenc`）
+
+- 新增 `circuits/ch15-part1～4.html`、`ch15-review.html`、`ch15-problems.html`，首頁卡片、錯題本、CH14 期末範圍標示都改好。這個分支已包含 `claude/jolly-tesla-92d4pj` 到 `2a31ec0` 的內容；**那個分支同時在做電子學 CH4**，兩邊之後要合併。
+- 發佈時只上傳 `circuits/` 改過的檔，沒有動 `shared/` 和主頁。
+- `prob-story.js`：攤平的分數後面直接黏字時自動加括號（½t² 不再變成 1/2t²）；`types-story.js` 字幕保留上下標、沒有說明時顯示算式。
+
 ## 12/23 做完的事
 
 - **電子學第 4 次（期末）範圍**：使用者給 CH3_FINAL2、CH4_PART1、12/15、12/16 板書。做了 `electronics/ch3-part8.html`、`ch3-part9.html`、`ch4-part1.html`、`ch3-1215.html`、`ch4-1216.html`，首頁加 `#ex4` 帶、錯題本加三頁＋三個填充庫。細節在 `docs/NOTES-electronics.md` 最後一條、`electronics/docs/CONTENT_MAP.md` 檔尾。
@@ -25,7 +36,7 @@
 ## 待辦
 
 0. **電子學第 4 次範圍勘誤請使用者確認**（`electronics/docs/CONTENT_MAP.md` 檔尾）：12/15 乙班 Note (4)「0.1 (A)」、3-124 ±0.87%、3-152 K<sub>GS2</sub>、4-21 V<sub>DS</sub>(sat) 1.82 − 1；12/22 (6) v<sub>O</sub> 直流 0.82 → 2.5 V、12/22 r<sub>o</sub> 指數、12/23 ② 字跡。
-
+0. **CH15 勘誤請使用者確認**（`circuits/docs/CONTENT_MAP.md`「CH15」）；期末如果還考 CH16，等使用者說。
 1. **CH14 勘誤請使用者確認**（列在 `circuits/docs/CONTENT_MAP.md`「CH14 14.4～14.12」）：Example 14.5 的 dB 少負號、圖 14.26 圖說、式 14.75 下標、PP 14.13 C₁C₂ 對調、Ex 14.12 的 Rᵢ、圖 14.48(b) mH、IF 445→455 kHz、Problem 14.82 轉角 0.5 rad/s、Problem 14.98 數字不吻合。
 2. **12/17 小考結果不知道**，有需要再問；老師沒說考哪一型，衝刺頁涵蓋六種題型。
 
