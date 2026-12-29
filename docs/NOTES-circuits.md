@@ -35,4 +35,4 @@
 
 ## 「會動」的故事（12/29 起）
 
-- 做法：`.claude/skills/live-story/SKILL.md`；零件 `shared/live.js`。已改：CH15 PART 1（樣品）。
+- 做法：`.claude/skills/live-story/SKILL.md`；零件 `shared/live.js`。已改：CH15 PART 1～4。

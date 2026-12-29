@@ -115,8 +115,8 @@
     return g(o.k, '<g class="ln"' + (o.c ? ' style="stroke:var(--v-' + o.c + ')"' : '') + ' transform="translate(' + x1 + ' ' + y1 + ') rotate(' + r1(a) + ')"><path d="M0 0 H' + r1(m - B) + ' M' + r1(m + B) + ' 0 H' + r1(n) + '"/>' + b + '</g>' + (s ? tx((x1 + x2) / 2 + (v ? 24 : 0) + (o.lx || 0), (y1 + y2) / 2 + (v ? 5 : -16) + (o.ly || 0), s, o.c ? 't' + o.c : 't', o.fs || 14, null, v ? (o.a || 'start') : 'middle') : '')); };
   const wire = (d, k) => g(k, '<path class="ln" d="' + d + '"/>');
   /* 流動的點：flow(名, [[x,y]…] 路徑, 顆數, 顏色) → live 裡 q.flow(名, 走了幾 px) */
-  const flow = (name, pts, n, c, r) => { let len = 0; const seg = pts.slice(1).map((p, i) => { const l = Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]); len += l; return l; }); FL[name] = { pts, seg, len, n }; return '<g data-l="' + name + '">' + '<circle class="d' + (c || 'c') + '" r="' + (r || 3.4) + '" cx="-50" cy="-50"/>'.repeat(n) + '</g>'; };
-  const FL = {};
+  const flow = (name, pts, n, c, r) => { let len = 0; const seg = pts.slice(1).map((p, i) => { const l = Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]); len += l; return l; }); FL.push({ pts, seg, len, n }); return '<g data-l="' + name + '" data-fl="' + (FL.length - 1) + '">' + ('<circle class="d' + (c || 'c') + '" r="' + (r || 3.4) + '" cx="-50" cy="-50"/>').repeat(n) + '</g>'; };
+  const FL = [];
   /* 旋鈕：knob(名, x, y, r) → q.knob(名, 角度)，0＝朝上 */
   const knob = (name, x, y, r) => '<circle class="card" cx="' + x + '" cy="' + y + '" r="' + r + '" filter="url(#st-sh)"/><circle class="ln2" cx="' + x + '" cy="' + y + '" r="' + (r + 6) + '" stroke-dasharray="2 5"/><path data-l="' + name + '" data-c="' + x + ' ' + y + '" class="li" style="stroke-width:3.4" d="M' + x + ' ' + (y - r * .35) + ' V' + (y - r + 4) + '"/>';
   /* s 平面底圖（左半邊淡黃）與極點 ✕、零點 ○ */
@@ -130,7 +130,7 @@
     const m = {}; svg.querySelectorAll('[data-l]').forEach(e => { m[e.dataset.l] = e; });
     const set = (n, a, v) => { const e = m[n]; if (e && e['_' + a] !== v) { e.setAttribute(a, v); e['_' + a] = v; } };
     const q = { svg, m, d: (n, d) => set(n, 'd', d), dot: (n, x, y) => { set(n, 'cx', r1(x)); set(n, 'cy', r1(y)); }, op: (n, v) => set(n, 'opacity', Math.max(0, Math.min(1, v)).toFixed(2)), tr: (n, v) => set(n, 'transform', v),
-      flow: (n, off) => { const e = m[n], f = FL[n]; if (!e || !f) return; Array.prototype.forEach.call(e.children, (c, i) => { let d = (((off + i * f.len / f.n) % f.len) + f.len) % f.len, j = 0; while (j < f.seg.length - 1 && d > f.seg[j]) { d -= f.seg[j]; j++; } const a = f.pts[j], b = f.pts[j + 1], u = d / f.seg[j]; c.setAttribute('cx', r1(a[0] + (b[0] - a[0]) * u)); c.setAttribute('cy', r1(a[1] + (b[1] - a[1]) * u)); }); },
+      flow: (n, off) => { const e = m[n], f = e && FL[e.dataset.fl]; if (!f) return; Array.prototype.forEach.call(e.children, (c, i) => { let d = (((off + i * f.len / f.n) % f.len) + f.len) % f.len, j = 0; while (j < f.seg.length - 1 && d > f.seg[j]) { d -= f.seg[j]; j++; } const a = f.pts[j], b = f.pts[j + 1], u = d / f.seg[j]; c.setAttribute('cx', r1(a[0] + (b[0] - a[0]) * u)); c.setAttribute('cy', r1(a[1] + (b[1] - a[1]) * u)); }); },
       knob: (n, a) => { const e = m[n]; if (e) set(n, 'transform', 'rotate(' + r1(a) + ' ' + e.dataset.c + ')'); },
       pole: (n, x, y) => set(n, 'd', 'M' + r1(x - 6) + ' ' + r1(y - 6) + 'l12 12m0 -12l-12 12'),
       txt: (n, s) => { const e = m[n]; if (e && e.textContent !== s) e.textContent = s; },
