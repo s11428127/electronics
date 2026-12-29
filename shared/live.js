@@ -47,7 +47,7 @@
   function G(o) {
     const x = o.x || 0, y = o.y || 0, w = o.w, h = o.h, [xa, xb] = o.X, [ya, yb] = o.Y;
     const PX = v => x + (v - xa) / (xb - xa) * w, PY = v => y + h - (v - ya) / (yb - ya) * h;
-    const x0 = PX(Math.max(xa, Math.min(xb, 0))), y0 = PY(Math.max(ya, Math.min(yb, 0)));
+    const x0 = o.left ? x : PX(Math.max(xa, Math.min(xb, 0))), y0 = PY(Math.max(ya, Math.min(yb, 0)));
     let s = '';
     (o.c || []).forEach(c => {
       const pts = c.p || (() => { const [a, b] = c.r || [xa, xb], q = []; for (let i = 0; i <= 80; i++) { const t = a + (b - a) * i / 80; q.push([t, c.f(t)]); } return q; })();
@@ -112,7 +112,7 @@
     if (t === 'vs') b = '<circle cx="' + m + '" cy="0" r="17"/><path transform="rotate(' + (-a) + ' ' + m + ' 0)" d="M' + (m - 9) + ' 0 q4.5 -10 9 0 t9 0"/>';
     if (t === 'z') b = '<rect x="' + (m - 24) + '" y="-11" width="48" height="22" rx="4"/>';
     const v = Math.abs(x2 - x1) < Math.abs(y2 - y1);
-    return g(o.k, '<g class="ln"' + (o.c ? ' style="stroke:var(--v-' + o.c + ')"' : '') + ' transform="translate(' + x1 + ' ' + y1 + ') rotate(' + r1(a) + ')"><path d="M0 0 H' + r1(m - B) + ' M' + r1(m + B) + ' 0 H' + r1(n) + '"/>' + b + '</g>' + (s ? tx((x1 + x2) / 2 + (v ? 24 : 0) + (o.lx || 0), (y1 + y2) / 2 + (v ? 5 : -16) + (o.ly || 0), s, o.c ? 't' + o.c : 't', o.fs || 14, null, v ? (o.a || 'start') : 'middle') : '')); };
+    return g(o.k, '<g class="ln"' + (o.c ? ' style="stroke:var(--v-' + o.c + ')"' : '') + ' transform="translate(' + x1 + ' ' + y1 + ') rotate(' + r1(a) + ')"><path d="M0 0 H' + r1(m - B) + ' M' + r1(m + B) + ' 0 H' + r1(n) + '"/>' + b + '</g>' + (s ? tx((x1 + x2) / 2 + (v ? 24 : 0) + (o.lx || 0), (y1 + y2) / 2 + (v ? 5 : t === 'c' ? -19 : -16) + (o.ly || 0), s, o.c ? 't' + o.c : 't', o.fs || 14, null, v ? (o.a || 'start') : 'middle') : '')); };
   const wire = (d, k) => g(k, '<path class="ln" d="' + d + '"/>');
   /* 流動的點：flow(名, [[x,y]…] 路徑, 顆數, 顏色) → live 裡 q.flow(名, 走了幾 px) */
   const flow = (name, pts, n, c, r) => { let len = 0; const seg = pts.slice(1).map((p, i) => { const l = Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]); len += l; return l; }); FL.push({ pts, seg, len, n }); return '<g data-l="' + name + '" data-fl="' + (FL.length - 1) + '">' + ('<circle class="d' + (c || 'c') + '" r="' + (r || 3.4) + '" cx="-50" cy="-50"/>').repeat(n) + '</g>'; };
@@ -180,5 +180,8 @@
   const fx = (v, n) => { const s = v.toFixed(n === undefined ? 1 : n); return (Number(s) === 0 ? s.replace('-', '') : s).replace('-', '−'); };
   const sj = (a, b) => { a = Math.round(a * 10) / 10; b = Math.round(b * 10) / 10; return (a ? fx(a) : b ? '' : '0') + (b ? (a ? (b > 0 ? ' + ' : ' − ') : (b < 0 ? '−' : '')) + 'j' + fx(Math.abs(b)) : ''); };
 
-  window.__LIVE = { V, S, mount, Ax, P, dot, arr, num, drag, fx, sj, M, T, G, sp, g, tx, arrow, box, card, frac, el, wire, flow, knob, plane, pole, axis, sweep, mix, clamp, ease, head, r1 };
+  /* 最常用的一條線：淡底線＋粗線＋點。run(名, 顏色) → go(q, 名, 座標, 函數, 起, 迄, 跑到幾成 0～1) */
+  const run = (n, c, w) => P(n + 'a', 'l' + c + ' thin') + P(n + 'w', 'l' + c, w ? ' style="stroke-width:' + w + '"' : '') + dot(n + 'd', 'd' + c, 4.5);
+  const go = (q, n, A, f, a, b, u, m) => { const z = a + (b - a) * Math.max(.005, u), v = f(z), o = A.o.Y; q.d(n + 'a', A.ln(f, a, b, m || 160)); q.d(n + 'w', A.ln(f, a, z, m || 160)); q.dot(n + 'd', A.px(z), v >= o[0] - .01 && v <= o[1] + .01 ? A.py(v) : -50); };
+  window.__LIVE = { V, S, mount, Ax, P, dot, arr, num, drag, fx, sj, M, T, G, sp, g, tx, arrow, box, card, frac, el, wire, flow, knob, plane, pole, axis, sweep, mix, clamp, ease, head, r1, run, go };
 })();

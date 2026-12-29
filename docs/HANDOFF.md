@@ -9,10 +9,10 @@
 - 發佈方式：`Artifact` publish，`file_path = /home/user/electronics/index.html`，`root = /home/user/electronics`，`files` 帶改過的檔，**不要傳 `capabilities`**。若被擋「未讀過的檔」，用 `git show <上次發佈的 commit>:<檔> | sha256sum` 對過後用 `overwrite_unread`。
 - 本機測試：`cd /home/user/electronics && (setsid nohup npx http-server -p 8099 -s . >/dev/null 2>&1 &); sleep 4`，用 Playwright 在 320／390／680／1180 四寬度檢查（沒有 console 錯誤、沒有水平捲動）。上一個對話的 scratchpad 腳本（`vp.js` 等）**可能已經不在**，要用就重寫。
 
-## 12/29：故事模式改「會動」版（樣品）
+## 12/29：故事模式改「會動」版（電路學期末範圍全部做完）
 
 - **三科的故事模式都改成「會動」版**，做法在 `.claude/skills/live-story/SKILL.md`（舊規格已蓋掉）。
-- 電路學期末範圍（CH14 PART 2～5、CH15 PART 1～4）由 `claude/vibrant-gauss-oglenc` 這個對話改；**電子學、工程數學由各自的對話改**，先改考試範圍。
+- 電路學期末範圍（CH14 PART 2～5、CH15 PART 1～4）已全部改完並更新網站（`claude/vibrant-gauss-oglenc`）；**電子學、工程數學由各自的對話改**，先改考試範圍。
 
 ## 12/23：電路學 CH15（分支 `claude/vibrant-gauss-oglenc`）
 
