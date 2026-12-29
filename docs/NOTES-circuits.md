@@ -33,3 +33,8 @@
 - 影片（電子大小事）學來的手法：`__Story` 的 `stamp`（右上角章節章）、`dots(d, key, 'ac'|'slow')` 流動電流點、同一張圖用 `mv` 縮小移到旁邊給計算卡空間。共用工具 `circuits/assets/rv-kit.js`（`__RV`：`el r/c/l`、`bat`、`batH`、`vac`、`isrc`（`down`）、`dsrc`、`loopA`、`ladder`、`strike`、`curve`、`axes`）。
 - 電路學首頁：課程地圖故事（`assets/map-story.js`）＋一章一張卡；多頁的章（CH11、CH12）用 `details.chap-fold` 摺疊卡，點開才列出各頁（`a.chap.mini`）。章節階梯／上一章下一章在 `assets/rv-nav.js`。
 
+## 「會動」的故事（12/29 樣品：CH15 PART 1，等使用者看過再推廣）
+
+- 使用者傳解說影片，要故事模式照它的做法改：畫面一直在動、同一張圖變形不換頁、顏色固定代表同一種東西、文字卡少。決定：**底色照原本、加黃青紅三色、不配音只放字幕、只改故事模式，其他不動**。
+- 零件 `circuits/assets/ch15-live.js`（`__LIVE`，不改 `shared/story.js`）：`V(標題, 英文, {svg, p0, live, setup}, steps)`，step 第四格 `{p:{參數: 目標}}` 會慢慢變過去；`mount` 取代 `__Story`；`drag` 是可以拖的 s 平面。黃＝訊號、青＝尺 e^{-st}、紅＝相乘面積／極點。
+- 每幕要在動；計算卡只留要記的算式，旁邊一定有圖。會爆掉的波要整條縮放畫完，不要截斷。
