@@ -11,7 +11,8 @@
 
 ## 12/29：故事模式改「會動」版（樣品）
 
-- 只改了 CH15 PART 1 的故事，等使用者看過再決定要不要改 PART 2～4。做法見 `docs/NOTES-circuits.md` 檔尾。
+- **三科的故事模式都改成「會動」版**，做法在 `.claude/skills/live-story/SKILL.md`（舊規格已蓋掉）。
+- 電路學期末範圍（CH14 PART 2～5、CH15 PART 1～4）由 `claude/vibrant-gauss-oglenc` 這個對話改；**電子學、工程數學由各自的對話改**，先改考試範圍。
 
 ## 12/23：電路學 CH15（分支 `claude/vibrant-gauss-oglenc`）
 

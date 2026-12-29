@@ -1,0 +1,23 @@
+/* 檢查「會動的故事」：node tools/live-check.js circuits/ch15-part1.html 輸出資料夾 [主題 light|dark] [只看第幾幕,逗號分隔]
+   先起 npx http-server -p 8099 -s . ；一次做完：
+   1. 每一步截圖，拼成 sheet-*.png（要自己打開看：有沒有疊字、東西有沒有出現）
+   2. 320／390／680／1180 四寬度：console 錯誤、水平捲動、每一步的字有沒有超出畫面、蓋到字幕／標題、互相重疊、有沒有 NaN、是不是真的在動 */
+const { chromium } = require('playwright'), { execFileSync } = require('child_process'), fs = require('fs');
+(async () => {
+  const [, , page, out, theme, only] = process.argv, url = 'http://localhost:8099/' + page, br = await chromium.launch(), er = new Set(), note = new Set();
+  fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
+  const open = async (w, h) => { const g = await br.newPage({ viewport: { width: w, height: h || 850 }, colorScheme: theme || 'light' }); g.on('pageerror', e => er.add(w + ' ' + e.message + ((e.stack || '').split('\n')[1] || ''))); g.on('console', m => m.type() === 'error' && !/ERR_|Failed to load/.test(m.text()) && er.add(w + ' ' + m.text())); await g.goto(url); await g.waitForTimeout(700); return g; };
+  const probe = await open(1000); let n = await probe.evaluate(() => document.querySelector('#story').__story.scenes.map(s => s.steps.length)); await probe.close();
+  let list = []; n.forEach((c, i) => { if (!only || only.split(',').includes(String(i))) for (let j = 0; j < c; j++) list.push([i, j]); });
+  const scenes = [...new Set(list.map(a => a[0]))], K = 5, part = k => scenes.filter((_, i) => i % K === k);
+  const shoot = async k => { const g = await open(1000); await g.addStyleTag({ content: '.topbar,.st-hint,.an-fab,[class*="fab"]{display:none!important}.story{width:640px!important}' }); const el = await g.$('#story .st-stage');
+    for (const i of part(k)) for (let j = 0; j < n[i]; j++) { await g.evaluate(([i, j]) => document.querySelector('#story').__story.go(i, j), [i, j]); await g.waitForTimeout(j ? 1300 : 1800); const f = `${out}/${String(i).padStart(2, '0')}-${String(j).padStart(2, '0')}.png`; await el.screenshot({ path: f });
+      const bad = await g.evaluate(([i, j]) => { const st = document.querySelector('#story .st-stage').getBoundingClientRect(), q = s => document.querySelector('#story ' + s).getBoundingClientRect(), sub = q('.st-sub'), ti = q('.st-title'), svg = document.querySelector('#story .st-svg'), r = [], vis = e => { for (; e && e !== svg; e = e.parentElement) if (+getComputedStyle(e).opacity < .5) return false; return true; }, hit = (a, b, p) => a.right > b.left + p && a.left < b.right - p && a.bottom > b.top + p && a.top < b.bottom - p;
+        const T = [...svg.querySelectorAll('text')].filter(t => t.textContent.trim() && vis(t)).map(t => [t.textContent, t.getBoundingClientRect()]).filter(a => a[1].width); const at = '幕' + i + '步' + j + ' ';
+        T.forEach(([s, b], a) => { if (b.left < st.left || b.right > st.right) r.push(at + '超出：' + s); if (hit(b, sub, 3)) r.push(at + '蓋到字幕：' + s); if (hit(b, ti, 3)) r.push(at + '蓋到標題：' + s); T.slice(a + 1).forEach(([z, c]) => { if (hit(b, c, 3)) r.push(at + '疊字：' + s + '／' + z); }); });
+        if (/NaN|undefined/.test(svg.innerHTML)) r.push(at + 'NaN'); return r; }, [i, j]); bad.forEach(b => note.add(b)); } await g.close(); };
+  const wide = async w => { const g = await open(w), r = await g.evaluate(async () => { document.querySelector('#story').scrollIntoView({ block: 'center' }); const S = document.querySelector('#story').__story, bad = [], sl = m => new Promise(r => setTimeout(r, m)); for (let i = 0; i < S.scenes.length; i++) { S.go(i, S.scenes[i].steps.length - 1); await sl(700); const st = document.querySelector('#story .st-stage').getBoundingClientRect(), a = document.querySelector('#story .st-svg').innerHTML; document.querySelectorAll('#story .st-svg text').forEach(t => { const r = t.getBoundingClientRect(); if (r.width && r.left > 0 && (r.left < st.left - 1 || r.right > st.right + 1)) bad.push('幕' + i + ' 超出：' + t.textContent); }); await sl(350); if (a === document.querySelector('#story .st-svg').innerHTML) bad.push('幕' + i + ' 沒有在動'); } bad.push('水平捲動 ' + (document.documentElement.scrollWidth - innerWidth)); return bad; }); console.log(w, r.join('｜')); await g.close(); };
+  await Promise.all([0, 1, 2, 3, 4].map(shoot).concat(only ? [] : [320, 390, 680, 1180].map(wide))); await br.close();
+  console.log('幕', n.length, '步', n.reduce((a, b) => a + b), '\n錯誤', [...er].slice(0, 8), '\n' + [...note].join('\n'));
+  const fl = fs.readdirSync(out).sort(), P = 25; for (let i = 0; i * P < fl.length; i++) execFileSync('montage', [...fl.slice(i * P, i * P + P).map(f => out + '/' + f), '-tile', '5x', '-geometry', '390x+3+3', `${out}/sheet-${i}.png`]);
+})();
