@@ -122,7 +122,7 @@
 
   function build(def) {
     const TY = def.types, scenes = [], B = window[def.bank];
-    const n = TY.length, lh = n > 6 ? 25 : 30;
+    const n = TY.length, lh = n > 7 ? 21.5 : n > 6 ? 25 : 30;
     scenes.push(sc(def.ch + ' 會考哪幾種題', 'QUESTION TYPES',
       rows(70, 100, 500, TY.map((t, i) => [(i + 1) + '. ' + t.n + '（' + t.sec + '）', 'm' + i, 't', 14.5]), { lh, title: '這一章的題型' }),
       [{ sub: def.intro || (def.ch + ' 的章末題，拆開來只有這 ' + n + ' 種。'), on: TY.map((_, i) => 'm' + i).slice(0, Math.ceil(n / 2)).join(' ') },

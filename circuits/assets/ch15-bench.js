@@ -3,7 +3,8 @@
   'use strict';
   const E = window.__EE, X = window.__CX, L = window.__L15; if (!E || !X || !L) return;
   const { C, label, labelCJK } = E;
-  const M = L.M;
+  /* 係數 1 不寫：1s → s、1u(t) → u(t) */
+  const M = s => L.M(typeof s === 'string' ? s.replace(/(^|[^\d.A-Za-z_^])1(?=s\b|u\(t\)|[vi]\b|e\^\{)/g, '$1') : s);
   /* 一張座標圖；o = { x, y, w, h, X, Y, xt, yt, yl, xl }，回傳 { PX, PY, line, fill, dot, vline, imp } */
   function ax(ctx, o) {
     const [xa, xb] = o.X, [ya, yb] = o.Y;

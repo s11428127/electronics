@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>穩定與網路合成</title>
+<meta name="description" content="電路學 CH16 PART 5（16.6）：極點在左半平面才穩定、求 k 的範圍、振盪器；給 H(s) 找電路。課本 Example 16.13–16.16。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/app.css">
+<link rel="stylesheet" href="../shared/story.css">
+</head>
+<body data-subject="circuits" data-look="clean">
+<div class="topbar">
+  <div class="topbar-in">
+    <nav class="crumbs" aria-label="所在位置">
+      <a href="../index.html">主頁</a><span>›</span><a href="index.html">電路學</a><span>›</span><b>CH16 PART 5</b>
+    </nav>
+    <span class="spacer"></span>
+    <button class="btn" id="theme-btn" type="button" aria-label="切換明暗主題">明 / 暗</button>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="rail" aria-label="章節導覽">
+    <div class="rail-title">CH16 PART 5</div>
+    <ol>
+      <li><a href="#story-sec"><i>▶</i>故事模式（先看這個）</a></li>
+      <li><a href="#map"><i>00</i>課程地圖</a></li>
+      <li><a href="#stb"><i>16.6</i>穩定</a></li>
+      <li><a href="#syn"><i>16.6</i>網路合成</a></li>
+      <li><a href="#glossary"><i>★</i>名詞中英對照</a></li>
+      <li><a href="#quiz-sec"><i>✓</i>觀念小測驗</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <div class="hero">
+      <div class="eyebrow"><span class="part-tag">課本 CH16</span>Chapter 16 · Part 5 · 課本 p.737–744</div>
+      <h1>穩定與網路合成</h1>
+      <p class="sub">H(s) 的兩個用途。穩定：看極點在哪一邊，就知道電路會不會爆掉。合成：先決定要什麼 H(s)，再倒過來挑元件。</p>
+      <div class="hero-meta">
+        <span class="chip h">✓ 期末考範圍（14.4 ～ CH16、CH19 前半）</span>
+        <span class="chip">17 個畫面的故事模式</span>
+        <span class="chip">📘 課本 Example 4 題 ＋ Practice 4 題</span>
+        <span class="chip">2 個互動模組 ＋ 2 個可改數字例題</span>
+        <span class="chip">觀念填充 16 題 ＋ 10 題測驗</span>
+      </div>
+      <div class="lec-links"><a href="ch16-part4.html">← CH16 PART 4</a><a href="ch16-problems.html">CH16 章末練習題 →</a><a href="ch16-problems.html">✏️ CH16 章末練習題</a><a href="ch16-review.html">🧠 CH16 觀念填充總複習</a></div>
+    </div>
+
+    <section class="sec" id="story-sec">
+      <div class="eyebrow"><span class="part-tag">課本 CH16</span>Story mode · 先看這段，再往下讀</div>
+      <h2>17 個畫面看懂穩定與合成<span class="h2-en">THE STORY IN 17 SCENES</span></h2>
+      <p class="lede">點畫面（或往左滑）前進一步，點左邊四分之一退回一步；也可以按「自動播放」。</p>
+      <div id="story"></div>
+    </section>
+
+    <div class="sec-pick" id="sec-pick"></div>
+
+    <section class="sec" id="map">
+      <div class="eyebrow"><span class="part-tag">課本 CH16</span>Course map</div>
+      <h2>CH16 走到哪了<span class="h2-en">COURSE MAP</span></h2>
+      <p class="lede">CH16 最後一站。前面辛苦求的 H(s)，這裡拿來用。</p>
+      <div class="outline">
+        <div class="outline-row done"><code>16.1–16.2</code><b><a href="ch16-part1.html">電路元件搬到 s 域</a> <span style="color:var(--ink-3);font-weight:400">PART 1</span></b><span class="dot"></span></div>
+        <div class="outline-row done"><code>16.3</code><b><a href="ch16-part2.html">s 域電路分析</a> <span style="color:var(--ink-3);font-weight:400">PART 2</span></b><span class="dot"></span></div>
+        <div class="outline-row done"><code>16.4</code><b><a href="ch16-part3.html">轉移函數</a> <span style="color:var(--ink-3);font-weight:400">PART 3</span></b><span class="dot"></span></div>
+        <div class="outline-row done"><code>16.5</code><b><a href="ch16-part4.html">狀態變數</a> <span style="color:var(--ink-3);font-weight:400">PART 4</span></b><span class="dot"></span></div>
+        <div class="outline-row done"><code>16.6</code><b>穩定與網路合成 <span style="color:var(--ink-3);font-weight:400">← 這一頁</span></b><span class="dot"></span></div>
+      </div>
+      <div class="derive">
+        <h4>先複習（這一頁直接拿來用）</h4>
+        <ol>
+          <li><span class="d-eq">極點 −a → e<sup>−at</sup></span><div class="why">左邊的極點會衰減。</div></li>
+          <li><span class="d-eq">極點 −α ± jβ → e<sup>−αt</sup> 一邊晃</span><div class="why">實部管衰減、虛部管晃。</div></li>
+          <li><span class="d-eq hi">H(s) = <span class="fr"><span>N(s)</span><span>D(s)</span></span>，極點是 D(s) = 0 的根</span><p>穩不穩定只看分母。</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec" id="stb">
+      <div class="eyebrow"><span class="part-tag">課本 CH16</span>16.6.1 · Network Stability</div>
+      <h2>網路穩定<span class="h2-en">NETWORK STABILITY</span></h2>
+      <p class="lede">敲電路一下，最後會安靜下來，就叫<button class="tm" data-t="穩定">穩定</button>。只要看極點在哪一邊。</p>
+      <div class="eq">穩定　⇔　所有極點都在<b>左半平面</b>，而且 N(s) 的次數 &lt; D(s) 的次數</div>
+      <ul class="kp"><li>一個極點 → 一個 e 的次方。實部負 → 衰減；實部正 → 一直變大。</li><li>只要<b>有一個</b>極點在右邊，整個電路就不穩定。</li><li>極點剛好在 jω 軸 → 一直晃、大小不變，這就是<button class="tm" data-t="振盪器">振盪器</button>。</li><li>只有 R、L、C 的被動電路不會不穩定；有相依電源、運放才可能。</li><li>零點、輸入都不影響穩定。</li></ul>
+      <div class="derive">
+        <h4>為什麼看實部</h4>
+        <ol>
+          <li><span class="d-eq">H(s) = <span class="fr"><span>N(s)</span><span>(s + p<sub>1</sub>)(s + p<sub>2</sub>) ⋯</span></span> = <span class="fr"><span>k<sub>1</sub></span><span>s + p<sub>1</sub></span></span> + <span class="fr"><span>k<sub>2</sub></span><span>s + p<sub>2</sub></span></span> + ⋯</span><div class="why">拆成小分式。</div></li>
+          <li><span class="d-eq">h(t) = (k<sub>1</sub>e<sup>−p<sub>1</sub>t</sup> + k<sub>2</sub>e<sup>−p<sub>2</sub>t</sup> + ⋯)u(t)</span><div class="why">每塊變一個 e。</div></li>
+          <li><span class="d-eq hi">t → ∞ 要到 0 ⇒ 每個 p 的實部都要 &gt; 0，也就是極點 −p 在左邊</span><p>只要一塊爆掉，總和就爆掉。</p></li>
+        </ol>
+      </div>
+      <div class="derive">
+        <h4>走一次 Example 16.14：H = <span class="fr"><span>k</span><span>s<sup>2</sup> + s(4 − k) + 1</span></span></h4>
+        <ol>
+          <li><span class="d-eq">極點 = <span class="fr"><span>−(4 − k) ± <span class="rt">√<span class="sq">(4 − k)<sup>2</sup> − 4</span></span></span><span>2</span></span></span><div class="why">二次公式。</div></li>
+          <li><span class="d-eq">實部的正負由 −(4 − k) 決定</span><div class="why">根號裡比 (4 − k)<sup>2</sup> 小，翻不了盤。</div></li>
+          <li><span class="d-eq hi">k &lt; 4 穩定；k = 4 變成 <span class="fr"><span>4</span><span>s<sup>2</sup> + 1</span></span>，一直晃；k &gt; 4 不穩定</span><p>二次式 s<sup>2</sup> + bs + c 的口訣：<b>b、c 都要大於 0</b>。</p></li>
+        </ol>
+      </div>
+      <div class="bench">
+        <div class="bench-head"><h3>轉 k，看極點搬家</h3><span class="spacer"></span></div>
+        <div class="stage-wrap"><canvas id="cv-stb" aria-label="s 平面上的極點與脈衝響應"></canvas></div>
+        <div class="controls">
+          <div class="ctrl"><label for="st-k">k<output for="st-k"></output></label><input type="range" id="st-k" min="0.5" max="6" step="0.1" value="1"></div>
+        </div>
+        <dl class="readout">
+          <div><dt>H(s)</dt><dd id="st-h">—</dd></div>
+          <div><dt>極點</dt><dd id="st-p">—</dd></div>
+          <div><dt>結果</dt><dd id="st-r" style="color:var(--accent)">—</dd></div>
+        </dl>
+      </div>
+      <p class="note">k 從 1 慢慢拉到 6：極點先碰頭，再繞一圈跑到右邊。過了 k = 4 就爆了。</p>
+      <div id="ex-1613"></div>
+      <div class="howto">
+        <h4>「k 多少才穩定」</h4>
+        <ol>
+          <li>求 H(s)（或只求行列式 Δ）。</li>
+          <li>令分母 = 0，極點寫成 k 的式子。</li>
+          <li>一次式：極點 &lt; 0。二次式 s<sup>2</sup> + bs + c：b &gt; 0 且 c &gt; 0。</li>
+          <li>解不等式。剛好等於 0 的那個 k 就是振盪（或臨界）。</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>穩定的坑</h4>
+        <ul>
+          <li><span class="x">✗</span> 看零點判斷穩定。 <span class="o">✓ 看<b>極點</b>（分母）。</span></li>
+          <li><span class="x">✗</span> 兩個極點一左一右，算平均。 <span class="o">✓ 一個在右邊就不穩定。</span></li>
+          <li><span class="x">✗</span> 極點在 jω 軸也說穩定。 <span class="o">✓ h(t) 沒有趨近 0，不算穩定。</span></li>
+          <li><span class="x">✗</span> 分母最高次係數是負的就直接看。 <span class="o">✓ 先整理成 s<sup>2</sup> 係數是 1。</span></li>
+        </ul>
+      </div>
+      <div class="exbook" data-bank="__CH16EX" data-sec="16.6s"></div>
+      <div class="cf-wrap" id="cf-stb">
+        <h3>🧠 觀念填充 · 穩定（不用算，用選的）</h3>
+        <p>每格從下拉選單挑一個，按「對答案」看解釋。全部集中在 <a href="ch16-review.html">CH16 觀念填充總複習</a>。</p>
+        <div class="hw-list" data-bank="__CH16C" data-sec="stb"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="syn">
+      <div class="eyebrow"><span class="part-tag">課本 CH16</span>16.6.2 · Network Synthesis</div>
+      <h2>網路合成<span class="h2-en">NETWORK SYNTHESIS</span></h2>
+      <p class="lede">分析倒過來：先決定要的 H(s)，再找一個做得出來的電路。<button class="tm" data-t="網路合成">合成</button>的答案可以不只一個。</p>
+      <div class="eq">目標 H(s)　⇔　電路的 H(s)（R、L、C 用符號）　→　一項一項比係數</div>
+      <ul class="kp"><li>比係數之前，兩邊的 s<sup>2</sup> 係數都先變成 1。</li><li>未知數比條件多 → 題目會說「Choose R = …」，或自己挑一個。</li><li>被動合成用 R、L、C；主動合成用運放＋R、C，<b>不需要電感</b>。</li><li>運放題用導納寫比較快：電阻 1/R、電容 sC。</li></ul>
+      <div class="derive">
+        <h4>走一次 Example 16.15：H = <span class="fr"><span>10</span><span>s<sup>2</sup> + 3s + 10</span></span>，選 R = 5 Ω</h4>
+        <ol>
+          <li><span class="d-eq">電路的 H = <span class="fr"><span>1/LC</span><span>s<sup>2</sup> + s/RC + 1/LC</span></span></span><div class="why">L 串聯、R 和 C 並聯取輸出，分壓算出來。</div></li>
+          <li><span class="d-eq"><span class="fr"><span>1</span><span>RC</span></span> = 3 ⇒ C = <span class="fr"><span>1</span><span>15</span></span> F = 66.67 mF</span><div class="why">比 s 項。</div></li>
+          <li><span class="d-eq hi"><span class="fr"><span>1</span><span>LC</span></span> = 10 ⇒ L = 1.5 H</span><p>比常數項。</p></li>
+        </ol>
+      </div>
+      <div class="derive">
+        <h4>走一次 Example 16.16：用運放做二階低通</h4>
+        <ol>
+          <li><span class="d-eq"><span class="fr"><span>V<sub>o</sub></span><span>V<sub>s</sub></span></span> = <span class="fr"><span>Y<sub>1</sub>Y<sub>3</sub></span><span>Y<sub>1</sub>Y<sub>3</sub> + Y<sub>4</sub>(Y<sub>1</sub> + Y<sub>2</sub> + Y<sub>3</sub>)</span></span></span><div class="why">兩個節點的 KCL，正輸入端電壓 = V<sub>o</sub>。</div></li>
+          <li><span class="d-eq">分子要是常數 ⇒ Y<sub>1</sub>、Y<sub>3</sub> 用電阻，Y<sub>2</sub>、Y<sub>4</sub> 用電容</span><div class="why">二次式要兩個電容。</div></li>
+          <li><span class="d-eq"><span class="fr"><span>1</span><span>R<sub>1</sub>R<sub>2</sub>C<sub>1</sub>C<sub>2</sub></span></span> = 10<sup>6</sup>，<span class="fr"><span>R<sub>1</sub> + R<sub>2</sub></span><span>R<sub>1</sub>R<sub>2</sub>C<sub>1</sub></span></span> = 100</span><div class="why">跟目標比係數。</div></li>
+          <li><span class="d-eq hi">挑 R<sub>1</sub> = R<sub>2</sub> = 10 kΩ ⇒ C<sub>1</sub> = 2 μF、C<sub>2</sub> = 5 nF</span><p>先挑電阻，電容就跟著決定。</p></li>
+        </ol>
+      </div>
+      <div class="bench">
+        <div class="bench-head"><h3>挑元件對準目標 H = 10/(s² + 3s + 10)</h3><span class="spacer"></span></div>
+        <div class="stage-wrap"><canvas id="cv-syn" aria-label="目標脈衝響應與你的電路"></canvas></div>
+        <div class="controls">
+          <div class="ctrl"><label for="sy-R">R<output for="sy-R"></output></label><input type="range" id="sy-R" min="1" max="20" step="1" value="5"></div>
+          <div class="ctrl"><label for="sy-C">C<output for="sy-C"></output></label><input type="range" id="sy-C" min="10" max="300" step="3.3333" value="200"></div>
+          <div class="ctrl"><label for="sy-L">L<output for="sy-L"></output></label><input type="range" id="sy-L" min="0.1" max="4" step="0.05" value="0.5"></div>
+        </div>
+        <dl class="readout">
+          <div><dt>你的 H(s)</dt><dd id="sy-h">—</dd></div>
+          <div><dt>結果</dt><dd id="sy-r" style="color:var(--accent)">—</dd></div>
+        </dl>
+      </div>
+      <p class="note">先調 C 讓 s 項變 3，再調 L 讓常數變 10。換一個 R 重來一次：還是做得到，元件不同而已。</p>
+      <div id="ex-1615"></div>
+      <div class="howto">
+        <h4>合成的步驟</h4>
+        <ol>
+          <li>用符號求出電路的 H(s)。</li>
+          <li>兩邊的 s 最高次係數變成 1。</li>
+          <li>一項一項比：s 項、常數項、分子。</li>
+          <li>未知數太多就先挑一個，再解其他的。</li>
+          <li>代回去檢查。</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>合成的坑</h4>
+        <ul>
+          <li><span class="x">✗</span> H 的分母是 LCs<sup>2</sup> + … 就直接比。 <span class="o">✓ 先同除 LC。</span></li>
+          <li><span class="x">✗</span> 1/RC = 3 算成 RC = 3。 <span class="o">✓ RC = 1/3。</span></li>
+          <li><span class="x">✗</span> 答案跟同學不一樣就以為錯。 <span class="o">✓ 挑的 R 不同，L、C 就不同，代回 H 對就好。</span></li>
+          <li><span class="x">✗</span> 單位寫錯：0.0667 F 寫 66.7 μF。 <span class="o">✓ 0.0667 F = 66.7 <b>m</b>F。</span></li>
+        </ul>
+      </div>
+      <div class="exbook" data-bank="__CH16EX" data-sec="16.6y"></div>
+      <div class="cf-wrap" id="cf-syn">
+        <h3>🧠 觀念填充 · 網路合成（不用算，用選的）</h3>
+        <p>每格從下拉選單挑一個，按「對答案」看解釋。全部集中在 <a href="ch16-review.html">CH16 觀念填充總複習</a>。</p>
+        <div class="hw-list" data-bank="__CH16C" data-sec="syn"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="glossary">
+      <div class="eyebrow"><span class="part-tag">課本 CH16</span>Glossary · 中英對照</div>
+      <h2>名詞中英對照表<span class="h2-en">GLOSSARY</span></h2>
+      <div class="glossary">
+        <div class="gl-row"><b>中文</b><span>English</span><code>符號</code></div>
+        <div class="gl-row"><b>穩定</b><span>stable</span><code>極點在左半平面</code></div>
+        <div class="gl-row"><b>不穩定</b><span>unstable</span><code>極點在右半平面</code></div>
+        <div class="gl-row"><b>有界</b><span>bounded</span><code>—</code></div>
+        <div class="gl-row"><b>極點</b><span>pole</span><code>D(s) = 0</code></div>
+        <div class="gl-row"><b>零點</b><span>zero</span><code>N(s) = 0</code></div>
+        <div class="gl-row"><b>振盪器</b><span>oscillator</span><code>極點 ±jω<sub>0</sub></code></div>
+        <div class="gl-row"><b>主動濾波器</b><span>active filter</span><code>運放＋R、C</code></div>
+        <div class="gl-row"><b>網路合成</b><span>network synthesis</span><code>H(s) → 電路</code></div>
+        <div class="gl-row"><b>被動實現</b><span>passive realization</span><code>R、L、C</code></div>
+        <div class="gl-row"><b>主動實現</b><span>active realization</span><code>運放</code></div>
+      </div>
+    </section>
+
+    <section class="sec" id="quiz-sec">
+      <div class="eyebrow"><span class="part-tag">課本 CH16</span>自我檢查</div>
+      <h2>觀念小測驗<span class="h2-en">QUIZ · 中英對照</span></h2>
+      <p class="lede">10 題，中英對照。</p>
+      <div class="quiz" id="quiz"></div>
+    </section>
+
+    <footer class="foot">
+      <p>教材依據：Alexander &amp; Sadiku, <em>Fundamentals of Electric Circuits</em>, Chapter 16，16.6 Applications、16.7 Summary（使用者 12/31 提供）。</p>
+      <p><a href="ch16-part4.html">← CH16 PART 4</a>　｜　<a href="index.html">回電路學首頁</a>　｜　<a href="ch16-problems.html">CH16 章末練習題 →</a></p>
+    </footer>
+  </main>
+</div>
+<script src="../shared/app.js"></script>
+<script src="../shared/terms.js"></script>
+<script src="assets/ch15-dict.js"></script>
+<script src="assets/ch16-dict.js"></script>
+<script src="../shared/schem.js"></script>
+<script src="../shared/story.js"></script>
+<script src="assets/ch12-kit.js"></script>
+<script src="assets/ch15-kit.js"></script>
+<script src="assets/ch16-kit.js"></script>
+<script src="assets/ch16-ex.js"></script>
+<script src="assets/prob-story.js"></script>
+<script src="../shared/exbook.js"></script>
+<script src="assets/ch16-concept.js"></script>
+<script src="../shared/hw.js"></script>
+<script>
+__EXB.picker(document.getElementById('sec-pick'), [
+  { id: 'stb', no: '16.6', name: '穩定', count: '例 2 · 練 2' },
+  { id: 'syn', no: '16.6', name: '網路合成', count: '例 2 · 練 2' }
+], { key: 'ch16-part5', alwaysAll: ['map', 'glossary', 'quiz-sec'] });
+</script>
+<script src="assets/ch12.js"></script>
+<script src="assets/ch15-bench.js"></script>
+<script src="assets/ch16-part5.js"></script>
+<script src="../shared/live.js"></script>
+<script src="assets/ch16-live.js"></script>
+<script src="assets/ch16-part5-story.js"></script>
+<script src="../shared/sync.js"></script>
+<script src="../shared/annot.js"></script>
+<script src="../shared/track.js"></script>
+</body>
+</html>
