@@ -20,6 +20,8 @@
 - 互感、變壓器電路圖用 `circuits/assets/ch13-kit.js`（`__K13.xf(x, y1, y2, {d1, d2, M, n, l1, l2})` 一組耦合線圈，`n` 有值就畫鐵心；`arcM`、`arc2` 互感弧）；故事用 `ch13-skit.js`（`__S13`）。點的位置一定要放大原圖確認再畫。
 - 例題圖解故事：bank 設 `autoAll: true`，`prob-story.js` 會替 Example／Practice 全部自動產生（CH13EX、CH14EX）。
 - **CH14 14.4～14.12（12/15，使用者「照之前的做法」）**：`ch14-part2～5.html`（波德圖／共振／濾波器／尺度變換與應用，故事 `ch14-part2～5-story.js`、例題 `ch14-ex2～5.js`、互動 `ch14-part2～5.js`、填充 `ch14-concept.js`（`__CH14C` name `ch14c`，72 題）＋總複習 `ch14-review.html`）；`ch14-problems.html` 擴成整章 80 題（`ch14-prob2～4.js`）。波德圖一律用 `assets/ch14-bode.js`（`__BD.fig`）；詳解步驟 `eq` 放圖時，`prob-story.js` 會自己做成放大的一幕。14.10 PSpice、14.11 MATLAB 不做。勘誤見 `circuits/docs/CONTENT_MAP.md`。**小考衝刺 `ch14-quiz.html`（使用者 12/16：明早 9:00 小考、還沒讀、通宵）**：今晚時間表（打勾存 `__SYNC` `circuits_ch14-quiz`）＋六種題型（公式卡、寫法、最常錯、`exbook` 用新屬性 `data-ids="id,id"` 挑 Example 與章末題）＋早上看的公式；產生器 scratchpad `genq.py`。
+- **期末考範圍（使用者 12/23）：14.4 ～ CH15**。標示 `<span class="chip h">✓ 期末考範圍（14.4 ～ CH15）</span>` 在 `ch14-part2～5`、`ch14-review`、`ch14-problems`、CH15 各頁、電路學首頁。
+- **CH15（12/23，使用者「照 14 章的一樣」）**：`ch15-part1～4.html`、`ch15-review.html`、`ch15-problems.html`；檔名、工具、勘誤見 `circuits/docs/CONTENT_MAP.md`「CH15」。題庫用 `__L15.M` 簡寫（`e^{-2t}`、`[[上|下]]`），不要手寫 `<sup>`。
 - 章末題照舊規則：e⁷d、＃ML、小筆電圖示的不做（使用者 11/5 再確認一次，即使 ML 題很多）。
 - **不考的節（使用者 11/8）：12.9、12.10、13.8、13.9 不考、不用看、練習不用寫**。做法：`<section class="sec skip-sec">`（CSS `::before` 橫幅＋內容變淡，不動 DOM、筆跡不移位）、eyebrow 加 `<span class="scope-no">⛔ 不考，不用看</span>`、側欄連結加 `<em class="rail-skip">不考</em>`；已標：`ch12-part4`（整頁，hero 有 `.skip-chip`）、`ch12-problems #p1210`、`ch12-review #r129 #r1210`、`ch13-part3 #app`（故事在 Example 13.12 後插「⛳ 考試範圍到這裡」）、`ch13-problems #p139`、`ch13-review #r139`。13.8 本來就沒做。
 
@@ -31,3 +33,6 @@
 - 影片（電子大小事）學來的手法：`__Story` 的 `stamp`（右上角章節章）、`dots(d, key, 'ac'|'slow')` 流動電流點、同一張圖用 `mv` 縮小移到旁邊給計算卡空間。共用工具 `circuits/assets/rv-kit.js`（`__RV`：`el r/c/l`、`bat`、`batH`、`vac`、`isrc`（`down`）、`dsrc`、`loopA`、`ladder`、`strike`、`curve`、`axes`）。
 - 電路學首頁：課程地圖故事（`assets/map-story.js`）＋一章一張卡；多頁的章（CH11、CH12）用 `details.chap-fold` 摺疊卡，點開才列出各頁（`a.chap.mini`）。章節階梯／上一章下一章在 `assets/rv-nav.js`。
 
+## 「會動」的故事（12/29 起）
+
+- 做法：`.claude/skills/live-story/SKILL.md`；零件 `shared/live.js`。已改：CH14 PART 2～5、CH15 PART 1～4（＝期末考範圍 14.4 之後全部）。還是舊版：CH1～CH13、CH14 PART 1、各章「例題圖解故事」（使用者沒要求，不動）。

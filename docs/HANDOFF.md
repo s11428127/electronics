@@ -16,6 +16,17 @@
 - 發佈方式：`Artifact` publish，`file_path = /home/user/electronics/index.html`，`root = /home/user/electronics`，`files` 帶改過的檔，**不要傳 `capabilities`**。若被擋「未讀過的檔」，用 `git show <上次發佈的 commit>:<檔> | sha256sum` 對過後用 `overwrite_unread`。
 - 本機測試：`cd /home/user/electronics && (setsid nohup npx http-server -p 8099 -s . >/dev/null 2>&1 &); sleep 4`，用 Playwright 在 320／390／680／1180 四寬度檢查（沒有 console 錯誤、沒有水平捲動）。上一個對話的 scratchpad 腳本（`vp.js` 等）**可能已經不在**，要用就重寫。
 
+## 12/29：故事模式改「會動」版（電路學期末範圍全部做完）
+
+- **三科的故事模式都改成「會動」版**，做法在 `.claude/skills/live-story/SKILL.md`（舊規格已蓋掉）。
+- 電路學期末範圍（CH14 PART 2～5、CH15 PART 1～4）已全部改完並更新網站（`claude/vibrant-gauss-oglenc`）；**電子學、工程數學由各自的對話改**，先改考試範圍。
+
+## 12/23：電路學 CH15（分支 `claude/vibrant-gauss-oglenc`）
+
+- 新增 `circuits/ch15-part1～4.html`、`ch15-review.html`、`ch15-problems.html`，首頁卡片、錯題本、CH14 期末範圍標示都改好。這個分支已包含 `claude/jolly-tesla-92d4pj` 到 `2a31ec0` 的內容；**那個分支同時在做電子學 CH4**，兩邊之後要合併。
+- 發佈時只上傳 `circuits/` 改過的檔，沒有動 `shared/` 和主頁。
+- `prob-story.js`：攤平的分數後面直接黏字時自動加括號（½t² 不再變成 1/2t²）；`types-story.js` 字幕保留上下標、沒有說明時顯示算式。
+
 ## 12/24 做完的事（分支 `claude/vibrant-johnson-msqg1s`）
 
 - **工程數學期末（考試 1/11）傅立葉**：`engineering-math/fourier1～4.html`＋`final.html`（老師例題 14 題＋仿題 11 題），檔案說明與筆記勘誤在 `engineering-math/docs/CONTENT_MAP.md`。使用者說考古題＝老師上課例題；拉普拉斯只整理公式。
@@ -27,19 +38,14 @@
 - **電路學 CH14（14.4～14.12）**：`circuits/ch14-part2～5.html`（故事、推導、互動、Example／Practice）、`ch14-review.html`（觀念填充 72 題）、`ch14-problems.html`（章末題擴成整章 80 題，`ch14-prob2～4.js`）、波德圖工具 `assets/ch14-bode.js`。首頁卡片、錯題本、`circuits/docs/CONTENT_MAP.md` 都更新過。
 - **CH14 小考衝刺頁** `circuits/ch14-quiz.html`（12/17 早上 9:00 小考用，時間表可打勾）。exbook 新增 `data-ids="id,id"` 屬性可以挑指定題目。產生器腳本當時在 scratchpad（`genq.py`），**已不保證存在**，之後直接改 HTML。
 - `prob-story.js`：分數、根號在故事計算卡攤平成 `(a)/(b)`、`√(x)`；詳解某一步的 `eq` 是 `<svg>`（波德圖）時自成一幕放大。
+- **`CLAUDE.md`「故事模式」再壓縮**（12/20）：補課／實物／題目先／名詞配圖的案例原文搬到 `docs/NOTES-story-history.md` 檔尾，`CLAUDE.md` 每條留一句規則（該節 2.8k → 2.0k 字元，已比對原文每一行都還在）。
 - **`CLAUDE.md` 精簡**：61.7k → 32k 字元，各科歷史原文搬到 `docs/NOTES-*.md`（沒刪內容，已驗證每一行都還在），`CLAUDE.md` 最上面有目錄。
 
 ## 待辦
 
-1. **再壓縮 `CLAUDE.md` 的「故事模式」一節（目前約 5.8k 字元）**（使用者 12/20 要求）。做法：只把「某天使用者說了什麼、當時怎麼補」的案例敘述搬到 `docs/NOTES-story-history.md`（原文照搬），`CLAUDE.md` 每條只留一句規則。建議搬的條目：
-   - 「使用者說某一步之後聽不懂：先補課」的例子清單
-   - 「講接法、電路結構要先講實物」
-   - 「題目先」（CH12 PART 2 案例）
-   - 「名詞一定要配圖」（CH12 名詞圖鑑案例）
-   - 「版面實測」座標細節可留，但可壓成兩行
-   留下的規則務必保留：scene／step 結構、viewBox 與 y 範圍、視覺語彙、`lattice()` 的坑、`<`／`>` 要寫 `&lt;&gt;`、下標寫法、難度要淺、字幕一句話。做完用 python 比對「原文每一行都在 `CLAUDE.md` 或 `docs/`」。
-2. **CH14 勘誤請使用者確認**（列在 `circuits/docs/CONTENT_MAP.md`「CH14 14.4～14.12」）：Example 14.5 的 dB 少負號、圖 14.26 圖說、式 14.75 下標、PP 14.13 C₁C₂ 對調、Ex 14.12 的 Rᵢ、圖 14.48(b) mH、IF 445→455 kHz、Problem 14.82 轉角 0.5 rad/s、Problem 14.98 數字不吻合。
-3. **12/17 小考結果不知道**，有需要再問；老師沒說考哪一型，衝刺頁涵蓋六種題型。
+0. **CH15 勘誤請使用者確認**（`circuits/docs/CONTENT_MAP.md`「CH15」）；期末如果還考 CH16，等使用者說。
+1. **CH14 勘誤請使用者確認**（列在 `circuits/docs/CONTENT_MAP.md`「CH14 14.4～14.12」）：Example 14.5 的 dB 少負號、圖 14.26 圖說、式 14.75 下標、PP 14.13 C₁C₂ 對調、Ex 14.12 的 Rᵢ、圖 14.48(b) mH、IF 445→455 kHz、Problem 14.82 轉角 0.5 rad/s、Problem 14.98 數字不吻合。
+2. **12/17 小考結果不知道**，有需要再問；老師沒說考哪一型，衝刺頁涵蓋六種題型。
 
 ## 使用者偏好（口頭說過的，部分已在 CLAUDE.md）
 

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CH15 觀念填充總複習</title>
+<meta name="description" content="電路學 CH15 拉普拉斯轉換觀念填充 64 題，用選的、不用計算，中英對照。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/app.css">
+<link rel="stylesheet" href="../shared/story.css">
+</head>
+<body data-subject="circuits" data-look="clean">
+<div class="topbar">
+  <div class="topbar-in">
+    <nav class="crumbs" aria-label="所在位置">
+      <a href="../index.html">主頁</a><span>›</span><a href="index.html">電路學</a><span>›</span><b>CH15 觀念填充</b>
+    </nav>
+    <span class="spacer"></span>
+    <button class="btn" id="theme-btn" type="button" aria-label="切換明暗主題">明 / 暗</button>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="rail" aria-label="章節導覽">
+    <div class="rail-title">CH15 觀念填充</div>
+    <ol>
+      <li><a href="#rdef"><i>15.2</i>定義</a></li>
+      <li><a href="#rprA"><i>15.3</i>基本性質</a></li>
+      <li><a href="#rprB"><i>15.3</i>週期、初值終值</a></li>
+      <li><a href="#rivA"><i>15.4</i>單極點</a></li>
+      <li><a href="#rivB"><i>15.4</i>重極點、複數極點</a></li>
+      <li><a href="#rcvA"><i>15.5</i>摺積觀念</a></li>
+      <li><a href="#rcvB"><i>15.5</i>圖解摺積</a></li>
+      <li><a href="#rode"><i>15.6</i>微積分方程</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <div class="hero">
+      <div class="eyebrow">Chapter 15 · Concept review</div>
+      <h1>CH15 觀念填充總複習</h1>
+      <p class="sub">拉普拉斯轉換整章，每一小節 8 題，全部用選的、不用算。題目中文在上、英文在下。</p>
+      <div class="hero-meta">
+        <span class="chip h">✓ 期末考範圍（14.4 ～ CH15）</span>
+        <span class="chip">64 題</span>
+        <span class="chip">自編練習</span>
+      </div>
+      <div class="lec-links"><a href="ch15-part1.html">PART 1 定義、性質</a><a href="ch15-part2.html">PART 2 反轉換</a><a href="ch15-part3.html">PART 3 摺積</a><a href="ch15-part4.html">PART 4 解方程</a><a href="ch15-problems.html">✏️ 章末練習題</a></div>
+      <div class="hw-tools-slot"></div>
+    </div>
+
+    <div class="sec-pick" id="sec-pick"></div>
+
+    <section class="sec" id="rdef">
+      <div class="eyebrow">15.2 · 自編練習</div>
+      <h2>定義<span class="h2-en">DEFINITION</span></h2>
+      <p class="lede">8 題。忘了就回去看 <a href="ch15-part1.html#def">講解</a>。</p>
+      <div class="hw-list" data-bank="__CH15C" data-sec="def"></div>
+    </section>
+    <section class="sec" id="rprA">
+      <div class="eyebrow">15.3 · 自編練習</div>
+      <h2>基本性質<span class="h2-en">PROPERTIES</span></h2>
+      <p class="lede">8 題。忘了就回去看 <a href="ch15-part1.html#prop">講解</a>。</p>
+      <div class="hw-list" data-bank="__CH15C" data-sec="prA"></div>
+    </section>
+    <section class="sec" id="rprB">
+      <div class="eyebrow">15.3 · 自編練習</div>
+      <h2>週期、初值終值<span class="h2-en">PERIODICITY · LIMITS</span></h2>
+      <p class="lede">8 題。忘了就回去看 <a href="ch15-part1.html#perd">講解</a>。</p>
+      <div class="hw-list" data-bank="__CH15C" data-sec="prB"></div>
+    </section>
+    <section class="sec" id="rivA">
+      <div class="eyebrow">15.4 · 自編練習</div>
+      <h2>單極點<span class="h2-en">SIMPLE POLES</span></h2>
+      <p class="lede">8 題。忘了就回去看 <a href="ch15-part2.html#simple">講解</a>。</p>
+      <div class="hw-list" data-bank="__CH15C" data-sec="ivA"></div>
+    </section>
+    <section class="sec" id="rivB">
+      <div class="eyebrow">15.4 · 自編練習</div>
+      <h2>重極點、複數極點<span class="h2-en">REPEATED · COMPLEX</span></h2>
+      <p class="lede">8 題。忘了就回去看 <a href="ch15-part2.html#multi">講解</a>。</p>
+      <div class="hw-list" data-bank="__CH15C" data-sec="ivB"></div>
+    </section>
+    <section class="sec" id="rcvA">
+      <div class="eyebrow">15.5 · 自編練習</div>
+      <h2>摺積觀念<span class="h2-en">CONVOLUTION</span></h2>
+      <p class="lede">8 題。忘了就回去看 <a href="ch15-part3.html#conv">講解</a>。</p>
+      <div class="hw-list" data-bank="__CH15C" data-sec="cvA"></div>
+    </section>
+    <section class="sec" id="rcvB">
+      <div class="eyebrow">15.5 · 自編練習</div>
+      <h2>圖解摺積<span class="h2-en">GRAPHICAL CONVOLUTION</span></h2>
+      <p class="lede">8 題。忘了就回去看 <a href="ch15-part3.html#graph">講解</a>。</p>
+      <div class="hw-list" data-bank="__CH15C" data-sec="cvB"></div>
+    </section>
+    <section class="sec" id="rode">
+      <div class="eyebrow">15.6 · 自編練習</div>
+      <h2>微積分方程<span class="h2-en">INTEGRODIFFERENTIAL</span></h2>
+      <p class="lede">8 題。忘了就回去看 <a href="ch15-part4.html#ode">講解</a>。</p>
+      <div class="hw-list" data-bank="__CH15C" data-sec="ode"></div>
+    </section>
+
+    <footer class="foot">
+      <p>自編練習，題目依據 Alexander &amp; Sadiku, <em>Fundamentals of Electric Circuits</em>, Chapter 15。</p>
+    </footer>
+  </main>
+</div>
+<script src="../shared/app.js"></script>
+<script src="../shared/terms.js"></script>
+<script src="assets/ch15-dict.js"></script>
+<script src="assets/ch15-kit.js"></script>
+<script src="assets/ch15-concept.js"></script>
+<script src="../shared/hw.js"></script>
+<script src="../shared/exbook.js"></script>
+<script>
+__EXB.picker(document.getElementById('sec-pick'), [{"id":"rdef","no":"15.2","name":"定義","count":"8 題"},{"id":"rprA","no":"15.3","name":"基本性質","count":"8 題"},{"id":"rprB","no":"15.3","name":"週期、初值終值","count":"8 題"},{"id":"rivA","no":"15.4","name":"單極點","count":"8 題"},{"id":"rivB","no":"15.4","name":"重極點、複數極點","count":"8 題"},{"id":"rcvA","no":"15.5","name":"摺積觀念","count":"8 題"},{"id":"rcvB","no":"15.5","name":"圖解摺積","count":"8 題"},{"id":"rode","no":"15.6","name":"微積分方程","count":"8 題"}], { key: 'ch15-review' });
+(function () {
+  'use strict';
+  const links = Array.prototype.slice.call(document.querySelectorAll('.rail a[href^="#"]'));
+  const map = new Map();
+  links.forEach(a => { const s = document.getElementById(a.getAttribute('href').slice(1)); if (s) map.set(s, a); });
+  const io = new IntersectionObserver(es => {
+    es.forEach(en => { if (en.isIntersecting) { links.forEach(l => l.classList.remove('on')); map.get(en.target).classList.add('on'); } });
+  }, { rootMargin: '-84px 0px -62% 0px', threshold: 0 });
+  map.forEach((a, s) => io.observe(s));
+  const btn = document.getElementById('theme-btn');
+  if (btn) btn.addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme');
+    const isDark = cur ? cur === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    try { localStorage.setItem('ee-theme', isDark ? 'light' : 'dark'); } catch (e) {}
+  });
+  try { const t = localStorage.getItem('ee-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+})();
+</script>
+<script src="../shared/sync.js"></script>
+<script src="../shared/annot.js"></script>
+<script src="../shared/track.js"></script>
+</body>
+</html>
