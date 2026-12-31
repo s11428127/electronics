@@ -9,7 +9,7 @@
    ============================================================ */
 (function () {
   'use strict';
-  const BANKS = ['__CH11PB', '__CH12PB', '__CH13PB', '__CH14PB', '__CH15PB', '__CH16PB', '__CH13EX', '__CH14EX', '__CH15EX', '__CH16EX'];
+  const BANKS = ['__CH11PB', '__CH12PB', '__CH13PB', '__CH14PB', '__CH15PB', '__CH16PB', '__CH19PB', '__CH13EX', '__CH14EX', '__CH15EX', '__CH16EX', '__CH19EX'];
   const K = () => window.__K12;
 
   /* SVG 文字：只留 <sub>、<sup>，其他標籤拿掉 */

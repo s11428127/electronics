@@ -155,4 +155,4 @@ node tools/live-check.js <頁面> <資料夾2> dark 3,7,12                 # 深
 
 - 只傳改過的檔（故事 js、改了 script 的 html；`shared/live.js` 有改才傳）。發佈前先確認線上那幾個檔沒有被別的對話改過。
 - 做完在該科 `docs/NOTES-*.md` 記一行：哪幾頁已改成會動版、用了什麼特別的零件。
-- 科目狀態：電路學 CH14 PART 2～5、CH15 全部；工程數學期末 `fourier1～4`（零件 `engineering-math/assets/fourier-live.js`）；其餘電子學、工程數學由各自的對話改，順序問使用者（先改考試範圍）。
+- 科目狀態：電路學 CH14 PART 2～5、CH15 全部、CH16 全部（零件 `circuits/assets/ch16-live.js`）、CH19 PART 1～4（零件 `ch19-live.js`）；工程數學期末 `fourier1～4`（零件 `engineering-math/assets/fourier-live.js`）；其餘電子學、工程數學由各自的對話改，順序問使用者（先改考試範圍）。

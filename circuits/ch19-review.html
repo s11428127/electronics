@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CH19 觀念填充總複習</title>
+<meta name="description" content="電路學 CH19 觀念填充總複習：每一小節 8 題，用選的，不用計算，中英對照。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/app.css">
+<link rel="stylesheet" href="../shared/story.css">
+</head>
+<body data-subject="circuits" data-look="clean">
+<div class="topbar">
+  <div class="topbar-in">
+    <nav class="crumbs" aria-label="所在位置">
+      <a href="../index.html">主頁</a><span>›</span><a href="index.html">電路學</a><span>›</span><b>CH19 觀念填充</b>
+    </nav>
+    <span class="spacer"></span>
+    <button class="btn" id="theme-btn" type="button" aria-label="切換明暗主題">明 / 暗</button>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="rail" aria-label="章節導覽">
+    <div class="rail-title">CH19 觀念填充</div>
+    <ol>
+      <li><a href="#rz"><i>19.2</i>z 參數</a></li>
+      <li><a href="#ry"><i>19.3</i>y 參數</a></li>
+      <li><a href="#rh"><i>19.4</i>h、g 參數</a></li>
+      <li><a href="#rT"><i>19.5</i>傳輸參數</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <div class="hero">
+      <div class="eyebrow">Chapter 19 · Concept review</div>
+      <h1>CH19 觀念填充總複習</h1>
+      <p class="sub">雙埠網路前半（19.1～19.5），每一小節 8 題，全部用選的、不用算。題目中文在上、英文在下。</p>
+      <div class="hero-meta">
+        <span class="chip h">✓ 期末考範圍（14.4 ～ CH16、CH19 前半）</span>
+        <span class="chip">32 題</span>
+        <span class="chip">自編練習</span>
+      </div>
+      <div class="lec-links"><a href="ch19-part1.html">PART 1 z</a><a href="ch19-part2.html">PART 2 y</a><a href="ch19-part3.html">PART 3 h、g</a><a href="ch19-part4.html">PART 4 ABCD</a><a href="ch19-problems.html">✏️ 章末練習題</a></div>
+      <div class="hw-tools-slot"></div>
+    </div>
+
+    <div class="sec-pick" id="sec-pick"></div>
+
+    <section class="sec" id="rz">
+      <div class="eyebrow">19.2 · 自編練習</div>
+      <h2>z 參數<span class="h2-en">IMPEDANCE PARAMETERS</span></h2>
+      <p class="lede">8 題。忘了就回去看 <a href="ch19-part1.html#zp">講解</a>。</p>
+      <div class="hw-list" data-bank="__CH19C" data-sec="z"></div>
+    </section>
+    <section class="sec" id="ry">
+      <div class="eyebrow">19.3 · 自編練習</div>
+      <h2>y 參數<span class="h2-en">ADMITTANCE PARAMETERS</span></h2>
+      <p class="lede">8 題。忘了就回去看 <a href="ch19-part2.html#yp">講解</a>。</p>
+      <div class="hw-list" data-bank="__CH19C" data-sec="y"></div>
+    </section>
+    <section class="sec" id="rh">
+      <div class="eyebrow">19.4 · 自編練習</div>
+      <h2>h、g 參數<span class="h2-en">HYBRID PARAMETERS</span></h2>
+      <p class="lede">8 題。忘了就回去看 <a href="ch19-part3.html#hp">講解</a>。</p>
+      <div class="hw-list" data-bank="__CH19C" data-sec="h"></div>
+    </section>
+    <section class="sec" id="rT">
+      <div class="eyebrow">19.5 · 自編練習</div>
+      <h2>傳輸參數<span class="h2-en">TRANSMISSION PARAMETERS</span></h2>
+      <p class="lede">8 題。忘了就回去看 <a href="ch19-part4.html#tp">講解</a>。</p>
+      <div class="hw-list" data-bank="__CH19C" data-sec="T"></div>
+    </section>
+
+    <footer class="foot">
+      <p>自編練習，題目依據 Alexander &amp; Sadiku, <em>Fundamentals of Electric Circuits</em>, Chapter 19。</p>
+    </footer>
+  </main>
+</div>
+<script src="../shared/app.js"></script>
+<script src="../shared/terms.js"></script>
+<script src="assets/ch16-dict.js"></script>
+<script src="assets/ch19-dict.js"></script>
+<script src="../shared/schem.js"></script>
+<script src="assets/ch15-kit.js"></script>
+<script src="assets/ch16-kit.js"></script>
+<script src="assets/ch19-concept.js"></script>
+<script src="../shared/hw.js"></script>
+<script src="../shared/exbook.js"></script>
+<script>
+__EXB.picker(document.getElementById('sec-pick'), [
+  { id: 'rz', no: '19.2', name: 'z 參數', count: '8 題' },
+  { id: 'ry', no: '19.3', name: 'y 參數', count: '8 題' },
+  { id: 'rh', no: '19.4', name: 'h、g 參數', count: '8 題' },
+  { id: 'rT', no: '19.5', name: '傳輸參數', count: '8 題' }
+], { key: 'ch19-review' });
+</script>
+<script src="assets/ch12.js"></script>
+<script src="../shared/sync.js"></script>
+<script src="../shared/annot.js"></script>
+<script src="../shared/track.js"></script>
+</body>
+</html>

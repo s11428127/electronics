@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>y 參數</title>
+<meta name="description" content="電路學 CH19 PART 2（19.3）：y（導納）參數，短路測；Π 型直接讀；有相依電源怎麼求。課本 Example 19.3–19.4。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/app.css">
+<link rel="stylesheet" href="../shared/story.css">
+</head>
+<body data-subject="circuits" data-look="clean">
+<div class="topbar">
+  <div class="topbar-in">
+    <nav class="crumbs" aria-label="所在位置">
+      <a href="../index.html">主頁</a><span>›</span><a href="index.html">電路學</a><span>›</span><b>CH19 PART 2</b>
+    </nav>
+    <span class="spacer"></span>
+    <button class="btn" id="theme-btn" type="button" aria-label="切換明暗主題">明 / 暗</button>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="rail" aria-label="章節導覽">
+    <div class="rail-title">CH19 PART 2</div>
+    <ol>
+      <li><a href="#story-sec"><i>▶</i>故事模式（先看這個）</a></li>
+      <li><a href="#map"><i>00</i>課程地圖</a></li>
+      <li><a href="#yp"><i>19.3</i>y 參數</a></li>
+      <li><a href="#glossary"><i>★</i>名詞中英對照</a></li>
+      <li><a href="#quiz-sec"><i>✓</i>觀念小測驗</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <div class="hero">
+      <div class="eyebrow"><span class="part-tag">課本 CH19</span>Chapter 19 · Part 2 · 課本 p.857–860</div>
+      <h1>y 參數</h1>
+      <p class="sub">放空量不到的盒子，就用一條線短路。Π 型電路用這組最快。</p>
+      <div class="hero-meta">
+        <span class="chip h">✓ 期末考範圍（14.4 ～ CH16、CH19 前半）</span>
+        <span class="chip">17 個畫面的故事模式</span>
+        <span class="chip">📘 課本 Example 2 題 ＋ Practice 2 題</span>
+        <span class="chip">1 個互動模組 ＋ 2 個可改數字例題</span>
+        <span class="chip">觀念填充 8 題 ＋ 10 題測驗</span>
+      </div>
+      <div class="lec-links"><a href="ch19-part1.html">← CH19 PART 1</a><a href="ch19-part3.html">CH19 PART 3 →</a><a href="ch19-problems.html">✏️ CH19 章末練習題</a><a href="ch19-review.html">🧠 CH19 觀念填充總複習</a></div>
+    </div>
+
+    <section class="sec" id="story-sec">
+      <div class="eyebrow"><span class="part-tag">課本 CH19</span>Story mode · 先看這段，再往下讀</div>
+      <h2>17 個畫面看懂 y 參數<span class="h2-en">THE STORY IN 17 SCENES</span></h2>
+      <p class="lede">點畫面（或往左滑）前進一步，點左邊四分之一退回一步；也可以按「自動播放」。</p>
+      <div id="story"></div>
+    </section>
+
+    <div class="sec-pick" id="sec-pick"></div>
+
+    <section class="sec" id="map">
+      <div class="eyebrow"><span class="part-tag">課本 CH19</span>Course map</div>
+      <h2>CH19 走到哪了<span class="h2-en">COURSE MAP</span></h2>
+      <p class="lede">z 是給電流問電壓，y 是給電壓問電流。做法一模一樣，只是開路換成短路。</p>
+      <div class="outline">
+        <div class="outline-row done"><code>19.1–19.2</code><b><a href="ch19-part1.html">z 參數（開路）</a> <span style="color:var(--ink-3);font-weight:400">PART 1</span></b><span class="dot"></span></div>
+        <div class="outline-row done"><code>19.3</code><b>y 參數（短路） <span style="color:var(--ink-3);font-weight:400">← 這一頁</span></b><span class="dot"></span></div>
+        <div class="outline-row"><code>19.4</code><b><a href="ch19-part3.html">h、g 參數（混合）</a> <span style="color:var(--ink-3);font-weight:400">PART 3</span></b><span class="dot"></span></div>
+        <div class="outline-row"><code>19.5</code><b><a href="ch19-part4.html">傳輸參數 ABCD</a> <span style="color:var(--ink-3);font-weight:400">PART 4</span></b><span class="dot"></span></div>
+      </div>
+      <div class="derive">
+        <h4>先複習（這一頁直接拿來用）</h4>
+        <ol>
+          <li><span class="d-eq">z：讓另一邊 I = 0（開路），V ÷ I</span><div class="why">上一頁。</div></li>
+          <li><span class="d-eq">導納 Y = 1/Z，單位 S</span><div class="why">並聯時導納直接相加。</div></li>
+          <li><span class="d-eq hi">短路旁邊的並聯電阻沒有電流</span><p>等於消失。</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec" id="yp">
+      <div class="eyebrow"><span class="part-tag">課本 CH19</span>19.3 · Admittance Parameters</div>
+      <h2>用短路量出四個數字<span class="h2-en">ADMITTANCE PARAMETERS</span></h2>
+      <p class="lede">用電壓算電流的四個數字，就是 <button class="tm" data-t="y參數">y 參數</button>，單位是 S。z 和 y 合起來叫 <button class="tm" data-t="導抗">immittance</button> 參數。</p>
+      <div class="eq">I<sub>1</sub> = y<sub>11</sub>V<sub>1</sub> + y<sub>12</sub>V<sub>2</sub><br>I<sub>2</sub> = y<sub>21</sub>V<sub>1</sub> + y<sub>22</sub>V<sub>2</sub></div>
+      <ul class="kp"><li><b>右邊短路（V<sub>2</sub> = 0）</b>：y<sub>11</sub> = I<sub>1</sub>/V<sub>1</sub>、y<sub>21</sub> = I<sub>2</sub>/V<sub>1</sub>。</li><li><b>左邊短路（V<sub>1</sub> = 0）</b>：y<sub>12</sub> = I<sub>1</sub>/V<sub>2</sub>、y<sub>22</sub> = I<sub>2</sub>/V<sub>2</sub>。</li><li>互易：<b>y<sub>12</sub> = y<sub>21</sub></b>，純電阻時是<b>負的</b>（電流流出去）。</li><li>看到 Π 型直接讀：橫的 = −y<sub>12</sub>，左 + 橫 = y<sub>11</sub>，右 + 橫 = y<sub>22</sub>（都是導納）。</li><li><b>[y] = [z]<sup>−1</sup></b>。整個矩陣一起反，不是一格一格倒數。</li></ul>
+      <div class="derive">
+        <h4>為什麼 Π 型可以用眼睛讀</h4>
+        <ol>
+          <li><span class="d-eq">I<sub>1</sub> = Y<sub>a</sub>V<sub>1</sub> + Y<sub>m</sub>(V<sub>1</sub> − V<sub>2</sub>)</span><div class="why">左節點 KCL：往下一份、往右一份。</div></li>
+          <li><span class="d-eq">I<sub>1</sub> = (Y<sub>a</sub> + Y<sub>m</sub>)V<sub>1</sub> − Y<sub>m</sub>V<sub>2</sub></span><div class="why">整理。</div></li>
+          <li><span class="d-eq">y<sub>11</sub> = Y<sub>a</sub> + Y<sub>m</sub>，y<sub>12</sub> = −Y<sub>m</sub></span><div class="why">比係數。負號就是從 V<sub>1</sub> − V<sub>2</sub> 來的。</div></li>
+          <li><span class="d-eq hi">y<sub>22</sub> = Y<sub>b</sub> + Y<sub>m</sub>，y<sub>21</sub> = −Y<sub>m</sub></span><p>右節點一樣。所以橫的 = −y<sub>12</sub>。</p></li>
+        </ol>
+      </div>
+      <div class="derive">
+        <h4>走一次 Example 19.4：有相依電源</h4>
+        <ol>
+          <li><span class="d-eq">V<sub>2</sub> = 0：I<sub>1</sub> = 2I<sub>1</sub> + <span class="fr"><span>V<sub>o</sub></span><span>2</span></span> + <span class="fr"><span>V<sub>o</sub></span><span>4</span></span> ⇒ I<sub>1</sub> = −0.75V<sub>o</sub></span><div class="why">中間節點 KCL。</div></li>
+          <li><span class="d-eq">V<sub>1</sub> = V<sub>o</sub> + 8I<sub>1</sub> = −5V<sub>o</sub></span><div class="why">左邊 8 Ω。</div></li>
+          <li><span class="d-eq">y<sub>11</sub> = <span class="fr"><span>−0.75V<sub>o</sub></span><span>−5V<sub>o</sub></span></span> = 0.15 S</span><div class="why">V<sub>o</sub> 約掉。</div></li>
+          <li><span class="d-eq hi">I<sub>2</sub> = −<span class="fr"><span>V<sub>o</sub></span><span>4</span></span> − 2I<sub>1</sub> = 1.25V<sub>o</sub> ⇒ y<sub>21</sub> = −0.25 S</span><p>右節點 KCL。另外兩個照做：y<sub>12</sub> = −0.05、y<sub>22</sub> = 0.25，兩個不相等 → 不互易。</p></li>
+        </ol>
+      </div>
+      <div class="bench">
+        <div class="bench-head"><h3>短路一邊，看誰消失</h3><span class="spacer"></span></div>
+        <div class="stage-wrap"><canvas id="cv-y" aria-label="Π 型電路的短路測量"></canvas></div>
+        <div class="seg" id="y-k" style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 14px 0"><button class="btn" type="button" data-v="l">左邊加 V<sub>1</sub>（右邊短路）</button><button class="btn" type="button" data-v="r">右邊加 V<sub>2</sub>（左邊短路）</button></div>
+        <div class="controls">
+          <div class="ctrl"><label for="y-a">左邊<output for="y-a"></output></label><input type="range" id="y-a" min="1" max="20" step="1" value="4"></div>
+          <div class="ctrl"><label for="y-c">橫的<output for="y-c"></output></label><input type="range" id="y-c" min="1" max="20" step="1" value="2"></div>
+          <div class="ctrl"><label for="y-b">右邊<output for="y-b"></output></label><input type="range" id="y-b" min="1" max="20" step="1" value="8"></div>
+        </div>
+        <dl class="readout">
+          <div><dt>這一邊看進去</dt><dd id="y-1">—</dd></div>
+          <div><dt>短路線的電流</dt><dd id="y-2" style="color:var(--accent)">—</dd></div>
+          <div><dt>四個合起來</dt><dd id="y-m" style="color:var(--accent)">—</dd></div>
+        </dl>
+      </div>
+      <p class="note">短路那一側的直立電阻沒電流。改它的數字，看 y<sub>11</sub> 會不會變。</p>
+      <div id="ex-1903"></div>
+      <div id="ex-1904"></div>
+      <div class="howto">
+        <h4>求 y 參數</h4>
+        <ol>
+          <li>是 Π 型？直接讀（記得先換成導納）。</li>
+          <li>不是：右邊短路，左邊加 V<sub>1</sub>，求 I<sub>1</sub>、I<sub>2</sub>，各除以 V<sub>1</sub>。</li>
+          <li>左邊短路，右邊加 V<sub>2</sub>，再做一次。</li>
+          <li>有相依電源：每個節點寫 KCL，全部用一個變數（V<sub>o</sub>）表示，相除就約掉。</li>
+          <li>已經有 z：直接反矩陣。</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>y 參數的坑</h4>
+        <ul>
+          <li><span class="x">✗</span> y<sub>11</sub> = 1/z<sub>11</sub>。 <span class="o">✓ [y] = [z]<sup>−1</sup>，要整個反。</span></li>
+          <li><span class="x">✗</span> y<sub>21</sub> 寫成正的。 <span class="o">✓ 短路電流流出去，跟 I<sub>2</sub> 相反。</span></li>
+          <li><span class="x">✗</span> Π 型直接拿 Ω 相加。 <span class="o">✓ 並聯是<b>導納</b>相加。</span></li>
+          <li><span class="x">✗</span> −y<sub>12</sub> = 0.25 S 畫成 0.25 Ω。 <span class="o">✓ 1/0.25 = <b>4 Ω</b>。</span></li>
+        </ul>
+      </div>
+      <div class="exbook" data-bank="__CH19EX" data-sec="19.3"></div>
+      <div class="cf-wrap" id="cf-y">
+        <h3>🧠 觀念填充 · y 參數（不用算，用選的）</h3>
+        <p>每格從下拉選單挑一個，按「對答案」看解釋。全部集中在 <a href="ch19-review.html">CH19 觀念填充總複習</a>。</p>
+        <div class="hw-list" data-bank="__CH19C" data-sec="y"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="glossary">
+      <div class="eyebrow"><span class="part-tag">課本 CH19</span>Glossary · 中英對照</div>
+      <h2>名詞中英對照表<span class="h2-en">GLOSSARY</span></h2>
+      <div class="glossary">
+        <div class="gl-row"><b>中文</b><span>English</span><code>符號</code></div>
+        <div class="gl-row"><b>y（導納）參數</b><span>admittance parameters</span><code>y<sub>11</sub>…y<sub>22</sub>（S）</code></div>
+        <div class="gl-row"><b>短路導納參數</b><span>short-circuit admittance parameters</span><code>V = 0</code></div>
+        <div class="gl-row"><b>短路</b><span>short circuit</span><code>V = 0</code></div>
+        <div class="gl-row"><b>導納</b><span>admittance</span><code>Y = 1/Z（S）</code></div>
+        <div class="gl-row"><b>Π 型等效</b><span>Π-equivalent circuit</span><code>—</code></div>
+        <div class="gl-row"><b>z、y 的總稱</b><span>immittance parameters</span><code>—</code></div>
+        <div class="gl-row"><b>相依電源</b><span>dependent source</span><code>—</code></div>
+        <div class="gl-row"><b>反矩陣</b><span>inverse matrix</span><code>[y] = [z]<sup>−1</sup></code></div>
+      </div>
+    </section>
+
+    <section class="sec" id="quiz-sec">
+      <div class="eyebrow"><span class="part-tag">課本 CH19</span>自我檢查</div>
+      <h2>觀念小測驗<span class="h2-en">QUIZ · 中英對照</span></h2>
+      <p class="lede">10 題，中英對照。</p>
+      <div class="quiz" id="quiz"></div>
+    </section>
+
+    <footer class="foot">
+      <p>教材依據：Alexander &amp; Sadiku, <em>Fundamentals of Electric Circuits</em>, Chapter 19，19.3 Admittance Parameters（使用者 12/31 提供）。</p>
+      <p><a href="ch19-part1.html">← CH19 PART 1</a>　｜　<a href="index.html">回電路學首頁</a>　｜　<a href="ch19-part3.html">CH19 PART 3 →</a></p>
+    </footer>
+  </main>
+</div>
+<script src="../shared/app.js"></script>
+<script src="../shared/terms.js"></script>
+<script src="assets/ch16-dict.js"></script>
+<script src="assets/ch19-dict.js"></script>
+<script src="../shared/schem.js"></script>
+<script src="../shared/story.js"></script>
+<script src="assets/ch12-kit.js"></script>
+<script src="assets/ch15-kit.js"></script>
+<script src="assets/ch16-kit.js"></script>
+<script src="assets/ch19-kit.js"></script>
+<script src="assets/ch19-ex.js"></script>
+<script src="assets/prob-story.js"></script>
+<script src="../shared/exbook.js"></script>
+<script src="assets/ch19-concept.js"></script>
+<script src="../shared/hw.js"></script>
+<script>
+__EXB.picker(document.getElementById('sec-pick'), [
+  { id: 'yp', no: '19.3', name: 'y 參數', count: '例 2 · 練 2' }
+], { key: 'ch19-part2', alwaysAll: ['map', 'glossary', 'quiz-sec'] });
+</script>
+<script src="assets/ch12.js"></script>
+<script src="assets/ch15-bench.js"></script>
+<script src="assets/ch19-part2.js"></script>
+<script src="../shared/live.js"></script>
+<script src="assets/ch16-live.js"></script>
+<script src="assets/ch19-live.js"></script>
+<script src="assets/ch19-part2-story.js"></script>
+<script src="../shared/sync.js"></script>
+<script src="../shared/annot.js"></script>
+<script src="../shared/track.js"></script>
+</body>
+</html>

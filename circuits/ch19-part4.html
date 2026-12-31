@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>傳輸參數 ABCD</title>
+<meta name="description" content="電路學 CH19 PART 4（19.5）：傳輸參數 T（ABCD）、反傳輸參數 t、互易檢查 AD − BC = 1、給 T 求最大功率。課本 Example 19.8–19.9。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/app.css">
+<link rel="stylesheet" href="../shared/story.css">
+</head>
+<body data-subject="circuits" data-look="clean">
+<div class="topbar">
+  <div class="topbar-in">
+    <nav class="crumbs" aria-label="所在位置">
+      <a href="../index.html">主頁</a><span>›</span><a href="index.html">電路學</a><span>›</span><b>CH19 PART 4</b>
+    </nav>
+    <span class="spacer"></span>
+    <button class="btn" id="theme-btn" type="button" aria-label="切換明暗主題">明 / 暗</button>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="rail" aria-label="章節導覽">
+    <div class="rail-title">CH19 PART 4</div>
+    <ol>
+      <li><a href="#story-sec"><i>▶</i>故事模式（先看這個）</a></li>
+      <li><a href="#map"><i>00</i>課程地圖</a></li>
+      <li><a href="#tp"><i>19.5</i>傳輸參數</a></li>
+      <li><a href="#glossary"><i>★</i>名詞中英對照</a></li>
+      <li><a href="#quiz-sec"><i>✓</i>觀念小測驗</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <div class="hero">
+      <div class="eyebrow"><span class="part-tag">課本 CH19</span>Chapter 19 · Part 4 · 課本 p.865–869</div>
+      <h1>傳輸參數 ABCD</h1>
+      <p class="sub">你家要 110 V，電廠要送多少？從收到的推要送的，就是傳輸參數。</p>
+      <div class="hero-meta">
+        <span class="chip h">✓ 期末考範圍（14.4 ～ CH16、CH19 前半）</span>
+        <span class="chip">17 個畫面的故事模式</span>
+        <span class="chip">📘 課本 Example 2 題 ＋ Practice 2 題</span>
+        <span class="chip">1 個互動模組 ＋ 2 個可改數字例題</span>
+        <span class="chip">觀念填充 8 題 ＋ 10 題測驗</span>
+      </div>
+      <div class="lec-links"><a href="ch19-part3.html">← CH19 PART 3</a><a href="ch19-problems.html">✏️ CH19 章末練習題</a><a href="ch19-review.html">🧠 CH19 觀念填充總複習</a></div>
+    </div>
+
+    <section class="sec" id="story-sec">
+      <div class="eyebrow"><span class="part-tag">課本 CH19</span>Story mode · 先看這段，再往下讀</div>
+      <h2>17 個畫面看懂傳輸參數<span class="h2-en">THE STORY IN 17 SCENES</span></h2>
+      <p class="lede">點畫面（或往左滑）前進一步，點左邊四分之一退回一步；也可以按「自動播放」。</p>
+      <div id="story"></div>
+    </section>
+
+    <div class="sec-pick" id="sec-pick"></div>
+
+    <section class="sec" id="map">
+      <div class="eyebrow"><span class="part-tag">課本 CH19</span>Course map</div>
+      <h2>CH19 走到哪了<span class="h2-en">COURSE MAP</span></h2>
+      <p class="lede">前三組都是「左右混著問」，這一組是「用右邊算左邊」。</p>
+      <div class="outline">
+        <div class="outline-row done"><code>19.1–19.2</code><b><a href="ch19-part1.html">z 參數（開路）</a> <span style="color:var(--ink-3);font-weight:400">PART 1</span></b><span class="dot"></span></div>
+        <div class="outline-row done"><code>19.3</code><b><a href="ch19-part2.html">y 參數（短路）</a> <span style="color:var(--ink-3);font-weight:400">PART 2</span></b><span class="dot"></span></div>
+        <div class="outline-row done"><code>19.4</code><b><a href="ch19-part3.html">h、g 參數（混合）</a> <span style="color:var(--ink-3);font-weight:400">PART 3</span></b><span class="dot"></span></div>
+        <div class="outline-row done"><code>19.5</code><b>傳輸參數 ABCD <span style="color:var(--ink-3);font-weight:400">← 這一頁</span></b><span class="dot"></span></div>
+      </div>
+      <div class="derive">
+        <h4>先複習（這一頁直接拿來用）</h4>
+        <ol>
+          <li><span class="d-eq">開路 I<sub>2</sub> = 0；短路 V<sub>2</sub> = 0</span><div class="why">這次兩個動作都在右邊。</div></li>
+          <li><span class="d-eq">最大功率：R<sub>L</sub> = R<sub>Th</sub>，P = <span class="fr"><span>V<sub>Th</sub><sup>2</sup></span><span>4R<sub>Th</sub></span></span></span><div class="why">CH4。</div></li>
+          <li><span class="d-eq hi">I<sub>2</sub> 流進網路，所以流出去的是 −I<sub>2</sub></span><p>分母用它。</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec" id="tp">
+      <div class="eyebrow"><span class="part-tag">課本 CH19</span>19.5 · Transmission Parameters</div>
+      <h2>用右邊算左邊<span class="h2-en">TRANSMISSION PARAMETERS</span></h2>
+      <p class="lede"><button class="tm" data-t="傳輸參數">傳輸參數</button>（ABCD 參數）用輸出端的 V<sub>2</sub>、−I<sub>2</sub> 表示輸入端的 V<sub>1</sub>、I<sub>1</sub>。電力線、電纜都用這組。</p>
+      <div class="eq">V<sub>1</sub> = AV<sub>2</sub> − BI<sub>2</sub><br>I<sub>1</sub> = CV<sub>2</sub> − DI<sub>2</sub></div>
+      <ul class="kp"><li><b>右邊開路（I<sub>2</sub> = 0）</b>：A = V<sub>1</sub>/V<sub>2</sub>、C = I<sub>1</sub>/V<sub>2</sub>。</li><li><b>右邊短路（V<sub>2</sub> = 0）</b>：B = V<sub>1</sub>/(−I<sub>2</sub>)、D = I<sub>1</sub>/(−I<sub>2</sub>)。</li><li>A、D 沒有單位，B 是 Ω，C 是 S。</li><li>互易：<b>AD − BC = 1</b>。算完一定拿來驗。</li><li>積木：串聯 Z → <span class="mtx"><i><b>1</b><b>Z</b></i><i><b>0</b><b>1</b></i></span>；並聯 Y → <span class="mtx"><i><b>1</b><b>0</b></i><i><b>Y</b><b>1</b></i></span>。</li><li><button class="tm" data-t="反傳輸參數">反傳輸參數</button> t 反過來：V<sub>2</sub> = aV<sub>1</sub> − bI<sub>1</sub>、I<sub>2</sub> = cV<sub>1</sub> − dI<sub>1</sub>，也是 ad − bc = 1。</li></ul>
+      <div class="derive">
+        <h4>T 型電路的 A、B、C、D</h4>
+        <ol>
+          <li><span class="d-eq">I<sub>2</sub> = 0：V<sub>2</sub> = R<sub>2</sub>I<sub>1</sub>，V<sub>1</sub> = (R<sub>1</sub> + R<sub>2</sub>)I<sub>1</sub></span><div class="why">右手沒電流。</div></li>
+          <li><span class="d-eq">A = 1 + <span class="fr"><span>R<sub>1</sub></span><span>R<sub>2</sub></span></span>，C = <span class="fr"><span>1</span><span>R<sub>2</sub></span></span></span><div class="why">相除。</div></li>
+          <li><span class="d-eq">V<sub>2</sub> = 0：−I<sub>2</sub> = <span class="fr"><span>R<sub>2</sub></span><span>R<sub>2</sub> + R<sub>3</sub></span></span>I<sub>1</sub> ⇒ D = 1 + <span class="fr"><span>R<sub>3</sub></span><span>R<sub>2</sub></span></span></span><div class="why">分流。</div></li>
+          <li><span class="d-eq hi">B = R<sub>1</sub> + R<sub>3</sub> + <span class="fr"><span>R<sub>1</sub>R<sub>3</sub></span><span>R<sub>2</sub></span></span></span><p>V<sub>1</sub> = (R<sub>1</sub> + R<sub>2</sub> ∥ R<sub>3</sub>)I<sub>1</sub>，再除以 −I<sub>2</sub>。代 2、4、6 Ω：B = 8 + 3 = 11 ✓（Practice 19.8）。</p></li>
+        </ol>
+      </div>
+      <div class="derive">
+        <h4>接上負載後的輸入阻抗</h4>
+        <ol>
+          <li><span class="d-eq">V<sub>2</sub> = Z<sub>L</sub>(−I<sub>2</sub>)</span><div class="why">負載。</div></li>
+          <li><span class="d-eq">V<sub>1</sub> = (AZ<sub>L</sub> + B)(−I<sub>2</sub>)，I<sub>1</sub> = (CZ<sub>L</sub> + D)(−I<sub>2</sub>)</span><div class="why">代進兩條，把 −I<sub>2</sub> 提出來。</div></li>
+          <li><span class="d-eq hi">Z<sub>in</sub> = <span class="fr"><span>AZ<sub>L</sub> + B</span><span>CZ<sub>L</sub> + D</span></span></span><p>相除。短路 Z<sub>L</sub> = 0 → B/D；開路 Z<sub>L</sub> → ∞ → A/C。Problem 19.48。</p></li>
+        </ol>
+      </div>
+      <div class="bench">
+        <div class="bench-head"><h3>換負載，看輸入阻抗</h3><span class="spacer"></span></div>
+        <div class="stage-wrap"><canvas id="cv-t" aria-label="輸入阻抗對負載的曲線"></canvas></div>
+        <div class="controls">
+          <div class="ctrl"><label for="t-l">負載 Z<sub>L</sub><output for="t-l"></output></label><input type="range" id="t-l" min="0" max="100" step="1" value="10"></div>
+          <div class="ctrl"><label for="t-a">A<output for="t-a"></output></label><input type="range" id="t-a" min="1" max="8" step="0.5" value="4"></div>
+          <div class="ctrl"><label for="t-b">B<output for="t-b"></output></label><input type="range" id="t-b" min="5" max="60" step="5" value="30"></div>
+        </div>
+        <dl class="readout">
+          <div><dt>代公式</dt><dd id="t-1">—</dd></div>
+          <div><dt>Z<sub>in</sub></dt><dd id="t-2" style="color:var(--accent)">—</dd></div>
+          <div><dt>短路時</dt><dd id="t-3">—</dd></div>
+          <div><dt>開路時</dt><dd id="t-4">—</dd></div>
+        </dl>
+      </div>
+      <p class="note">C = 0.1 S、D = 1.5 固定。負載一直加大，曲線就貼到虛線 A/C。</p>
+      <div id="ex-1908"></div>
+      <div id="ex-1909"></div>
+      <div class="howto">
+        <h4>求 ABCD</h4>
+        <ol>
+          <li>右邊開路，全部用 I<sub>1</sub>（或 I<sub>x</sub>）表示，V<sub>1</sub>、I<sub>1</sub> 各除以 V<sub>2</sub>。</li>
+          <li>右邊短路，再做一次，V<sub>1</sub>、I<sub>1</sub> 各除以 <b>−I<sub>2</sub></b>。</li>
+          <li>沒有相依電源：驗 AD − BC = 1。</li>
+          <li>三個算好、第四個很難算時，用 AD − BC = 1 反推（Problem 19.49）。</li>
+          <li>給 T 求外面：抄兩條＋左右各一條。</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>傳輸參數的坑</h4>
+        <ul>
+          <li><span class="x">✗</span> A = V<sub>2</sub>/V<sub>1</sub>（當成增益）。 <span class="o">✓ A = V<sub>1</sub>/V<sub>2</sub>，是增益的<b>倒數</b>。</span></li>
+          <li><span class="x">✗</span> D = I<sub>1</sub>/I<sub>2</sub>。 <span class="o">✓ 分母是 −I<sub>2</sub>。</span></li>
+          <li><span class="x">✗</span> AD − BC ≠ 1 就以為錯。 <span class="o">✓ 有相依電源本來就不是 1（Example 19.8 是 1.176）。</span></li>
+          <li><span class="x">✗</span> t 就是把 T 每格倒數。 <span class="o">✓ t 要重新量：左邊開路、左邊短路。</span></li>
+        </ul>
+      </div>
+      <div class="exbook" data-bank="__CH19EX" data-sec="19.5"></div>
+      <div class="cf-wrap" id="cf-T">
+        <h3>🧠 觀念填充 · 傳輸參數（不用算，用選的）</h3>
+        <p>每格從下拉選單挑一個，按「對答案」看解釋。全部集中在 <a href="ch19-review.html">CH19 觀念填充總複習</a>。</p>
+        <div class="hw-list" data-bank="__CH19C" data-sec="T"></div>
+      </div>
+      <p class="note">📌 老師說這章只教前半，所以先做 <b>19.1～19.5</b>。後面的 19.6（六組互換表）、19.7（兩個網路接在一起）、19.9（應用）還沒做，老師有教再補；19.8 是電腦模擬，不做。</p>
+    </section>
+
+    <section class="sec" id="glossary">
+      <div class="eyebrow"><span class="part-tag">課本 CH19</span>Glossary · 中英對照</div>
+      <h2>名詞中英對照表<span class="h2-en">GLOSSARY</span></h2>
+      <div class="glossary">
+        <div class="gl-row"><b>中文</b><span>English</span><code>符號</code></div>
+        <div class="gl-row"><b>傳輸參數</b><span>transmission (ABCD) parameters</span><code>[T]</code></div>
+        <div class="gl-row"><b>開路電壓比</b><span>open-circuit voltage ratio</span><code>A</code></div>
+        <div class="gl-row"><b>負短路轉移阻抗</b><span>negative short-circuit transfer impedance</span><code>B（Ω）</code></div>
+        <div class="gl-row"><b>開路轉移導納</b><span>open-circuit transfer admittance</span><code>C（S）</code></div>
+        <div class="gl-row"><b>負短路電流比</b><span>negative short-circuit current ratio</span><code>D</code></div>
+        <div class="gl-row"><b>反傳輸參數</b><span>inverse transmission (t) parameters</span><code>a、b、c、d</code></div>
+        <div class="gl-row"><b>串級</b><span>cascade</span><code>—</code></div>
+        <div class="gl-row"><b>送電端、受電端</b><span>sending end, receiving end</span><code>—</code></div>
+        <div class="gl-row"><b>最大功率轉移</b><span>maximum power transfer</span><code>R<sub>L</sub> = R<sub>Th</sub></code></div>
+      </div>
+    </section>
+
+    <section class="sec" id="quiz-sec">
+      <div class="eyebrow"><span class="part-tag">課本 CH19</span>自我檢查</div>
+      <h2>觀念小測驗<span class="h2-en">QUIZ · 中英對照</span></h2>
+      <p class="lede">10 題，中英對照。</p>
+      <div class="quiz" id="quiz"></div>
+    </section>
+
+    <footer class="foot">
+      <p>教材依據：Alexander &amp; Sadiku, <em>Fundamentals of Electric Circuits</em>, Chapter 19，19.5 Transmission Parameters（使用者 12/31 提供）。</p>
+      <p><a href="ch19-part3.html">← CH19 PART 3</a>　｜　<a href="index.html">回電路學首頁</a>　｜　<a href="ch19-problems.html">CH19 章末練習題 →</a></p>
+    </footer>
+  </main>
+</div>
+<script src="../shared/app.js"></script>
+<script src="../shared/terms.js"></script>
+<script src="assets/ch16-dict.js"></script>
+<script src="assets/ch19-dict.js"></script>
+<script src="../shared/schem.js"></script>
+<script src="../shared/story.js"></script>
+<script src="assets/ch12-kit.js"></script>
+<script src="assets/ch15-kit.js"></script>
+<script src="assets/ch16-kit.js"></script>
+<script src="assets/ch19-kit.js"></script>
+<script src="assets/ch19-ex.js"></script>
+<script src="assets/prob-story.js"></script>
+<script src="../shared/exbook.js"></script>
+<script src="assets/ch19-concept.js"></script>
+<script src="../shared/hw.js"></script>
+<script>
+__EXB.picker(document.getElementById('sec-pick'), [
+  { id: 'tp', no: '19.5', name: '傳輸參數', count: '例 2 · 練 2' }
+], { key: 'ch19-part4', alwaysAll: ['map', 'glossary', 'quiz-sec'] });
+</script>
+<script src="assets/ch12.js"></script>
+<script src="assets/ch15-bench.js"></script>
+<script src="assets/ch19-part4.js"></script>
+<script src="../shared/live.js"></script>
+<script src="assets/ch16-live.js"></script>
+<script src="assets/ch19-live.js"></script>
+<script src="assets/ch19-part4-story.js"></script>
+<script src="../shared/sync.js"></script>
+<script src="../shared/annot.js"></script>
+<script src="../shared/track.js"></script>
+</body>
+</html>
