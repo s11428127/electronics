@@ -13,6 +13,7 @@
 | 電子學（CH1～CH3、考試分段、名詞圖鑑、HW4 作業） | `docs/NOTES-electronics.md`、`electronics/docs/CONTENT_MAP.md` |
 | 電路學章末題、期中考、CH1～10 複習、CH14 | `docs/NOTES-circuits.md`、`circuits/docs/CONTENT_MAP.md` |
 | 電子實習、法律、環境安全、英文、電動車 | `docs/NOTES-other-courses.md`（電動車另讀 `ev/docs/EXAM.md`） |
+| 投資（《持續買進》讀書筆記） | `invest/docs/CONTENT_MAP.md` |
 | 工程數學（期中、期末傅立葉） | `engineering-math/docs/CONTENT_MAP.md` |
 | 改筆記功能 `annot.js` | `docs/NOTES-annot.md` |
 | **做或改故事模式（任何一科）** | `.claude/skills/live-story/SKILL.md` |
@@ -29,8 +30,9 @@
    寬度載入，確認：無 console 錯誤、無水平捲動、測驗可互動。
 6. commit + push 到指定分支，然後**重新發佈 artifact**（同一個 URL，用 art2 bundle；
    `files` 要帶上改過的頁面與 shared 檔；不要傳 `capabilities`，沿用已存的 db／user／downloads）。
-7. **做完一定要自己推上 GitHub，不用等使用者問**（使用者 2027/1/1）：推完用 `git status -sb` 確認本機跟 GitHub 一致，
-   回報時講清楚「推到哪個分支、主分支（`claude/eloquent-shannon-we2wx7`，GitHub Pages 用它）有沒有」。
+7. **做完一定要自己推上 GitHub，並直接合併進主分支 `claude/eloquent-shannon-we2wx7`，不用再問**（使用者 2027/1/1：「之後每次都合併」）。
+   GitHub Pages（https://s11428127.github.io/electronics/ ）讀主分支，沒合併使用者就看不到。先把主分支合併進工作分支、解衝突、檢查過再推，不要 force push；
+   只合併自己這次做的分支。推完確認部署成功，回報一句「已合併」。
 
 ## 章節頁規格（每一節都要有，缺一不可）
 

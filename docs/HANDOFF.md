@@ -4,12 +4,14 @@
 
 ## 現在狀態
 
-- **2027/1/1 使用者要求：做完都要自己推上 GitHub**（規則在 `CLAUDE.md` 標準流程第 7 條）。電路學 CH15 會動版、CH16、CH19 前半目前在 `claude/vibrant-johnson-msqg1s`，**還沒合併進主分支 `claude/eloquent-shannon-we2wx7`**，已問使用者要不要合併（試合併只有 `docs/HANDOFF.md` 衝突）。
+- **2027/1/1 使用者要求：做完都要自己推上 GitHub，並且每次都直接合併進主分支 `claude/eloquent-shannon-we2wx7`**（不用再問，規則在 `CLAUDE.md` 標準流程第 7 條）。GitHub 版網址 https://s11428127.github.io/electronics/ 讀的就是主分支。1/1 已合併：電路學 CH14、CH15 會動版、CH16、CH19 前半，工數期末四頁會動版。
+- **1/1 新科目「投資」`invest/`**（《持續買進》）1/1 使用者同意後已合併進預設分支（GitHub Pages）。做好推薦序、前言、第 1～5 章，接著等 p.71 起的照片。規則與進度見 `invest/docs/CONTENT_MAP.md`。
+- **⚠ artifact 一版最多 512 個檔，線上已有 505 個（1/1）**：投資科 16 個檔放不下，所以只放 GitHub，artifact 沒動。之後其他科要加新頁也會碰到，要先跟使用者談要刪哪些檔或合併檔案。
 
 - **12/31 電路學 CH16 整章、CH19 前半（19.1～19.5）做好並更新線上版**（分支 `claude/vibrant-johnson-msqg1s`）。電路學期末 **1/13**、工數期末 **1/11**；期末範圍 14.4 ～ CH16、CH19 前半。使用者說電路學幾乎還沒讀，已給讀書計畫。PSpice／電腦算的一律不做。
 - CH19 的 19.6、19.7、19.9 還沒做：老師有教再補（`assets/ch19-*.js` 接著加）。
 
-- **12/29 工數期末四頁故事改成會動版**（分支 `claude/vibrant-johnson-msqg1s`，已更新線上版；還沒合併進預設分支）。`shared/live.js`、`tools/live-check.js`、live-story skill、CLAUDE.md 故事規則取自 `claude/vibrant-gauss-oglenc`，內容相同。工數其他故事（拉普拉斯、ODE、期中、摺積）維持舊版，**不要改**（使用者 12/29：只改期末考範圍，也就是上次給的筆記 p.27～43）。
+- **12/29 工數期末四頁故事改成會動版**（分支 `claude/vibrant-johnson-msqg1s`，1/1 已合併進主分支）。`shared/live.js`、`tools/live-check.js`、live-story skill、CLAUDE.md 故事規則取自 `claude/vibrant-gauss-oglenc`，內容相同。工數其他故事（拉普拉斯、ODE、期中、摺積）維持舊版，**不要改**（使用者 12/29：只改期末考範圍，也就是上次給的筆記 p.27～43）。
 - **12/26 英文期末考（12/28）三頁做好並發佈**，在分支 `claude/amazing-shannon-vhlusm`。考試資訊見 `english/docs/EXAM.md`。
 - ⚠ 線上 artifact 的 `shared/terms.js` 等檔可能含別的分支的內容，發佈前先比對，不要整份蓋掉。
 - 12/27：使用者要在 GitHub（預設分支 `claude/eloquent-shannon-we2wx7`，Pages 由它部署）看得到。英文期末＋工數期末（原分支 `claude/vibrant-johnson-msqg1s`）已合併進預設分支。**還沒合併**：電路學 CH15（`claude/vibrant-gauss-oglenc`）、電子學 CH3 PART 8～CH4（`claude/jolly-tesla-92d4pj`），線上 artifact 都有。
