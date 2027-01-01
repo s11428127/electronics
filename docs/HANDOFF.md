@@ -5,6 +5,7 @@
 ## 現在狀態
 
 - **1/1 新科目「投資」`invest/`**（《持續買進》）在分支 `claude/exciting-bohr-0zrap4`，還沒合併進預設分支。做好推薦序、前言、第 1、3、4、5 章；第 2 章等使用者補 p.39、p.40。規則與進度見 `invest/docs/CONTENT_MAP.md`。
+- **⚠ artifact 一版最多 512 個檔，線上已有 505 個（1/1）**：投資科 16 個檔放不下，所以只放 GitHub，artifact 沒動。之後其他科要加新頁也會碰到，要先跟使用者談要刪哪些檔或合併檔案。
 
 - **12/26 英文期末考（12/28）三頁做好並發佈**，在分支 `claude/amazing-shannon-vhlusm`。考試資訊見 `english/docs/EXAM.md`。
 - ⚠ 線上 artifact 的 `shared/terms.js` 等檔可能含別的分支的內容，發佈前先比對，不要整份蓋掉。
