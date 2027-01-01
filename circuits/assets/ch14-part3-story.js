@@ -1,180 +1,139 @@
-/* ============================================================
-   電路學 CH14 PART 3 —— 故事模式（14.5 串聯共振、14.6 並聯共振）
+/* 電路學 CH14 PART 3 故事（14.5 串聯共振、14.6 並聯共振）—— 會動版（做法見 .claude/skills/live-story）
    謎題（課本 Example 14.7）：電源只有 20 V，共振時電感上卻有 500 V？
-   答案：共振時 Z = R → 電流 = 20/2 = 10 A；電感電壓 = 10 × ω₀L = 10 × 50 = 500 V = QV<sub>m</sub>，電容上也有 500 V，兩個反相抵消。
-   ============================================================ */
+   答案：共振時 Z = R → 電流 = 20/2 = 10 A；電感電壓 = 10 × ω₀L = 10 × 50 = 500 V = QV_m，電容上也有 500 V，兩個反相抵消。
+   顏色：黃＝電壓、青＝電流、紅＝結果（剩下的電抗、尖峰、功率），墨色＝元件、電抗 */
 (function () {
   'use strict';
-  if (!window.__Story || !window.__K12 || !window.__S13) return;
-  const K = window.__K12, D = K.D, Q = window.__S13;
-  const { g, T, calc, sc } = K;
-  const { chip } = D;
-  const W = Q.wire;
-  const r1 = v => Math.round(v * 10) / 10;
+  const W = window.__LIVE; if (!W) return;
+  const { V, Ax, P, dot, arr, num, fx, g, tx, box, card, el, wire, flow, knob, axis, sweep, mix, clamp, run, go } = W;
+  const cos = Math.cos, sin = Math.sin, PI = Math.PI, sq = Math.sqrt;
+  const I = Q => u => u < .01 ? 0 : 1 / sq(1 + Q * Q * Math.pow(u - 1 / u, 2)), ph = (u, Q) => Math.atan(Q * (u - 1 / u));
+  /* 串聯 RLC：左上角 (x, 150)，寬 270、高 120；電流點走一圈 */
+  const loop = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]];
+  const ser = (x, y, n) => el('vs', x, y, x, y + 115, '', {}) + el('r', x, y, x + 85, y, 'R') + el('l', x + 85, y, x + 175, y, 'L') + el('c', x + 175, y, x + 260, y, 'C') + wire('M' + (x + 260) + ' ' + y + ' V' + (y + 115) + ' H' + x) + '<g data-l="fg">' + flow(n || 'i', loop(x, y, 260, 115), 22, 'c', 3.8) + '</g>';
+  /* 交流電流：點來回晃 */
+  const ac = (q, n, t, a, w) => q.flow(n, a * sin(t * (w || 4)));
+  const bar = (x, y0, h, wd) => 'M' + x + ' ' + y0 + 'h' + wd + 'v' + (-Math.max(.5, h)).toFixed(1) + 'h' + (-wd) + 'z';
 
-  /* 串聯 RLC（頻域）：電源在左 */
-  const ser = (key, x, lbl) => g(key, W('M' + x + ' 150 H' + (x + 40) + ' M' + (x + 100) + ' 150 H' + (x + 130) + ' M' + (x + 190) + ' 150 H' + (x + 230) + ' V185 M' + (x + 230) + ' 245 V270 H' + x + ' V226 M' + x + ' 194 V150') +
-    K.src(x, 210, 16) + T(x - 22, 214, lbl || 'V<sub>s</sub>', { cls: 't', fs: 13, a: 'end' }) +
-    K.zbox(x + 40, 150, x + 100, 150, 'R', { fs: 13 }) + K.zbox(x + 130, 150, x + 190, 150, 'jωL', { fs: 12 }) + K.zbox(x + 230, 185, x + 230, 245, '1/jωC', { fs: 12 }));
-  /* 並聯 RLC：電流源在左 */
-  const par = (key, x) => g(key, W('M' + x + ' 150 H' + (x + 270) + ' M' + x + ' 270 H' + (x + 270) + ' M' + x + ' 150 V194 M' + x + ' 226 V270') + K.src(x, 210, 16) + T(x - 22, 214, 'I<sub>s</sub>', { cls: 't', fs: 13, a: 'end' }) +
-    K.zbox(x + 90, 150, x + 90, 270, 'R', { fs: 13 }) + K.zbox(x + 180, 150, x + 180, 270, 'jωL', { fs: 12 }) + K.zbox(x + 270, 150, x + 270, 270, '1/jωC', { fs: 12 }));
-  /* 共振曲線（線性 ω，0 ～ 2ω₀）：Q 決定寬度 */
-  const curve = (x0, y0, w, h, Qv, key, cls, sw) => {
-    let d = '';
-    for (let i = 1; i <= 120; i++) { const u = 2 * i / 120, v = 1 / Math.sqrt(1 + Qv * Qv * Math.pow(u - 1 / u, 2)); d += (i > 1 ? 'L' : 'M') + r1(x0 + w * i / 120) + ' ' + r1(y0 - v * h) + ' '; }
-    return '<path class="' + (cls || 'lna') + '"' + (key ? ' data-k="' + key + '"' : '') + ' d="' + d + '" style="stroke-width:' + (sw || 2.6) + '"/>';
-  };
-  const axes = (x0, y0, w, h, yl) => '<path class="ln" d="M' + x0 + ' ' + (y0 - h - 12) + ' V' + y0 + ' H' + (x0 + w + 10) + '"/>' + T(x0 + w + 14, y0 + 4, 'ω', { cls: 'ts', fs: 12, a: 'start' }) + T(x0 - 6, y0 - h - 16, yl || '|I|', { cls: 'ts', fs: 12, a: 'end' });
+  /* 1 */
+  const s1 = V('20 V 的電源，500 V 的電感？', 'THE PUZZLE', {
+    svg: g('a', ser(65, 150) + tx(98, 212, '20 V', 'ty', 15, null, 'start')) + g('b', tx(195, 292, 'R = 2 Ω、L = 1 mH、C = 0.4 μF', 't', 14)) + g('c', '<path class="ln" style="stroke-width:1.4" d="M400 280 H610"/>' + P('b1', 'fy', ' style="fill-opacity:.7"') + tx(438, 298, '電源', 't', 13.5) + tx(438, 262, '20 V', 'ty', 14)) + g('d', P('b2', 'fy', ' style="fill-opacity:.7"') + tx(550, 298, '電感', 't', 13.5) + num('v', 550, 0, 'tr', 17)),
+    p0: { h: 0 }, k: 1.6, live: (q, p, t) => { ac(q, 'i', t, 10); q.d('b1', bar(416, 280, 6, 44)); const h = p.h * 145 * (.97 + .03 * sin(t * 6)); q.d('b2', bar(528, 280, h, 44)); q.m.v.setAttribute('y', (272 - h).toFixed(1)); q.txt('v', Math.round(500 * p.h) + ' V'); } },
+    [['課本 Example 14.7：串聯 RLC，電源振幅 20 V。', 'a'], ['R = 2 Ω、L = 1 mH、C = 0.4 μF。', 'b'], ['頻率調到 50 krad/s，量電感兩端……', 'c'], ['<b>500 V</b>，電源的 25 倍！能量是從哪裡來的？', 'd', '', { p: { h: 1 } }]]);
 
-  const S0 = sc('20 V 的電源，500 V 的電感？', 'THE PUZZLE',
-    ser('ckt', 90, '20 V') + calc(380, 125, 230, [['R = 2 Ω、L = 1 mH', 'r1', 't', 13], ['C = 0.4 μF', 'r2', 't', 13], ['ω = 50 krad/s 時', 'r3', 't', 13], ['|V<sub>L</sub>| = 500 V ！', 'r4', 'ta', 16]], { k: 'cc', lh: 32 }),
-    [{ sub: '課本 Example 14.7：串聯 RLC，電源振幅 20 V。', on: 'ckt' },
-     { sub: 'R = 2 Ω、L = 1 mH、C = 0.4 μF。', on: 'cc r1 r2' },
-     { sub: '頻率調到 50 krad/s，量電感兩端……', on: 'r3' },
-     { sub: '<b>500 V</b>，電源的 25 倍！能量是從哪裡來的？', on: 'r4' }]);
+  /* 2 電抗箭頭 */
+  const X0 = 175, Y0 = 205;
+  const reactSvg = '<path class="ln2" d="M85 205 H285 M175 112 V300"/>';
+  const react = (q, u) => { const l = 42 * u, c = 42 / u; q.arr('xl', 130, Y0, 130, Y0 - l); q.arr('xc', 175, Y0, 175, Y0 + c); q.arr('xn', 230, Y0, 230, Y0 - (l - c)); q.dot('xd', 230, Y0); q.txt('w', 'ω = ' + fx(u, 2) + ' ω₀'); };
+  const s2 = V('先複習：L 和 C 方向相反', 'RECAP: REACTANCE', {
+    svg: reactSvg + g('a', arr('xl', 'i', 4) + tx(118, 158, 'ωL', 't', 14, null, 'end')) + g('b', arr('xc', 'i', 4) + tx(163, 262, '1/ωC', 't', 14, null, 'end')) + g('c', arr('xn', 'r', 5) + dot('xd', 'dr', 4) + tx(244, 200, '剩下的', 'tr', 14, null, 'start') + num('w', 175, 108, 't', 14)) + card([['電感：Z = jωL（往上）', 't', 15.5], ['電容：Z = -j/ωC（往下）', 't', 15.5], ['加起來：j(ωL - 1/ωC)', 'tr', 16], ['有可能剛好變 0！', 'tr', 16]], { x: 330, y: 125, w: 280, lh: 38, p: 'q' }),
+    p0: {}, live: (q, p, t) => react(q, Math.pow(2, .95 * sin(t * .9))) },
+    [['CH9 的阻抗：電感是 +j，頻率越高越大。', 'a cc q1'], ['電容是 −j，跟電感<b>方向相反</b>，頻率越高越小。', 'b q2'], ['串起來，剩下的是 ωL − 1/ωC（紅色）。', 'c q3'], ['兩個一大一小……看紅箭頭，<b>有一瞬間剛好是 0</b>！', 'q4']]);
 
-  const S1 = sc('先複習：L 和 C 方向相反', 'RECAP: REACTANCE',
-    calc(110, 120, 420, [['電感：Z = jωL（+j，往上）', 'r1', 't', 15], ['電容：Z = 1/jωC = −j/ωC（−j，往下）', 'r2', 't', 15], ['串在一起：j(ωL − 1/ωC)', 'r3', 'ta', 16], ['有可能剛好抵消成 0！', 'r4', 'tm', 14]], { k: 'cc', lh: 38 }),
-    [{ sub: 'CH9 的阻抗：電感是 +j。', on: 'cc r1' },
-     { sub: '電容是 −j，跟電感<b>方向相反</b>。', on: 'r2' },
-     { sub: '串起來，虛部是 ωL − 1/ωC。', on: 'r3' },
-     { sub: '兩個一大一小……有沒有可能剛好一樣大、抵消成 0？', on: 'r4' }]);
+  /* 3 鞦韆 */
+  const swing = (x, n) => '<path class="ln" d="M' + (x - 55) + ' 275 L' + (x - 30) + ' 118 H' + (x + 30) + ' L' + (x + 55) + ' 275" style="opacity:.45"/><g data-l="' + n + '"><path class="ln" d="M' + x + ' 118 V232"/><path class="ln" style="stroke-width:5" d="M' + (x - 16) + ' 234 H' + (x + 16) + '"/><circle class="dy" cx="' + x + '" cy="207" r="11"/><path class="ly" style="stroke-width:6" d="M' + x + ' 219 V230"/></g>';
+  const s3 = V('比喻：盪鞦韆', 'ANALOGY: A SWING', {
+    svg: g('a', swing(180, 's1') + arr('p1', 'r', 4) + tx(180, 298, '照它的節奏推', 'tr', 15)) + g('b', swing(460, 's2') + arr('p2', 'r', 4) + tx(460, 298, '節奏亂推', 't', 15)),
+    p0: {}, live: (q, p, t) => { const T = t % 10, w = 3.2, A = Math.min(44, 6 + T * 6.5), a = A * sin(w * T); q.tr('s1', 'rotate(' + a.toFixed(1) + ' 180 118)'); const v = cos(w * T); if (v > .8) q.arr('p1', 82 + 18 * v, 190, 112 + 18 * v, 190); else q.arr('p1', 0, 0, 0, 0); const b = 9 * sin(w * T) - 8 * sin(w * 1.6 * T); q.tr('s2', 'rotate(' + b.toFixed(1) + ' 460 118)'); const z = sin(w * 1.6 * T); if (z > .75) q.arr('p2', 362 + 18 * z, 190, 392 + 18 * z, 190); else q.arr('p2', 0, 0, 0, 0); } },
+    [['盪鞦韆：每個鞦韆都有自己的節奏。照它的節奏推，輕輕推也越盪越高。', 'a'], ['這就是<b>共振</b>。', ''], ['節奏不對，用力推也盪不高。電路裡的 L、C 也有自己「最喜歡」的頻率。', 'b']]);
 
-  const swing = '<path class="ln" d="M250 100 L320 200 M390 100 L320 200" style="stroke-width:1.6"/><rect class="bgw" x="300" y="200" width="40" height="10" rx="3"/>' +
-    '<path class="lna dsh" d="M230 215 Q320 260 410 215" style="stroke-width:1.6"/>';
-  const S2 = sc('比喻：盪鞦韆', 'ANALOGY: A SWING',
-    g('sw', swing) + chip(200, 270, '照鞦韆的節奏推', '輕輕推也越盪越高', 'c1', { fs: 13 }) + chip(450, 270, '節奏亂推', '怎麼推都盪不高', 'c2', { fs: 13 }),
-    [{ sub: '盪鞦韆：每個鞦韆都有自己的節奏。', on: 'sw' },
-     { sub: '照它的節奏推，輕輕推也能越盪越高——這就是<b>共振</b>。', on: 'c1' },
-     { sub: '節奏不對，用力推也盪不高。電路裡的 L、C 也有自己「最喜歡」的頻率。', on: 'c2' }]);
+  /* 4 */
+  const a4 = { x: 90, y: 118, w: 330, h: 160, X: [0, 2.3], Y: [0, 2.2] }, A4 = Ax(a4);
+  const s4 = V('兩條電抗交在一點', 'WHERE THEY MEET', {
+    svg: g('a', axis(a4, { xl: 'ω', yl: '電抗大小' }) + P('l', 'li') + dot('dl', 'di', 5) + tx(414, 134, 'ωL', 't', 15, null, 'end')) + g('b', P('c', 'li', ' style="stroke-dasharray:7 6"') + dot('dc', 'di', 5) + tx(180, 134, '1/ωC', 't', 15, null, 'start')) + g('c', P('gap', 'lr') + dot('x', 'dr', 7) + P('v', 'li dl') + tx(A4.px(1), 297, 'ω₀', 'tr', 16)) + g('a', knob('kn', 530, 180, 34) + tx(530, 245, '頻率旋鈕', 'tm', 13.5) + num('w', 530, 270, 't', 14)),
+    p0: { s: 0 }, live: (q, p, t) => { const u = mix(1.15 + .8 * sin(t * .9), 1, p.s); q.d('l', A4.ln(x => x, 0, 2.15)); q.d('c', A4.ln(x => 1 / Math.max(.01, x), .455, 2.25)); q.dot('dl', A4.px(u), A4.py(Math.min(2.2, u))); q.dot('dc', A4.px(u), A4.py(Math.min(2.2, 1 / u))); q.d('gap', 'M' + A4.px(u).toFixed(1) + ' ' + A4.py(Math.min(2.2, u)).toFixed(1) + 'V' + A4.py(Math.min(2.2, 1 / u)).toFixed(1)); q.dot('x', A4.px(1), A4.py(1)); q.m.x.setAttribute('r', (7 + 1.6 * sin(t * 4)).toFixed(1)); q.d('v', 'M' + A4.px(1) + ' ' + A4.py(1) + 'V' + A4.py(0)); q.knob('kn', (u - 1) * 130); q.txt('w', 'ω = ' + fx(u, 2) + ' ω₀'); } },
+    [['轉頻率旋鈕。電感的電抗 ωL：頻率越高越大。', 'a'], ['電容的電抗 1/ωC：頻率越高越小。', 'b'], ['紅色是兩個的差距。', 'c'], ['差距變 0 的地方，叫<b>共振頻率 ω₀</b>。', '', '', { p: { s: 1 } }]]);
 
-  /* 電抗隨頻率：ωL（直線上升）、1/ωC（下降），交在 ω₀ */
-  const reac = () => {
-    const x0 = 140, y0 = 280, w = 360, h = 170; let a = '', b = '';
-    for (let i = 1; i <= 80; i++) { const u = 2.2 * i / 80; a += (i > 1 ? 'L' : 'M') + r1(x0 + w * u / 2.2) + ' ' + r1(y0 - Math.min(1.9, u * 0.8) * h / 1.9) + ' '; b += (i > 1 ? 'L' : 'M') + r1(x0 + w * u / 2.2) + ' ' + r1(y0 - Math.min(1.9, 0.8 / u) * h / 1.9) + ' '; }
-    return axes(x0, y0, w, h, '電抗大小') + '<path class="lna" data-k="l" d="' + a + '" style="stroke-width:2.4"/><path class="ln" data-k="c" d="' + b + '" style="stroke-width:2.4"/>' +
-      g('x', '<circle class="ta" cx="' + r1(x0 + w / 2.2) + '" cy="' + r1(y0 - 0.8 * h / 1.9) + '" r="5"/>' + '<path class="ln dsh" d="M' + r1(x0 + w / 2.2) + ' ' + y0 + ' V' + r1(y0 - 0.8 * h / 1.9) + '"/>' + T(x0 + w / 2.2, y0 + 18, 'ω₀', { cls: 'ta', fs: 14 })) +
-      T(470, 130, 'ωL', { cls: 'ta', fs: 14, k: 'l' }) + T(190, 130, '1/ωC', { cls: 't', fs: 14, k: 'c' });
-  };
-  const S3 = sc('兩條電抗交在一點', 'WHERE THEY MEET',
-    reac(),
-    [{ sub: '電感的電抗 ωL：頻率越高越大。', on: 'l' },
-     { sub: '電容的電抗 1/ωC：頻率越高越小。', on: 'c' },
-     { sub: '兩條線一定會交在某個頻率：這一點叫<b>共振頻率 ω₀</b>。', on: 'x' }]);
+  /* 5 */
+  const s5 = V('共振頻率', 'RESONANT FREQUENCY', {
+    svg: reactSvg + arr('xl', 'i', 4) + arr('xc', 'i', 4) + arr('xn', 'r', 5) + dot('xd', 'dr', 5) + tx(118, 158, 'ωL', 't', 14, 'a', 'end') + tx(163, 262, '1/ωC', 't', 14, 'a', 'end') + g('a', num('w', 175, 108, 't', 14)) + card([['虛部：ωL - 1/ωC = 0', 't', 16], ['ω₀ = 1/√(LC)', 'tr', 19], ['f₀ = 1/(2π√(LC))', 't', 16], ['Ex 14.7：50 krad/s', 'tr', 16]], { x: 330, y: 125, w: 280, lh: 38, p: 'q' }),
+    p0: { u: 1.7 }, k: 1.6, live: (q, p, t) => react(q, p.u * (1 + (p.u > 1.05 ? .1 : 0) * sin(t * 2)) * (p.u <= 1.05 ? 1 + .012 * sin(t * 3) : 1)) },
+    [['<b>共振</b>：阻抗（轉移函數）的虛部 = 0。把頻率轉到紅箭頭消失。', 'a cc q1', '', { p: { u: 1 } }], ['解出來 ω₀ = 1/√(LC)，跟 R 無關。', 'q2'], ['換成 Hz 要除以 2π。', 'q3'], ['謎題的電路：1/√(10<sup>−3</sup> × 0.4 × 10<sup>−6</sup>) = 50 krad/s，就是題目調的那個。', 'q4']]);
 
-  const S4 = sc('共振頻率', 'RESONANT FREQUENCY',
-    calc(110, 115, 420, [['Im(Z) = ωL − 1/ωC = 0', 'r1', 't', 16], ['ω₀L = 1/ω₀C ⟹ ω₀ = 1/√(LC)', 'r2', 'ta', 17], ['f₀ = 1/(2π√(LC))', 'r3', 't', 15], ['Ex 14.7：1/√(10<sup>−3</sup> × 0.4 × 10<sup>−6</sup>) = 50 krad/s', 'r4', 'tm', 14]], { k: 'cc', lh: 40 }),
-    [{ sub: '<b>共振</b>：阻抗（轉移函數）的虛部 = 0。', on: 'cc r1' },
-     { sub: '解出來 ω₀ = 1/√(LC)，跟 R 無關。', on: 'r2' },
-     { sub: '換成 Hz 要除以 2π。', on: 'r3' },
-     { sub: '謎題的電路：50 krad/s，就是題目調的那個頻率。', on: 'r4' }]);
+  /* 6 */
+  const a6 = { x: 60, y: 125, w: 290, h: 150, X: [0, 6], Y: [-1.15, 1.15] }, A6 = Ax(a6);
+  const s6 = V('共振時發生什麼事', 'AT RESONANCE', {
+    svg: g('a', '<path class="ln2" d="M60 200 H355"/>' + P('v', 'ly') + P('i', 'lc') + dot('dv', 'dy') + dot('di', 'dc') + tx(75, 116, '黃：電壓', 'ty', 14, null, 'start') + tx(175, 116, '青：電流', 'tc', 14, null, 'start') + num('w', 330, 116, 't', 14)) + card([['Z = R，最小', 't', 16], ['V 和 I 同相，pf = 1', 't', 16], ['電流最大 20/2 = 10 A', 'tc', 16], ['L、C 的電壓可以很大', 'tr', 16]], { x: 385, y: 125, w: 230, lh: 38, p: 'q' }),
+    p0: { u: .6 }, k: 1.6, live: (q, p, t) => { const w = 2.4, m = I(1.4)(p.u), f = ph(p.u, 1.4), v = x => .95 * sin(w * (x - t)), i = x => .85 * m * sin(w * (x - t) + f); q.d('v', A6.ln(v, 0, 5.95)); q.d('i', A6.ln(i, 0, 5.95)); q.dot('dv', A6.px(5.95), A6.py(v(5.95))); q.dot('di', A6.px(5.95), A6.py(i(5.95))); q.txt('w', 'ω = ' + fx(p.u, 2) + ' ω₀'); } },
+    [['還沒共振：電流又小、又跟電壓對不齊。', 'a'], ['轉到 ω₀。虛部沒了，Z 只剩 R：串聯的 LC 像一條<b>短路線</b>。', 'cc q1', '', { p: { u: 1 } }], ['只剩電阻，電壓和電流<b>同相</b>，功率因數 1。', 'q2'], ['|Z| 最小 → 電流最大：20 V ÷ 2 Ω = 10 A。', 'q3'], ['還有一件怪事：L、C 上的電壓可以比電源大很多——等一下解謎。', 'q4']]);
 
-  const S5 = sc('共振時發生什麼事', 'AT RESONANCE',
-    chip(180, 125, 'Z = R（最小）', 'LC 串聯像一條短路線', 'c1', { fs: 14 }) + chip(460, 125, 'V 和 I 同相', '功率因數 = 1', 'c2', { fs: 14 }) +
-    chip(180, 215, '電流最大', 'I = V<sub>m</sub>/R = 20/2 = 10 A', 'c3', { fs: 14, acc: true }) + chip(460, 215, 'L、C 電壓可以很大', '比電源還大', 'c4', { fs: 14 }),
-    [{ sub: '虛部沒了，Z 只剩 R：串聯的 LC 像一條<b>短路線</b>。', on: 'c1' },
-     { sub: '只剩電阻，電壓和電流<b>同相</b>，功率因數 1。', on: 'c2' },
-     { sub: '|Z| 最小 → 電流最大：20 V ÷ 2 Ω = 10 A。', on: 'c3' },
-     { sub: '還有一件怪事：L、C 上的電壓可以比電源大很多——等一下解謎。', on: 'c4' }]);
+  /* 7 */
+  const a7 = { x: 80, y: 125, w: 320, h: 145, X: [0, 2], Y: [0, 1.15] }, A7 = Ax(a7), f7 = I(4);
+  const s7 = V('掃頻率：電流的曲線', 'THE RESPONSE CURVE', {
+    svg: g('a', axis(a7, { xl: 'ω', yl: '|I|' }) + run('c', 'c') + knob('kn', 530, 165, 32) + tx(530, 225, '頻率旋鈕', 'tm', 13.5) + '<g data-l="fg">' + flow('i', [[455, 262], [605, 262]], 10, 'c', 4) + '</g>' + tx(530, 292, '電流大小', 'tc', 14)) + g('b', P('pk', 'li dl') + tx(A7.px(1), 290, 'ω₀', 'tr', 16) + tx(A7.px(1), 114, '最高 V_m/R', 'tr', 14)),
+    p0: { z: 1 }, live: (q, p, t) => { const u = sweep(t, 5, .8), x = .02 + 1.96 * u; go(q, 'c', A7, f7, .02, 1.98, u, 220); q.knob('kn', (x - 1) * 130); q.d('pk', 'M' + A7.px(1) + ' ' + A7.py(1) + 'V' + A7.py(0)); q.flow('i', (3 + 20 * f7(x)) * sin(t * 5)); q.op('fg', .15 + .85 * f7(x)); } },
+    [['慢慢轉頻率，看電流多大。', 'a'], ['在 ω₀ 最高，剛好 V<sub>m</sub>/R。', 'b'], ['往兩邊走，虛部變大，電流變小——<b>一座山</b>。', '']]);
 
-  const S6 = sc('掃頻率：電流的曲線', 'THE RESPONSE CURVE',
-    axes(130, 280, 380, 160) + curve(130, 280, 380, 160, 4, 'cv') +
-    g('top', '<path class="ln dsh" d="M130 120 H320"/>' + T(124, 124, 'V<sub>m</sub>/R', { cls: 'ta', fs: 12, a: 'end' }) + T(320, 298, 'ω₀', { cls: 'ta', fs: 13 })) +
-    T(470, 160, '離 ω₀ 越遠，電流越小', { cls: 'tm', fs: 12, k: 'n' }),
-    [{ sub: '電流大小 |I| = V<sub>m</sub>/√(R<sup>2</sup> + (ωL − 1/ωC)<sup>2</sup>)，對頻率畫出來：', on: 'cv' },
-     { sub: '在 ω₀ 最高，剛好 V<sub>m</sub>/R。', on: 'top' },
-     { sub: '往兩邊走，虛部變大，電流變小——一座山。', on: 'n' }]);
+  /* 8 半功率 */
+  const Q8 = 2.5, a8 = 1 / (2 * Q8), u1 = -a8 + sq(a8 * a8 + 1), u2 = a8 + sq(a8 * a8 + 1), f8 = I(Q8);
+  const s8 = V('半功率頻率', 'HALF-POWER FREQUENCIES', {
+    svg: g('a', axis(a7, { xl: 'ω', yl: '|I|' }) + P('c', 'lc') + dot('d', 'dr', 6) + '<path class="ln" style="stroke-width:1.4" d="M470 275 H600"/>' + P('bi', 'fc', ' style="fill-opacity:.65"') + P('bp', 'fr', ' style="fill-opacity:.65"') + num('ti', 502, 0, 'tc', 14) + num('tp', 567, 0, 'tr', 14) + tx(502, 293, '電流', 'tc', 13.5) + tx(567, 293, '功率', 'tr', 13.5)) + g('b', P('h', 'li dl') + tx(74, A7.py(.707) + 4, '0.707', 'tm', 12, null, 'end') + tx(A7.px(u1), 288, 'ω₁', 'tr', 15) + tx(A7.px(u2), 288, 'ω₂', 'tr', 15)) + g('c', P('bw', 'lr') + tx(A7.px(1), A7.py(.707) + 30, 'B', 'tr', 17)),
+    p0: { u: 1 }, k: 2, live: (q, p, t, j) => { const x = j === 2 ? mix(u1, u2, .5 + .5 * sin(t * 1.5)) : p.u, m = f8(x); q.d('c', A7.ln(f8, .02, 1.98, 200)); q.dot('d', A7.px(x), A7.py(m)); q.d('bi', bar(482, 275, 140 * m, 40)); q.d('bp', bar(547, 275, 140 * m * m, 40)); q.m.ti.setAttribute('y', (268 - 140 * m).toFixed(1)); q.m.tp.setAttribute('y', (268 - 140 * m * m).toFixed(1)); q.txt('ti', fx(m, 2)); q.txt('tp', fx(m * m, 2)); const Y = A7.py(.707); q.d('h', 'M' + A7.px(0) + ' ' + Y + 'H' + A7.px(u2) + 'M' + A7.px(u1).toFixed(1) + ' ' + Y + 'V' + A7.py(0) + 'M' + A7.px(u2).toFixed(1) + ' ' + Y + 'V' + A7.py(0)); q.d('bw', 'M' + A7.px(u1).toFixed(1) + ' ' + (Y + 9) + 'H' + A7.px(u2).toFixed(1)); } },
+    [['功率跟電流的<b>平方</b>走。山頂：電流 1，功率 1。', 'a'], ['電流剩 0.707 倍時，功率剛好剩<b>一半</b>。山的兩邊各有一個：ω₁、ω₂，叫<b>半功率頻率</b>（就是 −3 dB）。', 'b', '', { p: { u: u1 } }], ['兩個的距離叫<b>頻寬</b> B = ω₂ − ω₁：山有多寬。', 'c']]);
 
-  const hp = (x0, y0, w, h) => { const Qv = 4, f = u => 1 / Math.sqrt(1 + Qv * Qv * Math.pow(u - 1 / u, 2)); const a = 1 / (2 * Qv), u1 = -a + Math.sqrt(a * a + 1), u2 = a + Math.sqrt(a * a + 1);
-    return g('hp', '<path class="ln dsh" d="M' + x0 + ' ' + r1(y0 - 0.707 * h) + ' H' + (x0 + w) + '"/>' + T(x0 - 6, y0 - 0.707 * h + 4, '0.707', { cls: 'ta', fs: 11, a: 'end' }) +
-      '<circle class="ta" cx="' + r1(x0 + w * u1 / 2) + '" cy="' + r1(y0 - 0.707 * h) + '" r="4.5"/><circle class="ta" cx="' + r1(x0 + w * u2 / 2) + '" cy="' + r1(y0 - 0.707 * h) + '" r="4.5"/>' +
-      T(x0 + w * u1 / 2 - 4, y0 + 16, 'ω₁', { cls: 'ta', fs: 13, a: 'end' }) + T(x0 + w * u2 / 2 + 4, y0 + 16, 'ω₂', { cls: 'ta', fs: 13, a: 'start' })) +
-      g('bw', '<path class="lna" d="M' + r1(x0 + w * u1 / 2) + ' ' + r1(y0 - 0.707 * h - 14) + ' H' + r1(x0 + w * u2 / 2) + '"/>' + T(x0 + w / 2, y0 - 0.707 * h - 20, 'B = ω₂ − ω₁', { cls: 'ta', fs: 13 })); };
-  const S7 = sc('半功率頻率', 'HALF-POWER FREQUENCIES',
-    axes(130, 280, 380, 160) + curve(130, 280, 380, 160, 4) + hp(130, 280, 380, 160),
-    [{ sub: '功率 P = ½I<sup>2</sup>R。電流剩 0.707 倍時，功率剛好剩<b>一半</b>。', on: 'hp' },
-     { sub: '山的兩邊各有一個這樣的頻率：ω₁、ω₂，叫<b>半功率頻率</b>（就是 −3 dB）。', on: '' },
-     { sub: '兩個的距離叫<b>頻寬</b> B = ω₂ − ω₁：山有多寬。', on: 'bw' }]);
+  /* 9 */
+  const a9 = { x: 70, y: 125, w: 240, h: 145, X: [0, 2], Y: [0, 1.15] }, A9 = Ax(a9);
+  const s9 = V('頻寬怎麼算', 'BANDWIDTH', {
+    svg: g('a', axis(a9, { xl: 'ω', yl: '|I|/最大值' }) + P('c', 'lc') + P('h', 'lr') + dot('d1', 'dr') + dot('d2', 'dr') + num('r', 190, 300, 't', 15)) + card([['半功率：|Z| = √2 R', 't', 15], ['ω_1、ω_2 = ∓R/2L + √((R/2L)^2 + 1/LC)', 't', 13], ['B = ω_2 - ω_1 = R/L', 'tr', 18], ['ω₀ = √(ω_1ω_2)', 't', 15], ['Ex 14.7：B = 2 krad/s', 'tr', 15]], { x: 345, y: 118, w: 275, lh: 34, p: 'q' }),
+    p0: { r: .25, z: 0 }, live: (q, p, t) => { const r = mix(p.r, .45 + .3 * sin(t * 1.3), p.z), k = r / 2, a = -k + sq(k * k + 1), b = k + sq(k * k + 1); q.d('c', A9.ln(I(1 / r), .02, 1.98, 220)); q.d('h', 'M' + A9.px(a).toFixed(1) + ' ' + A9.py(.707).toFixed(1) + 'H' + A9.px(b).toFixed(1)); q.dot('d1', A9.px(a), A9.py(.707)); q.dot('d2', A9.px(b), A9.py(.707)); q.txt('r', 'R ' + (r > .5 ? '大 → 寬' : r < .3 ? '小 → 窄' : '變大變小')); } },
+    [['半功率 = 電流 ÷ √2 = 阻抗變 √2 倍。', 'a cc q1', '', { p: { z: 1 } }], ['解二次方程得到兩個頻率（式 14.33）。', 'q2'], ['相減：<b>B = R/L</b>（只適用串聯 RLC）。R 越大，山越寬。', 'q3'], ['共振頻率是兩個半功率頻率的幾何平均。', 'q4'], ['謎題的電路：2/10<sup>−3</sup> = 2 krad/s。', 'q5']]);
 
-  const S8 = sc('頻寬怎麼算', 'BANDWIDTH',
-    calc(110, 115, 420, [['令 |Z| = √2 R，解出 ω₁、ω₂', 'r1', 't', 15], ['ω₁,₂ = ∓R/2L + √((R/2L)<sup>2</sup> + 1/LC)', 'r2', 't', 15], ['B = ω₂ − ω₁ = R/L', 'r3', 'ta', 17], ['ω₀ = √(ω₁ω₂)（幾何平均）', 'r4', 'tm', 14], ['Ex 14.7：B = 2/10<sup>−3</sup> = 2 krad/s', 'r5', 'tm', 14]], { k: 'cc', lh: 36 }),
-    [{ sub: '半功率 = 電流 ÷ √2 = 阻抗變 √2 倍。', on: 'cc r1' },
-     { sub: '解二次方程得到兩個頻率（式 14.33）。', on: 'r2' },
-     { sub: '相減：<b>B = R/L</b>（只適用串聯 RLC）。', on: 'r3' },
-     { sub: '共振頻率是兩個半功率頻率的幾何平均。', on: 'r4' },
-     { sub: '謎題的電路：B = 2 krad/s。', on: 'r5' }]);
+  /* 10 Q */
+  const s10 = V('品質因數 Q：山有多尖', 'QUALITY FACTOR', {
+    svg: g('a', axis(a7, { xl: 'ω', yl: '|I|' }) + P('g1', 'lc thin') + P('g2', 'lc thin') + run('c', 'c') + num('q', 530, 160, 'tr', 22) + num('w', 530, 195, 't', 15)) + g('b', tx(530, 235, 'Q = ω₀/B', 'tr', 19)),
+    p0: { q: 1.2 }, k: 1.8, live: (q, p, t) => { q.d('g1', A7.ln(I(1.2), .02, 1.98, 200)); q.d('g2', p.q > 3 ? A7.ln(I(4), .02, 1.98, 200) : 'M0 0'); go(q, 'c', A7, I(p.q), .02, 1.98, sweep(t, 3.6, .8), 400); q.txt('q', 'Q = ' + fx(p.q)); q.txt('w', p.q < 2 ? '寬、鈍' : p.q < 8 ? '窄一點' : '又窄又尖'); } },
+    [['同樣的 ω₀，山可以很寬……', 'a'], ['也可以比較窄……', '', '', { p: { q: 4 } }], ['或很尖。', '', '', { p: { q: 15 } }], ['描述「多尖」的數字叫<b>品質因數 Q</b> = ω₀/B。越大越挑頻率。', 'b']]);
 
-  const S9 = sc('品質因數 Q：山有多尖', 'QUALITY FACTOR',
-    axes(130, 280, 380, 160) + curve(130, 280, 380, 160, 1.2, 'q1', 'ln', 2) + curve(130, 280, 380, 160, 3, 'q2', 'ln', 2) + curve(130, 280, 380, 160, 10, 'q3') +
-    T(470, 230, 'Q 小：寬、鈍', { cls: 'tm', fs: 12, k: 'q1' }) + T(345, 122, 'Q 大：窄、尖', { cls: 'ta', fs: 13, a: 'start', k: 'q3' }),
-    [{ sub: '同樣的 ω₀，山可以很寬……', on: 'q1' },
-     { sub: '也可以比較窄……', on: 'q2' },
-     { sub: '或很尖。描述「多尖」的數字叫<b>品質因數 Q</b> = ω₀/B。Q 越大越挑頻率（選擇性越好）。', on: 'q3' }]);
+  /* 11 能量 */
+  const s11 = V('Q 的公式', 'Q FORMULAS', {
+    svg: g('a', '<path class="ln" style="stroke-width:1.4" d="M60 270 H300"/>' + P('el', 'fc', ' style="fill-opacity:.7"') + P('ec', 'fy', ' style="fill-opacity:.7"') + P('er', 'fr', ' style="fill-opacity:.7"') + tx(100, 290, 'L 存的', 'tc', 14) + tx(180, 290, 'C 存的', 'ty', 14) + tx(260, 290, 'R 燒掉的', 'tr', 14)) + card([['Q = 2π × 存的 ÷ 每週期燒的', 't', 14.5], ['串聯：Q = ω₀L/R', 'tr', 17], ['Q = ω₀/B', 'tr', 17], ['Ex 14.7：50/2 = 25', 't', 15.5], ['高 Q：ω_1、ω_2 ≈ ω₀ ∓ B/2', 't', 14.5]], { x: 335, y: 118, w: 280, lh: 34, p: 'q' }),
+    p0: { r: .35 }, live: (q, p, t) => { const a = t * 2.6, s = sin(a) * sin(a); q.d('el', bar(78, 270, 140 * s, 44)); q.d('ec', bar(158, 270, 140 * (1 - s), 44)); q.d('er', bar(238, 270, 140 * p.r * (.9 + .1 * sin(a * 2)), 44)); } },
+    [['L 和 C 把能量丟來丟去，R 一直偷偷燒掉一點。Q 就是<b>存的跟燒掉的比</b>。', 'a cc q1'], ['串聯 RLC：Q = ω₀L/R = 1/(ω₀CR)。R 越小，燒越少，Q 越大。', 'q2', '', { p: { r: .06 } }], ['也等於 ω₀/B。', 'q3'], ['謎題的電路 Q = 25，是高 Q 電路（Q ≥ 10）。', 'q4'], ['高 Q 時，兩個半功率頻率幾乎對稱，直接 ω₀ ∓ B/2。', 'q5']]);
 
-  const S10 = sc('Q 的公式', 'Q FORMULAS',
-    calc(110, 115, 420, [['Q = 2π × 儲存的能量 ÷ 每週期消耗的能量', 'r1', 't', 14], ['串聯：Q = ω₀L/R = 1/(ω₀CR)', 'r2', 'ta', 16], ['Q = ω₀/B', 'r3', 't', 16], ['Ex 14.7：50/2 = 25（Q ≥ 10：高 Q）', 'r4', 'tm', 14], ['高 Q：ω₁,₂ ≈ ω₀ ∓ B/2', 'r5', 'tm', 14]], { k: 'cc', lh: 36 }),
-    [{ sub: 'Q 的定義：存的能量跟燒掉的能量比。L、C 存能，R 燒掉。', on: 'cc r1' },
-     { sub: '串聯 RLC：Q = ω₀L/R。R 越小，Q 越大。', on: 'r2' },
-     { sub: '也等於 ω₀/B。', on: 'r3' },
-     { sub: '謎題的電路 Q = 25，是高 Q 電路（Q ≥ 10）。', on: 'r4' },
-     { sub: '高 Q 時，兩個半功率頻率幾乎對稱，直接 ω₀ ∓ B/2。', on: 'r5' }]);
+  /* 12 */
+  const s12 = V('先整理一下', 'SUMMARY SO FAR', {
+    svg: g('a', axis(a7, { xl: 'ω', yl: '|I|' }) + run('c', 'c') + P('v', 'li dl') + tx(A7.px(1), 290, 'ω₀', 'tr', 16)) + g('b', P('h', 'lr') + tx(A7.px(u1) - 14, 290, 'ω₁', 'tr', 15) + tx(A7.px(u2) + 14, 290, 'ω₂', 'tr', 15) + tx(A7.px(u2) + 14, A7.py(.707) + 5, 'B', 'tr', 16)) + tx(420, 150, 'ω₀ = 1/√(LC)', 't', 17, 'a', 'start') + tx(420, 186, 'B = ω₂ − ω₁ = R/L', 't', 17, 'b', 'start') + tx(420, 222, 'Q = ω₀/B = ω₀L/R', 't', 17, 'c', 'start') + tx(420, 262, '（R/L、ω₀L/R 只給串聯）', 'tm', 13.5, 'd', 'start'),
+    p0: {}, live: (q, p, t) => { const Y = A7.py(.707); go(q, 'c', A7, f8, .02, 1.98, sweep(t, 3.4, .8), 220); q.d('v', 'M' + A7.px(1) + ' ' + A7.py(1) + 'V' + A7.py(0)); q.d('h', 'M' + A7.px(u1).toFixed(1) + ' ' + Y.toFixed(1) + 'H' + A7.px(u2).toFixed(1)); } },
+    [['先整理一下。共振頻率：山頂在哪。', 'a'], ['半功率頻率、頻寬：山有多寬。', 'b'], ['品質因數：山有多尖。', 'c'], ['一個共振電路就用這<b>五個數字</b>描述：ω₀、ω₁、ω₂、B、Q。', 'd']]);
 
-  const S11 = sc('先整理一下', 'SUMMARY SO FAR',
-    calc(90, 115, 460, [['共振：虛部 = 0，ω₀ = 1/√(LC)', 'r1', 't', 15], ['半功率頻率 ω₁、ω₂：電流剩 0.707', 'r2', 't', 15], ['頻寬 B = ω₂ − ω₁（串聯 = R/L）', 'r3', 't', 15], ['Q = ω₀/B（串聯 = ω₀L/R）', 'r4', 't', 15], ['五個數字：ω₀、ω₁、ω₂、B、Q', 'r5', 'ta', 16]], { k: 'cc', lh: 36 }),
-    [{ sub: '先整理一下。共振頻率：', on: 'cc r1' },
-     { sub: '半功率頻率、頻寬：', on: 'r2 r3' },
-     { sub: '品質因數：', on: 'r4' },
-     { sub: '一個共振電路就用這<b>五個數字</b>描述。', on: 'r5' }]);
+  /* 13 解謎 */
+  const a13 = { x: 60, y: 110, w: 300, h: 168, X: [0, 6], Y: [-560, 560] }, A13 = Ax(a13);
+  const s13 = V('解謎：500 V 從哪來', 'SOLVING THE PUZZLE', {
+    svg: g('a', '<path class="ln2" d="M60 194 H365"/>' + P('r', 'lr', ' style="stroke-width:3.4"') + dot('dr', 'dr') + tx(95, 302, '電源 20 V', 'tr', 14)) + g('b', P('l', 'ly') + dot('dl', 'dy') + tx(200, 302, '實線 V_L', 'ty', 14)) + g('c', P('c', 'ly', ' style="stroke-dasharray:8 6"') + dot('dc', 'dy') + tx(300, 302, '虛線 V_C', 'ty', 14)) + card([['I = 20/2 = 10 A', 'tc', 16], ['V_L = 10 × 50 = 500 V', 'ty', 16], ['V_C = 500 V，方向相反', 'ty', 15], ['V_L + V_C = 0', 'tr', 17]], { x: 390, y: 122, w: 228, lh: 38, p: 'q' }),
+    p0: { a: 0 }, k: 1.8, live: (q, p, t) => { const w = 2.2, l = x => -500 * p.a * sin(w * (x - t * .8)), c = x => -l(x), r = x => 20 * cos(w * (x - t * .8)), E = 5.95; q.d('l', A13.ln(l, 0, E)); q.d('c', A13.ln(c, 0, E)); q.d('r', A13.ln(r, 0, E)); q.dot('dl', A13.px(E), A13.py(l(E))); q.dot('dc', A13.px(E), A13.py(c(E))); q.dot('dr', A13.px(E), A13.py(r(E))); } },
+    [['共振時電流 10 A，電阻上剛好是全部的 20 V（紅色小波）。', 'a cc q1'], ['電感上：10 A × ω₀L（50 Ω）= <b>500 V</b>，就是 Q × 電源。', 'b q2', '', { p: { a: 1 } }], ['電容上也是 500 V，但方向<b>相反</b>：一個在山頂，另一個在谷底。', 'c q3'], ['兩個加起來永遠是 0，電源完全看不到它們。', 'q4'], ['能量在 L 和 C 之間來回搬，電源只要補電阻燒掉的那一點。', '']]);
 
-  /* 相量：V_R 沿實軸、V_L 往上、V_C 往下 */
-  const ph = g('ph', '<path class="ln" d="M140 200 H520"/>' + Q.head(480, 200, 0, 'lna') + '<path class="lna" d="M160 200 H480" style="stroke-width:3"/>' + T(320, 222, 'V<sub>R</sub> = 20 V（= 電源）', { cls: 'ta', fs: 13 })) +
-    g('vl', '<path class="ln" d="M200 196 V96" style="stroke-width:3"/>' + Q.head(200, 96, -90) + T(212, 110, 'V<sub>L</sub> = 500 V', { cls: 't', fs: 13, a: 'start' })) +
-    g('vc', '<path class="ln" d="M240 204 V300" style="stroke-width:3"/>' + Q.head(240, 300, 90) + T(252, 292, 'V<sub>C</sub> = 500 V', { cls: 't', fs: 13, a: 'start' }));
-  const S12 = sc('解謎：500 V 從哪來', 'SOLVING THE PUZZLE',
-    ph + calc(380, 95, 230, [['I = 20/2 = 10 A', 'r1', 't', 13], ['|V<sub>L</sub>| = 10 × ω₀L = 10 × 50', 'r2', 't', 13], ['= 500 V = QV<sub>m</sub>', 'r3', 'ta', 15]], { k: 'cc', lh: 28 }),
-    [{ sub: '共振時電流 10 A，電阻上剛好是全部的 20 V。', on: 'ph cc r1' },
-     { sub: '電感上：10 A × ω₀L（50 Ω）= <b>500 V</b>，就是 Q × 電源。', on: 'vl r2 r3' },
-     { sub: '電容上也是 500 V，但方向<b>相反</b>。兩個加起來 = 0，電源完全看不到它們。', on: 'vc' },
-     { sub: '能量在 L 和 C 之間來回搬（像鞦韆的位能、動能），電源只要補電阻燒掉的那一點。', on: '' }]);
+  /* 14 並聯 */
+  const s14 = V('並聯 RLC：對偶', 'PARALLEL RLC', {
+    svg: g('a', wire('M80 130 H380 M80 260 H380') + '<path class="ln" d="M80 130 V178 M80 212 V260"/><circle class="ln" cx="80" cy="195" r="17"/><path class="lc" d="M80 206 V186 m-5 6 l5 -7 l5 7"/>' + tx(52, 200, 'I_s', 'tc', 15, null, 'end') + el('r', 180, 130, 180, 260, 'R') + el('l', 280, 130, 280, 260, 'L', { lx: -50, a: 'end' }) + el('c', 380, 130, 380, 260, 'C', { lx: -48, a: 'end' }) + '<g data-l="f1">' + flow('m', [[80, 260], [80, 130], [180, 130], [180, 260], [80, 260]], 14, 'c', 3.8) + '</g>') + g('c', '<g data-l="f2">' + flow('n', loop(280, 130, 100, 130), 14, 'r', 3.8) + '</g>' + tx(330, 285, 'L、C 自己繞圈', 'tr', 14)) + g('b', tx(520, 145, 'Y = 1/R + j(ωC − 1/ωL)', 't', 15.5) + tx(520, 178, '虛部 = 0', 't', 15) + tx(520, 210, 'ω₀ = 1/√(LC)', 'tr', 18)) + tx(520, 252, '電壓最大 = I_mR', 'ty', 16, 'c'),
+    p0: {}, live: (q, p, t) => { q.flow('m', 26 * sin(t * 3)); q.flow('n', 60 * cos(t * 3)); } },
+    [['把 R、L、C 改成並聯，用電流源推。', 'a'], ['並聯看<b>導納</b>：虛部 = 0，一樣得到 ω₀ = 1/√(LC)。', 'b'], ['共振時 L、C 的電流<b>自己繞圈</b>，電源的電流全部走 R，電壓最大。', 'c']]);
 
-  const S13 = sc('並聯 RLC：對偶', 'PARALLEL RLC',
-    par('ckt', 150) + calc(150, 290, 340, [['Y = 1/R + j(ωC − 1/ωL)', 'r1', 'ta', 15]], { k: 'cc', lh: 22 }),
-    [{ sub: '把 R、L、C 改成並聯，用電流源推。', on: 'ckt' },
-     { sub: '並聯看<b>導納</b>：Y = 1/R + j(ωC − 1/ωL)。虛部 = 0 一樣得到 ω₀ = 1/√(LC)。', on: 'cc r1' },
-     { sub: '共振時 LC 並聯像<b>斷路</b>，電流全部走 R，電壓最大 = I<sub>m</sub>R。', on: '' }]);
+  /* 15 對照 */
+  const a15 = x => ({ x, y: 122, w: 200, h: 68, X: [0, 2], Y: [0, 1.15] }), A15 = Ax(a15(80)), B15 = Ax(a15(365));
+  const s15 = V('串聯、並聯對照', 'SERIES VS PARALLEL', {
+    svg: g('a', axis(a15(80), { xl: ' ' }) + axis(a15(365), { xl: ' ' }) + P('s', 'lc') + P('p', 'ly') + tx(195, 112, '串聯：看電流', 'tc', 14, null, 'start') + tx(480, 112, '並聯：看電壓', 'ty', 14, null, 'start') + num('r', 322, 160, 't', 15)) + g('b', tx(180, 220, 'Q = ω₀L/R', 't', 16) + tx(465, 220, 'Q = R/(ω₀L)', 't', 16)) + g('c', tx(180, 250, 'B = R/L', 't', 16) + tx(465, 250, 'B = 1/(RC)', 't', 16)) + g('d', tx(180, 282, 'V_L = V_C = QV_m', 'ty', 16) + tx(465, 282, 'I_L = I_C = QI_m', 'tc', 16)),
+    p0: {}, live: (q, p, t) => { const r = Math.pow(2, 1.6 * sin(t * 1.1)); q.d('s', A15.ln(I(3.2 / r), .02, 1.98, 260)); q.d('p', B15.ln(I(3.2 * r), .02, 1.98, 260)); q.txt('r', r > 1.3 ? 'R 大' : r < .77 ? 'R 小' : 'R'); } },
+    [['並聯是串聯的<b>對偶</b>：R → 1/R、L ↔ C 互換。R 變大：一個變寬、一個變尖。', 'a'], ['並聯的 Q = R/(ω₀L)：R <b>越大</b>越尖（串聯剛好相反）。', 'b'], ['頻寬 B = 1/RC。', 'c'], ['串聯放大電壓、並聯放大電流（課本表 14.4）。', 'd']]);
 
-  const row = (y, a, b, c, key, cls) => g(key, T(150, y, a, { cls: 'tm', fs: 14, a: 'end' }) + T(270, y, b, { cls: cls || 't', fs: 14 }) + T(460, y, c, { cls: cls || 't', fs: 14 }));
-  const S14 = sc('串聯、並聯對照', 'SERIES VS PARALLEL',
-    '<rect class="card" x="70" y="100" width="500" height="200" rx="12" filter="url(#st-sh)"/>' +
-    row(130, '', '串聯', '並聯', 'r0', 'tm') + row(166, 'ω₀', '1/√(LC)', '1/√(LC)', 'r1') + row(202, 'Q', 'ω₀L/R', 'R/(ω₀L) = ω₀RC', 'r2', 'ta') +
-    row(238, 'B', 'R/L', '1/RC', 'r3', 'ta') + row(274, '放大的', 'V<sub>L</sub> = V<sub>C</sub> = QV<sub>m</sub>', 'I<sub>L</sub> = I<sub>C</sub> = QI<sub>m</sub>', 'r4'),
-    [{ sub: '並聯是串聯的<b>對偶</b>：R → 1/R、L ↔ C 互換。', on: 'r0 r1' },
-     { sub: '並聯的 Q = R/(ω₀L)：R <b>越大</b>越尖（串聯剛好相反）。', on: 'r2' },
-     { sub: '頻寬 B = 1/RC。', on: 'r3' },
-     { sub: '串聯放大電壓、並聯放大電流（課本表 14.4）。', on: 'r4' }]);
+  /* 16 */
+  const s16 = V('Example 14.8：超級尖', 'A VERY HIGH Q', {
+    svg: g('a', axis(a9, { xl: 'ω', yl: '|V|' }) + run('c', 'y')) + tx(190, 298, '頻寬只有共振頻率的 1/1600', 'tr', 14, 'd') + card([['R = 8 kΩ、L = 0.2 mH、C = 8 μF', 't', 13.5], ['ω₀ = 1/√(LC) = 25 krad/s', 't', 15], ['Q = 8000/5 = 1600', 'tr', 17], ['B = ω₀/Q = 15.6 rad/s', 't', 15.5], ['ω_1、ω_2 = 25,000 ∓ 7.8', 't', 15]], { x: 345, y: 118, w: 270, lh: 34, p: 'q' }),
+    p0: { q: 2 }, k: 1.6, live: (q, p, t) => go(q, 'c', A9, I(p.q), .5, 1.5, sweep(t, 3, .8), 800) },
+    [['Example 14.8：並聯 RLC。', 'a cc q1'], ['共振頻率 25 krad/s。', 'q2'], ['R 很大 → Q = 1600，超高！山變成一根針。', 'q3', '', { p: { q: 120 } }], ['頻寬只有 15.6 rad/s，兩個半功率頻率差一點點。', 'q4 q5 d']]);
 
-  const S15 = sc('Example 14.8：超級尖', 'A VERY HIGH Q',
-    calc(110, 115, 420, [['R = 8 kΩ、L = 0.2 mH、C = 8 μF', 'r1', 't', 14], ['ω₀ = 1/√(LC) = 25 krad/s', 'r2', 't', 15], ['Q = R/(ω₀L) = 8000/5 = 1600', 'r3', 'ta', 16], ['B = ω₀/Q = 15.6 rad/s', 'r4', 't', 15], ['ω₁,₂ = 25,000 ∓ 7.8 rad/s', 'r5', 'tm', 14]], { k: 'cc', lh: 36 }),
-    [{ sub: 'Example 14.8：並聯 RLC。', on: 'cc r1' },
-     { sub: '共振頻率 25 krad/s。', on: 'r2' },
-     { sub: 'R 很大 → Q = 1600，超高！', on: 'r3' },
-     { sub: '頻寬只有 15.6 rad/s，兩個半功率頻率差一點點。', on: 'r4 r5' }]);
+  /* 17 */
+  const a17 = { x: 75, y: 122, w: 255, h: 150, X: [0, 4], Y: [-.2, .3] }, A17 = Ax(a17), y17 = w => .1 * w - 2 * w / (4 + 4 * w * w);
+  const s17 = V('不是標準 RLC 呢？', 'OTHER RESONANT CIRCUITS', {
+    svg: g('a', axis(a17, { xt: [[1], [2], [3], [4]], xl: 'ω', yl: 'Im(Y)' }) + P('c', 'li') + dot('d', 'dr', 7) + num('n', 205, 298, 'tr', 15)) + g('x', dot('w', 'dy', 5) + tx(A17.px(2.24) - 10, 190, '2.24 ✗', 'ty', 14, null, 'end')) + card([['定義不變：虛部 = 0', 'tr', 16], ['Y = jω0.1 + 1/10 + 1/(2 + jω2)', 't', 14], ['0.1ω - 2ω/(4 + 4ω^2) = 0', 't', 15], ['ω₀ = 2 rad/s', 'tr', 18]], { x: 360, y: 120, w: 255, lh: 38, title: 'Example 14.9', p: 'q' }),
+    p0: { u: .8 }, k: 1.4, live: (q, p, t) => { const x = p.u + (p.u < 1.9 ? .15 * sin(t * 2) : 0); q.d('c', A17.ln(y17, 0, 3.95)); q.dot('d', A17.px(x), A17.py(y17(x))); q.dot('w', A17.px(2.24), A17.py(y17(2.24))); q.txt('n', 'ω = ' + fx(x) + '，虛部 ' + fx(y17(x), 2)); q.m.d.setAttribute('r', (6.5 + 1.2 * sin(t * 4)).toFixed(1)); } },
+    [['電感串了一顆電阻，就不是標準的並聯 RLC 了。', 'a'], ['回到定義：<b>輸入阻抗（導納）的虛部 = 0</b>。', 'cc q1'], ['寫出導納、有理化、令虛部 = 0。', 'q2 q3'], ['找它<b>穿過 0 的地方</b>：2 rad/s。', 'q4', '', { p: { u: 2 } }], ['直接套 1/√(LC) 會得到 2.24，那裡虛部不是 0。公式不能亂套。', 'x']]);
 
-  const S16 = sc('不是標準 RLC 呢？', 'OTHER RESONANT CIRCUITS',
-    calc(110, 115, 420, [['定義不變：輸入的虛部 = 0', 'r1', 'ta', 16], ['Ex 14.9：Y = jω0.1 + 1/10 + 1/(2 + jω2)', 'r2', 't', 14], ['Im(Y) = 0.1ω − 2ω/(4 + 4ω<sup>2</sup>) = 0', 'r3', 't', 14], ['ω₀ = 2 rad/s（不是 1/√(LC) = 2.24）', 'r4', 'ta', 15]], { k: 'cc', lh: 38 }),
-    [{ sub: '電感串了一顆電阻，就不是標準的並聯 RLC 了。', on: '' },
-     { sub: '回到定義：<b>輸入阻抗（導納）的虛部 = 0</b>。', on: 'cc r1' },
-     { sub: '寫出導納、有理化、令虛部 = 0。', on: 'r2 r3' },
-     { sub: '得到 2 rad/s，跟 1/√(LC) 不一樣——公式不能亂套。', on: 'r4' }]);
+  /* 18 */
+  const s18 = V('恍然大悟', 'GOT IT', {
+    svg: g('a', ser(60, 135) + tx(190, 200, '10 A', 'tc', 18)) + card([['共振 = L、C 抵消，只剩 R', 't', 15.5], ['電感 500 V = Q × 20 V', 'ty', 15.5], ['電容也 500 V，方向相反', 'ty', 15.5], ['Q 越大越尖，越會選台', 'tr', 15.5]], { x: 360, y: 106, w: 255, p: 'q' }),
+    p0: {}, live: (q, p, t) => ac(q, 'i', t, 34, 3) },
+    [['謎題解開：共振時 L、C 的電抗抵消，Z = R，電流 10 A。', 'a cc q1'], ['電感上 Q × 電源 = 500 V，電容上一樣大但反相，加起來是 0。', 'q2 q3'], ['Q 越大越會挑頻率。下一頁：用這個做濾波器。', 'q4']]);
 
-  const S17 = sc('恍然大悟', 'GOT IT',
-    chip(320, 112, '共振 = L、C 抵消', '只剩 R，電流最大 10 A', 'c1', { fs: 14 }) +
-    chip(320, 172, '電感 500 V = Q × 20 V', '電容也 500 V，方向相反', 'c2', { fs: 14 }) +
-    chip(320, 232, 'Q 越大越尖', '收音機靠它選台', 'c3', { fs: 14, acc: true }),
-    [{ sub: '謎題解開：共振時 L、C 的電抗抵消，Z = R，電流 10 A。', on: 'c1' },
-     { sub: '電感上 Q × 電源 = 500 V，電容上一樣大但反相，加起來是 0。', on: 'c2' },
-     { sub: 'Q 越大，共振越尖、越會挑頻率。下一頁：用這個做濾波器。', on: 'c3' }]);
-
-  window.__Story('#story', { id: 'ch14p3', title: 'CH14 PART 3 共振', after: '#sr', scenes: [S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17] });
+  W.mount('#story', { id: 'ch14p3', title: 'CH14 PART 3 共振', after: '#sr', scenes: [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18] });
 })();

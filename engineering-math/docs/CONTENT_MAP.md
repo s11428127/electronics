@@ -122,7 +122,7 @@ iPad 筆誤：F(t) → F(s)；ℒ(f″) 漏 s²；sℒ(f(t) − f(0)) 括號；C
 | `fourier4.html` | p.40–43 | 積分變轉換、F = πA − jπB、跟 ℒ 的差別（老師例題 12～14） |
 | `final.html` | 全部 | 五種題型＋公式小抄＋老師例題 14 題＋仿題 11 題 |
 
-檔案：`assets/fourier-kit.js`（`__FK`：算式小語法 `M()`、SVG 畫圖）、`fourier-ex.js`（`__EMFIN` 題庫，`data-ids` 掛題；同型題由 `oddSq`／`evenPulse`／`oddFI`／`evenFI`／`rectFT`／`oneExp`／`twoExp` 產生，含圖解故事）、`fourier-story.js`（四段故事，`#story[data-fs]`）、`fourier.js`（5 個互動模組、測驗、`data-ff` 小圖）、`fourier.css`。
+檔案：`assets/fourier-kit.js`（`__FK`：算式小語法 `M()`、SVG 畫圖）、`fourier-ex.js`（`__EMFIN` 題庫，`data-ids` 掛題；同型題由 `oddSq`／`evenPulse`／`oddFI`／`evenFI`／`rectFT`／`oneExp`／`twoExp` 產生，含圖解故事）、`fourier-live.js`（`__FL`＝`__LIVE`＋相乘量面積、直角波、頻譜根等工數零件）、`fourier1～4-story.js`（12/29 會動版故事，18／20／18／18 幕，一頁一檔）、`fourier.js`（5 個互動模組、測驗、`data-ff` 小圖）、`fourier.css`。
 驗證：25 題的係數／轉換都用數值積分對過。算式語法注意：`_`、`^` 後面若接標籤要包 `{}`，例 `_{<b>s</b>}`。
 
 筆記勘誤：p.27 ℒ(f/t) 下限 0 → s；「Let y(0)=0」是微分器的條件；y(t) ↔ F(s) 字母混用。p.28 內積上限 t → T（請確認）、缺 1/T 或 2/T。p.38 |∫f dt| < 0 → < ∞；1 − cos10ω > 0 → ≥ 0。p.41 sin θ 要除以 2j。p.42 圖橫軸 ω → t。例題答案全對。

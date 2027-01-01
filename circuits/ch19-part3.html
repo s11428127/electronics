@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>h、g 參數</title>
+<meta name="description" content="電路學 CH19 PART 3（19.4）：h（混合）參數、g（反混合）參數、電晶體模型、給 h 求戴維寧。課本 Example 19.5–19.7。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/app.css">
+<link rel="stylesheet" href="../shared/story.css">
+</head>
+<body data-subject="circuits" data-look="clean">
+<div class="topbar">
+  <div class="topbar-in">
+    <nav class="crumbs" aria-label="所在位置">
+      <a href="../index.html">主頁</a><span>›</span><a href="index.html">電路學</a><span>›</span><b>CH19 PART 3</b>
+    </nav>
+    <span class="spacer"></span>
+    <button class="btn" id="theme-btn" type="button" aria-label="切換明暗主題">明 / 暗</button>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="rail" aria-label="章節導覽">
+    <div class="rail-title">CH19 PART 3</div>
+    <ol>
+      <li><a href="#story-sec"><i>▶</i>故事模式（先看這個）</a></li>
+      <li><a href="#map"><i>00</i>課程地圖</a></li>
+      <li><a href="#hp"><i>19.4</i>h、g 參數</a></li>
+      <li><a href="#glossary"><i>★</i>名詞中英對照</a></li>
+      <li><a href="#quiz-sec"><i>✓</i>觀念小測驗</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <div class="hero">
+      <div class="eyebrow"><span class="part-tag">課本 CH19</span>Chapter 19 · Part 3 · 課本 p.860–865</div>
+      <h1>h 和 g 參數</h1>
+      <p class="sub">電晶體左邊像電阻、右邊像水龍頭。左邊用 z 的寫法、右邊用 y 的寫法，混在一起就是 h。</p>
+      <div class="hero-meta">
+        <span class="chip h">✓ 期末考範圍（14.4 ～ CH16、CH19 前半）</span>
+        <span class="chip">17 個畫面的故事模式</span>
+        <span class="chip">📘 課本 Example 3 題 ＋ Practice 3 題</span>
+        <span class="chip">1 個互動模組 ＋ 2 個可改數字例題</span>
+        <span class="chip">觀念填充 8 題 ＋ 10 題測驗</span>
+      </div>
+      <div class="lec-links"><a href="ch19-part2.html">← CH19 PART 2</a><a href="ch19-part4.html">CH19 PART 4 →</a><a href="ch19-problems.html">✏️ CH19 章末練習題</a><a href="ch19-review.html">🧠 CH19 觀念填充總複習</a></div>
+    </div>
+
+    <section class="sec" id="story-sec">
+      <div class="eyebrow"><span class="part-tag">課本 CH19</span>Story mode · 先看這段，再往下讀</div>
+      <h2>17 個畫面看懂 h、g 參數<span class="h2-en">THE STORY IN 17 SCENES</span></h2>
+      <p class="lede">點畫面（或往左滑）前進一步，點左邊四分之一退回一步；也可以按「自動播放」。</p>
+      <div id="story"></div>
+    </section>
+
+    <div class="sec-pick" id="sec-pick"></div>
+
+    <section class="sec" id="map">
+      <div class="eyebrow"><span class="part-tag">課本 CH19</span>Course map</div>
+      <h2>CH19 走到哪了<span class="h2-en">COURSE MAP</span></h2>
+      <p class="lede">有些元件 z、y 都不好量，或根本沒有。混合參數一邊開路、一邊短路。</p>
+      <div class="outline">
+        <div class="outline-row done"><code>19.1–19.2</code><b><a href="ch19-part1.html">z 參數（開路）</a> <span style="color:var(--ink-3);font-weight:400">PART 1</span></b><span class="dot"></span></div>
+        <div class="outline-row done"><code>19.3</code><b><a href="ch19-part2.html">y 參數（短路）</a> <span style="color:var(--ink-3);font-weight:400">PART 2</span></b><span class="dot"></span></div>
+        <div class="outline-row done"><code>19.4</code><b>h、g 參數（混合） <span style="color:var(--ink-3);font-weight:400">← 這一頁</span></b><span class="dot"></span></div>
+        <div class="outline-row"><code>19.5</code><b><a href="ch19-part4.html">傳輸參數 ABCD</a> <span style="color:var(--ink-3);font-weight:400">PART 4</span></b><span class="dot"></span></div>
+      </div>
+      <div class="derive">
+        <h4>先複習（這一頁直接拿來用）</h4>
+        <ol>
+          <li><span class="d-eq">z：另一邊開路；y：另一邊短路</span><div class="why">h 各拿一半。</div></li>
+          <li><span class="d-eq">分流：<span class="fr"><span>R<sub>2</sub></span><span>R<sub>1</sub> + R<sub>2</sub></span></span>I；分壓：<span class="fr"><span>R<sub>2</sub></span><span>R<sub>1</sub> + R<sub>2</sub></span></span>V</span><div class="why">h<sub>21</sub> 用分流、h<sub>12</sub> 用分壓。</div></li>
+          <li><span class="d-eq hi">Z<sub>Th</sub>：電源關掉；V<sub>Th</sub>：輸出開路</span><p>CH4 的兩步。</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec" id="hp">
+      <div class="eyebrow"><span class="part-tag">課本 CH19</span>19.4 · Hybrid Parameters</div>
+      <h2>左邊串聯、右邊並聯<span class="h2-en">HYBRID PARAMETERS</span></h2>
+      <p class="lede"><button class="tm" data-t="h參數">h 參數</button>把 V<sub>1</sub> 和 I<sub>2</sub> 放在等號左邊。四個數字單位都不同，所以叫混合（hybrid）。</p>
+      <div class="eq">V<sub>1</sub> = h<sub>11</sub>I<sub>1</sub> + h<sub>12</sub>V<sub>2</sub><br>I<sub>2</sub> = h<sub>21</sub>I<sub>1</sub> + h<sub>22</sub>V<sub>2</sub></div>
+      <ul class="kp"><li><b>右邊短路（V<sub>2</sub> = 0）</b>：h<sub>11</sub> = V<sub>1</sub>/I<sub>1</sub>（輸入阻抗，Ω）、h<sub>21</sub> = I<sub>2</sub>/I<sub>1</sub>（電流增益）。</li><li><b>左邊開路（I<sub>1</sub> = 0）</b>：h<sub>12</sub> = V<sub>1</sub>/V<sub>2</sub>（逆向電壓增益）、h<sub>22</sub> = I<sub>2</sub>/V<sub>2</sub>（輸出導納，S）。</li><li>互易：<b>h<sub>12</sub> = −h<sub>21</sub></b>（多一個負號）。</li><li><button class="tm" data-t="g參數">g 參數</button>全部相反：I<sub>1</sub> = g<sub>11</sub>V<sub>1</sub> + g<sub>12</sub>I<sub>2</sub>、V<sub>2</sub> = g<sub>21</sub>V<sub>1</sub> + g<sub>22</sub>I<sub>2</sub>；[g] = [h]<sup>−1</sup>。</li><li>理想變壓器沒有 z，但有 h。</li></ul>
+      <div class="derive">
+        <h4>h 模型為什麼是「左串右並」</h4>
+        <ol>
+          <li><span class="d-eq">V<sub>1</sub> = h<sub>11</sub>I<sub>1</sub> + h<sub>12</sub>V<sub>2</sub></span><div class="why">兩個電壓相加 = KVL。</div></li>
+          <li><span class="d-eq">左半：阻抗 h<sub>11</sub> 串一顆相依電壓源 h<sub>12</sub>V<sub>2</sub></span><div class="why">照字面畫。</div></li>
+          <li><span class="d-eq">I<sub>2</sub> = h<sub>21</sub>I<sub>1</sub> + h<sub>22</sub>V<sub>2</sub></span><div class="why">兩個電流相加 = KCL。</div></li>
+          <li><span class="d-eq hi">右半：相依電流源 h<sub>21</sub>I<sub>1</sub> 並一顆導納 h<sub>22</sub></span><p>Problem 19.42 就考這張圖：h<sub>22</sub> = 2×10<sup>−6</sup> S 要畫成 500 kΩ。</p></li>
+        </ol>
+      </div>
+      <div class="derive">
+        <h4>走一次 Example 19.7：s 域的 g 參數</h4>
+        <ol>
+          <li><span class="d-eq">L = 1 H → s，C = 1 F → <span class="fr"><span>1</span><span>s</span></span>，中間 1 Ω</span><div class="why">先搬家。</div></li>
+          <li><span class="d-eq">I<sub>2</sub> = 0：g<sub>11</sub> = <span class="fr"><span>1</span><span>s + 1</span></span>，g<sub>21</sub> = <span class="fr"><span>1</span><span>s + 1</span></span></span><div class="why">電流 = V<sub>1</sub>/(s + 1)；V<sub>2</sub> 是 1 Ω 分到的電壓，電容沒電流。</div></li>
+          <li><span class="d-eq">V<sub>1</sub> = 0：g<sub>12</sub> = −<span class="fr"><span>1</span><span>s + 1</span></span></span><div class="why">I<sub>2</sub> 分流：走電感那份是 1/(s + 1)，方向跟 I<sub>1</sub> 相反。</div></li>
+          <li><span class="d-eq hi">g<sub>22</sub> = <span class="fr"><span>1</span><span>s</span></span> + <span class="fr"><span>s</span><span>s + 1</span></span> = <span class="fr"><span>s<sup>2</sup> + s + 1</span><span>s(s + 1)</span></span></span><p>g<sub>12</sub> = −g<sub>21</sub>，互易 ✓</p></li>
+        </ol>
+      </div>
+      <div class="bench">
+        <div class="bench-head"><h3>右短、左開</h3><span class="spacer"></span></div>
+        <div class="stage-wrap"><canvas id="cv-h" aria-label="T 型電路量 h 參數"></canvas></div>
+        <div class="seg" id="h-k" style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 14px 0"><button class="btn" type="button" data-v="l">右邊短路，灌 I<sub>1</sub></button><button class="btn" type="button" data-v="r">左邊開路，加 V<sub>2</sub></button></div>
+        <div class="controls">
+          <div class="ctrl"><label for="h-a">左邊<output for="h-a"></output></label><input type="range" id="h-a" min="0" max="20" step="1" value="2"></div>
+          <div class="ctrl"><label for="h-c">中間<output for="h-c"></output></label><input type="range" id="h-c" min="1" max="20" step="1" value="6"></div>
+          <div class="ctrl"><label for="h-b">右邊<output for="h-b"></output></label><input type="range" id="h-b" min="1" max="20" step="1" value="3"></div>
+        </div>
+        <dl class="readout">
+          <div><dt>量到的第一個</dt><dd id="h-1">—</dd></div>
+          <div><dt>量到的第二個</dt><dd id="h-2" style="color:var(--accent)">—</dd></div>
+          <div><dt>四個合起來</dt><dd id="h-m" style="color:var(--accent)">—</dd></div>
+        </dl>
+      </div>
+      <p class="note">短路時兩條路的球速不一樣：越好走的那條分到越多電流。</p>
+      <div id="ex-1905"></div>
+      <div id="ex-1906"></div>
+      <div class="howto">
+        <h4>給 h，問外面的東西</h4>
+        <ol>
+          <li>抄兩條 h 方程。</li>
+          <li>右邊接負載：V<sub>2</sub> = −Z<sub>L</sub>I<sub>2</sub>；左邊接電源：V<sub>1</sub> = V<sub>s</sub> − Z<sub>s</sub>I<sub>1</sub>。</li>
+          <li>求 <b>Z<sub>in</sub></b>：先用第二條把 I<sub>2</sub> 換成 I<sub>1</sub>，再代第一條，V<sub>1</sub>/I<sub>1</sub>。</li>
+          <li>求 <b>Z<sub>out</sub></b>（Z<sub>Th</sub>）：V<sub>s</sub> = 0，V<sub>1</sub> = −Z<sub>s</sub>I<sub>1</sub>，算 V<sub>2</sub>/I<sub>2</sub>。</li>
+          <li>求 V<sub>Th</sub>：I<sub>2</sub> = 0。</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>h 參數的坑</h4>
+        <ul>
+          <li><span class="x">✗</span> 互易寫 h<sub>12</sub> = h<sub>21</sub>。 <span class="o">✓ h<sub>12</sub> = <b>−</b>h<sub>21</sub>。</span></li>
+          <li><span class="x">✗</span> h<sub>11</sub> 用開路量（跟 z<sub>11</sub> 混）。 <span class="o">✓ h<sub>11</sub> 是<b>短路</b>輸入阻抗，h<sub>11</sub> ≠ z<sub>11</sub>。</span></li>
+          <li><span class="x">✗</span> h<sub>22</sub> 當成電阻直接用。 <span class="o">✓ 它是導納：R = 1/h<sub>22</sub>。</span></li>
+          <li><span class="x">✗</span> 單位混在一起：h<sub>11</sub> = 1 kΩ、h<sub>22</sub> = 200 μS。 <span class="o">✓ 先全部換成 Ω 和 S：1000、2×10<sup>−4</sup>。</span></li>
+        </ul>
+      </div>
+      <div class="exbook" data-bank="__CH19EX" data-sec="19.4"></div>
+      <div class="cf-wrap" id="cf-h">
+        <h3>🧠 觀念填充 · h、g 參數（不用算，用選的）</h3>
+        <p>每格從下拉選單挑一個，按「對答案」看解釋。全部集中在 <a href="ch19-review.html">CH19 觀念填充總複習</a>。</p>
+        <div class="hw-list" data-bank="__CH19C" data-sec="h"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="glossary">
+      <div class="eyebrow"><span class="part-tag">課本 CH19</span>Glossary · 中英對照</div>
+      <h2>名詞中英對照表<span class="h2-en">GLOSSARY</span></h2>
+      <div class="glossary">
+        <div class="gl-row"><b>中文</b><span>English</span><code>符號</code></div>
+        <div class="gl-row"><b>混合參數</b><span>hybrid (h) parameters</span><code>h<sub>11</sub>…h<sub>22</sub></code></div>
+        <div class="gl-row"><b>短路輸入阻抗</b><span>short-circuit input impedance</span><code>h<sub>11</sub>（Ω）</code></div>
+        <div class="gl-row"><b>開路逆向電壓增益</b><span>open-circuit reverse voltage gain</span><code>h<sub>12</sub></code></div>
+        <div class="gl-row"><b>短路順向電流增益</b><span>short-circuit forward current gain</span><code>h<sub>21</sub></code></div>
+        <div class="gl-row"><b>開路輸出導納</b><span>open-circuit output admittance</span><code>h<sub>22</sub>（S）</code></div>
+        <div class="gl-row"><b>反混合參數</b><span>inverse hybrid (g) parameters</span><code>g<sub>11</sub>…g<sub>22</sub></code></div>
+        <div class="gl-row"><b>電晶體</b><span>transistor</span><code>—</code></div>
+        <div class="gl-row"><b>場效電晶體</b><span>field-effect transistor</span><code>—</code></div>
+        <div class="gl-row"><b>理想變壓器</b><span>ideal transformer</span><code>V<sub>2</sub>/V<sub>1</sub> = n</code></div>
+      </div>
+    </section>
+
+    <section class="sec" id="quiz-sec">
+      <div class="eyebrow"><span class="part-tag">課本 CH19</span>自我檢查</div>
+      <h2>觀念小測驗<span class="h2-en">QUIZ · 中英對照</span></h2>
+      <p class="lede">10 題，中英對照。</p>
+      <div class="quiz" id="quiz"></div>
+    </section>
+
+    <footer class="foot">
+      <p>教材依據：Alexander &amp; Sadiku, <em>Fundamentals of Electric Circuits</em>, Chapter 19，19.4 Hybrid Parameters（使用者 12/31 提供）。</p>
+      <p><a href="ch19-part2.html">← CH19 PART 2</a>　｜　<a href="index.html">回電路學首頁</a>　｜　<a href="ch19-part4.html">CH19 PART 4 →</a></p>
+    </footer>
+  </main>
+</div>
+<script src="../shared/app.js"></script>
+<script src="../shared/terms.js"></script>
+<script src="assets/ch16-dict.js"></script>
+<script src="assets/ch19-dict.js"></script>
+<script src="../shared/schem.js"></script>
+<script src="../shared/story.js"></script>
+<script src="assets/ch12-kit.js"></script>
+<script src="assets/ch15-kit.js"></script>
+<script src="assets/ch16-kit.js"></script>
+<script src="assets/ch19-kit.js"></script>
+<script src="assets/ch19-ex.js"></script>
+<script src="assets/prob-story.js"></script>
+<script src="../shared/exbook.js"></script>
+<script src="assets/ch19-concept.js"></script>
+<script src="../shared/hw.js"></script>
+<script>
+__EXB.picker(document.getElementById('sec-pick'), [
+  { id: 'hp', no: '19.4', name: 'h、g 參數', count: '例 3 · 練 3' }
+], { key: 'ch19-part3', alwaysAll: ['map', 'glossary', 'quiz-sec'] });
+</script>
+<script src="assets/ch12.js"></script>
+<script src="assets/ch15-bench.js"></script>
+<script src="assets/ch19-part3.js"></script>
+<script src="../shared/live.js"></script>
+<script src="assets/ch16-live.js"></script>
+<script src="assets/ch19-live.js"></script>
+<script src="assets/ch19-part3-story.js"></script>
+<script src="../shared/sync.js"></script>
+<script src="../shared/annot.js"></script>
+<script src="../shared/track.js"></script>
+</body>
+</html>

@@ -449,3 +449,35 @@ item 有 `zh` → `shared/hw.js` 以英文題幹為主，中文收在「中文�
 
 - 使用者：「再加一個考前計算題練習，要有作業的題目，可以改一點（問法、數字），但是要畫的題目要一樣，再把 PART 6、7 的一些題目加進去」。
 - `assets/exam3-calc.js`（`__EX3C`）20 題：作業 1 改數字 2（15 V／5 kΩ／0.3 V → 83.3 μF；8 V／2 kΩ／0.1 V → 333 μF）、作業 2 改數字 2（hw4m-2＋15 V／200 mA／3%：75 Ω、16.4／11.6 V、10.3、0.45 V、3704 μF、5.33 A、15.7 V）、作業 4 改數字 2（hw4m-4＋+4／−12／−6 V：1.53、0、1.06 mA、−3.65、−0.7 V）、作業 5～7 代數字 3（hw4m-5a／6a／7a）、畫圖題原題 5（hw4-3～hw4-7，含 hw4-warn 紅框）、PART 6、7 計算 6（c36x-rs1、rs3、d1、ll1、ll2、q1）。
+
+## 12/23：第 4 次（期末）範圍：CH3 FINAL2（3-110～3-161）＋ CH4 PART1（4-1～4-23）＋ 12/15、12/16 板書
+
+- 使用者：12/15 板書與講義「只要是裡面的內容才要很詳細有計算題」，**板書的計算過程、寫法一定要跟老師一樣**（12/15 用乙班版本，老師說建議看乙班）。3-122～3-161 老師沒寫板書（12/16 直接進 CH4）→ 「照著講義裡的算式和過程來寫」。
+- 不動已看過的 `ch3-part6.html`（3-97～3-113）；PART 8 從 3-110 起（3-110～3-113 重疊，PART 8 以 12/15 板書的寫法為主）。
+- 新頁：`ch3-part8.html`、`ch3-part9.html`、`ch4-part1.html`；純板書 `ch3-1215.html`、`ch4-1216.html`。首頁新增「🎯 第 4 次（期末）考試範圍」帶（`#ex4`，`now`），第 3 次那帶拿掉 `now`。
+- 圖：`assets/ch3-figs4.js`（PART 8、9，`K.F4`；名詞圖鑑 e38、e39）、`assets/ch4-figs.js`（CH4，`K.F4C`；e41）。
+- 填充：`ch3-part8-concept.js`（`__CH38C` ch38c：flow curve2r r2ll vtc）、`ch3-part9-concept.js`（`__CH39C` ch39c：inv nor amp multi）、`ch4-part1-concept.js`（`__CH41C` ch41c：intro gm aceq model gain），每節 8 題；標「參考」的節（定電流源 3.8、增強型負載 3.9、疊接 3.18）不出題。
+- 故事：`ch3-part8-story.js`（ch3p8，17 幕）、`ch3-part9-story.js`（ch3p9，17 幕）、`ch4-part1-story.js`（ch4p1，18 幕）。
+
+| 網頁 | 節 | 原講義 | 例題（全部程式驗算） |
+|---|---|---|---|
+| PART 8 | flow／curve2r／r2ll／ccs／eload／vtc | 3-110～3-136 | 12/15 板書兩題（R<sub>1</sub> = 30K、R<sub>2</sub> = 20K、R<sub>D</sub> = 20K；Load Line 截距 0.25 mA、5 V；Q (3 V, 0.1 mA)）、Design 3.8（參考）、Ex 3.9（參考）、轉態點 (3.25) |
+| PART 9 | inv／nor／amp／multi／cascode | 3-137～3-161 | Ex 3.12（K<sub>n</sub> = 6.15、9.60 mA、1.92 mW）、Example 3.13（0.29 V／0.236 mA；0.147 V／0.243／0.121 mA）、Design 3.17（8k、2.78、1.78、16.1k、3.9k、1.83、383k、135k，3-150 板書 KEYS）、Design 3.18（參考：54.4k、150k、95.6k、2.5k） |
+| CH4 PART 1 | intro／gm／aceq／model／gain | 4-1～4-23 | Example 4.1（1.25、1.41 mA/V）、Example 4.2（1.0 mA、2.5 V、1.79、50k、−4.26）；4-14 漂移 0.144／0.100／0.064 mA |
+
+- 勘誤：12/15 乙班 Note (4)「0.1 (A)」→ mA；3-124 ±0.87% 我算 ±0.76%；3-152「K<sub>GS2</sub>」→ V<sub>GS2</sub>；4-21「1.82 − 1 = 0.82」→ 2.12 − 1 = 1.12。
+
+## 12/23（續）：CH4 PART2／PART3（4-24～4-115）＋ 12/22、12/23 板書
+
+- 原講義 CH4_PART3 ⊇ CH4_PART2（1～69 頁相同，47、58 頁 PART3 版小改；PART3 多 4-70、4-71 與 4-72～4-115）；4-1～4-23 同 PART 1。網頁照 PART3 版。
+- 新頁：`ch4-part2.html`（4-24～4-74＋兩份板書推導照抄）、`ch4-part3.html`（4-75～4-115）；純板書 `ch4-1222.html`、`ch4-1223.html`。4-102～4-110（Design 3.17／3.18 DC）跟 CH3 3-148～3-161 相同 → 連到 `ch3-part9.html#multi`，不重複。
+- 圖：`assets/ch4-figs2.js`（掛 `__K3.F`；`K.F4D.ldc`、`K.F4E` 小訊號工具 ss／ssRs／ssCD／ssCG／csDiv；名詞圖鑑 e42、e43）。
+- 填充：`ch4-part2-concept.js`（`__CH42C` ch42c：config cs avrio ex1222 ex43 bias rs，56 題；§01 PMOS／本體效應標參考不出題）、`ch4-part3-concept.js`（`__CH43C` ch43c：cd cg cmp multi，32 題）。
+- 故事：`ch4-part2-story.js`（ch4p2，19 幕，謎題 −5.70 vs −5.21）、`ch4-part3-story.js`（ch4p3，17 幕，謎題 CS 推 200 Ω）。互動：`ch4-part2.js`（kb-ld 負載效應、kb-rs R<sub>S</sub>／C<sub>S</sub>）、`ch4-part3.js`（kb-buf 插 CD）。
+
+| 網頁 | 節 | 原講義 | 例題（全部程式驗算） |
+|---|---|---|---|
+| CH4 PART 2 | pmos（參考）／config／cs／avrio／ex1222／ex43／bias／rs | 4-24～4-74 | 12/22 板書（1 mA、2.5 V、1.79、50k、−4.26、R<sub>i</sub> → ∞、r<sub>o</sub> ∥ R<sub>D</sub>、v<sub>O</sub>）、Ex 4.3（0.99、0.174、1.56、0.590、287k、42k、−5.21、9.66k、0.913）、Design 4.4（4 mA、3、2、7 V、2.5k、2.41、498k、125k、2.83、33.3k、−6.58）、Ex 4.5（−3.25、1.503、0.4942、6.29、1.406、−5.78）；負載效應表 5／9.09／9.9／10／8.33 V |
+| CH4 PART 3 | cd／cg／cmp／multi | 4-75～4-115 | Ex 4.7（11.3、12.5k、120k、+0.860；R<sub>o</sub> 78.8 Ω 補）、Ex 4.10（V<sub>GSQ</sub> 2 V、g<sub>m</sub> 2、0.283 sin ωt V）、Ex 4.16（0.632、0.632、−6.14） |
+
+- 勘誤（請確認）：12/22 板書 (6) v<sub>O</sub> 直流項「0.82／820 mV」→ V<sub>DSQ</sub> = 2.5 V；12/22 r<sub>o</sub> 旁「0.02 × 1 × 10<sup>−3</sup> = 2 × 10<sup>−2</sup>」→ 2 × 10<sup>−5</sup>；12/23 板書 ② 字跡（讀成「若不求直流參數，可以先求 AC 參數」）；12/23「Aanlysis」拼字。Ex 4.5 V<sub>DSQ</sub> 6.29／6.30、Design 4.4 R<sub>1</sub> 497／498 只是四捨五入。

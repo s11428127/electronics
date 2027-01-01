@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>s 域電路分析</title>
+<meta name="description" content="電路學 CH16 PART 2（16.3）：節點、網目、疊加、戴維寧在 s 域全部照用；開關題的標準流程。課本 Example 16.4–16.6。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/app.css">
+<link rel="stylesheet" href="../shared/story.css">
+</head>
+<body data-subject="circuits" data-look="clean">
+<div class="topbar">
+  <div class="topbar-in">
+    <nav class="crumbs" aria-label="所在位置">
+      <a href="../index.html">主頁</a><span>›</span><a href="index.html">電路學</a><span>›</span><b>CH16 PART 2</b>
+    </nav>
+    <span class="spacer"></span>
+    <button class="btn" id="theme-btn" type="button" aria-label="切換明暗主題">明 / 暗</button>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="rail" aria-label="章節導覽">
+    <div class="rail-title">CH16 PART 2</div>
+    <ol>
+      <li><a href="#story-sec"><i>▶</i>故事模式（先看這個）</a></li>
+      <li><a href="#map"><i>00</i>課程地圖</a></li>
+      <li><a href="#ana"><i>16.3</i>電路分析</a></li>
+      <li><a href="#glossary"><i>★</i>名詞中英對照</a></li>
+      <li><a href="#quiz-sec"><i>✓</i>觀念小測驗</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <div class="hero">
+      <div class="eyebrow"><span class="part-tag">課本 CH16</span>Chapter 16 · Part 2 · 課本 p.722–726</div>
+      <h1>s 域電路分析</h1>
+      <p class="sub">元件搬完家，剩下的都是 CH2～CH4 的老朋友：節點、網目、疊加、戴維寧。開關題只多一步：先找初值。</p>
+      <div class="hero-meta">
+        <span class="chip h">✓ 期末考範圍（14.4 ～ CH16、CH19 前半）</span>
+        <span class="chip">17 個畫面的故事模式</span>
+        <span class="chip">📘 課本 Example 3 題 ＋ Practice 3 題</span>
+        <span class="chip">1 個互動模組 ＋ 2 個可改數字例題</span>
+        <span class="chip">觀念填充 8 題 ＋ 10 題測驗</span>
+      </div>
+      <div class="lec-links"><a href="ch16-part1.html">← CH16 PART 1</a><a href="ch16-part3.html">CH16 PART 3 →</a><a href="ch16-problems.html">✏️ CH16 章末練習題</a><a href="ch16-review.html">🧠 CH16 觀念填充總複習</a></div>
+    </div>
+
+    <section class="sec" id="story-sec">
+      <div class="eyebrow"><span class="part-tag">課本 CH16</span>Story mode · 先看這段，再往下讀</div>
+      <h2>17 個畫面看懂s 域電路分析<span class="h2-en">THE STORY IN 17 SCENES</span></h2>
+      <p class="lede">點畫面（或往左滑）前進一步，點左邊四分之一退回一步；也可以按「自動播放」。</p>
+      <div id="story"></div>
+    </section>
+
+    <div class="sec-pick" id="sec-pick"></div>
+
+    <section class="sec" id="map">
+      <div class="eyebrow"><span class="part-tag">課本 CH16</span>Course map</div>
+      <h2>CH16 走到哪了<span class="h2-en">COURSE MAP</span></h2>
+      <p class="lede">元件認完了，這一頁拿來解題。章末題有一半以上都是這一節。</p>
+      <div class="outline">
+        <div class="outline-row done"><code>16.1–16.2</code><b><a href="ch16-part1.html">電路元件搬到 s 域</a> <span style="color:var(--ink-3);font-weight:400">PART 1</span></b><span class="dot"></span></div>
+        <div class="outline-row done"><code>16.3</code><b>s 域電路分析 <span style="color:var(--ink-3);font-weight:400">← 這一頁</span></b><span class="dot"></span></div>
+        <div class="outline-row"><code>16.4</code><b><a href="ch16-part3.html">轉移函數</a> <span style="color:var(--ink-3);font-weight:400">PART 3</span></b><span class="dot"></span></div>
+        <div class="outline-row"><code>16.5</code><b><a href="ch16-part4.html">狀態變數</a> <span style="color:var(--ink-3);font-weight:400">PART 4</span></b><span class="dot"></span></div>
+        <div class="outline-row"><code>16.6</code><b><a href="ch16-part5.html">穩定與網路合成</a> <span style="color:var(--ink-3);font-weight:400">PART 5</span></b><span class="dot"></span></div>
+      </div>
+      <div class="derive">
+        <h4>先複習（這一頁直接拿來用）</h4>
+        <ol>
+          <li><span class="d-eq">L → sL，初值電流源 <span class="fr"><span>i(0)</span><span>s</span></span>；C → <span class="fr"><span>1</span><span>sC</span></span>，初值電流源 Cv(0)</span><div class="why">要寫 KCL，用並聯模型。</div></li>
+          <li><span class="d-eq">直流很久：電感短路、電容斷路</span><div class="why">用來算開關動之前的初值。</div></li>
+          <li><span class="d-eq hi">v<sub>C</sub>、i<sub>L</sub> 不能跳</span><p>所以 0<sup>−</sup> 的值就是 0<sup>+</sup> 的值。</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec" id="ana">
+      <div class="eyebrow"><span class="part-tag">課本 CH16</span>16.3 · Circuit Analysis</div>
+      <h2>用老方法解 s 域電路<span class="h2-en">CIRCUIT ANALYSIS</span></h2>
+      <p class="lede">轉換之後都是代數，所以直流能用的定理這裡<b>全部能用</b>。而且一次就得到<button class="tm" data-t="全響應">全響應</button>。</p>
+      <div class="eq">KCL、KVL、節點、網目、<button class="tm" data-t="疊加">疊加</button>、電源轉換、戴維寧、諾頓　→　全部照用</div>
+      <ul class="kp"><li>跟 CH7、CH8 的差別：初值<b>一開始就放進電路</b>，不用最後湊 A、B。</li><li>初值變成的電源也是電源，做疊加時<b>算一個</b>。</li><li>求戴維寧等效：獨立電源關掉、相依電源留著，跟直流一樣。</li><li>答案的極點 = 電路自己的極點 ＋ 電源的極點。</li></ul>
+      <div class="derive">
+        <h4>走一次 Example 16.4：節點法</h4>
+        <ol>
+          <li><span class="d-eq"><span class="fr"><span>10/s − V</span><span>10/3</span></span> = <span class="fr"><span>V</span><span>5s</span></span> + <span class="fr"><span>i(0)</span><span>s</span></span> + 0.1sV − 0.1v(0)</span><div class="why">電源、電感、電容都接在同一個節點。初值用電流源。i(0) = −1 A、v(0) = 5 V。</div></li>
+          <li><span class="d-eq">(s<sup>2</sup> + 3s + 2)V = 40 + 5s</span><div class="why">兩邊同乘 10s，分母全部清掉。</div></li>
+          <li><span class="d-eq">V = <span class="fr"><span>5s + 40</span><span>(s + 1)(s + 2)</span></span> = <span class="fr"><span>35</span><span>s + 1</span></span> − <span class="fr"><span>30</span><span>s + 2</span></span></span><div class="why">蓋住法：代 −1 得 35，代 −2 得 −30。</div></li>
+          <li><span class="d-eq hi">v(t) = (35e<sup>−t</sup> − 30e<sup>−2t</sup>)u(t) V</span><p>檢查：35 − 30 = 5 = v(0)。</p></li>
+        </ol>
+      </div>
+      <div class="derive">
+        <h4>同一題用疊加（Example 16.5）</h4>
+        <ol>
+          <li><span class="d-eq">電源的份：<span class="fr"><span>30</span><span>(s + 1)(s + 2)</span></span> → 30(e<sup>−t</sup> − e<sup>−2t</sup>)</span><div class="why">只留 10/s，兩個初值關掉。</div></li>
+          <li><span class="d-eq">i(0) 的份：<span class="fr"><span>10</span><span>(s + 1)(s + 2)</span></span> → 10(e<sup>−t</sup> − e<sup>−2t</sup>)</span><div class="why">只留電感的初值。</div></li>
+          <li><span class="d-eq">v(0) 的份：<span class="fr"><span>5s</span><span>(s + 1)(s + 2)</span></span> → −5e<sup>−t</sup> + 10e<sup>−2t</sup></span><div class="why">只留電容的初值。</div></li>
+          <li><span class="d-eq hi">30 + 10 − 5 = 35；−30 − 10 + 10 = −30</span><p>三塊加起來，跟節點法一樣。</p></li>
+        </ol>
+      </div>
+      <div class="bench">
+        <div class="bench-head"><h3>三塊疊加</h3><span class="spacer"></span></div>
+        <div class="stage-wrap"><canvas id="cv-sup" aria-label="三個電源各自的響應與總和"></canvas></div>
+        <div class="controls">
+          <div class="ctrl"><label for="sp-v">電源 v<sub>s</sub><output for="sp-v"></output></label><input type="range" id="sp-v" min="0" max="20" step="1" value="10"></div>
+          <div class="ctrl"><label for="sp-i">i(0)<output for="sp-i"></output></label><input type="range" id="sp-i" min="-3" max="3" step="0.5" value="-1"></div>
+          <div class="ctrl"><label for="sp-c">v(0)<output for="sp-c"></output></label><input type="range" id="sp-c" min="-10" max="10" step="1" value="5"></div>
+        </div>
+        <dl class="readout">
+          <div><dt>電源的份</dt><dd id="sp-1">—</dd></div>
+          <div><dt>i(0) 的份</dt><dd id="sp-2">—</dd></div>
+          <div><dt>v(0) 的份</dt><dd id="sp-3">—</dd></div>
+          <div><dt>加起來 v(t)</dt><dd id="sp-t" style="color:var(--accent)">—</dd></div>
+        </dl>
+      </div>
+      <p class="note">一次只動一條滑桿，另外兩塊的形狀不會變。這就是疊加。</p>
+      <div id="ex-1604"></div>
+      <div id="ex-1620"></div>
+      <div class="howto">
+        <h4>有開關的題目，照這五步</h4>
+        <ol>
+          <li>畫 t &lt; 0 的電路：電感短路、電容斷路，求 <b>i<sub>L</sub>(0)、v<sub>C</sub>(0)</b>。</li>
+          <li>畫 t &gt; 0 的 s 域電路，把初值放成電源。</li>
+          <li>挑方法：節點、網目、戴維寧，哪個式子少用哪個。</li>
+          <li>解出 V(s) 或 I(s)，部分分式，反轉換。</li>
+          <li>檢查 t = 0 和 t → ∞。</li>
+        </ol>
+      </div>
+      <div class="pitfall">
+        <h4>電路分析的坑</h4>
+        <ul>
+          <li><span class="x">✗</span> 用 t &gt; 0 的電路算初值。 <span class="o">✓ 初值要用<b>開關動之前</b>的電路。</span></li>
+          <li><span class="x">✗</span> 題目問的電流跟初值方向相反，忘了變號。 <span class="o">✓ 先在圖上標箭頭，反方向就是負的。</span></li>
+          <li><span class="x">✗</span> 求 Z<sub>Th</sub> 時把相依電源也關掉。 <span class="o">✓ 只關獨立電源（還有初值電源）。</span></li>
+          <li><span class="x">✗</span> 節點式漏掉 Cv(0)。 <span class="o">✓ 電容電流是 sCV <b>− Cv(0)</b>。</span></li>
+        </ul>
+      </div>
+      <div class="exbook" data-bank="__CH16EX" data-sec="16.3"></div>
+      <div class="cf-wrap" id="cf-ana">
+        <h3>🧠 觀念填充 · 電路分析（不用算，用選的）</h3>
+        <p>每格從下拉選單挑一個，按「對答案」看解釋。全部集中在 <a href="ch16-review.html">CH16 觀念填充總複習</a>。</p>
+        <div class="hw-list" data-bank="__CH16C" data-sec="ana"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="glossary">
+      <div class="eyebrow"><span class="part-tag">課本 CH16</span>Glossary · 中英對照</div>
+      <h2>名詞中英對照表<span class="h2-en">GLOSSARY</span></h2>
+      <div class="glossary">
+        <div class="gl-row"><b>中文</b><span>English</span><code>符號</code></div>
+        <div class="gl-row"><b>節點分析</b><span>nodal analysis</span><code>KCL</code></div>
+        <div class="gl-row"><b>網目分析</b><span>mesh analysis</span><code>KVL</code></div>
+        <div class="gl-row"><b>疊加</b><span>superposition</span><code>—</code></div>
+        <div class="gl-row"><b>戴維寧等效</b><span>Thevenin equivalent</span><code>V<sub>Th</sub>、Z<sub>Th</sub></code></div>
+        <div class="gl-row"><b>全響應</b><span>complete response</span><code>暫態＋穩態</code></div>
+        <div class="gl-row"><b>暫態</b><span>transient</span><code>會消失的部分</code></div>
+        <div class="gl-row"><b>穩態</b><span>steady state</span><code>會留下的部分</code></div>
+        <div class="gl-row"><b>諾頓等效</b><span>Norton equivalent</span><code>I<sub>N</sub></code></div>
+      </div>
+    </section>
+
+    <section class="sec" id="quiz-sec">
+      <div class="eyebrow"><span class="part-tag">課本 CH16</span>自我檢查</div>
+      <h2>觀念小測驗<span class="h2-en">QUIZ · 中英對照</span></h2>
+      <p class="lede">10 題，中英對照。</p>
+      <div class="quiz" id="quiz"></div>
+    </section>
+
+    <footer class="foot">
+      <p>教材依據：Alexander &amp; Sadiku, <em>Fundamentals of Electric Circuits</em>, Chapter 16，16.3 Circuit Analysis（使用者 12/31 提供）。</p>
+      <p><a href="ch16-part1.html">← CH16 PART 1</a>　｜　<a href="index.html">回電路學首頁</a>　｜　<a href="ch16-part3.html">CH16 PART 3 →</a></p>
+    </footer>
+  </main>
+</div>
+<script src="../shared/app.js"></script>
+<script src="../shared/terms.js"></script>
+<script src="assets/ch15-dict.js"></script>
+<script src="assets/ch16-dict.js"></script>
+<script src="../shared/schem.js"></script>
+<script src="../shared/story.js"></script>
+<script src="assets/ch12-kit.js"></script>
+<script src="assets/ch15-kit.js"></script>
+<script src="assets/ch16-kit.js"></script>
+<script src="assets/ch16-ex.js"></script>
+<script src="assets/prob-story.js"></script>
+<script src="../shared/exbook.js"></script>
+<script src="assets/ch16-concept.js"></script>
+<script src="../shared/hw.js"></script>
+<script>
+__EXB.picker(document.getElementById('sec-pick'), [
+  { id: 'ana', no: '16.3', name: '電路分析', count: '例 3 · 練 3' }
+], { key: 'ch16-part2', alwaysAll: ['map', 'glossary', 'quiz-sec'] });
+</script>
+<script src="assets/ch12.js"></script>
+<script src="assets/ch15-bench.js"></script>
+<script src="assets/ch16-part2.js"></script>
+<script src="../shared/live.js"></script>
+<script src="assets/ch16-live.js"></script>
+<script src="assets/ch16-part2-story.js"></script>
+<script src="../shared/sync.js"></script>
+<script src="../shared/annot.js"></script>
+<script src="../shared/track.js"></script>
+</body>
+</html>

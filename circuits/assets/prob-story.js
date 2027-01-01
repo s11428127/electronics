@@ -9,7 +9,7 @@
    ============================================================ */
 (function () {
   'use strict';
-  const BANKS = ['__CH11PB', '__CH12PB', '__CH13PB', '__CH14PB', '__CH13EX', '__CH14EX'];
+  const BANKS = ['__CH11PB', '__CH12PB', '__CH13PB', '__CH14PB', '__CH15PB', '__CH16PB', '__CH19PB', '__CH13EX', '__CH14EX', '__CH15EX', '__CH16EX', '__CH19EX'];
   const K = () => window.__K12;
 
   /* SVG 文字：只留 <sub>、<sup>，其他標籤拿掉 */
@@ -17,10 +17,12 @@
   const par = x => /[ +−\-]/.test(x.replace(/<su[bp]>.*?<\/su[bp]>/g, '')) ? '(' + x + ')' : x;
   function flat(s) {
     let prev;
+    /* 矩陣（ch16-kit 的 .mtx）→ [−4 4；−2 0] */
+    s = s.replace(/<span class="mtx" data-f="([^"]*)">[\s\S]*?<\/span>/g, '$1');
     do {
       prev = s;
       s = s.replace(/<span class="rt">√<span class="sq">((?:(?!<span)[\s\S])*?)<\/span><\/span>/g, (m, x) => '√' + par(x))
-        .replace(/<span class="fr"><span>((?:(?!<span)[\s\S])*?)<\/span><span>((?:(?!<span)[\s\S])*?)<\/span><\/span>/g, (m, a, b) => par(a) + '/' + par(b));
+        .replace(/<span class="fr"><span>((?:(?!<span)[\s\S])*?)<\/span><span>((?:(?!<span)[\s\S])*?)<\/span><\/span>/g, (m, a, b, at, all) => { const v = par(a) + '/' + par(b), nx = all.slice(at + m.length); /* 後面直接黏著東西就加括號：½t² 不能變成 1/2t² */ return /^(?:[A-Za-zα-ωΑ-Ω(\[√]|<su[bp]|<span| \(| e<sup)/.test(nx) ? '(' + v + ')' : v; });
     } while (s !== prev);
     return s;
   }
