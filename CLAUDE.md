@@ -13,6 +13,7 @@
 | 電子學（CH1～CH3、考試分段、名詞圖鑑、HW4 作業） | `docs/NOTES-electronics.md`、`electronics/docs/CONTENT_MAP.md` |
 | 電路學章末題、期中考、CH1～10 複習、CH14 | `docs/NOTES-circuits.md`、`circuits/docs/CONTENT_MAP.md` |
 | 電子實習、法律、環境安全、英文、電動車 | `docs/NOTES-other-courses.md`（電動車另讀 `ev/docs/EXAM.md`） |
+| 投資（《持續買進》讀書筆記） | `invest/docs/CONTENT_MAP.md` |
 | 工程數學（期中、期末傅立葉） | `engineering-math/docs/CONTENT_MAP.md` |
 | 改筆記功能 `annot.js` | `docs/NOTES-annot.md` |
 | **做或改故事模式（任何一科）** | `.claude/skills/live-story/SKILL.md` |

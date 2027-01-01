@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>投資 第 2 章：你應該存多少錢？</title>
+<meta name="description" content="大概比你以為的少。能存多少就存多少，手頭緊就少存，不用硬撐。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/app.css">
+<link rel="stylesheet" href="../shared/story.css">
+<link rel="stylesheet" href="assets/invest.css">
+</head>
+<body data-subject="invest" data-look="clean">
+<div class="topbar">
+  <div class="topbar-in">
+    <nav class="crumbs" aria-label="所在位置"><a href="../index.html">主頁</a><span>›</span><a href="index.html">投資</a><span>›</span><b>第 2 章</b></nav>
+    <span class="spacer"></span>
+    <button class="btn" id="theme-btn" type="button" aria-label="切換明暗主題">明 / 暗</button>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="rail" aria-label="章節導覽">
+    <div class="rail-title">第 2 章</div>
+    <ol>
+      <li><a href="#story-sec"><i>▶</i>故事（30 個畫面）</a></li>
+      <li><a href="#sum"><i>★</i>一張圖看完</a></li>
+      <li><a href="#calc"><i>✎</i>你能存多少？</a></li>
+      <li><a href="#ex-sec"><i>例</i>例子小卡</a></li>
+      <li><a href="#text-sec"><i>📖</i>文字版</a></li>
+      <li><a href="#quiz-sec"><i>?</i>簡單選擇題</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <div class="hero">
+      <div class="eyebrow"><span class="part-tag">書 p.34～41</span>How Much Should You Save?</div>
+      <h1>第 2 章 你應該存多少錢？</h1>
+      <p class="sub">大概比你以為的少。能存多少就存多少，手頭緊就少存，不用硬撐。</p>
+    </div>
+
+    <section class="sec" id="story-sec">
+      <div class="eyebrow">Story mode · 點畫面或往左滑前進</div>
+      <h2>30 個畫面讀完這章<span class="h2-en">THE STORY</span></h2>
+      <div id="story"></div>
+    </section>
+
+    <section class="sec" id="sum">
+      <div class="eyebrow">Summary · 複習看這裡</div>
+      <h2>一張圖看完<span class="h2-en">AT A GLANCE</span></h2>
+      <ol class="iv-map">
+        <li><span class="e">🐟</span><b>學那條魚</b><span class="n">2 倍</span><p>食物多就放大肚子，沒食物就縮小。</p></li>
+        <li><span class="e">📏</span><b>固定 % 不合用</b><span class="n">1% ～ 51%</span><p>收入不同，存得到的比例差很多。</p></li>
+        <li><span class="e">🐷</span><b>最好的建議</b><p>把你能存的錢，存下來。</p></li>
+        <li><span class="e">😣</span><b>別硬撐</b><span class="n">48%</span><p>擔心存不夠的壓力，可能比少存更傷。</p></li>
+        <li><span class="e">🧮</span><b>一條公式</b><span class="n">收入 − 支出</span><p>固定的加總，其他用估的。</p></li>
+        <li><span class="e">👴</span><b>多數人沒花光</b><span class="n">7 人只有 1 人</span><p>退休後動到本金的人很少。</p></li>
+      </ol>
+      <div class="iv-do"><b>可以馬上做的事</b><ul><li>列出每月的固定支出，加起來。</li><li>變動支出都用同一張卡，月底看帳單、全額繳清。</li></ul></div>
+      <p>名詞忘了就點：<button class="tm" data-t="儲蓄率">儲蓄率</button>、<button class="tm" data-t="表型可塑性">表型可塑性</button>、<button class="tm" data-t="固定支出與變動支出">固定支出與變動支出</button>、<button class="tm" data-t="淨財富">淨財富</button>、<button class="tm" data-t="通膨">通膨</button></p>
+      <p class="note"><b>台灣情況：</b>書裡的社會安全福利是美國制度。台灣是勞保、勞退，規則和財務狀況都不同，79% 這個數字不能直接套。</p>
+    </section>
+
+    <section class="sec" id="calc">
+      <div class="eyebrow">Try it · 換成你的數字</div>
+      <h2>你能存多少？<span class="h2-en">YOUR SAVINGS</span></h2>
+      <div class="bench"><div class="iv-calc">
+        <label>每月收入（元）<input id="c-in" type="number" inputmode="numeric" min="0" value="12000"></label>
+        <label>每月固定支出（元）<input id="c-fix" type="number" inputmode="numeric" min="0" value="4000"></label>
+        <label>每週吃飯和其他花費（元）<input id="c-wk" type="number" inputmode="numeric" min="0" value="1500"></label>
+      </div>
+      <div class="iv-out" id="c-out" aria-live="polite"></div></div>
+    </section>
+
+    <section class="sec" id="ex-sec">
+      <div class="eyebrow">Examples · 書裡的例子</div>
+      <h2>9 個例子，各在說什麼<span class="h2-en">EXAMPLES</span></h2>
+      <div class="iv-cards" id="iv-ex"></div>
+    </section>
+
+    <section class="sec" id="text-sec">
+      <div class="eyebrow">Read · 想用讀的</div>
+      <h2>文字版<span class="h2-en">FULL TEXT</span></h2>
+      <div id="iv-text"></div>
+    </section>
+
+    <section class="sec" id="quiz-sec">
+      <div class="eyebrow">Quiz · 不用計算</div>
+      <h2>簡單選擇題<span class="h2-en">QUICK CHECK</span></h2>
+      <div class="quiz" id="quiz"></div>
+      <div class="lec-links"><a href="ch1.html">← 第 1 章</a><a href="ch3.html">第 3 章 →</a><a href="index.html">全部章節</a></div>
+      <p class="iv-src">讀《持續買進》（尼克・馬朱利 著、李芳齡 譯）的個人讀書筆記。文字用自己的話重寫，圖是重畫的，要看完整內容請讀原書。</p>
+    </section>
+  </main>
+</div>
+
+<script src="../shared/app.js"></script>
+<script src="../shared/terms.js"></script>
+<script src="../shared/story.js"></script>
+<script src="assets/kit.js"></script>
+<script src="assets/ch2-story.js"></script>
+<script src="../shared/sync.js"></script>
+<script src="../shared/annot.js"></script>
+<script src="../shared/track.js"></script>
+</body>
+</html>

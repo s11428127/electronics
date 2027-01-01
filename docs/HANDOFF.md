@@ -4,12 +4,17 @@
 
 ## 現在狀態
 
+- **1/1 電路學 CH14 PART 1 故事也改成會動版**（CH14、CH15 全部會動了）。分支 `claude/vibrant-gauss-oglenc` 已把工數／CH16／CH19（`vibrant-johnson`）、電子學 CH4（`jolly-tesla`）、主分支（投資、英文）**全部合併在一起**，可直接快轉進主分支。
+
 - **2027/1/1 使用者要求：做完都要自己推上 GitHub**（規則在 `CLAUDE.md` 標準流程第 7 條）。電路學 CH15 會動版、CH16、CH19 前半目前在 `claude/vibrant-johnson-msqg1s`，**還沒合併進主分支 `claude/eloquent-shannon-we2wx7`**，已問使用者要不要合併（試合併只有 `docs/HANDOFF.md` 衝突）。
 
 - **12/31 電路學 CH16 整章、CH19 前半（19.1～19.5）做好並更新線上版**（分支 `claude/vibrant-johnson-msqg1s`）。電路學期末 **1/13**、工數期末 **1/11**；期末範圍 14.4 ～ CH16、CH19 前半。使用者說電路學幾乎還沒讀，已給讀書計畫。PSpice／電腦算的一律不做。
 - CH19 的 19.6、19.7、19.9 還沒做：老師有教再補（`assets/ch19-*.js` 接著加）。
 
 - **12/29 工數期末四頁故事改成會動版**（分支 `claude/vibrant-johnson-msqg1s`，已更新線上版；還沒合併進預設分支）。`shared/live.js`、`tools/live-check.js`、live-story skill、CLAUDE.md 故事規則取自 `claude/vibrant-gauss-oglenc`，內容相同。工數其他故事（拉普拉斯、ODE、期中、摺積）維持舊版，**不要改**（使用者 12/29：只改期末考範圍，也就是上次給的筆記 p.27～43）。
+- **1/1 新科目「投資」`invest/`**（《持續買進》）1/1 使用者同意後已合併進預設分支（GitHub Pages）。做好推薦序、前言、第 1～5 章，接著等 p.71 起的照片。規則與進度見 `invest/docs/CONTENT_MAP.md`。
+- **⚠ artifact 一版最多 512 個檔，線上已有 505 個（1/1）**：投資科 16 個檔放不下，所以只放 GitHub，artifact 沒動。之後其他科要加新頁也會碰到，要先跟使用者談要刪哪些檔或合併檔案。
+
 - **12/26 英文期末考（12/28）三頁做好並發佈**，在分支 `claude/amazing-shannon-vhlusm`。考試資訊見 `english/docs/EXAM.md`。
 - ⚠ 線上 artifact 的 `shared/terms.js` 等檔可能含別的分支的內容，發佈前先比對，不要整份蓋掉。
 - 12/27：使用者要在 GitHub（預設分支 `claude/eloquent-shannon-we2wx7`，Pages 由它部署）看得到。英文期末＋工數期末（原分支 `claude/vibrant-johnson-msqg1s`）已合併進預設分支。**還沒合併**：電路學 CH15（`claude/vibrant-gauss-oglenc`）、電子學 CH3 PART 8～CH4（`claude/jolly-tesla-92d4pj`），線上 artifact 都有。
@@ -18,10 +23,6 @@
 
 - 分支：`claude/eloquent-shannon-we2wx7`，最後 commit：「精簡 CLAUDE.md…」（e2549bf）。**不要開 PR**，只 push 到這個分支。
 - 網站（artifact，同一個網址）：https://claude.ai/artifact/C1jbSvFB1hGPNceKabZ8MT ，最後發佈 v159（12/16 夜）。之後只改了 `CLAUDE.md` 和 `docs/`，網站內容沒變，不用重發。
-> 最後更新：12/29。對話中口頭講過、沒寫進其他檔的東西都在這裡。做完一件事就更新「現在狀態」和「待辦」。
-
-## 現在狀態
-
 - 分支：`claude/jolly-tesla-92d4pj`（12/20 起；之前是 `claude/eloquent-shannon-we2wx7`），最後 commit：「CLAUDE.md 故事模式一節再壓縮…」。**不要開 PR**，只 push 到這個分支。
 - 網站（artifact，同一個網址）：https://claude.ai/artifact/C1jbSvFB1hGPNceKabZ8MT ，最後發佈 seq 172（12/29，電子學 CH3 PART 8～CH4 PART 3 故事會動版；只傳自己改的 11 個檔，其他對話改的工數、英文、index、hw.js、terms.js 線上比 repo 新，沒動）。
 - 發佈方式：`Artifact` publish，`file_path = /home/user/electronics/index.html`，`root = /home/user/electronics`，`files` 帶改過的檔，**不要傳 `capabilities`**。若被擋「未讀過的檔」，用 `git show <上次發佈的 commit>:<檔> | sha256sum` 對過後用 `overwrite_unread`。
