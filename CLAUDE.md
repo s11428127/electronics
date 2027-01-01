@@ -29,6 +29,8 @@
    寬度載入，確認：無 console 錯誤、無水平捲動、測驗可互動。
 6. commit + push 到指定分支，然後**重新發佈 artifact**（同一個 URL，用 art2 bundle；
    `files` 要帶上改過的頁面與 shared 檔；不要傳 `capabilities`，沿用已存的 db／user／downloads）。
+7. **做完一定要自己推上 GitHub，不用等使用者問**（使用者 2027/1/1）：推完用 `git status -sb` 確認本機跟 GitHub 一致，
+   回報時講清楚「推到哪個分支、主分支（`claude/eloquent-shannon-we2wx7`，GitHub Pages 用它）有沒有」。
 
 ## 章節頁規格（每一節都要有，缺一不可）
 
