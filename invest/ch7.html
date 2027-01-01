@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>投資 第 7 章：你該租屋還是買房？</title>
+<meta name="description" content="重點不是要不要買，是什麼時候買。三個條件都有了，再買。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/app.css">
+<link rel="stylesheet" href="../shared/story.css">
+<link rel="stylesheet" href="assets/invest.css">
+</head>
+<body data-subject="invest" data-look="clean">
+<div class="topbar">
+  <div class="topbar-in">
+    <nav class="crumbs" aria-label="所在位置"><a href="../index.html">主頁</a><span>›</span><a href="index.html">投資</a><span>›</span><b>第 7 章</b></nav>
+    <span class="spacer"></span>
+    <button class="btn" id="theme-btn" type="button" aria-label="切換明暗主題">明 / 暗</button>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="rail" aria-label="章節導覽">
+    <div class="rail-title">第 7 章</div>
+    <ol>
+      <li><a href="#story-sec"><i>▶</i>故事（31 個畫面）</a></li>
+      <li><a href="#sum"><i>★</i>一張圖看完</a></li>
+      <li><a href="#calc"><i>✎</i>你買得起嗎？</a></li>
+      <li><a href="#ex-sec"><i>例</i>例子小卡</a></li>
+      <li><a href="#text-sec"><i>📖</i>文字版</a></li>
+      <li><a href="#quiz-sec"><i>?</i>簡單選擇題</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <div class="hero">
+      <div class="eyebrow"><span class="part-tag">書 p.80～88</span>Should You Rent or Should You Buy?</div>
+      <h1>第 7 章 你該租屋還是買房？</h1>
+      <p class="sub">重點不是要不要買，是什麼時候買。三個條件都有了，再買。</p>
+    </div>
+
+    <section class="sec" id="story-sec">
+      <div class="eyebrow">Story mode · 點畫面或往左滑前進</div>
+      <h2>31 個畫面讀完這章<span class="h2-en">THE STORY</span></h2>
+      <div id="story"></div>
+    </section>
+
+    <section class="sec" id="sum">
+      <div class="eyebrow">Summary · 複習看這裡</div>
+      <h2>一張圖看完<span class="h2-en">AT A GLANCE</span></h2>
+      <ol class="iv-map">
+        <li><span class="e">💸</span><b>買賣很貴</b><span class="n">2%～11%</span><p>每買一次，就被交易成本吃掉一口。</p></li>
+        <li><span class="e">🔧</span><b>每年還要付</b><span class="n">1%～2%</span><p>稅、保險、維修，還要花時間。</p></li>
+        <li><span class="e">📦</span><b>租屋的成本</b><p>以後房租多少、要不要搬家，都不知道。</p></li>
+        <li><span class="e">📈</span><b>房子漲得慢</b><span class="n">每年 0.6%</span><p>美國扣掉通膨的數字，股票贏很多。</p></li>
+        <li><span class="e">✅</span><b>三個條件</b><span class="n">10 年＋穩定＋買得起</span><p>少一個，可能還是租屋好。</p></li>
+        <li><span class="e">🧮</span><b>買得起</b><span class="n">20% ／ 43%</span><p>拿得出 20% 頭期款，負債所得比在 43% 以下。</p></li>
+      </ol>
+      <div class="iv-do"><b>可以馬上做的事</b><ul><li>先問自己：會不會在這裡住 10 年？</li><li>算買房時，把維修、稅、保險、仲介費都加進去。</li><li>先買小的再換大的，會多付一次交易成本。</li></ul></div>
+      <p>名詞忘了就點：<button class="tm" data-t="頭期款">頭期款</button>、<button class="tm" data-t="交易成本">交易成本</button>、<button class="tm" data-t="機會成本">機會成本</button>、<button class="tm" data-t="負債所得比">負債所得比</button>、<button class="tm" data-t="通膨">通膨</button>、<button class="tm" data-t="實質報酬率">實質報酬率</button></p>
+      <p class="note"><b>台灣情況：</b>書裡是美國的數字。台灣的房仲費，買賣雙方加起來最多是成交價的 6%，通常賣方付得比較多。房貸多半是機動利率，所以「每月付多少永遠固定」不一定成立。各地房價和租金差很多，要用自己的數字算。</p>
+    </section>
+
+    <section class="sec" id="calc">
+      <div class="eyebrow">Try it · 換成你的數字</div>
+      <h2>你買得起嗎？<span class="h2-en">CAN YOU AFFORD IT?</span></h2>
+      <div class="bench"><div class="iv-calc">
+        <label>房價（元）<input id="h-price" type="number" inputmode="numeric" min="0" value="10000000"></label>
+        <label>每月房貸（元）<input id="h-loan" type="number" inputmode="numeric" min="0" value="30000"></label>
+        <label>每月其他要還的債（元）<input id="h-debt" type="number" inputmode="numeric" min="0" value="0"></label>
+        <label>每月收入（元）<input id="h-inc" type="number" inputmode="numeric" min="0" value="80000"></label>
+      </div>
+      <div class="iv-out" id="c-out" aria-live="polite"></div>
+      <p class="iv-src">預設是隨便填的例子，換成你自己的。43% 是書上用的美國標準，台灣的銀行標準可能不同。</p></div>
+    </section>
+
+    <section class="sec" id="ex-sec">
+      <div class="eyebrow">Examples · 書裡的例子</div>
+      <h2>8 個例子，各在說什麼<span class="h2-en">EXAMPLES</span></h2>
+      <div class="iv-cards" id="iv-ex"></div>
+    </section>
+
+    <section class="sec" id="text-sec">
+      <div class="eyebrow">Read · 想用讀的</div>
+      <h2>文字版<span class="h2-en">FULL TEXT</span></h2>
+      <div id="iv-text"></div>
+    </section>
+
+    <section class="sec" id="quiz-sec">
+      <div class="eyebrow">Quiz · 不用計算</div>
+      <h2>簡單選擇題<span class="h2-en">QUICK CHECK</span></h2>
+      <div class="quiz" id="quiz"></div>
+      <div class="lec-links"><a href="ch6.html">← 第 6 章</a><a href="ch8.html">第 8 章 →</a><a href="index.html">全部章節</a></div>
+      <p class="iv-src">讀《持續買進》（尼克・馬朱利 著、李芳齡 譯）的個人讀書筆記。文字用自己的話重寫，圖是重畫的，要看完整內容請讀原書。</p>
+    </section>
+  </main>
+</div>
+
+<script src="../shared/app.js"></script>
+<script src="../shared/terms.js"></script>
+<script src="../shared/story.js"></script>
+<script src="assets/kit.js"></script>
+<script src="assets/ch7-story.js"></script>
+<script src="../shared/sync.js"></script>
+<script src="../shared/annot.js"></script>
+<script src="../shared/track.js"></script>
+</body>
+</html>

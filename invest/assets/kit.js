@@ -101,6 +101,29 @@
   window.__IV = { g, t, ta, ts, emo, man, box, card, say, bar, line, ar, axes, flow, stack, scene, chip: D.chip, ln: D.line, thumb, page };
 
   window.__EE.registerTerms({
+    '頭期款': { zh: '頭期款', en: 'down payment', plain: '買房時自己先付的錢，其他向銀行借。房價 1,000 萬、頭期款 20%，就是先拿 200 萬。', unit: '元', why: '要先存到這筆錢，才能買房。' },
+    '交易成本': { zh: '交易成本', en: 'transaction cost', plain: '買賣一次就要付掉的費用，像房仲費、手續費。像搬家，每搬一次就花一次錢。', unit: '%', why: '買賣越多次，被吃掉的錢越多。' },
+    '機會成本': { zh: '機會成本', en: 'opportunity cost', plain: '選了這個，就放棄另一個能賺到的錢。晚上打工，就少了睡覺的時間。', unit: '—', why: '看一個選擇好不好，要跟其他選擇比。' },
+    '負債所得比': { zh: '負債所得比', en: 'debt-to-income ratio', plain: '每個月要還的債，除以每個月收入。收入 5 萬，還債 2 萬，就是 40%。', unit: '%', why: '銀行用它判斷你還不還得起。' },
+    '國庫券': { zh: '國庫券', en: 'Treasury bond', plain: '把錢借給美國政府，它付你利息，到期還本金。', unit: '—', why: '世界上公認很安全的投資，常拿來跟別的比。' },
+    'ETF': { zh: 'ETF', en: 'exchange-traded fund', plain: '一籃子的股票或債券，包成一檔，像買股票一樣買賣。像買綜合水果盤，不用一顆一顆挑。', unit: '—', why: '一次就能分散風險，又便宜方便。' },
+    '4% 法則': { zh: '4% 法則', en: 'the 4% rule', plain: '退休第一年領存款的 4%，之後跟著物價增加，歷史上至少可以撐 30 年。', unit: '—', why: '給「退休要存多少錢」一個簡單答案：一年花費的 25 倍。' },
+    '殖利率': { zh: '殖利率', en: 'yield', plain: '投資一年領到的利息或股息，除以投入的錢。放 1,000 領 100，就是 10%。', unit: '%', why: '不同投資的收入可以放在一起比。' },
+    '跨越點': { zh: '跨越點', en: 'crossover point', plain: '投資每個月賺的錢，超過每個月花費的那一刻。', unit: '—', why: '到了這一點，不上班也活得下去。' },
+    'FIRE': { zh: 'FIRE', en: 'financial independence, retire early', plain: '財務獨立、提早退休。拚命存錢投資，三、四十歲就不用上班。', unit: '—', why: '替這種生活方式取的名字。' },
+    '折現率': { zh: '折現率', en: 'discount rate', plain: '把以後的錢倒推回現在時，用的那個利率。', unit: '%', why: '決定「以後的錢」要打幾折。' },
+    '再平衡': { zh: '再平衡', en: 'rebalancing', plain: '把投資的比例調回原本的樣子。股票跌太多，就賣一點債券買股票。', unit: '—', why: '不用猜高低點，自然會買在比較便宜的時候。' },
+    '槓桿': { zh: '槓桿', en: 'leverage', plain: '用借來的錢投資。漲的時候賺更多，跌的時候也賠更多。', unit: '倍', why: '小錢可以買大東西，但風險也一起放大。' },
+    '相關性': { zh: '相關性', en: 'correlation', plain: '兩個東西會不會一起漲跌。1 是完全同步，0 是沒關係，−1 是相反。', unit: '−1～1', why: '要找不同步的資產，才能真的分散風險。' },
+    '股息': { zh: '股息', en: 'dividend', plain: '公司把賺的錢分給股東。', unit: '元', why: '不用賣股票，也有收入。' },
+    '天使投資': { zh: '天使投資', en: 'angel investing', plain: '很早就拿錢支持小公司。大部分會失敗，少數會賺非常多。', unit: '—', why: '新公司很難跟銀行借錢，需要這種人。' },
+    '權利金': { zh: '權利金', en: 'royalty', plain: '別人用你有版權的東西，要付你的錢。像歌每播一次，就有一點收入。', unit: '元', why: '讓創作的人可以一直有收入。' },
+    '林迪效應': { zh: '林迪效應', en: 'Lindy effect', plain: '已經存在越久的東西，以後也可能存在越久。莫札特流行了兩百多年，再流行兩百年也不奇怪。', unit: '—', why: '幫你分辨經典和一時的流行。' },
+    '分散風險': { zh: '分散風險', en: 'bet hedging', plain: '不把全部押在一次。像沙漠植物留一些種子不發芽，就算今年乾旱，明年還有機會。', unit: '—', why: '未來很難猜，少賺一點現在，換「不會一次全輸」。' },
+    '流動性': { zh: '流動性', en: 'liquidity', plain: '要用錢的時候，多快拿得到現金。活期存款馬上能領；房子要賣好幾個月。', unit: '—', why: '有錢不等於馬上有錢用，急用時差很多。' },
+    '現值': { zh: '現值（折現）', en: 'present value', plain: '以後才拿得到的錢，換算成「現在值多少」。明年的 104 元，用 4% 算，只等於今天的 100 元。', unit: '元', why: '現在的錢可以先拿去投資，所以不同時間的錢要換成同一天才能比。' },
+    '損益平衡點': { zh: '損益平衡點', en: 'break-even point', plain: '剛好不賺也不賠的那個點。付超過就虧，付比較少就賺。', unit: '元', why: '先知道界線在哪裡，才知道一個價錢可不可以接受。' },
+    '發薪日貸款': { zh: '發薪日貸款', en: 'payday loan', plain: '美國的一種短期小額貸款：先借，領薪水那天還。利息非常高。', unit: '—', why: '書上把它列為壓力最大的債之一。' },
     '表型可塑性': { zh: '表型可塑性', en: 'phenotypic plasticity', plain: '同一隻生物，會因為環境改變自己的身體。像魚沒東西吃就縮小肚子，有大餐再放大。', unit: '—', why: '作者借這個詞說明：存錢也要看環境調整，不要死守一個數字。' },
     '固定支出與變動支出': { zh: '固定／變動支出', en: 'fixed / variable spending', plain: '固定＝每個月都一樣的錢，像房租、網路費。變動＝每個月不一樣的錢，像吃飯、買衣服。', unit: '元 / 月', why: '分開算比較輕鬆：固定的加總一次就好，只有變動的要估。' },
     '淨財富': { zh: '淨財富', en: 'net worth', plain: '你擁有的全部，減掉你欠別人的。存款 10 萬、學貸 30 萬，淨財富就是 −20 萬。', unit: '元', why: '只看存款不準，欠的錢也要算進去，才知道真正有多少。' },
@@ -129,4 +152,22 @@
     'SPIVA': { zh: 'SPIVA 報告', en: 'S&P Indices Versus Active', plain: '一份定期成績單：專業經理人選股的基金，跟大盤比誰贏。', unit: '輸給大盤的基金比例（%）', why: '大家都說自己很會選股，需要有人公平地對一次答案。' },
     'REITs': { zh: '不動產投資信託', en: 'REITs', plain: '很多人合資買大樓、商場當房東，再把租金分給大家。像買股票一樣買一小份。', unit: '—', why: '一般人買不起一整棟商場，拆成小份就買得起。' }
   });
+})();
+/* 常用版面：左右兩張卡、長條圖、整理列 */
+(function () {
+  'use strict';
+  const V = window.__IV;
+  V.two = (A, B, o) => {
+    const { y = 115, h = 145 } = o || {};
+    return [A, B].map((c, i) => V.card(40 + i * 295, y, 265, h, { k: c[0], e: c[1], es: 42, b: c[2], s: c[3], fs: 22, fs2: 18, acc: c[4] })).join('');
+  };
+  V.bars = (arr, o) => {
+    const { x = 70, w = 500, base = 280, h = 140, max = Math.max(...arr.map(a => a[1])), fs = 20, lf = 18 } = o || {};
+    const st = w / arr.length, bw = Math.min(90, st * .62);
+    return V.axes(x, base, w, h + 30) + arr.map((a, i) => {
+      const cx = x + st * (i + .5), bh = Math.max(2, a[1] / max * h);
+      return V.bar(cx - bw / 2, base, bw, bh, a[2], a[4] ? 'iv-soft' : 'acc') + (a[3] ? (a[4] ? V.t : V.ta)(cx, base - bh - 9, a[3], fs, a[2]) : '') + V.ts(cx, base + 23, a[0], lf, a[2]);
+    }).join('');
+  };
+  V.rows = (r, o) => V.stack(r, (o && o.y) || 110, (o && o.h) || 46, { x: 40, w: 560, fs: (o && o.fs) || 21 });
 })();

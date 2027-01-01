@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>投資 第 9 章：你何時可以退休？</title>
+<meta name="description" content="錢的答案很簡單：一年花費的 25 倍。難的是退休後要做什麼。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/app.css">
+<link rel="stylesheet" href="../shared/story.css">
+<link rel="stylesheet" href="assets/invest.css">
+</head>
+<body data-subject="invest" data-look="clean">
+<div class="topbar">
+  <div class="topbar-in">
+    <nav class="crumbs" aria-label="所在位置"><a href="../index.html">主頁</a><span>›</span><a href="index.html">投資</a><span>›</span><b>第 9 章</b></nav>
+    <span class="spacer"></span>
+    <button class="btn" id="theme-btn" type="button" aria-label="切換明暗主題">明 / 暗</button>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="rail" aria-label="章節導覽">
+    <div class="rail-title">第 9 章</div>
+    <ol>
+      <li><a href="#story-sec"><i>▶</i>故事（29 個畫面）</a></li>
+      <li><a href="#sum"><i>★</i>一張圖看完</a></li>
+      <li><a href="#calc"><i>✎</i>退休要存多少？</a></li>
+      <li><a href="#ex-sec"><i>例</i>例子小卡</a></li>
+      <li><a href="#text-sec"><i>📖</i>文字版</a></li>
+      <li><a href="#quiz-sec"><i>?</i>簡單選擇題</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <div class="hero">
+      <div class="eyebrow"><span class="part-tag">書 p.99～108</span>When Can You Retire?</div>
+      <h1>第 9 章 你何時可以退休？</h1>
+      <p class="sub">錢的答案很簡單：一年花費的 25 倍。難的是退休後要做什麼。</p>
+    </div>
+
+    <section class="sec" id="story-sec">
+      <div class="eyebrow">Story mode · 點畫面或往左滑前進</div>
+      <h2>29 個畫面讀完這章<span class="h2-en">THE STORY</span></h2>
+      <div id="story"></div>
+    </section>
+
+    <section class="sec" id="sum">
+      <div class="eyebrow">Summary · 複習看這裡</div>
+      <h2>一張圖看完<span class="h2-en">AT A GLANCE</span></h2>
+      <ol class="iv-map">
+        <li><span class="e">🔢</span><b>4% 法則</b><span class="n">25 倍</span><p>第一年領 4%，之後跟著物價增加。</p></li>
+        <li><span class="e">➖</span><b>先扣退休金</b><p>只算自己要補的部分，再乘 25。</p></li>
+        <li><span class="e">👵</span><b>越老花越少</b><span class="n">每年約 −1%</span><p>所以 4% 法則算很保守。</p></li>
+        <li><span class="e">✖️</span><b>跨越點</b><span class="n">賺的 ＞ 花的</span><p>靠投資收入過日子，不動本金。</p></li>
+        <li><span class="e">😶</span><b>最大的煩惱</b><span class="n">不是錢</span><p>是不知道自己每天要做什麼。</p></li>
+        <li><span class="e">❓</span><b>先回答三題</b><span class="n">時間、人、目的</span><p>有好答案，才適合退休。</p></li>
+      </ol>
+      <div class="iv-do"><b>可以馬上做的事</b><ul><li>算一下你一個月花多少，乘 12 再乘 25。</li><li>想想不上班的日子，你想做什麼、跟誰一起。</li><li>錢是工具，先想清楚要拿它換什麼。</li></ul></div>
+      <p>名詞忘了就點：<button class="tm" data-t="4% 法則">4% 法則</button>、<button class="tm" data-t="殖利率">殖利率</button>、<button class="tm" data-t="跨越點">跨越點</button>、<button class="tm" data-t="FIRE">FIRE</button>、<button class="tm" data-t="通膨">通膨</button>、<button class="tm" data-t="生財資產">生財資產</button></p>
+      <p class="note"><b>台灣情況：</b>4% 法則是用<b>美國</b>股票和債券的歷史算的，台灣不一定一樣。台灣的固定退休收入，主要是勞保年金和勞工退休金（雇主每月至少提撥 6%），算「自己要補多少」時可以先扣掉。</p>
+    </section>
+
+    <section class="sec" id="calc">
+      <div class="eyebrow">Try it · 換成你的數字</div>
+      <h2>退休要存多少？<span class="h2-en">YOUR RETIREMENT NUMBER</span></h2>
+      <div class="bench"><div class="iv-calc">
+        <label>退休後每月花（元）<input id="r-cost" type="number" inputmode="numeric" min="0" value="40000"></label>
+        <label>每月固定領的退休金（元）<input id="r-pen" type="number" inputmode="numeric" min="0" value="15000"></label>
+        <label>投資每年賺（%）<input id="r-ret" type="number" inputmode="decimal" min="0" value="3"></label>
+      </div>
+      <div class="iv-out" id="c-out" aria-live="polite"></div>
+      <p class="iv-src">全部用現在的錢來算。填 4,000、0、3，就是書上的 120 萬和 160 萬。</p></div>
+    </section>
+
+    <section class="sec" id="ex-sec">
+      <div class="eyebrow">Examples · 書裡的例子</div>
+      <h2>8 個例子，各在說什麼<span class="h2-en">EXAMPLES</span></h2>
+      <div class="iv-cards" id="iv-ex"></div>
+    </section>
+
+    <section class="sec" id="text-sec">
+      <div class="eyebrow">Read · 想用讀的</div>
+      <h2>文字版<span class="h2-en">FULL TEXT</span></h2>
+      <div id="iv-text"></div>
+    </section>
+
+    <section class="sec" id="quiz-sec">
+      <div class="eyebrow">Quiz · 不用計算</div>
+      <h2>簡單選擇題<span class="h2-en">QUICK CHECK</span></h2>
+      <div class="quiz" id="quiz"></div>
+      <div class="lec-links"><a href="ch8.html">← 第 8 章</a><a href="ch10.html">第 10 章 →</a><a href="index.html">全部章節</a></div>
+      <p class="iv-src">讀《持續買進》（尼克・馬朱利 著、李芳齡 譯）的個人讀書筆記。文字用自己的話重寫，圖是重畫的，要看完整內容請讀原書。</p>
+    </section>
+  </main>
+</div>
+
+<script src="../shared/app.js"></script>
+<script src="../shared/terms.js"></script>
+<script src="../shared/story.js"></script>
+<script src="assets/kit.js"></script>
+<script src="assets/ch9-story.js"></script>
+<script src="../shared/sync.js"></script>
+<script src="../shared/annot.js"></script>
+<script src="../shared/track.js"></script>
+</body>
+</html>

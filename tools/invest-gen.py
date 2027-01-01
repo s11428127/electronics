@@ -67,6 +67,59 @@ P=[
         <label>每月加薪多少（元）<input id="c-r" type="number" inputmode="numeric" min="0" value="5000"></label>
       </div>
       <div class="iv-out" id="c-out" aria-live="polite"></div></div>''')),
+ dict(f='ch6',no='第 6 章',t='你該不該舉債？',pg='p.71～79',en='Should You Ever Go Into Debt?',sub='債不分好壞，是一種工具。重點是為什麼借，還有你有沒有選擇。',
+  m=[('🌰','留一手','','種子不全部發芽，防的是乾旱。'),('💳','卡債之謎','1,500 vs 1,000','有存款卻不還卡債，是怕以後借不到錢。'),('🔨','兩個好理由','','降低風險，或賺得比借錢成本多。'),('🎓','學位值多少','÷ 2 − 少領的薪水','一輩子多賺的除以 2，再減掉沒領的薪水。'),('😣','看不見的成本','','房貸以外的債，會傷身體和心情。'),('🚑','意外會來','10 年 96%','先準備緊急的錢，才不用被逼著借。')],
+  do=['先存一筆緊急用的錢，只放活期，不拿去投資。','信用卡每個月全額繳清。','要借錢前先問：是降低風險，還是賺得比成本多？都不是就不要借。'],tw='書裡的學費、學貸、薪水都是美國數字，台灣公立大學的學費低很多，要用自己的數字算。另外台灣房貸多半是機動利率，每月金額可能會變。',tms=['分散風險','流動性','現值','損益平衡點','發薪日貸款','人力資本'],
+  calc=('這個學位值得讀嗎？','IS THE DEGREE WORTH IT?','''<div class="bench"><div class="iv-calc">
+        <label>畢業後每年多賺（元）<input id="d-up" type="number" inputmode="numeric" min="0" value="100000"></label>
+        <label>不讀書的話，一年賺（元）<input id="d-pay" type="number" inputmode="numeric" min="0" value="500000"></label>
+        <label>要讀幾年<input id="d-yr" type="number" inputmode="decimal" min="0" value="2"></label>
+        <label>學費總共（元）<input id="d-fee" type="number" inputmode="numeric" min="0" value="200000"></label>
+      </div>
+      <div class="iv-out" id="c-out" aria-live="polite"></div>
+      <p class="iv-src">預設是我隨便填的研究所例子，換成你自己的。算法照書：工作 40 年，不算稅。</p></div>''')),
+ dict(f='ch7',no='第 7 章',t='你該租屋還是買房？',pg='p.80～88',en='Should You Rent or Should You Buy?',sub='重點不是要不要買，是什麼時候買。三個條件都有了，再買。',m=[('💸', '買賣很貴', '2%～11%', '每買一次，就被交易成本吃掉一口。'), ('🔧', '每年還要付', '1%～2%', '稅、保險、維修，還要花時間。'), ('📦', '租屋的成本', '', '以後房租多少、要不要搬家，都不知道。'), ('📈', '房子漲得慢', '每年 0.6%', '美國扣掉通膨的數字，股票贏很多。'), ('✅', '三個條件', '10 年＋穩定＋買得起', '少一個，可能還是租屋好。'), ('🧮', '買得起', '20% ／ 43%', '拿得出 20% 頭期款，負債所得比在 43% 以下。')],do=['先問自己：會不會在這裡住 10 年？', '算買房時，把維修、稅、保險、仲介費都加進去。', '先買小的再換大的，會多付一次交易成本。'],tw='書裡是美國的數字。台灣的房仲費，買賣雙方加起來最多是成交價的 6%，通常賣方付得比較多。房貸多半是機動利率，所以「每月付多少永遠固定」不一定成立。各地房價和租金差很多，要用自己的數字算。',tms=['頭期款', '交易成本', '機會成本', '負債所得比', '通膨', '實質報酬率'],
+  calc=('你買得起嗎？','CAN YOU AFFORD IT?','''<div class="bench"><div class="iv-calc">
+        <label>房價（元）<input id="h-price" type="number" inputmode="numeric" min="0" value="10000000"></label>
+        <label>每月房貸（元）<input id="h-loan" type="number" inputmode="numeric" min="0" value="30000"></label>
+        <label>每月其他要還的債（元）<input id="h-debt" type="number" inputmode="numeric" min="0" value="0"></label>
+        <label>每月收入（元）<input id="h-inc" type="number" inputmode="numeric" min="0" value="80000"></label>
+      </div>
+      <div class="iv-out" id="c-out" aria-live="polite"></div>
+      <p class="iv-src">預設是隨便填的例子，換成你自己的。43% 是書上用的美國標準，台灣的銀行標準可能不同。</p></div>''')),
+ dict(f='ch8',no='第 8 章',t='如何存錢以支付頭期款？',pg='p.89～98',en='How Do You Save for a Down Payment?',sub='錢放哪裡，看多久以後要用。3 年是一條好記的線。',m=[('💵', '短期放現金', '3 年以內', '通膨影響小，要用時錢一定在。'), ('🏛️', '久一點買債券', '3 年以上', '利息可以抵掉通膨。'), ('📊', '更久可以混合', '5 年以上', '股票加債券，看你能承受多少風險。'), ('📉', '快到終點才跌', '最痛', '錢越多，跌 3% 少掉的越多。'), ('⏳', '時間越長', '現金越危險', '存 5 年，現金平均要多存 7 個月。'), ('🎢', '股票平均最快', '37～72 個月以上', '但差很多，崩盤時可能還剛好失業。')],do=['先寫下：這筆錢什麼時候要用？', '3 年內要用的錢，不要拿去買股票。', '目標日期比較久，就多存一點，補通膨。'],tw='書裡是美國人買美國國庫券。你在台灣買美國債券或債券 ETF，還多了<b>匯率</b>的風險：美元跌，換回台幣就會變少。短期要用的台幣，放定存或活存比較單純。',tms=['國庫券', 'ETF', '債券', '通膨', '頭期款', '流動性'],
+  calc=('要存幾個月？','HOW LONG WILL IT TAKE?','''<div class="bench"><div class="iv-calc">
+        <label>目標（元）<input id="s-goal" type="number" inputmode="numeric" min="0" value="600000"></label>
+        <label>每月存（元）<input id="s-mon" type="number" inputmode="numeric" min="0" value="10000"></label>
+        <label>每年通膨（%）<input id="s-inf" type="number" inputmode="decimal" min="0" value="2"></label>
+      </div>
+      <div class="iv-out" id="c-out" aria-live="polite"></div>
+      <p class="iv-src">算的是全部放現金、沒有利息的情況。填 24,000、1,000、2%，這裡算 26 個月，書上寫約 25 個月：第 25 個月還差十幾元，這裡直接進位。</p></div>''')),
+ dict(f='ch9',no='第 9 章',t='你何時可以退休？',pg='p.99～108',en='When Can You Retire?',sub='錢的答案很簡單：一年花費的 25 倍。難的是退休後要做什麼。',m=[('🔢', '4% 法則', '25 倍', '第一年領 4%，之後跟著物價增加。'), ('➖', '先扣退休金', '', '只算自己要補的部分，再乘 25。'), ('👵', '越老花越少', '每年約 −1%', '所以 4% 法則算很保守。'), ('✖️', '跨越點', '賺的 ＞ 花的', '靠投資收入過日子，不動本金。'), ('😶', '最大的煩惱', '不是錢', '是不知道自己每天要做什麼。'), ('❓', '先回答三題', '時間、人、目的', '有好答案，才適合退休。')],do=['算一下你一個月花多少，乘 12 再乘 25。', '想想不上班的日子，你想做什麼、跟誰一起。', '錢是工具，先想清楚要拿它換什麼。'],tw='4% 法則是用<b>美國</b>股票和債券的歷史算的，台灣不一定一樣。台灣的固定退休收入，主要是勞保年金和勞工退休金（雇主每月至少提撥 6%），算「自己要補多少」時可以先扣掉。',tms=['4% 法則', '殖利率', '跨越點', 'FIRE', '通膨', '生財資產'],
+  calc=('退休要存多少？','YOUR RETIREMENT NUMBER','''<div class="bench"><div class="iv-calc">
+        <label>退休後每月花（元）<input id="r-cost" type="number" inputmode="numeric" min="0" value="40000"></label>
+        <label>每月固定領的退休金（元）<input id="r-pen" type="number" inputmode="numeric" min="0" value="15000"></label>
+        <label>投資每年賺（%）<input id="r-ret" type="number" inputmode="decimal" min="0" value="3"></label>
+      </div>
+      <div class="iv-out" id="c-out" aria-live="polite"></div>
+      <p class="iv-src">全部用現在的錢來算。填 4,000、0、3，就是書上的 120 萬和 160 萬。</p></div>''')),
+ dict(f='ch10',no='第 10 章',t='為何你應該投資？',pg='p.110～117',en='Why Should You Invest?',sub='三個理由：為未來的自己、打敗通膨、取代你的工作能力。',m=[('👵', '為未來的自己', '', '想像老了的你，會存得更多。'), ('🛒', '打敗通膨', '1 → 15', '95 年來，1 美元要變 15 才跟得上物價。'), ('📈', '股票跑贏', '1 → 10,937', '同一段時間，股票是通膨的 729 倍。'), ('🧠', '你也是資產', '約 120 萬', '以後會賺的錢，折回現在的價值。'), ('⏳', '一年比一年少', '', '能工作的時間只會變少。'), ('🌳', '換成會賺錢的', '存 15%', '你不工作了，錢還在工作。')],do=['想一個畫面：65 歲的你，在做什麼？', '緊急的錢放現金，其他的開始投資。', '領薪水時，先存一部分去買資產。'],tw='書裡是美國的數字。台灣勞工可以自己多提撥最多 6% 薪水到勞退帳戶，當年可以不算所得稅，也是一種為未來的自己存錢。',tms=['通膨', '人力資本', '現值', '折現率', '國庫券', '生財資產'],
+  calc=('你現在值多少？','YOUR HUMAN CAPITAL','''<div class="bench"><div class="iv-calc">
+        <label>一年賺（元）<input id="k-inc" type="number" inputmode="numeric" min="0" value="600000"></label>
+        <label>還可以工作幾年<input id="k-yr" type="number" inputmode="numeric" min="0" value="40"></label>
+        <label>每年存下多少（%）<input id="k-save" type="number" inputmode="decimal" min="0" value="15"></label>
+        <label>投資每年賺（%）<input id="k-ret" type="number" inputmode="decimal" min="0" value="6"></label>
+      </div>
+      <div class="iv-out" id="c-out" aria-live="polite"></div>
+      <p class="iv-src">照書上的算法：折現率 3%，薪水每年都一樣。投資報酬是假設的，不是保證。</p></div>''')),
+ dict(f='ch11',no='第 11 章',t='你應該投資什麼？',pg='p.118～140',en='What Should You Invest In?',sub='8 種會賺錢的資產，一種一種認識。沒有唯一的答案，找適合你的。',m=[('📈', '股票', '8%～10%', '長期最可靠，但會跌得很可怕。'), ('🏛️', '債券', '2%～4%', '賺得少，讓你睡得好。'), ('🏘️', '房地產', '12%～15%', '可以用槓桿，但當房東很累。'), ('🏢', 'REITs', '10%～12%', '不用當房東，崩盤時會一起跌。'), ('🌾', '農地', '7%～9%', '跟股市不太同步，不好賣。'), ('🏪', '小型企業', '20%～25%', '9 個只有 1 個賺錢。'), ('🎵', '權利金', '5%～20%', '看大家還聽不聽。'), ('🎁', '自己的產品', '差很多', '100% 是你的，但前面很辛苦。')],do=['先從最簡單的開始：股票型和債券型的指數基金。', '買之前先問：它怎麼賺錢？我要花多少時間？', '黃金、加密貨幣不會自己產生收入，比例不要太高。'],tw='股票、債券在台灣都買得到 ETF；台灣也有 REITs，在證交所買賣，規定每年要配息，但檔數很少。農地、小型企業、權利金的平台，書裡講的都是美國的，台灣不能直接照做。買外國資產還要注意匯率。這裡是讀書筆記，<b>不是投資建議</b>。',tms=['生財資產', 'ETF', '股息', '殖利率', '再平衡', '槓桿', 'REITs', '相關性', '天使投資', '權利金', '林迪效應'],
+  calc=('槓桿：賺多少、賠多少？','WHAT LEVERAGE DOES','''<div class="bench"><div class="iv-calc">
+        <label>房價（元）<input id="l-price" type="number" inputmode="numeric" min="0" value="10000000"></label>
+        <label>頭期款（%）<input id="l-down" type="number" inputmode="decimal" min="0" value="20"></label>
+        <label>房價變化（%，跌就填負的）<input id="l-chg" type="number" inputmode="text" value="20"></label>
+      </div>
+      <div class="iv-out" id="c-out" aria-live="polite"></div>
+      <p class="iv-src">沒有算利息、稅和費用，實際會賺得更少、賠得更多。</p></div>''')),
 ]
 def n_sc(f):return len(re.findall(r"^\s*(?:S|way)\(",open(R+'assets/%s-story.js'%f).read(),re.M))+(0)
 def n_q(f):return len(re.findall(r"\{ q: '",open(R+'assets/%s-story.js'%f).read()))
@@ -172,8 +225,8 @@ def soon(n,t,pg,w='還沒拍'):return '''    <div class="chap soon">
       <span class="chap-go">%s</span>
     </div>'''%(n,pg,t,w)
 c1=[card(by['ch1'],'1','開始')]
-s1=[card(by['ch%d'%k],k,'儲蓄') for k in(2,3,4,5)]+[soon(*x) for x in[(6,'你該不該舉債？',71),(7,'租屋還是買房？',80),(8,'如何存頭期款和大額購買？',89),(9,'何時可以退休？',99)]]
-s2=[soon(*x) for x in[(10,'為何應該投資？',110),(11,'應該投資什麼？',118),(12,'為什麼不該買個股？',141),(13,'多早開始投資？',149),(14,'為何不該等逢低才買？',167),(15,'為什麼投資靠運氣？',179),(16,'為何不該害怕波動？',189),(17,'如何在危機時期買進？',198),(18,'何時賣出？',210),(19,'投資資產放在何處？',223),(20,'為何永遠不覺得有錢？',241),(21,'最重要的資產',250),('結語','持續買進法則',257)]]
+s1=[card(by['ch%d'%k],k,'儲蓄') for k in range(2,10)]
+s2=[card(by['ch%d'%k],k,'投資') for k in(10,11)]+[soon(*x) for x in[(12,'為什麼不該買個股？',141),(13,'多早開始投資？',149),(14,'為何不該等逢低才買？',167),(15,'為什麼投資靠運氣？',179),(16,'為何不該害怕波動？',189),(17,'如何在危機時期買進？',198),(18,'何時賣出？',210),(19,'投資資產放在何處？',223),(20,'為何永遠不覺得有錢？',241),(21,'最重要的資產',250),('結語','持續買進法則',257)]]
 tot=[sum(p['n'][j] for p in P) for j in range(3)]
 b=HEAD%('投資 · 持續買進','《持續買進》讀書筆記：故事、例子小卡、簡單選擇題。','')
 b+='<body data-subject="invest">\n'+top('<b>投資</b>')+'''<div class="home">
@@ -183,7 +236,7 @@ b+='<body data-subject="invest">\n'+top('<b>投資</b>')+'''<div class="home">
     <p>讀《持續買進》的筆記。每章先看故事，再用一張圖複習，最後做幾題簡單選擇題。</p>
   </div>
   <dl class="progress">
-    <div><dt>章節</dt><dd>4 <small>／ 21 章（＋推薦序、前言）</small></dd></div>
+    <div><dt>章節</dt><dd>%d <small>／ 21 章（＋推薦序、前言）</small></dd></div>
     <div><dt>故事畫面</dt><dd>%d</dd></div>
     <div><dt>例子／選擇題</dt><dd>%d <small>個 ／ %d 題</small></dd></div>
   </dl>
@@ -208,7 +261,7 @@ b+='<body data-subject="invest">\n'+top('<b>投資</b>')+'''<div class="home">
   </div>
   %s
 </div>
-'''%(*tot,'\n'.join([card(by['preface'],'序','推薦'),card(by['intro'],'前','前言')]+c1),'\n'.join(s1),'\n'.join(s2),SRC)+THEME+'\n<script src="../shared/track.js"></script>\n</body>\n</html>\n'
+'''%(len(P)-2,*tot,'\n'.join([card(by['preface'],'序','推薦'),card(by['intro'],'前','前言')]+c1),'\n'.join(s1),'\n'.join(s2),SRC)+THEME+'\n<script src="../shared/track.js"></script>\n</body>\n</html>\n'
 open(R+'index.html','w').write(b)
 m=open(R+'../circuits/mistakes.html').read()
 m=m.replace('電路學','投資').replace('data-subject="circuits"','data-subject="invest"').replace('<link rel="stylesheet" href="../shared/app.css">','<link rel="stylesheet" href="../shared/app.css">\n<link rel="stylesheet" href="assets/invest.css">').replace('測驗、作業、Practice','選擇題').replace('讓你考前複習','讓你複習')

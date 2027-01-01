@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>投資 第 6 章：你該不該舉債？</title>
+<meta name="description" content="債不分好壞，是一種工具。重點是為什麼借，還有你有沒有選擇。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/app.css">
+<link rel="stylesheet" href="../shared/story.css">
+<link rel="stylesheet" href="assets/invest.css">
+</head>
+<body data-subject="invest" data-look="clean">
+<div class="topbar">
+  <div class="topbar-in">
+    <nav class="crumbs" aria-label="所在位置"><a href="../index.html">主頁</a><span>›</span><a href="index.html">投資</a><span>›</span><b>第 6 章</b></nav>
+    <span class="spacer"></span>
+    <button class="btn" id="theme-btn" type="button" aria-label="切換明暗主題">明 / 暗</button>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="rail" aria-label="章節導覽">
+    <div class="rail-title">第 6 章</div>
+    <ol>
+      <li><a href="#story-sec"><i>▶</i>故事（36 個畫面）</a></li>
+      <li><a href="#sum"><i>★</i>一張圖看完</a></li>
+      <li><a href="#calc"><i>✎</i>這個學位值得讀嗎？</a></li>
+      <li><a href="#ex-sec"><i>例</i>例子小卡</a></li>
+      <li><a href="#text-sec"><i>📖</i>文字版</a></li>
+      <li><a href="#quiz-sec"><i>?</i>簡單選擇題</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <div class="hero">
+      <div class="eyebrow"><span class="part-tag">書 p.71～79</span>Should You Ever Go Into Debt?</div>
+      <h1>第 6 章 你該不該舉債？</h1>
+      <p class="sub">債不分好壞，是一種工具。重點是為什麼借，還有你有沒有選擇。</p>
+    </div>
+
+    <section class="sec" id="story-sec">
+      <div class="eyebrow">Story mode · 點畫面或往左滑前進</div>
+      <h2>36 個畫面讀完這章<span class="h2-en">THE STORY</span></h2>
+      <div id="story"></div>
+    </section>
+
+    <section class="sec" id="sum">
+      <div class="eyebrow">Summary · 複習看這裡</div>
+      <h2>一張圖看完<span class="h2-en">AT A GLANCE</span></h2>
+      <ol class="iv-map">
+        <li><span class="e">🌰</span><b>留一手</b><p>種子不全部發芽，防的是乾旱。</p></li>
+        <li><span class="e">💳</span><b>卡債之謎</b><span class="n">1,500 vs 1,000</span><p>有存款卻不還卡債，是怕以後借不到錢。</p></li>
+        <li><span class="e">🔨</span><b>兩個好理由</b><p>降低風險，或賺得比借錢成本多。</p></li>
+        <li><span class="e">🎓</span><b>學位值多少</b><span class="n">÷ 2 − 少領的薪水</span><p>一輩子多賺的除以 2，再減掉沒領的薪水。</p></li>
+        <li><span class="e">😣</span><b>看不見的成本</b><p>房貸以外的債，會傷身體和心情。</p></li>
+        <li><span class="e">🚑</span><b>意外會來</b><span class="n">10 年 96%</span><p>先準備緊急的錢，才不用被逼著借。</p></li>
+      </ol>
+      <div class="iv-do"><b>可以馬上做的事</b><ul><li>先存一筆緊急用的錢，只放活期，不拿去投資。</li><li>信用卡每個月全額繳清。</li><li>要借錢前先問：是降低風險，還是賺得比成本多？都不是就不要借。</li></ul></div>
+      <p>名詞忘了就點：<button class="tm" data-t="分散風險">分散風險</button>、<button class="tm" data-t="流動性">流動性</button>、<button class="tm" data-t="現值">現值</button>、<button class="tm" data-t="損益平衡點">損益平衡點</button>、<button class="tm" data-t="發薪日貸款">發薪日貸款</button>、<button class="tm" data-t="人力資本">人力資本</button></p>
+      <p class="note"><b>台灣情況：</b>書裡的學費、學貸、薪水都是美國數字，台灣公立大學的學費低很多，要用自己的數字算。另外台灣房貸多半是機動利率，每月金額可能會變。</p>
+    </section>
+
+    <section class="sec" id="calc">
+      <div class="eyebrow">Try it · 換成你的數字</div>
+      <h2>這個學位值得讀嗎？<span class="h2-en">IS THE DEGREE WORTH IT?</span></h2>
+      <div class="bench"><div class="iv-calc">
+        <label>畢業後每年多賺（元）<input id="d-up" type="number" inputmode="numeric" min="0" value="100000"></label>
+        <label>不讀書的話，一年賺（元）<input id="d-pay" type="number" inputmode="numeric" min="0" value="500000"></label>
+        <label>要讀幾年<input id="d-yr" type="number" inputmode="decimal" min="0" value="2"></label>
+        <label>學費總共（元）<input id="d-fee" type="number" inputmode="numeric" min="0" value="200000"></label>
+      </div>
+      <div class="iv-out" id="c-out" aria-live="polite"></div>
+      <p class="iv-src">預設是我隨便填的研究所例子，換成你自己的。算法照書：工作 40 年，不算稅。</p></div>
+    </section>
+
+    <section class="sec" id="ex-sec">
+      <div class="eyebrow">Examples · 書裡的例子</div>
+      <h2>11 個例子，各在說什麼<span class="h2-en">EXAMPLES</span></h2>
+      <div class="iv-cards" id="iv-ex"></div>
+    </section>
+
+    <section class="sec" id="text-sec">
+      <div class="eyebrow">Read · 想用讀的</div>
+      <h2>文字版<span class="h2-en">FULL TEXT</span></h2>
+      <div id="iv-text"></div>
+    </section>
+
+    <section class="sec" id="quiz-sec">
+      <div class="eyebrow">Quiz · 不用計算</div>
+      <h2>簡單選擇題<span class="h2-en">QUICK CHECK</span></h2>
+      <div class="quiz" id="quiz"></div>
+      <div class="lec-links"><a href="ch5.html">← 第 5 章</a><a href="ch7.html">第 7 章 →</a><a href="index.html">全部章節</a></div>
+      <p class="iv-src">讀《持續買進》（尼克・馬朱利 著、李芳齡 譯）的個人讀書筆記。文字用自己的話重寫，圖是重畫的，要看完整內容請讀原書。</p>
+    </section>
+  </main>
+</div>
+
+<script src="../shared/app.js"></script>
+<script src="../shared/terms.js"></script>
+<script src="../shared/story.js"></script>
+<script src="assets/kit.js"></script>
+<script src="assets/ch6-story.js"></script>
+<script src="../shared/sync.js"></script>
+<script src="../shared/annot.js"></script>
+<script src="../shared/track.js"></script>
+</body>
+</html>
