@@ -65,3 +65,5 @@ body[data-subject="invest"] { --accent: #96640a; }
 .story .st-sub span { text-wrap: balance; }
 /* 計算器卡片內距 */
 .bench:has(> .iv-calc) { padding: 16px 18px; }
+/* 對照用的虛線 */
+.iv-ln3 { fill: none; stroke: var(--ink-2); stroke-width: 2.5; stroke-dasharray: 7 5; stroke-linejoin: round; }
