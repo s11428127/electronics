@@ -4,7 +4,7 @@
 
 ## 現在狀態
 
-- **1/1 電路學 CH14 PART 1 故事也改成會動版**（CH14、CH15 全部會動了）。分支 `claude/vibrant-gauss-oglenc` 已把工數／CH16／CH19（`vibrant-johnson`）、電子學 CH4（`jolly-tesla`）、主分支（投資、英文）**全部合併在一起**，可直接快轉進主分支。
+- **1/1 電路學 CH14 PART 1 故事也改成會動版**（CH14、CH15 全部會動了）。分支 `claude/vibrant-gauss-oglenc` 已把工數／CH16／CH19（`vibrant-johnson`）、電子學 CH4（`jolly-tesla`）、主分支（投資、英文）**全部合併在一起**，1/1 使用者同意後已推進主分支，**以後做完都直接推主分支**（規則在 CLAUDE.md 標準流程第 7 條）。
 
 - **2027/1/1 使用者要求：做完都要自己推上 GitHub**（規則在 `CLAUDE.md` 標準流程第 7 條）。電路學 CH15 會動版、CH16、CH19 前半目前在 `claude/vibrant-johnson-msqg1s`，**還沒合併進主分支 `claude/eloquent-shannon-we2wx7`**，已問使用者要不要合併（試合併只有 `docs/HANDOFF.md` 衝突）。
 
