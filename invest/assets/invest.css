@@ -1,0 +1,67 @@
+/* 投資（《持續買進》讀書筆記）專用樣式 */
+body[data-subject="invest"] { --accent: #96640a; }
+:root:not([data-theme="light"]) body[data-subject="invest"] { --accent: #e9b95a; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) body[data-subject="invest"] { --accent: #96640a; } }
+:root[data-theme="dark"] body[data-subject="invest"] { --accent: #e9b95a; }
+
+.st-svg .iv-accbox { fill: color-mix(in srgb, var(--accent) 16%, var(--surface)); stroke: var(--accent); stroke-width: 1.6; }
+.st-svg .iv-emo { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+.st-svg .iv-soft { fill: color-mix(in srgb, var(--accent) 35%, var(--surface)); }
+.st-svg .lnk { fill: none; stroke: var(--ink-3); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.st-svg .lna.w3 { stroke-width: 3.4; }
+.story .st-sub span b { color: #ffd68a; }
+
+.iv-fig {
+  --s-ink: var(--ink); --s-ink2: var(--ink-2); --s-ink3: var(--ink-3); --s-line: var(--line); --s-acc: var(--accent);
+  --s-acc-w: color-mix(in srgb, var(--accent) 12%, var(--surface)); --s-card: var(--surface);
+  background: var(--surface-2); border-radius: 10px; overflow: hidden;
+}
+.iv-fig .st-svg { width: 100%; height: auto; display: block; }
+
+/* 一張圖看完 */
+.iv-map { list-style: none; margin: 18px 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); counter-reset: m; }
+.iv-map li { position: relative; margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px 15px; box-shadow: var(--shadow); counter-increment: m; }
+.iv-map .e { font-size: 30px; line-height: 1.2; display: flex; justify-content: space-between; align-items: center; }
+.iv-map .e::after { content: counter(m); font: 700 13px/24px var(--font-mono); width: 24px; text-align: center; border-radius: 50%; background: color-mix(in srgb, var(--accent) 16%, var(--surface)); color: var(--accent); }
+.iv-map b { display: block; font-size: 17px; margin: 6px 0 3px; color: var(--ink); }
+.iv-map .n { display: block; font-size: 22px; font-weight: 700; color: var(--accent); line-height: 1.3; }
+.iv-map p { margin: 4px 0 0; font-size: 14.5px; line-height: 1.65; color: var(--ink-2); }
+.iv-do { border: 1.5px solid var(--accent); border-radius: 14px; padding: 14px 18px; background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+.iv-do b { color: var(--accent); }
+.iv-do ul { margin: 6px 0 0; padding-left: 1.2em; }
+.iv-do li { margin: 4px 0; }
+
+/* 例子小卡 */
+.iv-cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); margin: 18px 0; }
+.iv-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; min-width: 0; }
+.iv-card h3 { margin: 0 0 10px; font-size: 17px; font-family: var(--font-body); }
+.iv-card h3 i { font-style: normal; font-size: 12.5px; color: var(--accent); margin-right: 8px; }
+.iv-card p { margin: 10px 0 0; font-size: 15px; line-height: 1.7; }
+.iv-card .iv-so { background: color-mix(in srgb, var(--accent) 9%, var(--surface)); border-radius: 8px; padding: 8px 11px; }
+.iv-card .iv-so b { color: var(--accent); }
+.iv-go { align-self: flex-start; margin-top: 12px; }
+
+/* 文字版 */
+.iv-text { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 0 18px; }
+.iv-text summary { cursor: pointer; padding: 14px 0; font-weight: 600; }
+.iv-text h3 { font-family: var(--font-body); font-size: 17px; margin: 20px 0 4px; }
+.iv-text h3 i { font-style: normal; color: var(--accent); margin-right: 9px; font-size: 14px; }
+.iv-text p { margin: 0 0 12px; line-height: 1.95; max-width: 44em; }
+.iv-text p b, .iv-card p > b { color: var(--accent); }
+
+/* CH1：找自己的位置 */
+.iv-calc { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.iv-calc label { font-size: 14.5px; color: var(--ink-2); display: grid; gap: 5px; }
+.iv-calc input, .iv-calc select { font: inherit; font-size: 18px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 9px; padding: 9px 12px; width: 100%; box-sizing: border-box; }
+.iv-band { position: relative; height: 14px; border-radius: 9px; margin: 46px 12px 10px; background: linear-gradient(90deg, var(--ink-3), var(--accent)); }
+.iv-band i { position: absolute; top: -34px; transform: translateX(-50%); font-style: normal; font-size: 14px; font-weight: 700; white-space: nowrap; transition: left .3s ease; }
+.iv-band i::after { content: ""; display: block; width: 22px; height: 22px; margin: 1px auto 0; border-radius: 50%; background: var(--surface); border: 4px solid var(--accent); box-sizing: border-box; }
+.iv-ends { display: flex; justify-content: space-between; font-size: 14px; color: var(--ink-2); }
+.iv-out { margin-top: 14px; font-size: 16px; line-height: 1.8; }
+.iv-out b { color: var(--accent); }
+.iv-src { font-size: 13px; color: var(--ink-3); }
+@media (min-width: 1200px) { .iv-map p, .iv-card p { font-size: 16.5px; } .iv-map b, .iv-card h3, .iv-text h3 { font-size: 19.5px; } .iv-text p { font-size: 18px; } }
+/* 字幕兩行時平均分，不要最後只剩一個字 */
+.story .st-sub span { text-wrap: balance; }
+/* 計算器卡片內距 */
+.bench:has(> .iv-calc) { padding: 16px 18px; }
