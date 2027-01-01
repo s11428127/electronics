@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>投資 第 15 章：為什麼投資靠運氣？</title>
+<meta name="description" content="遇到哪個年代，你不能選。但怎麼打這手牌，你可以決定。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/app.css">
+<link rel="stylesheet" href="../shared/story.css">
+<link rel="stylesheet" href="assets/invest.css">
+</head>
+<body data-subject="invest" data-look="clean">
+<div class="topbar">
+  <div class="topbar-in">
+    <nav class="crumbs" aria-label="所在位置"><a href="../index.html">主頁</a><span>›</span><a href="index.html">投資</a><span>›</span><b>第 15 章</b></nav>
+    <span class="spacer"></span>
+    <button class="btn" id="theme-btn" type="button" aria-label="切換明暗主題">明 / 暗</button>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="rail" aria-label="章節導覽">
+    <div class="rail-title">第 15 章</div>
+    <ol>
+      <li><a href="#story-sec"><i>▶</i>故事（19 個畫面）</a></li>
+      <li><a href="#sum"><i>★</i>一張圖看完</a></li>
+      <li><a href="#calc"><i>✎</i>順序差多少？</a></li>
+      <li><a href="#ex-sec"><i>例</i>例子小卡</a></li>
+      <li><a href="#text-sec"><i>📖</i>文字版</a></li>
+      <li><a href="#quiz-sec"><i>?</i>簡單選擇題</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <div class="hero">
+      <div class="eyebrow"><span class="part-tag">書 p.179～188</span>Why Investing Depends on Luck</div>
+      <h1>第 15 章 為什麼投資靠運氣？</h1>
+      <p class="sub">遇到哪個年代，你不能選。但怎麼打這手牌，你可以決定。</p>
+    </div>
+
+    <section class="sec" id="story-sec">
+      <div class="eyebrow">Story mode · 點畫面或往左滑前進</div>
+      <h2>19 個畫面讀完這章<span class="h2-en">THE STORY</span></h2>
+      <div id="story"></div>
+    </section>
+
+    <section class="sec" id="sum">
+      <div class="eyebrow">Summary · 複習看這裡</div>
+      <h2>一張圖看完<span class="h2-en">AT A GLANCE</span></h2>
+      <ol class="iv-map">
+        <li><span class="e">📕</span><b>換個名字</b><span class="n">賣量差百倍</span><p>書一樣，運氣不一樣。</p></li>
+        <li><span class="e">🎲</span><b>放十年</b><span class="n">差快 20%</span><p>最好 16.6%，最差 −3.1%。</p></li>
+        <li><span class="e">🕰️</span><b>放三十年</b><span class="n">5%～7.4%</span><p>放越久，運氣影響越小。</p></li>
+        <li><span class="e">🔀</span><b>只放一次錢</b><span class="n">順序沒差</span><p>都是乘，先後一樣。</p></li>
+        <li><span class="e">⛈️</span><b>一直加錢</b><span class="n">最怕最後大跌</span><p>16 萬和 6 萬的差別。</p></li>
+        <li><span class="e">🃏</span><b>你能決定的</b><span class="n">存、買、多常</span><p>年輕人還有時間。</p></li>
+      </ol>
+      <div class="iv-do"><b>可以馬上做的事</b><ul><li>用底下的計算器，看看你最重要的是哪十年。</li><li>年輕時遇到大跌，不用怕，繼續買就好。</li><li>提醒家裡快退休的人：穩的東西夠不夠？</li></ul></div>
+      <p>名詞忘了就點：<button class="tm" data-t="報酬順序風險">報酬順序風險</button>、<button class="tm" data-t="實質報酬率">實質報酬率</button>、<button class="tm" data-t="4% 法則">4% 法則</button>、<button class="tm" data-t="資產配置">資產配置</button>、<button class="tm" data-t="債券">債券</button>、<button class="tm" data-t="牛市與熊市">牛市與熊市</button></p>
+      <p class="note"><b>台灣情況：</b>台灣的勞工退休金，自己選投資的部分不多，大多由政府幫忙管。所以自己另外存的錢，才是你能決定怎麼放的。快退休時記得把股票慢慢減少一點。</p>
+    </section>
+
+    <section class="sec" id="calc">
+      <div class="eyebrow">Try it · 換成你的數字</div>
+      <h2>順序差多少？<span class="h2-en">DOES THE ORDER MATTER?</span></h2>
+      <div class="bench"><div class="iv-calc">
+        <label>每年放多少（元）<input id="o-d" type="number" inputmode="numeric" min="0" value="5000"></label>
+        <label>前十年，每年漲跌（%）<input id="o-a" type="number" step="any" value="-10"></label>
+        <label>後十年，每年漲跌（%）<input id="o-b" type="number" step="any" value="10"></label>
+        <label>你哪一年出生<input id="o-y" type="number" inputmode="numeric" min="1900" max="2030" value="2006"></label>
+      </div>
+      <div class="iv-out" id="c-out" aria-live="polite"></div>
+      <p class="iv-src">每年年底放一次錢，總共放 20 年。跌就填負的。</p></div>
+    </section>
+
+    <section class="sec" id="ex-sec">
+      <div class="eyebrow">Examples · 書裡的例子</div>
+      <h2>6 個例子，各在說什麼<span class="h2-en">EXAMPLES</span></h2>
+      <div class="iv-cards" id="iv-ex"></div>
+    </section>
+
+    <section class="sec" id="text-sec">
+      <div class="eyebrow">Read · 想用讀的</div>
+      <h2>文字版<span class="h2-en">FULL TEXT</span></h2>
+      <div id="iv-text"></div>
+    </section>
+
+    <section class="sec" id="quiz-sec">
+      <div class="eyebrow">Quiz · 不用計算</div>
+      <h2>簡單選擇題<span class="h2-en">QUICK CHECK</span></h2>
+      <div class="quiz" id="quiz"></div>
+      <div class="lec-links"><a href="ch14.html">← 第 14 章</a><a href="ch16.html">第 16 章 →</a><a href="index.html">全部章節</a></div>
+      <p class="iv-src">讀《持續買進》（尼克・馬朱利 著、李芳齡 譯）的個人讀書筆記。文字用自己的話重寫，圖是重畫的，要看完整內容請讀原書。</p>
+    </section>
+  </main>
+</div>
+
+<script src="../shared/app.js"></script>
+<script src="../shared/terms.js"></script>
+<script src="../shared/story.js"></script>
+<script src="../shared/live.js"></script>
+<script src="assets/kit.js"></script>
+<script src="assets/live-kit.js"></script>
+<script src="assets/ch15-story.js"></script>
+<script src="../shared/sync.js"></script>
+<script src="../shared/annot.js"></script>
+<script src="../shared/track.js"></script>
+</body>
+</html>

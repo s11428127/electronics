@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>投資 第 14 章：為何不該等到逢低才買進？</title>
+<meta name="description" content="就算神知道每個最低點，也常常輸給每個月傻傻買的人。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/app.css">
+<link rel="stylesheet" href="../shared/story.css">
+<link rel="stylesheet" href="assets/invest.css">
+</head>
+<body data-subject="invest" data-look="clean">
+<div class="topbar">
+  <div class="topbar-in">
+    <nav class="crumbs" aria-label="所在位置"><a href="../index.html">主頁</a><span>›</span><a href="index.html">投資</a><span>›</span><b>第 14 章</b></nav>
+    <span class="spacer"></span>
+    <button class="btn" id="theme-btn" type="button" aria-label="切換明暗主題">明 / 暗</button>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="rail" aria-label="章節導覽">
+    <div class="rail-title">第 14 章</div>
+    <ol>
+      <li><a href="#story-sec"><i>▶</i>故事（18 個畫面）</a></li>
+      <li><a href="#sum"><i>★</i>一張圖看完</a></li>
+      <li><a href="#calc"><i>✎</i>神會贏嗎？</a></li>
+      <li><a href="#ex-sec"><i>例</i>例子小卡</a></li>
+      <li><a href="#text-sec"><i>📖</i>文字版</a></li>
+      <li><a href="#quiz-sec"><i>?</i>簡單選擇題</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <div class="hero">
+      <div class="eyebrow"><span class="part-tag">書 p.167～178</span>Why You Shouldn’t Buy the Dip</div>
+      <h1>第 14 章 為何不該等到逢低才買進？</h1>
+      <p class="sub">就算神知道每個最低點，也常常輸給每個月傻傻買的人。</p>
+    </div>
+
+    <section class="sec" id="story-sec">
+      <div class="eyebrow">Story mode · 點畫面或往左滑前進</div>
+      <h2>18 個畫面讀完這章<span class="h2-en">THE STORY</span></h2>
+      <div id="story"></div>
+    </section>
+
+    <section class="sec" id="sum">
+      <div class="eyebrow">Summary · 複習看這裡</div>
+      <h2>一張圖看完<span class="h2-en">AT A GLANCE</span></h2>
+      <ol class="iv-map">
+        <li><span class="e">😇</span><b>神知道最低點</b><span class="n">還是輸 70%</span><p>等的時候，錢沒有長大。</p></li>
+        <li><span class="e">🕳️</span><b>神要贏</b><span class="n">跌得深又早</span><p>像 1932 年、2009 年。</p></li>
+        <li><span class="e">⏳</span><b>1975 年開始</b><span class="n">等了十年</span><p>剛錯過谷底，後來少 22%。</p></li>
+        <li><span class="e">🗓️</span><b>只晚兩個月</b><span class="n">97% 會輸</span><p>贏的機會從 30% 掉到 3%。</p></li>
+        <li><span class="e">🔁</span><b>每個月買</b><span class="n">98% 贏現金</span><p>連買十年美國股票的結果。</p></li>
+        <li><span class="e">🍀</span><b>運氣</b><span class="n">差三倍多</span><p>最好和最差的 40 年。</p></li>
+      </ol>
+      <div class="iv-do"><b>可以馬上做的事</b><ul><li>設定每個月自動買，領到錢就投。</li><li>想「等跌再買」的時候，回來玩一次底下的計算器。</li><li>不用花時間猜最低點，那些時間拿去做別的事。</li></ul></div>
+      <p>名詞忘了就點：<button class="tm" data-t="平均成本法">平均成本法</button>、<button class="tm" data-t="逢低買進">逢低買進</button>、<button class="tm" data-t="歷史新高">歷史新高</button>、<button class="tm" data-t="牛市與熊市">牛市與熊市</button>、<button class="tm" data-t="國庫券">國庫券</button>、<button class="tm" data-t="報酬順序風險">報酬順序風險</button></p>
+      <p class="note"><b>台灣情況：</b>台灣的券商大多有「定期定額」，可以設定每個月自動買股票或 ETF，金額不用很大。手續費每家不一樣，有的有最低收費，金額小時要先看清楚。</p>
+    </section>
+
+    <section class="sec" id="calc">
+      <div class="eyebrow">Try it · 換成你的數字</div>
+      <h2>神會贏嗎？<span class="h2-en">CAN GOD WIN?</span></h2>
+      <div class="bench"><div class="iv-calc">
+        <label>幾年後發生大跌<input id="d-y" type="number" inputmode="decimal" min="1" max="50" value="9"></label>
+        <label>那次跌了幾 %<input id="d-d" type="number" inputmode="decimal" min="0" max="95" value="50"></label>
+        <label>大跌前，每年漲幾 %<input id="d-r" type="number" inputmode="decimal" min="0" max="30" value="7"></label>
+      </div>
+      <div class="iv-out" id="c-out" aria-live="polite"></div>
+      <p class="iv-src">每個月都存 100 元。假設大跌前每年漲一樣多，只是幫你感覺差別。把年數改大、跌幅改小，神就會輸。</p></div>
+    </section>
+
+    <section class="sec" id="ex-sec">
+      <div class="eyebrow">Examples · 書裡的例子</div>
+      <h2>6 個例子，各在說什麼<span class="h2-en">EXAMPLES</span></h2>
+      <div class="iv-cards" id="iv-ex"></div>
+    </section>
+
+    <section class="sec" id="text-sec">
+      <div class="eyebrow">Read · 想用讀的</div>
+      <h2>文字版<span class="h2-en">FULL TEXT</span></h2>
+      <div id="iv-text"></div>
+    </section>
+
+    <section class="sec" id="quiz-sec">
+      <div class="eyebrow">Quiz · 不用計算</div>
+      <h2>簡單選擇題<span class="h2-en">QUICK CHECK</span></h2>
+      <div class="quiz" id="quiz"></div>
+      <div class="lec-links"><a href="ch13.html">← 第 13 章</a><a href="ch15.html">第 15 章 →</a><a href="index.html">全部章節</a></div>
+      <p class="iv-src">讀《持續買進》（尼克・馬朱利 著、李芳齡 譯）的個人讀書筆記。文字用自己的話重寫，圖是重畫的，要看完整內容請讀原書。</p>
+    </section>
+  </main>
+</div>
+
+<script src="../shared/app.js"></script>
+<script src="../shared/terms.js"></script>
+<script src="../shared/story.js"></script>
+<script src="../shared/live.js"></script>
+<script src="assets/kit.js"></script>
+<script src="assets/live-kit.js"></script>
+<script src="assets/ch14-story.js"></script>
+<script src="../shared/sync.js"></script>
+<script src="../shared/annot.js"></script>
+<script src="../shared/track.js"></script>
+</body>
+</html>

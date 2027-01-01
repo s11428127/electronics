@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>投資 第 18 章：你應該在何時賣出？</title>
+<meta name="description" content="只有三種理由該賣。其他時候，就繼續抱著。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/app.css">
+<link rel="stylesheet" href="../shared/story.css">
+<link rel="stylesheet" href="assets/invest.css">
+</head>
+<body data-subject="invest" data-look="clean">
+<div class="topbar">
+  <div class="topbar-in">
+    <nav class="crumbs" aria-label="所在位置"><a href="../index.html">主頁</a><span>›</span><a href="index.html">投資</a><span>›</span><b>第 18 章</b></nav>
+    <span class="spacer"></span>
+    <button class="btn" id="theme-btn" type="button" aria-label="切換明暗主題">明 / 暗</button>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="rail" aria-label="章節導覽">
+    <div class="rail-title">第 18 章</div>
+    <ol>
+      <li><a href="#story-sec"><i>▶</i>故事（25 個畫面）</a></li>
+      <li><a href="#sum"><i>★</i>一張圖看完</a></li>
+      <li><a href="#calc"><i>✎</i>比例跑掉，怎麼調？</a></li>
+      <li><a href="#ex-sec"><i>例</i>例子小卡</a></li>
+      <li><a href="#text-sec"><i>📖</i>文字版</a></li>
+      <li><a href="#quiz-sec"><i>?</i>簡單選擇題</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <div class="hero">
+      <div class="eyebrow"><span class="part-tag">書 p.210～222</span>When Should You Sell?</div>
+      <h1>第 18 章 你應該在何時賣出？</h1>
+      <p class="sub">只有三種理由該賣。其他時候，就繼續抱著。</p>
+    </div>
+
+    <section class="sec" id="story-sec">
+      <div class="eyebrow">Story mode · 點畫面或往左滑前進</div>
+      <h2>25 個畫面讀完這章<span class="h2-en">THE STORY</span></h2>
+      <div id="story"></div>
+    </section>
+
+    <section class="sec" id="sum">
+      <div class="eyebrow">Summary · 複習看這裡</div>
+      <h2>一張圖看完<span class="h2-en">AT A GLANCE</span></h2>
+      <ol class="iv-map">
+        <li><span class="e">🐇</span><b>大原則</b><span class="n">買快、賣慢</span><p>市場大多往上走。</p></li>
+        <li><span class="e">⚖️</span><b>理由一</b><span class="n">比例跑掉</span><p>60% 放三十年變 90%。</p></li>
+        <li><span class="e">🛡️</span><b>為什麼要調</b><span class="n">為了安全</span><p>通常會少賺一點。</p></li>
+        <li><span class="e">💵</span><b>更好的辦法</b><span class="n">用買的調</span><p>新錢買比較少的那個。</p></li>
+        <li><span class="e">🥚</span><b>理由二</b><span class="n">壓太多在一檔</span><p>賣一部分，不要賣光。</p></li>
+        <li><span class="e">🏡</span><b>理由三</b><span class="n">你要用錢</span><p>投資就是為了生活。</p></li>
+      </ol>
+      <div class="iv-do"><b>可以馬上做的事</b><ul><li>寫下你的比例，例如股票幾成、債券幾成。</li><li>每年選一天檢查一次，先用新的錢來調。</li><li>寫好「發生什麼事我才會賣」，放在手機裡。</li></ul></div>
+      <p>名詞忘了就點：<button class="tm" data-t="再平衡">再平衡</button>、<button class="tm" data-t="累積再平衡">累積再平衡</button>、<button class="tm" data-t="最大跌幅">最大跌幅</button>、<button class="tm" data-t="集中部位">集中部位</button>、<button class="tm" data-t="資產配置">資產配置</button>、<button class="tm" data-t="資本利得稅">資本利得稅</button>、<button class="tm" data-t="邊際效用遞減">邊際效用遞減</button></p>
+      <p class="note"><b>台灣情況：</b>台灣目前賣股票賺的錢不課所得稅，但賣出時要付證券交易稅（股票 0.3%，股票型 ETF 0.1%），買賣都有手續費。所以常常賣，還是會一直扣錢。規定會改，要賣時再查。</p>
+    </section>
+
+    <section class="sec" id="calc">
+      <div class="eyebrow">Try it · 換成你的數字</div>
+      <h2>比例跑掉，怎麼調？<span class="h2-en">HOW TO REBALANCE?</span></h2>
+      <div class="bench"><div class="iv-calc">
+        <label>現在總共有多少（元）<input id="b-t" type="number" inputmode="numeric" min="0" value="1000"></label>
+        <label>現在股票佔幾 %<input id="b-s" type="number" inputmode="decimal" min="0" max="100" value="70"></label>
+        <label>你想要股票佔幾 %<input id="b-g" type="number" inputmode="decimal" min="1" max="99" value="60"></label>
+      </div>
+      <div class="iv-out" id="c-out" aria-live="polite"></div>
+      <p class="iv-src">假設只有股票和債券兩種，沒有算手續費和稅。</p></div>
+    </section>
+
+    <section class="sec" id="ex-sec">
+      <div class="eyebrow">Examples · 書裡的例子</div>
+      <h2>7 個例子，各在說什麼<span class="h2-en">EXAMPLES</span></h2>
+      <div class="iv-cards" id="iv-ex"></div>
+    </section>
+
+    <section class="sec" id="text-sec">
+      <div class="eyebrow">Read · 想用讀的</div>
+      <h2>文字版<span class="h2-en">FULL TEXT</span></h2>
+      <div id="iv-text"></div>
+    </section>
+
+    <section class="sec" id="quiz-sec">
+      <div class="eyebrow">Quiz · 不用計算</div>
+      <h2>簡單選擇題<span class="h2-en">QUICK CHECK</span></h2>
+      <div class="quiz" id="quiz"></div>
+      <div class="lec-links"><a href="ch17.html">← 第 17 章</a><a href="ch19.html">第 19 章 →</a><a href="index.html">全部章節</a></div>
+      <p class="iv-src">讀《持續買進》（尼克・馬朱利 著、李芳齡 譯）的個人讀書筆記。文字用自己的話重寫，圖是重畫的，要看完整內容請讀原書。</p>
+    </section>
+  </main>
+</div>
+
+<script src="../shared/app.js"></script>
+<script src="../shared/terms.js"></script>
+<script src="../shared/story.js"></script>
+<script src="../shared/live.js"></script>
+<script src="assets/kit.js"></script>
+<script src="assets/live-kit.js"></script>
+<script src="assets/ch18-story.js"></script>
+<script src="../shared/sync.js"></script>
+<script src="../shared/annot.js"></script>
+<script src="../shared/track.js"></script>
+</body>
+</html>
