@@ -56,14 +56,18 @@
 
   /* 一頁的組裝：故事、例子小卡（用故事裡同一張圖，可跳回那一幕）、文字版、選擇題 */
   function page(o) {
-    const api = window.__Story('#story', { id: o.id, title: o.title, after: '#sum', afterLabel: '看一張圖總整理 ↓', scenes: o.scenes });
+    const api = (o.scenes.some(s => s.lv) ? window.__LIVE.mount : window.__Story)('#story', { id: o.id, title: o.title, after: '#sum', afterLabel: '看一張圖總整理 ↓', scenes: o.scenes });
     const byT = n => o.scenes.findIndex(s => s.t === n);
     const ex = document.getElementById('iv-ex');
     if (ex) ex.innerHTML = o.examples.map((e, i) => {
       const n = byT(e.sc); if (n < 0) throw new Error('找不到畫面：' + e.sc);
-      return '<article class="iv-card"><h3><i>例 ' + (i + 1) + '</i>' + e.t + '</h3>' + thumb(o.scenes[n].svg, e.vb) +
+      return '<article class="iv-card"' + (o.scenes[n].lv ? ' data-lvn="' + n + '"' : '') + '><h3><i>例 ' + (i + 1) + '</i>' + e.t + '</h3>' + thumb(o.scenes[n].svg, e.vb) +
         '<p>' + e.p + '</p><p class="iv-so"><b>在說什麼：</b>' + e.so + '</p><button class="btn iv-go" type="button" data-n="' + n + '">▶ 看故事這一幕</button></article>';
     }).join('');
+    /* 會動的畫面：小卡裡放最後一步的定格 */
+    if (ex) ex.querySelectorAll('[data-lvn]').forEach(c => { const s = o.scenes[c.dataset.lvn], v = c.querySelector('.st-svg'), G = Object.assign({}, s.lv.p0), off = new Set();
+      s.steps.forEach(x => { Object.assign(G, x.p || {}); (x.on || '').split(' ').forEach(k => off.delete(k)); (x.off || '').split(' ').forEach(k => k && off.add(k)); });
+      off.forEach(k => v.querySelectorAll('[data-k="' + k + '"]').forEach(e => e.remove())); s.lv.live(window.__LIVE.pen(v), G, 2.5, s.steps.length - 1); });
     if (ex) ex.addEventListener('click', e => { const b = e.target.closest('.iv-go'); if (!b) return; api.go(+b.dataset.n, 0); document.getElementById('story-sec').scrollIntoView({ behavior: 'smooth' }); });
     const tx = document.getElementById('iv-text');
     if (tx) tx.innerHTML = '<details class="iv-text"><summary>📖 打開文字版（跟故事一樣的內容，一次讀完）</summary>' + o.scenes.map((s, i) => '<h3><i>' + (i + 1) + '</i>' + s.t + '</h3><p>' + s.steps.map(x => x.sub).join('') + '</p>').join('') + '</details>';
@@ -101,6 +105,29 @@
   window.__IV = { g, t, ta, ts, emo, man, box, card, say, bar, line, ar, axes, flow, stack, scene, chip: D.chip, ln: D.line, thumb, page };
 
   window.__EE.registerTerms({
+    '大盤': { zh: '大盤', en: 'the market', plain: '整個股市加起來的平均表現。像全班平均分數：你考 80，要先看平均是 60 還是 90。', unit: '常用指數代表，例如 S&P 500、台灣加權指數', why: '要知道自己投資好不好，一定要有東西可以比。' },
+    '個股': { zh: '個股', en: 'individual stock', plain: '單獨一家公司的股票。像只押一匹馬，不是買下整個馬場。', unit: '一股、一張（1,000 股）', why: '跟「一次買很多家」的基金分開來講。' },
+    '限價單': { zh: '限價單', en: 'limit order', plain: '先講好價錢：「111 元我才賣」。價錢到了才會成交，沒到就賣不掉。', unit: '自己設定的價格', why: '不想用任何價錢都賣時用的，但跌太快會來不及成交。' },
+    '散戶': { zh: '散戶', en: 'retail investor', plain: '用自己的錢買股票的一般人，像你跟我。', unit: '', why: '跟基金、銀行那種大機構分開來講。' },
+    '現在買': { zh: '現在買', en: 'buy now', plain: '錢一到手，就全部投進去。像一次跳進泳池。', unit: '', why: '拿來跟「分批慢慢投」比較，看哪個賺得多。' },
+    '平均投資': { zh: '平均投資（分批投入）', en: 'average-in', plain: '手上已經有一大筆錢，卻分成很多次慢慢投。像先泡腳、再泡膝蓋，慢慢下水。', unit: '例如分 12 個月，每月一份', why: '很多人怕買在高點，所以分批。但它不等於「每月領薪水就買」。' },
+    '標準差': { zh: '標準差', en: 'standard deviation', plain: '看數字晃得多大。每天差不多就很小，忽高忽低就很大。', unit: '%', why: '用一個數字表示風險：晃得越大，越難安心。' },
+    '本益比': { zh: '本益比（CAPE）', en: 'P/E ratio, CAPE', plain: '為了公司每年賺的 1 元，你要付幾元。付 10 元比較便宜，付 30 元比較貴。', unit: '倍', why: 'CAPE 用過去 10 年的平均獲利來算，比較不會被某一年騙到。' },
+    '年內最大跌幅': { zh: '年內最大跌幅', en: 'maximum intrayear drawdown', plain: '這一年裡，跌得最慘的那一刻跌了多少。', unit: '%', why: '只看年底的結果，會忘記中間有多難熬。' },
+    '入場費': { zh: '投資的入場費', en: 'price of admission', plain: '像遊樂園門票。想玩雲霄飛車，就要接受會往下衝。', unit: '', why: '提醒你：下跌是賺錢要付的代價，不是你做錯了。' },
+    '買進並持有': { zh: '買進並持有', en: 'buy and hold', plain: '買了就放著，漲跌都不動它。', unit: '', why: '最簡單的做法，常用來當比較的標準。' },
+    '回本漲幅': { zh: '回本需要的漲幅', en: 'gain needed to recover', plain: '跌掉之後，要漲多少才回到原點。跌 50% 要漲 100%，因為只剩一半在長。', unit: '跌幅 ÷（1 − 跌幅）', why: '它說明為什麼跌很深時買，之後賺的也很多。' },
+    '年化報酬率': { zh: '年化報酬率', en: 'annualized return', plain: '把好幾年的成績，換成「平均每年長多少」。', unit: '% ／年', why: '放 2 年跟放 5 年，換成每年才能比。' },
+    '成本基礎': { zh: '成本（投入的本金）', en: 'cost basis', plain: '你自己總共放進去多少錢。', unit: '元', why: '現在的價值比它高才算賺。' },
+    '邊際稅率': { zh: '邊際稅率', en: 'marginal tax rate', plain: '你再多賺 1 元，這 1 元要繳幾 %。像爬樓梯，越高層的那一階越貴。', unit: '%', why: '賺到高級距時，只有超過的部分用高稅率。' },
+    '有效稅率': { zh: '有效稅率', en: 'effective tax rate', plain: '全部的稅 ÷ 全部的收入，就是平均稅率。', unit: '%', why: '不用管每一階，一個數字就知道稅有多重。' },
+    '資本利得稅': { zh: '資本利得稅', en: 'capital gains tax', plain: '賣掉東西賺到的錢，要繳的稅。100 買、120 賣，就對賺的 20 課稅。', unit: '%', why: '賣得越多次，就越常繳，會把複利打斷。' },
+    '401(k)': { zh: '401(k) 退休帳戶', en: '401(k)', plain: '美國公司幫員工開的退休帳戶，有稅的優惠，但老了才能領。', unit: '', why: '鼓勵大家自己存退休金。台灣比較像的是勞退自提。' },
+    'Roth': { zh: 'Roth 帳戶', en: 'Roth account', plain: '先繳稅，再放進去；以後領出來不用再繳。', unit: '', why: '讓你選「現在繳稅」還是「以後繳稅」。' },
+    '雇主相對提撥': { zh: '雇主相對提撥', en: 'employer match', plain: '你存一些，公司也幫你存一些。等於送你的錢。', unit: '例如你存 1 元，公司加 0.5 元', why: '公司用來鼓勵員工存退休金。' },
+    '朋友悖論': { zh: '朋友悖論', en: 'friendship paradox', plain: '平均來說，你朋友的朋友比你多。因為人緣好的人，會出現在很多人的名單裡。', unit: '', why: '它能解釋為什麼你總是看到比自己更有錢的人。' },
+    '成長股': { zh: '成長股', en: 'growth stock', plain: '大家對它期待很高的股票，所以很貴。沒做到就會讓人失望。', unit: '', why: '書裡用它比喻年輕的我們。' },
+    '價值股': { zh: '價值股', en: 'value stock', plain: '大家不看好、所以便宜的股票。表現好一點，就是驚喜。', unit: '', why: '書裡用它比喻年紀大以後的我們。' },
     '頭期款': { zh: '頭期款', en: 'down payment', plain: '買房時自己先付的錢，其他向銀行借。房價 1,000 萬、頭期款 20%，就是先拿 200 萬。', unit: '元', why: '要先存到這筆錢，才能買房。' },
     '交易成本': { zh: '交易成本', en: 'transaction cost', plain: '買賣一次就要付掉的費用，像房仲費、手續費。像搬家，每搬一次就花一次錢。', unit: '%', why: '買賣越多次，被吃掉的錢越多。' },
     '機會成本': { zh: '機會成本', en: 'opportunity cost', plain: '選了這個，就放棄另一個能賺到的錢。晚上打工，就少了睡覺的時間。', unit: '—', why: '看一個選擇好不好，要跟其他選擇比。' },

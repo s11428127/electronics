@@ -67,3 +67,14 @@ body[data-subject="invest"] { --accent: #96640a; }
 .bench:has(> .iv-calc) { padding: 16px 18px; }
 /* 對照用的虛線 */
 .iv-ln3 { fill: none; stroke: var(--ink-2); stroke-width: 2.5; stroke-dasharray: 7 5; stroke-linejoin: round; }
+
+/* 會動版的三個顏色，例子小卡裡也要用 */
+.iv-fig { --v-y: #e09a00; --v-yt: #a96a00; --v-c: #0784a0; --v-r: #cf3d2e; }
+:root[data-theme="dark"] .iv-fig { --v-y: #f2bd4e; --v-yt: #f2bd4e; --v-c: #55d3e6; --v-r: #f4806f; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .iv-fig { --v-y: #f2bd4e; --v-yt: #f2bd4e; --v-c: #55d3e6; --v-r: #f4806f; } }
+
+/* 結語：21 條規則 */
+.iv-rules{margin:0;padding:0;list-style:none;counter-reset:r;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.iv-rules li{counter-increment:r;display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel,transparent)}
+.iv-rules li::before{content:counter(r);flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font-weight:700;font-size:14px}
+.iv-rules a{color:inherit;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}

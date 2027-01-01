@@ -183,5 +183,5 @@
   /* 最常用的一條線：淡底線＋粗線＋點。run(名, 顏色) → go(q, 名, 座標, 函數, 起, 迄, 跑到幾成 0～1) */
   const run = (n, c, w) => P(n + 'a', 'l' + c + ' thin') + P(n + 'w', 'l' + c, w ? ' style="stroke-width:' + w + '"' : '') + dot(n + 'd', 'd' + c, 4.5);
   const go = (q, n, A, f, a, b, u, m) => { const z = a + (b - a) * Math.max(.005, u), v = f(z), o = A.o.Y; q.d(n + 'a', A.ln(f, a, b, m || 160)); q.d(n + 'w', A.ln(f, a, z, m || 160)); q.dot(n + 'd', A.px(z), v >= o[0] - .01 && v <= o[1] + .01 ? A.py(v) : -50); };
-  window.__LIVE = { V, S, mount, Ax, P, dot, arr, num, drag, fx, sj, M, T, G, sp, g, tx, arrow, box, card, frac, el, wire, flow, knob, plane, pole, axis, sweep, mix, clamp, ease, head, r1, run, go };
+  window.__LIVE = { V, S, mount, pen, Ax, P, dot, arr, num, drag, fx, sj, M, T, G, sp, g, tx, arrow, box, card, frac, el, wire, flow, knob, plane, pole, axis, sweep, mix, clamp, ease, head, r1, run, go };
 })();

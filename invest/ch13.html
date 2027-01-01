@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>投資 第 13 章：你應該多早開始投資？</title>
+<meta name="description" content="大多數市場，大多數時候往上走。所以能投的錢，越早投越好。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/app.css">
+<link rel="stylesheet" href="../shared/story.css">
+<link rel="stylesheet" href="assets/invest.css">
+</head>
+<body data-subject="invest" data-look="clean">
+<div class="topbar">
+  <div class="topbar-in">
+    <nav class="crumbs" aria-label="所在位置"><a href="../index.html">主頁</a><span>›</span><a href="index.html">投資</a><span>›</span><b>第 13 章</b></nav>
+    <span class="spacer"></span>
+    <button class="btn" id="theme-btn" type="button" aria-label="切換明暗主題">明 / 暗</button>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="rail" aria-label="章節導覽">
+    <div class="rail-title">第 13 章</div>
+    <ol>
+      <li><a href="#story-sec"><i>▶</i>故事（29 個畫面）</a></li>
+      <li><a href="#sum"><i>★</i>一張圖看完</a></li>
+      <li><a href="#calc"><i>✎</i>一次投完 vs 分批投</a></li>
+      <li><a href="#ex-sec"><i>例</i>例子小卡</a></li>
+      <li><a href="#text-sec"><i>📖</i>文字版</a></li>
+      <li><a href="#quiz-sec"><i>?</i>簡單選擇題</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <div class="hero">
+      <div class="eyebrow"><span class="part-tag">書 p.149～166</span>How Soon Should You Invest?</div>
+      <h1>第 13 章 你應該多早開始投資？</h1>
+      <p class="sub">大多數市場，大多數時候往上走。所以能投的錢，越早投越好。</p>
+    </div>
+
+    <section class="sec" id="story-sec">
+      <div class="eyebrow">Story mode · 點畫面或往左滑前進</div>
+      <h2>29 個畫面讀完這章<span class="h2-en">THE STORY</span></h2>
+      <div id="story"></div>
+    </section>
+
+    <section class="sec" id="sum">
+      <div class="eyebrow">Summary · 複習看這裡</div>
+      <h2>一張圖看完<span class="h2-en">AT A GLANCE</span></h2>
+      <ol class="iv-map">
+        <li><span class="e">🐎</span><b>一個對的資訊</b><span class="n">左心室</span><p>賽馬專家靠它找到冠軍。</p></li>
+        <li><span class="e">📈</span><b>投資的重點</b><span class="n">多半往上</span><p>多等一天，通常買得更貴。</p></li>
+        <li><span class="e">⏱️</span><b>現在買 vs 分批投</b><span class="n">76%</span><p>分批投比較差的時候佔這麼多。</p></li>
+        <li><span class="e">🌊</span><b>分批什麼時候贏</b><span class="n">大崩盤前</span><p>但大崩盤很少見。</p></li>
+        <li><span class="e">🎢</span><b>風險呢</b><span class="n">晃得比較大</span><p>因為錢全部都在股票裡。</p></li>
+        <li><span class="e">🛟</span><b>會怕怎麼辦</b><span class="n">先買穩一點</span><p>今天先買股 60／債 40，再慢慢調。</p></li>
+      </ol>
+      <div class="iv-do"><b>可以馬上做的事</b><ul><li>手上有閒錢要投資，就不要一直等「好時機」。</li><li>會怕，就換比較穩的組合，不要拖時間。</li><li>先留好緊急要用的錢，再談投資。</li></ul></div>
+      <p>名詞忘了就點：<button class="tm" data-t="現在買">現在買</button>、<button class="tm" data-t="平均投資">平均投資</button>、<button class="tm" data-t="標準差">標準差</button>、<button class="tm" data-t="本益比">本益比</button>、<button class="tm" data-t="通膨">通膨</button>、<button class="tm" data-t="國庫券">國庫券</button>、<button class="tm" data-t="再平衡">再平衡</button></p>
+      <p class="note"><b>台灣情況：</b>台股也一樣，長期是往上，但中間會大跌。要注意：存款裡最近要用的錢（學費、房租）不要拿來投。這裡說的是「確定不會用到」的錢。</p>
+    </section>
+
+    <section class="sec" id="calc">
+      <div class="eyebrow">Try it · 換成你的數字</div>
+      <h2>一次投完 vs 分批投<span class="h2-en">BUY NOW OR AVERAGE-IN?</span></h2>
+      <div class="bench"><div class="iv-calc">
+        <label>全部的錢（元）<input id="w-amt" type="number" inputmode="numeric" min="0" value="12000"></label>
+        <label>分幾個月投<input id="w-n" type="number" inputmode="numeric" min="1" max="60" value="12"></label>
+        <label>市場一年漲跌（%，跌就填負的）<input id="w-r" type="number" inputmode="text" value="8"></label>
+      </div>
+      <div class="iv-out" id="c-out" aria-live="polite"></div>
+      <p class="iv-src">假設每個月漲跌都一樣，只是幫你感覺差別。填負的，就會看到分批投贏。</p></div>
+    </section>
+
+    <section class="sec" id="ex-sec">
+      <div class="eyebrow">Examples · 書裡的例子</div>
+      <h2>8 個例子，各在說什麼<span class="h2-en">EXAMPLES</span></h2>
+      <div class="iv-cards" id="iv-ex"></div>
+    </section>
+
+    <section class="sec" id="text-sec">
+      <div class="eyebrow">Read · 想用讀的</div>
+      <h2>文字版<span class="h2-en">FULL TEXT</span></h2>
+      <div id="iv-text"></div>
+    </section>
+
+    <section class="sec" id="quiz-sec">
+      <div class="eyebrow">Quiz · 不用計算</div>
+      <h2>簡單選擇題<span class="h2-en">QUICK CHECK</span></h2>
+      <div class="quiz" id="quiz"></div>
+      <div class="lec-links"><a href="ch12.html">← 第 12 章</a><a href="ch16.html">第 16 章 →</a><a href="index.html">全部章節</a></div>
+      <p class="iv-src">讀《持續買進》（尼克・馬朱利 著、李芳齡 譯）的個人讀書筆記。文字用自己的話重寫，圖是重畫的，要看完整內容請讀原書。</p>
+    </section>
+  </main>
+</div>
+
+<script src="../shared/app.js"></script>
+<script src="../shared/terms.js"></script>
+<script src="../shared/story.js"></script>
+<script src="../shared/live.js"></script>
+<script src="assets/kit.js"></script>
+<script src="assets/live-kit.js"></script>
+<script src="assets/ch13-story.js"></script>
+<script src="../shared/sync.js"></script>
+<script src="../shared/annot.js"></script>
+<script src="../shared/track.js"></script>
+</body>
+</html>

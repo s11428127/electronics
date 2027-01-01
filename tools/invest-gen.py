@@ -27,6 +27,11 @@ def top(n):return '''<div class="topbar">
   </div>
 </div>
 '''%n
+RL=[('錢少先專心存錢，錢多重投資', 1), ('能存多少，就存多少', 2), ('多賺錢，比一直省有用', 3), ('買貴的東西，就投資一樣多的錢', 4), ('以後加薪，至少存一半', 5), ('借錢好不好，看你怎麼用', 6), ('時機對了，才買房', 7), ('快要用的大錢，放現金', 8), ('退休不只是錢的事', 9), ('投資是讓錢接替你工作', 10), ('像老闆一樣想，買會賺錢的資產', 11), ('不要只買個股', 12), ('買要快，賣要慢', 13), ('早點投，常常投', 14), ('不只看手上的牌，也看你怎麼打', 15), ('會跌不用怕，那是門票', 16), ('大跌通常是機會', 17), ('先顧好需要的生活，再去冒險', 18), ('存滿退休帳戶前，想三次', 19), ('你不會覺得自己有錢，沒關係', 20), ('時間是最重要的資產', 21)]
+def RLI():
+  import os
+  return '<ol class="iv-rules">'+''.join('<li>%s</li>'%('<a href="ch%d.html">%s</a>'%(c,t) if os.path.exists(R+'assets/ch%d-story.js'%c) else '%s <small>（照片還沒收到）</small>'%t) for t,c in RL)+'</ol>'
+RULES=RLI()
 P=[
  dict(f='preface',no='推薦序',t='推薦序：兩位台灣作家怎麼看',pg='p.5～11、19',en='Forewords',sub='一位叫你先好好工作，一位叫你別忘了通膨。兩個人最後說的是同一句話。',
   m=[('🌳','薪水就是大樹','52 萬 ÷ 5% ＝ 1,040 萬','年薪 52 萬，等於一個千萬的投資組合。'),('🪙','先把本金做大','＋5,000／月','加薪的效果，約等於多 130 萬本金。'),('🔮','別等最低點','2020 年','等第二次下跌的朋友，錯過整段上漲。'),('🎈','通膨會吃掉錢','CPI ＋3%','收入跟不上物價，購買力就變少。'),('🧺','買整個市場','75% 輸','五年下來，四位經理人三位輸給市場。'),('🏖️','時間留給生活','','花太多時間投資，就是另一份工作。')],
@@ -120,8 +125,53 @@ P=[
       </div>
       <div class="iv-out" id="c-out" aria-live="polite"></div>
       <p class="iv-src">沒有算利息、稅和費用，實際會賺得更少、賠得更多。</p></div>''')),
+ dict(f='ch12',no='第 12 章',t='為什麼你不該買個股？',pg='p.141～148',en='Why You Shouldn’t Buy Individual Stocks',sub='達倫兩小時賠掉 12,000 美元。選股很難贏，而且你很難知道自己到底會不會。',m=[('🎢','達倫的兩小時','−12,000','得意、痛苦、後悔，全部來一遍。'),('🏃','專家也輸','75%','5 年下來，這麼多選股基金輸給大盤。'),('🎯','好股票很少','4%','股市多賺的錢，全來自這一小群。'),('🏚️','巨人會消失','78%','1950 年後上市的公司，這麼多已經不在。'),('🏀','很難知道會不會','好幾年','投籃馬上知道，選股要等很久。'),('🧺','買整籃','指數基金','不用挑，好股票一定在裡面。')],do=['想投資時，先看指數型基金或 ETF，不要先找個股。','真的想玩個股，只拿 5%～10%，而且是賠得起的錢。','每年算一次：我選的，有沒有贏過直接買指數？'],tw='台股也有「市值型 ETF」，一次買進很多家大公司，零股就能買。個股也能買零股，但風險一樣集中在那一家。這一頁是讀書筆記，不是叫你買哪一檔。',tms=['個股','大盤','散戶','SPIVA','指數型基金','ETF','限價單'],
+  calc=('你選的，有贏過大盤嗎？','DID YOU BEAT THE MARKET?','''<div class="bench"><div class="iv-calc">
+        <label>買了幾股<input id="g-n" type="number" inputmode="numeric" min="0" value="300"></label>
+        <label>買進價<input id="g-buy" type="number" inputmode="decimal" min="0" value="111"></label>
+        <label>賣出價<input id="g-sell" type="number" inputmode="decimal" min="0" value="70"></label>
+        <label>同一段時間，指數漲跌（%）<input id="g-ix" type="number" inputmode="text" value="0"></label>
+      </div>
+      <div class="iv-out" id="c-out" aria-live="polite"></div>
+      <p class="iv-src">預設是達倫的例子，股數用 300 估計。沒有算手續費和稅。</p></div>''')),
+ dict(f='ch13',no='第 13 章',t='你應該多早開始投資？',pg='p.149～166',en='How Soon Should You Invest?',sub='大多數市場，大多數時候往上走。所以能投的錢，越早投越好。',m=[('🐎','一個對的資訊','左心室','賽馬專家靠它找到冠軍。'),('📈','投資的重點','多半往上','多等一天，通常買得更貴。'),('⏱️','現在買 vs 分批投','76%','分批投比較差的時候佔這麼多。'),('🌊','分批什麼時候贏','大崩盤前','但大崩盤很少見。'),('🎢','風險呢','晃得比較大','因為錢全部都在股票裡。'),('🛟','會怕怎麼辦','先買穩一點','今天先買股 60／債 40，再慢慢調。')],do=['手上有閒錢要投資，就不要一直等「好時機」。','會怕，就換比較穩的組合，不要拖時間。','先留好緊急要用的錢，再談投資。'],tw='台股也一樣，長期是往上，但中間會大跌。要注意：存款裡最近要用的錢（學費、房租）不要拿來投。這裡說的是「確定不會用到」的錢。',tms=['現在買','平均投資','標準差','本益比','通膨','國庫券','再平衡'],
+  calc=('一次投完 vs 分批投','BUY NOW OR AVERAGE-IN?','''<div class="bench"><div class="iv-calc">
+        <label>全部的錢（元）<input id="w-amt" type="number" inputmode="numeric" min="0" value="12000"></label>
+        <label>分幾個月投<input id="w-n" type="number" inputmode="numeric" min="1" max="60" value="12"></label>
+        <label>市場一年漲跌（%，跌就填負的）<input id="w-r" type="number" inputmode="text" value="8"></label>
+      </div>
+      <div class="iv-out" id="c-out" aria-live="polite"></div>
+      <p class="iv-src">假設每個月漲跌都一樣，只是幫你感覺差別。填負的，就會看到分批投贏。</p></div>''')),
+ dict(f='ch16',no='第 16 章',t='為何你不該害怕市場波動？',pg='p.189～197',en='Why You Shouldn’t Fear Volatility',sub='會跌，是賺錢的入場費。躲太多，反而賺更少。',m=[('✈️','完全不冒險','最危險','FedEx 沒錢加油，飛機也飛不了。'),('📉','每年都會跌','平均 13.7%','最慘的是 2008 年，跌 48%。'),('🙈','跌 5% 就躲','少 90%','71 年只敢買 7 年。'),('🥣','跌 15% 才躲','多 10 倍','剛剛好，但要先知道未來。'),('🧞','沒有精靈','做不到','沒有人知道哪年會大跌。'),('🧺','能做的事','分散','買很多種，長期一直買。')],do=['想一想：帳戶最慘少掉多少，你還睡得著？','會怕就少放一點股票，不要跌了才賣。','固定時間買，不要一直猜哪年會跌。'],tw='台股也會大跌，2008 年加權指數那一年跌了大約 46%。台股單一天的漲跌最多 10%，但大跌可以連續很多天。',tms=['年內最大跌幅','入場費','買進並持有','債券','分散風險','生財資產'],
+  calc=('你能忍受跌多少？','HOW MUCH CAN YOU TAKE?','''<div class="bench"><div class="iv-calc">
+        <label>股票總共有多少（元）<input id="p-amt" type="number" inputmode="numeric" min="0" value="100000"></label>
+        <label>如果跌了幾 %<input id="p-d" type="number" inputmode="decimal" min="0" max="95" value="20"></label>
+      </div>
+      <div class="iv-out" id="c-out" aria-live="polite"></div>
+      <p class="iv-src">年數是照書上的圖目測，會差一兩年。</p></div>''')),
+ dict(f='ch17',no='第 17 章',t='如何在危機時期買進？',pg='p.198～209',en='How to Buy During a Crisis',sub='股市大跌時，大家都很怕。但跌得越深，漲回來的比例越大。',m=[('💐','賣花的人','保持冷靜','世界再亂，生活還是會繼續。'),('📉','跌 50%','要漲 100%','跌越深，漲回來越多。'),('🕰️','1932 年的 100 元','變 440','最慘的時候投，賺最多。'),('🧮','換個問題','多久會回來？','就算 5 年，每年還有 8%。'),('🗾','也有例外','八分之一','日本 30 年還沒回來。'),('🔁','所以要一直買','不押一次','連日本，每天買也小賺。')],do=['先存好幾個月的生活費，大跌時才不用賣股票。','設定好固定買進，大跌時不要關掉。','現在就寫一句話給以後害怕的自己，放在手機裡。'],tw='台灣加權指數 1990 年到過 12,682 點，之後跌掉大約八成，到 2020 年才站穩超過。如果有算股利，會比較早回來。所以一樣：不要只押一次，也不要只買一個地方。',tms=['回本漲幅','年化報酬率','成本基礎','牛市與熊市','通膨','生財資產'],
+  calc=('跌這麼多，值得買嗎？','IS IT WORTH BUYING NOW?','''<div class="bench"><div class="iv-calc">
+        <label>市場跌了幾 %<input id="r-l" type="number" inputmode="decimal" min="0" max="95" value="33.3"></label>
+        <label>你覺得幾年會回來<input id="r-y" type="number" inputmode="decimal" min="0.25" step="0.5" value="5"></label>
+      </div>
+      <div class="iv-out" id="c-out" aria-live="polite"></div>
+      <p class="iv-src">前提是市場真的會回來。單一家公司的股票可能永遠回不來，不能這樣算。</p></div>''')),
+ dict(f='ch19',no='第 19 章',t='你的投資資產應該放在何處？',pg='p.223～240',en='Where Should You Invest?',sub='同樣的投資，放在不同帳戶，繳的稅不一樣。',m=[('⚖️','先繳 vs 以後繳','稅率一樣就平手','都是乘，順序不影響。'),('🧭','怎麼選','哪時稅率低','就在那時候繳。'),('🎁','公司送的錢','一定拿滿','這是免費的。'),('🔒','存到最滿？','先想三次','錢會鎖很久，管理費也可能貴。'),('🌱','買了放著','少繳稅','每年賣，30 年少很多。'),('📄','每個帳戶','放一樣','不是最省稅，但最好管。')],do=['開始工作後，先問公司有沒有「你存我送」的福利。','買基金前，看一下每年的管理費是多少。','近幾年要用的錢，不要放進拿不出來的帳戶。'],tw='台灣的勞工退休金，公司每月至少存薪水的 6%，你可以自己再多放最多 6%，這部分不算進今年的所得，以後領才算，原則上 60 歲才能領。台灣目前賣股票賺的錢不課所得稅，只有賣出時的交易稅；股利可能要繳稅。規定會改，要用時再查。',tms=['401(k)','Roth','雇主相對提撥','有效稅率','邊際稅率','資本利得稅','再平衡'],
+  calc=('先繳好，還是以後繳好？','PAY TAX NOW OR LATER?','''<div class="bench"><div class="iv-calc">
+        <label>今年要存的錢（繳稅前）<input id="x-a" type="number" inputmode="numeric" min="0" value="100"></label>
+        <label>以後會變幾倍<input id="x-m" type="number" inputmode="decimal" min="0" step="0.5" value="3"></label>
+        <label>現在稅率（%）<input id="x-n" type="number" inputmode="decimal" min="0" max="100" value="30"></label>
+        <label>以後稅率（%）<input id="x-l" type="number" inputmode="decimal" min="0" max="100" value="30"></label>
+      </div>
+      <div class="iv-out" id="c-out" aria-live="polite"></div>
+      <p class="iv-src">先用一樣的稅率看看，再把「以後稅率」改大、改小。</p></div>''')),
+ dict(f='ch20',no='第 20 章',t='為何你永遠都不覺得自己有錢？',pg='p.241～249',en='Why You Will Never Feel Rich',sub='有錢是「比」出來的。你可能已經有錢了，只是沒發現。',m=[('🎫','中樂透的人','本來就有 1,700 萬','他沒發現自己已經有錢。'),('🏎️','億萬富翁也說','我不算有錢','因為跟更有錢的人比。'),('🧑‍🤝‍🧑','朋友悖論','朋友比你多','很突出的人，特別容易被看到。'),('🪜','永遠有人更有錢','一直往上指','指到世界第一才停。'),('🌍','全世界一半的人','4,210 美元','2018 年超過這個，就贏一半的人。'),('🪞','也有人看著你','你才有錢','先看到自己已經有的。')],do=['寫下三樣你已經有的、很好的東西。','看到別人炫耀時，想一想他是不是借錢買的。','跟一年前的自己比，不要只跟別人比。'],tw='台灣也一樣。看社群上大家都在出國、買車，很容易覺得自己窮。可是會貼出來的，本來就是最亮的那一面。',tms=['朋友悖論','淨財富']),
+ dict(f='ch21',no='第 21 章',t='最重要的資產',pg='p.250～256',en='The Most Important Asset',sub='錢花掉可以再賺，時間用掉就沒有了。',m=[('🤝','跟巴菲特交換？','沒有人要','時間比錢重要。'),('🔨','打通一座山','22 年','他沒有錢，但有時間。'),('🎯','作者的目標','沒達到','因為沒想好時間放哪裡。'),('🚀','薪水漲最快','25～35 歲','工作的前十年很重要。'),('🪜','財富的樓梯','多 10 倍才一階','小小變多，沒什麼感覺。'),('😊','快樂是 U 型','50 歲最低','之後又會慢慢變快樂。')],do=['想一想：這學期的時間，都花在哪裡？','早點想以後要做什麼工作，可以先去實習看看。','不用拿自己跟完美的樣子比。'],tw='大二是最有時間的時候。現在學會一個技能、認識一個人，以後的影響可能比多存一萬元還大。',tms=['成長股','價值股']),
+ dict(f='outro',no='結語',t='結語：持續買進法則',pg='p.257～261',en='The Just Keep Buying Rules',sub='不管活在哪一年都能用的 21 條規則。整本書的總複習。',m=[('🫙','先存錢','能存多少存多少','錢少的時候，存最重要。'),('💼','多賺錢','比省錢有用','省錢有極限，賺錢沒有。'),('🛒','一直買','早點投、常常投','不要等最低點。'),('🧺','不要押一檔','買很多種','專家大多也輸給大盤。'),('🎢','會跌不要怕','那是門票','大跌常常是機會。'),('⌛','時間','最重要','錢可以再賺，時間不行。')],do=['從 21 條裡挑 3 條，寫在手機裡。','半年後回來，再看一次這一頁。','忘記的那幾條，點回去看故事。'],tw='',tms=['平均成本法','生財資產','現金類','指數型基金'],calc=('21 條規則，點回去複習','ALL 21 RULES',RULES)),
 ]
-def n_sc(f):return len(re.findall(r"^\s*(?:S|way)\(",open(R+'assets/%s-story.js'%f).read(),re.M))+(0)
+OLD='<script src="assets/kit.js"></script>\n'
+LIVE='<script src="../shared/live.js"></script>\n'+OLD+'<script src="assets/live-kit.js"></script>\n' # 第 12 章起：會動版故事
+def n_sc(f):return len(re.findall(r"^\s*(?:S|V|way)\(",open(R+'assets/%s-story.js'%f).read(),re.M))+(0)
 def n_q(f):return len(re.findall(r"\{ q: '",open(R+'assets/%s-story.js'%f).read()))
 def n_ex(f):return len(re.findall(r"^\s*\{ t: '",open(R+'assets/%s-story.js'%f).read(),re.M))
 for i,p in enumerate(P):
@@ -168,11 +218,11 @@ for i,p in enumerate(P):
  ''.join('<li>%s</li>'%x for x in p['do']),'、'.join(tm(w) for w in p['tms']),('\n      <p class="note"><b>台灣情況：</b>%s</p>'%p['tw']) if p['tw'] else '')
   if calc:b+='''
     <section class="sec" id="calc">
-      <div class="eyebrow">Try it · 換成你的數字</div>
+      <div class="eyebrow">%s</div>
       <h2>%s<span class="h2-en">%s</span></h2>
       %s
     </section>
-'''%calc
+'''%((('Review · 整本書') if f=='outro' else 'Try it · 換成你的數字'),*calc)
   b+='''
     <section class="sec" id="ex-sec">
       <div class="eyebrow">Examples · 書裡的例子</div>
@@ -199,14 +249,13 @@ for i,p in enumerate(P):
 <script src="../shared/app.js"></script>
 <script src="../shared/terms.js"></script>
 <script src="../shared/story.js"></script>
-<script src="assets/kit.js"></script>
-<script src="assets/%s-story.js"></script>
+%s<script src="assets/%s-story.js"></script>
 <script src="../shared/sync.js"></script>
 <script src="../shared/annot.js"></script>
 <script src="../shared/track.js"></script>
 </body>
 </html>
-'''%(e,links,SRC,f)
+'''%(e,links,SRC,LIVE if '__LIVE' in open(R+'assets/%s-story.js'%f).read() else OLD,f)
   open(R+f+'.html','w').write(b); p['n']=(n,e,q)
 # 首頁
 by={p['f']:p for p in P}
@@ -226,7 +275,8 @@ def soon(n,t,pg,w='還沒拍'):return '''    <div class="chap soon">
     </div>'''%(n,pg,t,w)
 c1=[card(by['ch1'],'1','開始')]
 s1=[card(by['ch%d'%k],k,'儲蓄') for k in range(2,10)]
-s2=[card(by['ch%d'%k],k,'投資') for k in(10,11)]+[soon(*x) for x in[(12,'為什麼不該買個股？',141),(13,'多早開始投資？',149),(14,'為何不該等逢低才買？',167),(15,'為什麼投資靠運氣？',179),(16,'為何不該害怕波動？',189),(17,'如何在危機時期買進？',198),(18,'何時賣出？',210),(19,'投資資產放在何處？',223),(20,'為何永遠不覺得有錢？',241),(21,'最重要的資產',250),('結語','持續買進法則',257)]]
+SOON={14:('為何不該等逢低才買？',167),15:('為什麼投資靠運氣？',179),18:('何時賣出？',210),19:('投資資產放在何處？',223),20:('為何永遠不覺得有錢？',241),21:('最重要的資產',250)}
+s2=[card(by['ch%d'%k],k,'投資') if 'ch%d'%k in by else soon(k,*SOON[k],'照片還沒收到') for k in range(10,22)]+([card(by['outro'],'結','結語')] if 'outro' in by else [soon('結語','持續買進法則',257)])
 tot=[sum(p['n'][j] for p in P) for j in range(3)]
 b=HEAD%('投資 · 持續買進','《持續買進》讀書筆記：故事、例子小卡、簡單選擇題。','')
 b+='<body data-subject="invest">\n'+top('<b>投資</b>')+'''<div class="home">
@@ -261,7 +311,7 @@ b+='<body data-subject="invest">\n'+top('<b>投資</b>')+'''<div class="home">
   </div>
   %s
 </div>
-'''%(len(P)-2,*tot,'\n'.join([card(by['preface'],'序','推薦'),card(by['intro'],'前','前言')]+c1),'\n'.join(s1),'\n'.join(s2),SRC)+THEME+'\n<script src="../shared/track.js"></script>\n</body>\n</html>\n'
+'''%(sum(p['no'][0]=='第' for p in P),*tot,'\n'.join([card(by['preface'],'序','推薦'),card(by['intro'],'前','前言')]+c1),'\n'.join(s1),'\n'.join(s2),SRC)+THEME+'\n<script src="../shared/track.js"></script>\n</body>\n</html>\n'
 open(R+'index.html','w').write(b)
 m=open(R+'../circuits/mistakes.html').read()
 m=m.replace('電路學','投資').replace('data-subject="circuits"','data-subject="invest"').replace('<link rel="stylesheet" href="../shared/app.css">','<link rel="stylesheet" href="../shared/app.css">\n<link rel="stylesheet" href="assets/invest.css">').replace('測驗、作業、Practice','選擇題').replace('讓你考前複習','讓你複習')
