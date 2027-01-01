@@ -6,6 +6,7 @@
    V(標題, 英文, { svg, p0:{參數起始值}, k:變化快慢, live(q, P, t, 第幾步), setup(q, hand) }, steps)
      steps：[字幕, 出現, 消失, { p:{ 參數: 目標值 } }] —— 換步時參數慢慢變過去，圖跟著變形
    q（畫筆）：q.d(名, path)、q.txt、q.arr(名,x1,y1,x2,y2)、q.dot(名,x,y)、q.op、q.tr、q.flow(名,px)、q.knob(名,角度)、q.pole(名,x,y)
+   每按一步動畫從頭播一次就停（t 停在 end）：end 沒寫＝最慢的 sweep 跑完、至少 3.2 秒；自己寫 t % N 循環的幕要給 end: 秒數 或 第幾步 => 秒數（要比 N 小一點，停在完整的畫面）
    元素用 data-l="名"（會動），顯示／隱藏照舊用 data-k
    ============================================================ */
 (function () {
@@ -123,8 +124,9 @@
   const plane = (a, A) => '<rect class="fy" x="' + a.x + '" y="' + a.y + '" width="' + r1(A.px(0) - a.x) + '" height="' + a.h + '" style="fill-opacity:.09"/>' + sp(Object.assign({}, a, { p: [] }));
   const pole = (name, c) => P(name, 'l' + (c || 'r'), ' style="stroke-width:3.2"');
   const axis = (o, more) => G(Object.assign({ x: o.x, y: o.y, w: o.w, h: o.h, X: o.X, Y: o.Y }, more));
-  /* 掃描：跑 a 秒、停 b 秒，回傳 0～1 */
-  const sweep = (t, a, b) => Math.min(1, (t % (a + b)) / a), mix = (a, b, u) => a + (b - a) * u, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), ease = u => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); };
+  /* 掃描：跑 a 秒到 1 就停住（只播一次，2027/1/1 使用者定；第三個參數是舊的停頓秒數，已不用） */
+  let NOW = 0, NEED = 0;
+  const sweep = (t, a) => { NEED = Math.max(NEED, NOW - t + a); return clamp(t / a, 0, 1); }, mix = (a, b, u) => a + (b - a) * u, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), ease = u => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); };
 
   function pen(svg) {
     const m = {}; svg.querySelectorAll('[data-l]').forEach(e => { m[e.dataset.l] = e; });
@@ -144,25 +146,32 @@
   const S = (t, en, svg, steps) => ({ t: M(t), en, svg, steps: steps.map(a => Object.assign({ sub: M(a[0]), on: a[1] || '' }, a[2] ? { off: a[2] } : {}, a[3] || {})) });
   const V = (t, en, o, steps) => { const s = S(t, en, o.svg, steps); s.lv = o; return s; };
 
+  const MIN = 3.2;
   function mount(sel, def) {
     def.scenes.forEach((s, i) => { if (s.lv) s.svg = '<g data-lv="' + i + '">' + s.svg + '</g>'; });
     const api = window.__Story(sel, def); if (!api) return api;
     const root = document.querySelector(sel), still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let g = null, q = null, C = {}, si = -1, sj = -1, t0 = 0, last = 0, vis = true, man = false;
+    let g = null, q = null, C = {}, sj = -1, T = 0, E = MIN, last = 0, vis = true, man = false, jump = '';
     const goal = (i, j) => { const s = def.scenes[i], G = Object.assign({}, s.lv.p0); for (let n = 0; n <= j; n++) Object.assign(G, s.steps[n].p || {}); return G; };
     const hand = { set: v => { man = true; Object.assign(C, v); }, get P() { return C; } };
+    /* 播放時間：開頭等 .35 秒讓東西浮現，最後 .6 秒慢慢煞車，停在 E */
+    const clock = () => { const u = Math.max(0, T - .35), d = .3, r = u - (E - d); return r <= 0 ? u : r >= 2 * d ? E : E - d + r - r * r / (4 * d); };
     function frame(now) {
       requestAnimationFrame(frame);
-      if (!vis || document.hidden) { last = now; return; }
       const [i, j] = api.pos, s = def.scenes[i]; if (!s.lv) return;
       const el = root.querySelector('.st-art [data-lv="' + i + '"]'); if (!el) return;
+      if ((!vis || document.hidden) && el === g && j === sj) { last = now; return; }   /* 看不到就暫停，但開頭那一格先畫好 */
       const dt = Math.min(.06, (now - last) / 1000); last = now;
-      if (el !== g) { g = el; q = pen(el); t0 = now; C = goal(i, j); if (j === 0) Object.assign(C, s.lv.p0); si = i; sj = j; man = false; if (s.lv.setup) s.lv.setup(q, hand); }
-      if (j !== sj) { sj = j; man = false; }
+      if (el !== g) { g = el; q = pen(el); T = 0; C = goal(i, j); if (j === 0) Object.assign(C, s.lv.p0); sj = j; man = false; if (s.lv.setup) s.lv.setup(q, hand); }
+      if (j !== sj) { sj = j; man = false; T = 0; } else T += dt;
+      if (jump === i + ':' + j) { T = 1e3; if (!man) Object.assign(C, goal(i, j)); }
       if (!man) { const G = goal(i, j), a = still ? 1 : 1 - Math.exp(-dt * (s.lv.k || 3.2)); Object.keys(G).forEach(n => { C[n] += (G[n] - C[n]) * a; if (Math.abs(G[n] - C[n]) < 1e-4) C[n] = G[n]; }); }
-      s.lv.live(q, C, still ? 2.2 : (now - t0) / 1000, j);
+      const end = typeof s.lv.end === 'function' ? s.lv.end(j) : s.lv.end;
+      if (end) E = end; if (still) T = 1e3;
+      NOW = clock(); NEED = 0; s.lv.live(q, C, NOW, j); if (!end) E = Math.max(MIN, NEED);
     }
-    if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { vis = e.isIntersecting; })).observe(root);
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => { vis = es[es.length - 1].intersectionRatio >= .35; }, { threshold: [0, .35, .5] }).observe(root.querySelector('.st-stage') || root);   /* 看得到才播，捲走就先停 */
+    api.finish = () => { jump = api.pos.join(':'); };   /* 檢查用：直接跳到播完的樣子 */
     requestAnimationFrame(frame);
     return api;
   }

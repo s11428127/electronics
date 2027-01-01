@@ -32,7 +32,7 @@
   /* ---- 2 複習：Q 在飽和區 ---- */
   const s2 = V('先複習：Q 放在飽和區', 'RECAP', {
     svg: ocSvg('a') + card([['V_{GSQ} = 2.12 V', 'ty', 14], ['I_{DQ} = 1.0 mA', 'tc', 14], ['V_{DSQ} = 2.5 V', 't', 14]], { x: 420, y: 130, w: 190, lh: 38, k: 'cc', p: 'r' }),
-    p0: { a: 0 }, live: (q, p, t) => ocLive(q, p.a, t) },
+    p0: { a: 0 }, end: 4.833, live: (q, p, t) => ocLive(q, p.a, t) },
     [['CH3 最後：放大器的 Q 要放在飽和區、負載線（紅）上。', 'a'], ['Example 4.2 的 Q：I<sub>DQ</sub> = 1.0 mA、V<sub>DSQ</sub> = 2.5 V。', 'cc r1 r2 r3'], ['v<sub>i</sub> 一擺，Q 就沿負載線上下走。走多遠？今天算。', '', '', { p: { a: .12 } }], ['這一章就是要算：Q 附近擺一點點，會變多少。', '']]);
 
   /* ---- 3 比喻：水龍頭 ---- */
@@ -40,7 +40,7 @@
     svg: knob('kb', 140, 165, 36) + tx(140, 228, '轉動 = v_{gs}', 'ty', 14) + wire('M176 165 H250 V290') + '<path class="ln" d="M240 190 H260 M240 290 H260" style="stroke-width:1.4"/>' +
       '<g data-l="wf">' + flow('w', [[250, 168], [250, 300]], 10, 'c', 4) + '</g>' + num('fl', 268, 140, 'tc', 15, 'start') +
       g('b', '<rect class="card" x="390" y="120" width="225" height="150" rx="12" filter="url(#st-sh)"/>' + P('cv', 'lc') + dot('cd', 'dy', 5) + tx(500, 262, '開到一半，再轉一點點', 'tm', 12)),
-    p0: { a: 0, base: 0 }, k: 2.2, live: (q, p, t) => { const ang = p.base + p.a * sin(2.4 * t), open = .2 + ang / 90; q.knob('kb', ang); q.flow('w', 60 * t * open); q.txt('fl', '水量 ' + Math.round(open * 100) + '%');
+    p0: { a: 0, base: 0 }, k: 2.2, end: 5.24, live: (q, p, t) => { const ang = p.base + p.a * sin(2.4 * t), open = .2 + ang / 90; q.knob('kb', ang); q.flow('w', 60 * t * open); q.txt('fl', '水量 ' + Math.round(open * 100) + '%');
       let d = ''; for (let i = 0; i <= 40; i++) { const x = 405 + 195 * i / 40, u = (x - 405) / 195 * 1.6; d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + (250 - 110 * u * u / 2.6).toFixed(1); } q.d('cv', d); const u = (p.base + p.a * sin(2.4 * t)) / 90 * 1.6 + .3; q.dot('cd', 405 + 195 * u / 1.6, 250 - 110 * u * u / 2.6); } },
     [['想像水龍頭。', ''], ['先開到一半：這是直流偏壓，Q 點。', '', '', { p: { base: 45 } }], ['再輕輕來回轉一點，水量跟著變。', 'b', '', { p: { a: 10 } }], ['轉得夠小，水量的變化就是一條<b>直線</b>關係：這就是<b>小訊號</b>。', ''], ['Q 點就是「開到一半」那個位置。', '']]);
 
@@ -59,13 +59,13 @@
     q.d('in', di); q.d('out', dO); q.dot('tq', TC.px(v), TC.py(Math.min(3.6, i))); q.d('pj', 'M' + TC.px(v).toFixed(1) + ' 270 V' + TC.py(Math.min(3.6, i)).toFixed(1) + ' H335'); q.d('pj2', 'M0 0'); };
   const s5 = V('平方律展開：三塊', 'THREE TERMS', {
     svg: tSvg('a') + card([['i_D = K_n(V_{GSQ} − V_{TN} + v_{gs})^2', 't', 11.5], ['① K_n(V_{GSQ} − V_{TN})^2 = I_{DQ}', 'tc', 11.5], ['② 2K_n(V_{GSQ} − V_{TN})v_{gs}', 'tr', 11.5], ['③ K_nv_{gs}^2 → 諧波', 'tm', 11.5]], { x: 436, y: 118, w: 184, lh: 40, k: 'cc', p: 'r' }),
-    p0: { a: .12 }, k: 2, live: (q, p, t) => tLive(q, p.a, t) },
+    p0: { a: .12 }, k: 2, end: 5.24, live: (q, p, t) => tLive(q, p.a, t) },
     [['把 v<sub>GS</sub> 代進平方律：黃色在下面擺，青色是輸出電流。', 'a'], ['(a + b)<sup>2</sup> 展開成三項。', 'cc r1'], ['第一項是直流 I<sub>DQ</sub>。', 'r2'], ['第二項跟 v<sub>gs</sub> 成正比：交流 i<sub>d</sub>。', 'r3'], ['第三項是平方：輸入擺大一點，青色就<b>變形</b>了，這叫諧波。', 'r4', '', { p: { a: .75 } }], ['訊號夠小，諧波小到可以丟掉，青色又變回漂亮的弦波。', '', '', { p: { a: .12 } }], ['所以小訊號的「小」，是小到第三項可以丟掉。', '']]);
 
   /* ---- 6 i_d = g_m v_gs：切線 ---- */
   const s6 = V('剩下：i<sub>d</sub> = g<sub>m</sub>v<sub>gs</sub>', 'TRANSCONDUCTANCE', {
     svg: tSvg('a') + g('b', P('tan', 'lr')) + g('c', box(440, 150, 175, 54, 'g_m = 切線斜率', '', 'r', 14) + tx(527, 236, 'Δy = mΔx', 'tm', 14)),
-    p0: { a: .12 }, live: (q, p, t) => { tLive(q, p.a, t, true); q.d('tan', TC.ln(v => IQ + GM * (v - VQ), VQ - .75, VQ + .75, 2)); } },
+    p0: { a: .12 }, end: 5.24, live: (q, p, t) => { tLive(q, p.a, t, true); q.d('tan', TC.ln(v => IQ + GM * (v - VQ), VQ - .75, VQ + .75, 2)); } },
     [['丟掉第三項，交流電流跟 v<sub>gs</sub> <b>成正比</b>。', 'a'], ['比例常數叫 <b>g<sub>m</sub>（轉導）</b>：曲線在 Q 點的切線斜率（紅線）。', 'b'], ['像 Δy = mΔx：輸入擺 Δx，輸出擺 m 倍。', 'c'], ['g<sub>m</sub> 的單位是 mA/V：輸入每變 1 V，電流變幾 mA。', '']]);
 
   /* ---- 7 g_m 跟 Q 有關 ---- */
@@ -78,13 +78,13 @@
   const s8 = V('g<sub>m</sub> 的兩個公式', 'TWO FORMULAS', {
     svg: axis({ x: 60, y: 140, w: 170, h: 130, X: [0, 3.3], Y: [0, 3.6] }, { xl: 'v_{GS}', yl: 'i_D', xt: [], yt: [] }) + P('tc', 'li') + P('tan', 'lr') + dot('tq', 'dy', 5) +
       card([['g_m = 2K_n(V_{GSQ} − V_{TN})', 'tr', 15], ['= 2√(K_n · K_n(V_{GSQ} − V_{TN})^2)', 't', 14.5], ['= 2√(K_nI_{DQ})', 'tr', 15], ['Example 4.2：2(0.8)(1.12) = 1.79 mA/V', 'ty', 13.5]], { x: 270, y: 120, w: 345, lh: 42, k: 'cc', p: 'r' }),
-    p0: {}, live: (q, p, t) => { const A = Ax({ x: 60, y: 140, w: 170, h: 130, X: [0, 3.3], Y: [0, 3.6] }), v = VQ + .5 * sin(1.4 * t), i = iD(v, 9, K, VT), m = 2 * K * (v - VT); q.d('tc', A.ln(x => iD(x, 9, K, VT), 0, 3.25, 100)); q.d('tan', A.ln(x => i + m * (x - v), v - .45, v + .45, 2)); q.dot('tq', A.px(v), A.py(i)); } },
+    p0: {}, end: 4.49, live: (q, p, t) => { const A = Ax({ x: 60, y: 140, w: 170, h: 130, X: [0, 3.3], Y: [0, 3.6] }), v = VQ + .5 * sin(1.4 * t), i = iD(v, 9, K, VT), m = 2 * K * (v - VT); q.d('tc', A.ln(x => iD(x, 9, K, VT), 0, 3.25, 100)); q.d('tan', A.ln(x => i + m * (x - v), v - .45, v + .45, 2)); q.dot('tq', A.px(v), A.py(i)); } },
     [['知道 V<sub>GSQ</sub>，用第一個。', 'cc r1'], ['老師的寫法：先平方再開根號，拆一個 K<sub>n</sub> 出來。', 'r2'], ['括號那一坨就是 I<sub>DQ</sub>：知道 I<sub>DQ</sub> 用這個。兩個一樣。', 'r3'], ['代 Example 4.2 的數字：g<sub>m</sub> = 1.79 mA/V。', 'r4']]);
 
   /* ---- 9 整理 ---- */
   const s9 = V('先整理一下', 'RECAP', {
     svg: tSvg('a') + P('tan', 'lr') + card([['交流只剩一條直線：i_d = g_mv_{gs}', 't', 14], ['那條線多陡（g_m），看 Q', 'tr', 14], ['訊號要夠小，諧波才能丟', 'tm', 13.5]], { x: 360, y: 120, w: 258, lh: 46, k: 'cc', p: 'r' }),
-    p0: {}, live: (q, p, t) => { tLive(q, .12, t, true); q.d('tan', TC.ln(v => IQ + GM * (v - VQ), VQ - .6, VQ + .6, 2)); q.d('out', 'M0 0'); q.d('pj', 'M0 0'); } },
+    p0: {}, end: 5.24, live: (q, p, t) => { tLive(q, .12, t, true); q.d('tan', TC.ln(v => IQ + GM * (v - VQ), VQ - .6, VQ + .6, 2)); q.d('out', 'M0 0'); q.d('pj', 'M0 0'); } },
     [['停一下。', 'a'], ['交流只剩一條直線關係。', 'cc r1'], ['而那條線多陡，看 Q。', 'r2'], ['前提是訊號夠小。', 'r3']]);
 
   /* ---- 10 輸出迴路：直流配直流、交流配交流 ---- */
@@ -133,7 +133,7 @@
   /* ---- 16 Example 4.2 ---- */
   const s16 = V('Example 4.2：一步一步', 'EXAMPLE 4.2', {
     svg: ocSvg('a') + card([['DC：I_{DQ} = 0.8(2.12 − 1)^2 = 1.0 mA', 't', 13], ['V_{DSQ} = 5 − (1)(2.5) = 2.5 V（飽和）', 't', 13], ['g_m = 2(0.8)(2.12 − 1) = 1.79 mA/V', 'tr', 13], ['r_o = 1/(0.02 × 1) = 50 kΩ', 'tr', 13], ['A_v = −1.79(50 ∥ 2.5) = −4.26', 'tr', 14]], { x: 380, y: 112, w: 238, lh: 37, k: 'cc', p: 'r' }),
-    p0: { a: 0 }, live: (q, p, t) => ocLive(q, p.a, t) },
+    p0: { a: 0 }, end: 4.833, live: (q, p, t) => ocLive(q, p.a, t) },
     [['先做 DC：I<sub>DQ</sub>、V<sub>DSQ</sub>。', 'a cc r1'], ['V<sub>DSQ</sub> = 2.5 V &gt; V<sub>GS</sub> − V<sub>TN</sub> = 1.12 V：確認在飽和區。', 'r2'], ['再求 g<sub>m</sub>……', 'r3', '', { p: { a: .08 } }], ['……和 r<sub>o</sub>。', 'r4'], ['最後代公式：<b>A<sub>v</sub> = −4.26</b>。', 'r5'], ['50 ∥ 2.5 = 2.38 kΩ，跟 R<sub>D</sub> 差不多。', ''], ['Q 沿負載線擺：這就是 A<sub>v</sub> 的意思。', '', '', { p: { a: .1 } }]]);
 
   /* ---- 17 解謎 ---- */

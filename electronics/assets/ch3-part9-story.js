@@ -27,13 +27,13 @@
   /* ---- 1 謎題 ---- */
   const s1 = V('一顆電晶體，三種工作', 'THE PUZZLE', {
     svg: mos(320, 200) + g('a', box(40, 130, 150, 56, '開關', '', 'y', 16)) + g('b', box(40, 220, 150, 56, '邏輯閘', '', 'c', 16)) + g('c', box(450, 175, 150, 56, '放大器', '', 'r', 16)) + g('d', tx(320, 300, '差在哪？', 't', 16)) + dot('pt', 'dy', 6),
-    p0: {}, live: (q, p, t, j) => { const T = [[190, 158], [190, 248], [450, 203]][Math.min(j, 2)], u = (t % 1.4) / 1.4; q.dot('pt', mix(286, T[0], u), mix(200, T[1], u)); } },
+    p0: {}, end: 1.39, live: (q, p, t, j) => { const T = [[190, 158], [190, 248], [450, 203]][Math.min(j, 2)], u = (t % 1.4) / 1.4; q.dot('pt', mix(286, T[0], u), mix(200, T[1], u)); } },
     [['講義 3-137：MOSFET 可以當開關……', 'a'], ['……做數位邏輯閘……', 'b'], ['……還能放大小訊號。', 'c'], ['同一顆電晶體，到底差在哪？', 'd']]);
 
   /* ---- 2 複習 VTC ---- */
   const s2 = V('先複習：VTC', 'RECAP', {
     svg: vtcSvg() + num('io', 500, 150, 't', 15) + g('a', tx(VT.px(.5), 138, '截止', 'ty', 13) + tx(VT.px(1.75), 205, '飽和', 'tr', 13) + tx(VT.px(3.9), 258, '非飽和', 'tc', 13)),
-    p0: { z: 0 }, live: (q, p, t, j) => { q.d('cv', VT.ln(vo8, 0, 5, 160)); const x = 2.5 + 2.45 * sin(.9 * t), y = vo8(x); q.dot('pt', VT.px(x), VT.py(y)); st(q, 'io', 'v_I = ' + fx(x, 1) + ' → v_O = ' + fx(y, 2));
+    p0: { z: 0 }, end: 6.98, live: (q, p, t, j) => { q.d('cv', VT.ln(vo8, 0, 5, 160)); const x = 2.5 + 2.45 * sin(.9 * t), y = vo8(x); q.dot('pt', VT.px(x), VT.py(y)); st(q, 'io', 'v_I = ' + fx(x, 1) + ' → v_O = ' + fx(y, 2));
       zone(q, 0, 1, 'z1', j >= 2); zone(q, 1, 2.35, 'z2', j >= 3); zone(q, 2.35, 5, 'z3', j >= 4); } },
     [['PART 8 最後一張圖：輸入大、輸出小。', ''], ['黃點沿著曲線來回走。', ''], ['左邊截止：輸出卡在 V<sub>DD</sub>。', 'a'], ['中間飽和：斜坡。', ''], ['右邊非飽和：輸出趴在下面。答案就藏在這三段裡。', '']]);
 
@@ -120,7 +120,7 @@
   const s14 = V('v<sub>i</sub> 一擺，Q 沿負載線走', 'Q MOVES', {
     svg: axis(oc, { xl: 'v_{DS}', yl: 'i_D', xt: [[3]], yt: [] }) + [1.7, 2, 2.3].map((v, i) => P('c' + i, 'li thin')).join('') + P('ld', 'lr') + dot('q', 'dy', 7) + P('sw', 'ly', ' style="stroke-width:6;opacity:.45"') +
       g('a', axis({ x: 400, y: 130, w: 210, h: 60, X: [0, 2], Y: [-1, 1] }, { xl: 't', xt: [] }) + P('wi', 'ly') + tx(610, 128, 'v_{gs}', 'ty', 12, null, 'end')) + g('b', axis({ x: 400, y: 220, w: 210, h: 70, X: [0, 2], Y: [-1, 1] }, { xl: 't', xt: [] }) + P('wo', 'lr') + tx(610, 218, 'v_{ds}（反相、變大）', 'tr', 12, null, 'end')),
-    p0: { a: 0 }, k: 2, live: (q, p, t) => { [1.7, 2, 2.3].forEach((v, i) => q.d('c' + i, OC.ln(x => iD(v, x, .1, 1), 0, 5.5, 120))); q.d('ld', OC.ln(ll, 0, 5)); const ph = TAU * .55 * t, vg = 2 + .3 * p.a * sin(ph), id = .1 * (vg - 1) ** 2, x = 5 - 20 * id; q.dot('q', OC.px(x), OC.py(id));
+    p0: { a: 0 }, k: 2, end: 3.636, live: (q, p, t) => { [1.7, 2, 2.3].forEach((v, i) => q.d('c' + i, OC.ln(x => iD(v, x, .1, 1), 0, 5.5, 120))); q.d('ld', OC.ln(ll, 0, 5)); const ph = TAU * .55 * t, vg = 2 + .3 * p.a * sin(ph), id = .1 * (vg - 1) ** 2, x = 5 - 20 * id; q.dot('q', OC.px(x), OC.py(id));
       const lo = 2 - .3 * p.a, hi = 2 + .3 * p.a, x1 = 5 - 2 * (lo - 1) ** 2, x2 = 5 - 2 * (hi - 1) ** 2; q.d('sw', 'M' + OC.px(x1).toFixed(1) + ' ' + OC.py(ll(x1)).toFixed(1) + 'L' + OC.px(x2).toFixed(1) + ' ' + OC.py(ll(x2)).toFixed(1));
       const A1 = Ax({ x: 400, y: 130, w: 210, h: 60, X: [0, 2], Y: [-1, 1] }), A2 = Ax({ x: 400, y: 220, w: 210, h: 70, X: [0, 2], Y: [-1, 1] }); q.d('wi', A1.ln(u => .3 * sin(TAU * (u - .55 * t)), 0, 2)); q.d('wo', A2.ln(u => -.95 * sin(TAU * (u - .55 * t)), 0, 2)); } },
     [['V<sub>GS</sub> 在 V<sub>GSQ</sub> 上下擺……', 'a', '', { p: { a: 1 } }], ['……Q 就沿負載線上下走。', ''], ['I<sub>D</sub> 變大時，V<sub>DS</sub> 變小：輸出<b>反相</b>。', 'b'], ['而且擺得比輸入大：<b>放大了</b>。', ''], ['Q 放中間，才擺得對稱。', '']]);
@@ -128,7 +128,7 @@
   /* ---- 15 多級 ---- */
   const s15 = V('一級不夠？接兩級', 'MULTISTAGE', {
     svg: box(70, 160, 140, 70, '第一級', '', 'y', 15) + wire('M210 195 H270') + box(270, 160, 140, 70, '第二級', '', 'r', 15) + dot('s', 'dy', 6) + P('ws', 'ly') + g('a', card([['總增益 = A_{v1} × A_{v2}', 'tr', 14], ['還能調 R_i、R_o', 't', 14]], { x: 430, y: 150, w: 190, lh: 40, k: 'cc', p: 'r' })),
-    p0: {}, live: (q, p, t) => { const u = (t % 2.4) / 2.4, x = 40 + 390 * u, A = x < 140 ? 4 : x < 340 ? 10 : 22; q.dot('s', x, 195); let d = ''; for (let i = 0; i <= 30; i++) { const xx = x - 30 + i * 2; d += (i ? 'L' : 'M') + xx.toFixed(1) + ' ' + (280 - A * sin(xx / 4 - 8 * t)).toFixed(1); } q.d('ws', d); } },
+    p0: {}, end: 2.39, live: (q, p, t) => { const u = (t % 2.4) / 2.4, x = 40 + 390 * u, A = x < 140 ? 4 : x < 340 ? 10 : 22; q.dot('s', x, 195); let d = ''; for (let i = 0; i <= 30; i++) { const xx = x - 30 + i * 2; d += (i ? 'L' : 'M') + xx.toFixed(1) + ' ' + (280 - A * sin(xx / 4 - 8 * t)).toFixed(1); } q.d('ws', d); } },
     [['增益跟頻寬是反比，一級顧不了全部。', ''], ['接兩級：訊號每過一級就變大一次。', ''], ['總增益＝相乘，還能調輸入、輸出阻抗。', 'a cc r1 r2'], ['前一級的輸出，就是後一級的輸入。', '']]);
 
   /* ---- 16 Design 3.17 ---- */

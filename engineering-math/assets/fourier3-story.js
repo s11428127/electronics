@@ -47,7 +47,7 @@
   const a6 = { x: 60, y: 112, w: 510, h: 58, X: [-60, 60], Y: [0, 2.4] }, A6 = Ax(a6), b6 = { x: 60, y: 208, w: 510, h: 88, X: [0, 3], Y: [-1.3, 5.2] }, B6 = Ax(b6);
   const s6 = V('兩邊是蹺蹺板', 'A SEESAW', {
     svg: g('a', axis(a6, { xl: ' ' }) + P('f', 'ly')) + g('b', axis(b6, { xl: 'ω' }) + P('st', 'lr')) + tx(596, 128, '時間', 'ty', 14, 'a') + tx(470, 224, '頻率', 'tr', 14, 'b'),
-    p0: {}, live: (q, p, t) => { const T = 20 * Math.pow(7, .5 - .5 * cos(t * .75)); q.d('f', A6.pl(train(T, -60, 60))); q.d('st', stT(B6, T, 3)); if (q.m.st) q.m.st.style.strokeWidth = clamp(90 / T, 1.2, 4.5); } },
+    p0: {}, end: 4.19, live: (q, p, t) => { const T = 20 * Math.pow(7, .5 - .5 * cos(t * .75)); q.d('f', A6.pl(train(T, -60, 60))); q.d('st', stT(B6, T, 3)); if (q.m.st) q.m.st.style.strokeWidth = clamp(90 / T, 1.2, 4.5); } },
     [['上面是時間，下面是頻率，一起看。', 'a b'], ['上面<b>越稀</b>，下面<b>越密</b>。'], ['上面只剩一個的時候，下面剛好連成一片。']]);
 
   /* 7 Σ → ∫ */
@@ -89,7 +89,7 @@
   const a12 = { x: 45, y: 135, w: 270, h: 120, X: [-16, 16], Y: [-2.7, 2.7] }, A12 = Ax(a12), od = t => Math.abs(t) > 10 ? 0 : t > 0 ? 2 : -2;
   const s12 = V('奇偶偷懶法照樣用', 'SYMMETRY STILL WORKS', {
     svg: g('a', axis(a12, { xt: [[10]], yl: 'f(t)' }) + tx(96, 188, '-10', 'ts', 11) + P('j', 'li dl') + P('f', 'ly') + dot('l', 'dr') + dot('r', 'dr')) + card([['奇函數 → A(ω) = 0', 't', 16], ['B(ω) = (2/π) ∫_0^{10} 2 sin ωt dt', 't', 15], ['= (4/π)(1 - cos 10ω)/ω', 'tr', 16.5]], { x: 345, y: 135, w: 270, lh: 44, k: 'c', p: 'q' }),
-    p0: {}, live: (q, p, t) => { const x = 6.2 - 5.8 * cos(t * .8); q.d('f', A12.pl([[-16, 0], [-10, 0], [-10, -2], [0, -2], [0, 2], [10, 2], [10, 0], [16, 0]])); q.dot('l', A12.px(-x), A12.py(od(-x))); q.dot('r', A12.px(x), A12.py(od(x))); q.d('j', 'M' + A12.px(-x).toFixed(1) + ' ' + A12.py(od(-x)).toFixed(1) + 'L' + A12.px(x).toFixed(1) + ' ' + A12.py(od(x)).toFixed(1)); } },
+    p0: {}, end: 3.93, live: (q, p, t) => { const x = 6.2 - 5.8 * cos(t * .8); q.d('f', A12.pl([[-16, 0], [-10, 0], [-10, -2], [0, -2], [0, 2], [10, 2], [10, 0], [16, 0]])); q.dot('l', A12.px(-x), A12.py(od(-x))); q.dot('r', A12.px(x), A12.py(od(x))); q.d('j', 'M' + A12.px(-x).toFixed(1) + ' ' + A12.py(od(-x)).toFixed(1) + 'L' + A12.px(x).toFixed(1) + ' ' + A12.py(od(x)).toFixed(1)); } },
     [['老師例題 10：左邊 -2、右邊 +2，寬到 ±10。', 'a'], ['左右差負號，奇函數，<b>A 直接寫 0</b>。', 'c q1'], ['只積右半邊，1/π 變 <b>2/π</b>。過了 10 就沒東西，上限寫 10。', 'q2'], ['積出來就是答案。', 'q3']]);
 
   /* 13 例題 11 */

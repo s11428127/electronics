@@ -13,7 +13,7 @@
 
   const s1 = V('看不到裡面的盒子', 'THE PUZZLE', {
     svg: g('a', io + BX('a')) + g('a', arr('k', 'y', 5) + tx(130, 262, '敲一下', 'ty', 16)) + g('b', axis(aR, { yl: ' ' }) + run('h', 'r')) + g('c', tx(320, 285, '換別的輸入，會怎樣？', 'tr', 18)),
-    p0: {}, live: (q, p, t) => { const T = t % 4.4, u = clamp(T / .35, 0, 1); q.arr('k', 60 + 110 * u, 200, 130 + 110 * u, 200); q.op('k', T < .7 ? 1 : .25); q.op('kh', T < .7 ? 1 : .25); q.tr('bx', 'translate(' + (T > .35 ? 7 * e(-(T - .35) * 3) * sin((T - .35) * 22) : 0).toFixed(1) + ',0)'); go(q, 'h', AR, h, 0, 6, clamp((T - .4) / 3, 0, 1)); } },
+    p0: {}, end: 4.3, live: (q, p, t) => { const T = t % 4.4, u = clamp(T / .35, 0, 1); q.arr('k', 60 + 110 * u, 200, 130 + 110 * u, 200); q.op('k', T < .7 ? 1 : .25); q.op('kh', T < .7 ? 1 : .25); q.tr('bx', 'translate(' + (T > .35 ? 7 * e(-(T - .35) * 3) * sin((T - .35) * 22) : 0).toFixed(1) + ',0)'); go(q, 'h', AR, h, 0, 6, clamp((T - .4) / 3, 0, 1)); } },
     [['一個盒子，看不到裡面的電路。你敲它一下。', 'a'], ['它晃了幾下，安靜下來。', 'b'], ['只憑這一下，能不能猜出它對<b>任何輸入</b>的反應？', 'c']]);
 
   const s2 = V('先複習：你見過它了', 'RECAP: H(ω) AND h(t)', {
@@ -34,7 +34,7 @@
 
   const s5 = V('敲一下，數學怎麼寫', 'IMPULSE INPUT', {
     svg: g('a', axis(aL, { yl: 'δ(t)' }) + arr('d', 'y', 4)) + g('b', io + BX('b', 'H(s)') + tx(230, 150, '× 1', 'ty', 17)) + g('c', axis(aR, { yl: 'h(t)' }) + run('h', 'r')) + tx(320, 132, 'δ(t)　⇔　1', 'ty', 19, 'b') + tx(320, 285, 'Y = H × 1 = H', 'tr', 18, 'c'),
-    p0: {}, live: (q, p, t) => { const T = t % 4; q.arr('d', AL.px(0), AL.py(0), AL.px(0), AL.py(clamp(T * 8, 0, 1.35))); go(q, 'h', AR, h, 0, 6, clamp(T / 3, 0, 1)); } },
+    p0: {}, end: 3.9, live: (q, p, t) => { const T = t % 4; q.arr('d', AL.px(0), AL.py(0), AL.px(0), AL.py(clamp(T * 8, 0, 1.35))); go(q, 'h', AR, h, 0, 6, clamp(T / 3, 0, 1)); } },
     [['敲一下就是脈衝 δ(t)。', 'a'], ['它的轉換是 <b>1</b>。', 'b'], ['所以出來的就是 H 本人。翻回時域叫 h(t)：<b>脈衝響應</b>。', 'c']]);
 
   const s6 = V('比喻：很多下鼓聲', 'WHY ONE HIT IS ENOUGH', {

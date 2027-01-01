@@ -37,7 +37,7 @@
   const a3 = { x: 330, y: 135, w: 260, h: 130, X: [0, 5], Y: [0, 1.3] }, A3 = Ax(a3);
   const s3 = V('敲一下鐘', 'STRIKE THE BELL', {
     svg: g('a', '<path class="ln2" d="M90 120 H230"/><g data-l="bell"><path class="fy" style="fill-opacity:.45;stroke:var(--v-y);stroke-width:2" d="M160 120 v14 c-34 4 -34 50 -46 76 h92 c-12 -26 -12 -72 -46 -76"/><circle class="dy" cx="160" cy="220" r="8"/></g><g data-l="ham"><rect class="ink" x="62" y="165" width="26" height="18" rx="4"/><path class="li" style="stroke-width:4" d="M75 183 V240"/></g>' + P('w1', 'ly') + P('w2', 'ly') + tx(160, 285, '輸入 δ(t)：敲一下', 'ty', 15)) + g('b', axis(a3, { xt: [[0]], yl: 'h(t)' }) + run('h', 'c') + tx(470, 165, '「噹——」慢慢消失', 'tc', 14)) + tx(465, 298, 'h(t)：脈衝響應', 'tc', 15, 'c'),
-    p0: {}, live: (q, p, t) => { const T = t % 4.6, u = T - .3, k = u > 0 ? e(-u * .9) : 0; q.tr('ham', 'translate(' + (T < .3 ? T / .3 * 26 : 26 * Math.max(0, 1 - (T - .3) * 2)).toFixed(1) + ',0)'); q.tr('bell', 'rotate(' + (7 * k * sin(u * 11)).toFixed(2) + ' 160 120)'); [18, 32].forEach((r, i) => { q.d('w' + (i + 1), 'M' + (218 + r) + ' 160q10 22 0 44'); q.op('w' + (i + 1), k * (.6 + .4 * sin(u * 14 - i))); }); go(q, 'h', A3, x => e(-x * .9), 4.9, clamp(u / 4.2, 0, 1)); } },
+    p0: {}, end: 4.5, live: (q, p, t) => { const T = t % 4.6, u = T - .3, k = u > 0 ? e(-u * .9) : 0; q.tr('ham', 'translate(' + (T < .3 ? T / .3 * 26 : 26 * Math.max(0, 1 - (T - .3) * 2)).toFixed(1) + ',0)'); q.tr('bell', 'rotate(' + (7 * k * sin(u * 11)).toFixed(2) + ' 160 120)'); [18, 32].forEach((r, i) => { q.d('w' + (i + 1), 'M' + (218 + r) + ' 160q10 22 0 44'); q.op('w' + (i + 1), k * (.6 + .4 * sin(u * 14 - i))); }); go(q, 'h', A3, x => e(-x * .9), 4.9, clamp(u / 4.2, 0, 1)); } },
     [['拿槌子敲鐘一下。輸入就是 δ(t)。', 'a'], ['「噹——」慢慢消失。這個反應叫 <b>h(t)</b>。', 'b'], ['δ 在 s 域是 1，所以 Y = H。<b>h(t) 就是 H(s) 翻回時域</b>，叫脈衝響應。', 'c']]);
 
   /* 4 */
@@ -51,14 +51,14 @@
   const a5 = { x: 65, y: 115, w: 250, h: 60, X: [0, 4], Y: [0, 1.2] }, A5 = Ax(a5), b5 = { x: 65, y: 205, w: 250, h: 80, X: [0, 4], Y: [0, 1.05] }, B5 = Ax(b5), N5 = 16;
   const s5 = V('任何輸入，都是很多下敲擊', 'SLICE THE INPUT', {
     svg: g('a', axis(a5, { xt: [[0], [2]], yl: 'x(t)' }) + '<path class="ly" d="' + A5.pl([[0, 0], [0, 1], [2, 1], [2, 0]]) + '"/>') + g('b', P('gr', 'ly', ' style="stroke-width:1"') + P('on', 'fy', ' style="fill-opacity:.75"')) + g('d', axis(b5, { yl: 'y(t)' }) + P('rs', 'lc', ' style="stroke-width:1.2;opacity:.6"') + P('sm', 'lr')) + card([['第 λ 秒那一片', 't', 15], ['大小：x(λ) dλ', 'ty', 15], ['反應：x(λ) dλ · h(t - λ)', 'tc', 15], ['全部加起來 ⇒ 積分', 'tr', 15]], { x: 350, y: 125, w: 262, k: 'c', p: 'q' }),
-    p0: {}, live: (q, p, t) => { const d = 2 / N5, n = Math.min(N5, Math.floor((t % 5) / 5 * (N5 + 6)) + 1); let s = ''; for (let i = 1; i < N5; i++) s += 'M' + A5.px(i * d).toFixed(1) + ' ' + A5.py(0) + 'V' + A5.py(1); q.d('gr', s); q.d('on', A5.pl([[(n - 1) * d, 0], [(n - 1) * d, 1], [n * d, 1], [n * d, 0]]) + 'Z'); let r = ''; const H = (x, i) => x < i * d ? 0 : d * e(-(x - i * d)); for (let i = 0; i < n; i++) r += B5.ln(x => H(x, i), i * d, 3.95, 50); q.d('rs', r); q.d('sm', B5.ln(x => { let z = 0; for (let i = 0; i < n; i++) z += H(x, i); return z; }, 0, 3.95, 200)); } },
+    p0: {}, end: 4.95, live: (q, p, t) => { const d = 2 / N5, n = Math.min(N5, Math.floor((t % 5) / 5 * (N5 + 6)) + 1); let s = ''; for (let i = 1; i < N5; i++) s += 'M' + A5.px(i * d).toFixed(1) + ' ' + A5.py(0) + 'V' + A5.py(1); q.d('gr', s); q.d('on', A5.pl([[(n - 1) * d, 0], [(n - 1) * d, 1], [n * d, 1], [n * d, 0]]) + 'Z'); let r = ''; const H = (x, i) => x < i * d ? 0 : d * e(-(x - i * d)); for (let i = 0; i < n; i++) r += B5.ln(x => H(x, i), i * d, 3.95, 50); q.d('rs', r); q.d('sm', B5.ln(x => { let z = 0; for (let i = 0; i < n; i++) z += H(x, i); return z; }, 0, 3.95, 200)); } },
     [['方波不是一下一下敲的，怎麼辦？', 'a'], ['切成很多小片，每一片當作<b>輕輕敲一下</b>。', 'b'], ['第 λ 秒那片，力道是 x(λ)dλ。', 'c q1 q2'], ['它的反應晚 λ 秒才開始，所以是 h(t − λ)。看下面的青線。', 'd q3'], ['全部加起來（紅線），就是積分。', 'q4']]);
 
   /* 6 公式 */
   const a6 = { x: 90, y: 178, w: 400, h: 85, X: [0, 5], Y: [0, 1.25] }, A6 = Ax(a6);
   const s6 = V('摺積的公式', 'THE CONVOLUTION INTEGRAL', {
     svg: box(120, 104, 400, 46, 'y(t) = ∫₀^{t} x(λ) h(t - λ) dλ', 'a', 'r', 19) + g('a', axis(a6, { xl: 'λ' }) + P('m', 'fr', ' style="fill-opacity:.45"') + P('x', 'ly') + P('h', 'lc') + P('hv', 'lc')) + g('b', dot('l', 'dy', 5) + num('ll', 0, 283, 'ty', 14)) + g('c', num('tt', 0, 283, 'tc', 14)) + tx(560, 205, '紅色面積', 'tr', 14, 'a') + tx(560, 225, '= y(t)', 'tr', 15, 'a'),
-    p0: {}, live: (q, p, t, j) => { const T = .4 + 4.2 * sweep(t, 5, .8); conv(q, A6, T, 2); const l = Math.min(T, 2) * (.5 + .5 * sin(t * 1.6)); q.dot('l', A6.px(l), A6.py(0)); const L = q.m.ll, K = q.m.tt; if (L) L.setAttribute('x', A6.px(l).toFixed(1)); if (K) K.setAttribute('x', (A6.px(T) + (j > 1 ? Math.max(0, 40 - A6.px(T) + A6.px(l)) : 0)).toFixed(1)); q.txt('ll', 'λ'); q.txt('tt', 't＝現在'); } },
+    p0: {}, live: (q, p, t, j) => { const T = .4 + 2.4 * sweep(t, 5, .8); conv(q, A6, T, 2); const l = Math.min(T, 2) * (.5 + .5 * sin(t * 1.6)); q.dot('l', A6.px(l), A6.py(0)); const L = q.m.ll, K = q.m.tt; if (L) L.setAttribute('x', A6.px(l).toFixed(1)); if (K) K.setAttribute('x', (A6.px(T) + (j > 1 ? Math.max(0, 40 - A6.px(T) + A6.px(l)) : 0)).toFixed(1)); q.txt('ll', 'λ'); q.txt('tt', 't＝現在'); } },
     [['寫成一條，就是課本的公式。', 'a'], ['<b>λ</b> 是「那一下是什麼時候敲的」，從頭掃到尾。', 'b'], ['<b>t</b> 是「我現在站在幾點聽」，積分時當常數。', 'c'], ['還沒敲的不會有聲音，所以只要積到 t。這叫<b>因果</b>。', '']]);
 
   /* 7 */
@@ -90,7 +90,7 @@
   /* 11 推 */
   const s11 = V('動作二：推過去', 'DISPLACEMENT', {
     svg: g('a', slideSvg(false) + tx(A.px(2.45), 180, 'x_2 不動', 'tc', 13) + num('wl', 0, 108, 'ty', 13)) + g('c', P('ar', 'ly') + tx(300, 262, '黃框往右推，右邊緣就是 t', 'ty', 15) + num('t', 565, 145, 't', 17)),
-    p0: { T: 0, z: 0 }, k: 1.6, live: (q, p, t) => { const T = p.T + p.z * (.35 * sin(t * 1.5)); slide(q, T); q.m.wl.setAttribute('x', Math.max(140, A.px(T - .5)).toFixed(1)); q.txt('wl', 'x₁'); const X = A.px(T); q.d('ar', 'M' + (X - 30).toFixed(1) + ' 222H' + (X + 10).toFixed(1) + 'm-8 -6l8 6l-8 6'); } },
+    p0: { T: 0, z: 0 }, k: 1.6, end: 4.19, live: (q, p, t) => { const T = p.T + p.z * (.35 * sin(t * 1.5)); slide(q, T); q.m.wl.setAttribute('x', Math.max(140, A.px(T - .5)).toFixed(1)); q.txt('wl', 'x₁'); const X = A.px(T); q.d('ar', 'M' + (X - 30).toFixed(1) + ' 222H' + (X + 10).toFixed(1) + 'm-8 -6l8 6l-8 6'); } },
     [['x<sub>2</sub> 放著不動。翻好的 x<sub>1</sub> 從左邊準備。', 'a'], ['讓 t 慢慢變大，黃框就<b>往右推</b>。', 'c', '', { p: { T: 1.5 } }], ['一直推，像推一扇窗戶過去。', '', '', { p: { T: 2.6 } }], ['推到哪裡，就停下來看：<b>跟 x<sub>2</sub> 重疊了多少？</b>', '', '', { p: { z: 1 } }]]);
 
   /* 12～15 四段 */

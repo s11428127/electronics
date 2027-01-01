@@ -17,7 +17,7 @@
     svg: g('a', tx(100, 137, 'F(s) =', 't', 17) + frac(235, 131, 's^2 + 12', 's(s + 2)(s + 3)', 'tr', 17)) +
       g('b', '<rect class="card" x="400" y="112" width="190" height="182" rx="12" filter="url(#st-sh)"/>' + tx(495, 134, '轉換表', 'ts', 13) + '<rect data-l="sc" class="fc" x="410" y="142" width="170" height="30" rx="8"/>' + rows.map((r, i) => tx(480, 163 + i * 34, r, 't', 15)).join('') + rows.map((r, i) => '<g data-l="x' + i + '">' + tx(566, 163 + i * 34, '✗', 'tr', 15) + '</g>').join('')) +
       g('c', axis(a1, { xt: [[1], [2], [3]], yt: [[2]] }) + run('f', 'y') + tx(215, 258, '2 - 8e^{-2t} + 7e^{-3t}', 'ty', 15)),
-    p0: {}, live: (q, p, t) => { const i = Math.floor(t / .8) % 5, k = Math.min(3, i); q.tr('sc', 'translate(0,' + (34 * k) + ')'); [0, 1, 2, 3].forEach(n => q.op('x' + n, n < i || i === 4 ? 1 : 0)); go(q, 'f', A1, f9, 2.95, sweep(t, 2.6, 1)); } },
+    p0: {}, end: 3.9, live: (q, p, t) => { const i = Math.floor(t / .8) % 5, k = Math.min(3, i); q.tr('sc', 'translate(0,' + (34 * k) + ')'); [0, 1, 2, 3].forEach(n => q.op('x' + n, n < i || i === 4 ? 1 : 0)); go(q, 'f', A1, f9, 2.95, sweep(t, 2.6, 1)); } },
     [['課本 Example 15.9。算完 s 域，剩這個分式。', 'a'], ['要翻回時域，一條一條對，<b>表上沒有它</b>。', 'b'], ['答案卻長這麼整齊。2、−8、7 是怎麼來的？', 'c']]);
 
   /* 2 */

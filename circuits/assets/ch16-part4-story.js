@@ -26,7 +26,7 @@
 
   const s3 = V('電路的存檔記什麼？', 'WHAT DOES A CIRCUIT REMEMBER', {
     svg: g('a', el('c', 120, 135, 120, 250, '', { c: 'y' }) + '<rect data-l="q1" class="fy" x="84" width="72" rx="4" style="fill-opacity:.5"/>' + tx(120, 278, '電容記得電壓 v', 'ty', 15)) + g('b', '<g data-l="wh"><circle class="ln2" cx="320" cy="190" r="42" style="stroke-width:5"/>' + [0, 60, 120].map(a => '<path class="lc" transform="rotate(' + a + ' 320 190)" d="M282 190 H358"/>').join('') + '</g>' + tx(320, 278, '電感記得電流 i', 'tc', 15)) + g('c', el('r', 520, 130, 520, 250, '') + tx(520, 278, '電阻什麼都不記', 'ts', 15)),
-    p0: {}, live: (q, p, t) => { const m = q.m.q1, h = 28 + 14 * sin(t * 1.3); if (m) { m.setAttribute('y', (187 - h).toFixed(1)); m.setAttribute('height', h.toFixed(1)); } q.tr('wh', 'rotate(' + (t * 90).toFixed(1) + ' 320 190)'); } },
+    p0: {}, end: 4.83, live: (q, p, t) => { const m = q.m.q1, h = 28 + 14 * sin(t * 1.3); if (m) { m.setAttribute('y', (187 - h).toFixed(1)); m.setAttribute('height', h.toFixed(1)); } q.tr('wh', 'rotate(' + (t * 90).toFixed(1) + ' 320 190)'); } },
     [['電容存了電，電壓不會馬上不見。', 'a'], ['電感像飛輪，電流不會馬上停。', 'b'], ['電阻沒有記憶。所以<b>狀態變數 = 電容電壓、電感電流</b>。', 'c']]);
 
   const CK = (k, lab) => pm(70, 150, 70, 275, 'v_s', { c: 'y', k, lx: -24, a: 'end' }) + g(k, el('l', 70, 150, 235, 150, '0.5 H', { c: 'c' }) + wire('M235 150 H345 M70 275 H345') + el('r', 235, 150, 235, 275, '1 Ω', { lx: -52, a: 'end' }) + el('c', 345, 150, 345, 275, '0.25 F', { c: 'y', lx: 2 })) + (lab || '');
@@ -65,7 +65,7 @@
   const a11 = { x: 60, y: 130, w: 235, h: 140, X: [0, 4], Y: [-.6, 2.1] }, A11 = Ax(a11), b11 = { x: 395, y: 130, w: 190, h: 140, X: [-.4, 2], Y: [-.6, 2.1] }, B11 = Ax(b11), R11 = [S0, S1, S2];
   const s11 = V('看狀態怎麼走', 'STATE TRAJECTORY', {
     svg: g('a', axis(a11, { yl: 'v 黃　i 青' }) + run('v', 'y') + run('i', 'c')) + g('b', axis(b11, { xl: 'v', yl: 'i' }) + P('tr', 'lr') + dot('td', 'dr', 6)) + g('c', '<circle class="ly" r="9" cx="' + B11.px(1) + '" cy="' + B11.py(1) + '"/>'),
-    p0: {}, live: (q, p, t, j) => { const S = j < 2 ? S0 : R11[Math.floor(t / 4.2) % 3], v = S(0), i = S(1), u = (t % 4.2) / 3.4, U = clamp(u, 0, 1), z = Math.max(.02, 4 * U); go(q, 'v', A11, v, 0, 4, U); go(q, 'i', A11, i, 0, 4, U); let d = ''; for (let k = 0; k <= 150; k++) { const x = z * k / 150; d += (k ? 'L' : 'M') + B11.px(v(x)).toFixed(1) + ' ' + B11.py(i(x)).toFixed(1); } q.d('tr', d); q.dot('td', B11.px(v(z)), B11.py(i(z))); } },
+    p0: {}, end: j => j < 2 ? 3.6 : 12.1, live: (q, p, t, j) => { const S = j < 2 ? S0 : R11[Math.floor(t / 4.2) % 3], v = S(0), i = S(1), u = (t % 4.2) / 3.4, U = clamp(u, 0, 1), z = Math.max(.02, 4 * U); go(q, 'v', A11, v, 0, 4, U); go(q, 'i', A11, i, 0, 4, U); let d = ''; for (let k = 0; k <= 150; k++) { const x = z * k / 150; d += (k ? 'L' : 'M') + B11.px(v(x)).toFixed(1) + ' ' + B11.py(i(x)).toFixed(1); } q.d('tr', d); q.dot('td', B11.px(v(z)), B11.py(i(z))); } },
     [['接上電源，兩個狀態一起變。', 'a'], ['換個看法：把 (v, i) 當成地圖上的一個點，看它<b>走過的路</b>。', 'b'], ['從不同的地方出發，最後都走到同一點。', 'c']]);
 
   const s12 = V('從表格算 H(s)', 'FROM STATES TO H(s)', {

@@ -34,7 +34,7 @@
   const cell = i => ({ x: 45 + i * 195, y: 125, w: 150, h: 60, X: [0, 2 * PI], Y: [-1.2, 1.2] }), C4 = [0, 1, 2].map(i => Ax(cell(i)));
   const s4 = V('像打果汁的配方', 'THE RECIPE', {
     svg: ['1（一直平的）', 'cos 家族', 'sin 家族'].map((n, i) => g('c' + i, axis(cell(i), { xl: ' ' }) + run('w' + i, 'c') + tx(120 + i * 195, 212, n, 'tc', 14.5)) + tx(120 + i * 195, 244, ['放 a_0', '各放 a_n', '各放 b_n'][i], 'tr', 18, 'd')).join('') + tx(320, 288, 'f(t) = a_0 + Σ a_n cos nω_0t + Σ b_n sin nω_0t', 't', 18, 'e'),
-    p0: {}, live: (q, p, t) => { const u = sweep(t, 2.6, .7), k = 1 + Math.floor(t / 3.3) % 3; [() => .7, x => cos(k * x), x => sin(k * x)].forEach((f, i) => go(q, 'w' + i, C4[i], f, 0, 2 * PI, u)); } },
+    p0: {}, end: 9.2, live: (q, p, t) => { const u = Math.min(1, (t % 3.3) / 2.6), k = 1 + Math.floor(t / 3.3) % 3; [() => .7, x => cos(k * x), x => sin(k * x)].forEach((f, i) => go(q, 'w' + i, C4[i], f, 0, 2 * PI, u)); } },
     [['把 f(t) 想成一杯果汁，原料只有三種。', 'c0 c1 c2'], ['cos 和 sin 各有一整個家族：1 倍快、2 倍快、3 倍快……'], ['每種放多少，就是<b>係數</b> a_0、a_n、b_n。', 'd'], ['這條就是<b>傅立葉級數</b>。', 'e'], ['題目永遠只問一件事：<b>這三個係數是多少</b>。']]);
 
   /* 5 名字 */
@@ -47,7 +47,7 @@
   /* 6 影子 */
   const s6 = V('怎麼知道要放多少？', 'MEASURE IT', {
     svg: g('a', '<path class="lc" d="M150 200 H330 M240 290 V110" style="stroke-width:1.8"/>' + tx(340, 205, 'x', 'tc', 15, null, 'start') + tx(250, 115, 'y', 'tc', 15, null, 'start')) + g('b', P('sx', 'lr', ' style="stroke-width:7"') + P('dx', 'li dl')) + g('c', P('sy', 'lr', ' style="stroke-width:7"') + P('dy', 'li dl')) + g('a', arr('v', 'y', 4)) + num('nx', 400, 165, 'tr', 17, 'start') + num('ny', 400, 200, 'tr', 17, 'start'),
-    p0: {}, live: (q, p, t, j) => { const a = .75 + .6 * sin(t * .9), x = 240 + 88 * cos(a), y = 200 - 88 * sin(a), s = v => v.toFixed(1); q.arr('v', 240, 200, x, y); q.d('sx', 'M240 200H' + s(x)); q.d('dx', 'M' + s(x) + ' ' + s(y) + 'V200'); q.d('sy', 'M240 200V' + s(y)); q.d('dy', 'M' + s(x) + ' ' + s(y) + 'H240'); q.txt('nx', j ? 'x 方向：' + fx(cos(a), 2) : ''); q.txt('ny', j > 1 ? 'y 方向：' + fx(sin(a), 2) : ''); } },
+    p0: {}, end: 6.98, live: (q, p, t, j) => { const a = .75 + .6 * sin(t * .9), x = 240 + 88 * cos(a), y = 200 - 88 * sin(a), s = v => v.toFixed(1); q.arr('v', 240, 200, x, y); q.d('sx', 'M240 200H' + s(x)); q.d('dx', 'M' + s(x) + ' ' + s(y) + 'V200'); q.d('sy', 'M240 200V' + s(y)); q.d('dy', 'M' + s(x) + ' ' + s(y) + 'H240'); q.txt('nx', j ? 'x 方向：' + fx(cos(a), 2) : ''); q.txt('ny', j > 1 ? 'y 方向：' + fx(sin(a), 2) : ''); } },
     [['先看簡單的：一支黃色箭頭，問它 x、y 方向各有多少。', 'a'], ['往下照光，影子就是「<b>x 方向有多少</b>」。', 'b'], ['往旁邊照，就是「<b>y 方向有多少</b>」。', 'c'], ['f(t) 也一樣：對每個 sin、cos <b>照一次影子</b>，就知道要放多少。']]);
 
   /* 7 正交 */
@@ -82,11 +82,11 @@
   const c11 = { x: 385, y: 135, w: 205, h: 130, X: [0, 6.6], Y: [-1.3, 2.3] }, A11 = Ax(c11), turn = (t, d) => { const n = Math.floor(t / d) % 6, u = ease((t % d) / (d * .55)); return [n, u]; };
   const s11 = V('每題都會卡：cos nπ', 'COS N PI', {
     svg: g('a', '<circle class="disc" cx="180" cy="195" r="72"/><path class="ln2" d="M85 195 H275 M180 108 V282"/>' + P('sh', 'lr', ' style="stroke-width:7"') + arr('v', 'c', 4)) + num('n', 180, 302, 't', 16) + g('b', axis(c11, { xt: [1, 2, 3, 4, 5, 6].map(n => [n]), yt: [[1], [-1, '−1']], xl: ' ' }) + P('st', 'lr', ' style="stroke-width:5"') + num('l', 490, 125, 'tr', 16)),
-    p0: { m: 0 }, live: (q, p, t, j) => { const [n, u] = turn(t, 1.25), a = PI * (n + u), v = k => k % 2 ? -1 : 1; q.arr('v', 180, 195, 180 + 72 * cos(a), 195 - 72 * sin(a)); q.d('sh', 'M180 195H' + (180 + 72 * cos(a)).toFixed(1)); q.txt('n', 'n = ' + (n + 1) + '：' + (u > .97 ? 'cos nπ = ' + (n % 2 ? '1' : '−1') : '⋯')); const r = []; for (let k = 1; k <= 6; k++) r.push([k, mix(v(k), 1 - v(k), p.m) * (k <= n || j > 2 ? 1 : k === n + 1 ? u : 0)]); q.d('st', stems(A11, r)); q.txt('l', p.m > .5 ? '1 − cos nπ' : 'cos nπ'); } },
+    p0: { m: 0 }, end: 4.95, live: (q, p, t, j) => { const [n, u] = turn(t, 1.25), a = PI * (n + u), v = k => k % 2 ? -1 : 1; q.arr('v', 180, 195, 180 + 72 * cos(a), 195 - 72 * sin(a)); q.d('sh', 'M180 195H' + (180 + 72 * cos(a)).toFixed(1)); q.txt('n', 'n = ' + (n + 1) + '：' + (u > .97 ? 'cos nπ = ' + (n % 2 ? '1' : '−1') : '⋯')); const r = []; for (let k = 1; k <= 6; k++) r.push([k, mix(v(k), 1 - v(k), p.m) * (k <= n || j > 2 ? 1 : k === n + 1 ? u : 0)]); q.d('st', stems(A11, r)); q.txt('l', p.m > .5 ? '1 − cos nπ' : 'cos nπ'); } },
     [['算到最後幾乎每題都有 cos nπ。它只是<b>轉 n 個半圈</b>。', 'a'], ['奇數個半圈，停在左邊：<b>-1</b>。偶數個，回到右邊：<b>+1</b>。'], ['一根一根排出來，就是上下上下。', 'b'], ['最常出現的是 1 - cos nπ：奇數是 <b>2</b>，偶數是 <b>0</b>。', '', '', { p: { m: 1 } }], ['<b>偶數項就是這樣不見的</b>，只剩 1、3、5。']]);
   const s12 = V('另一個：sin(nπ/2)', 'SIN N PI OVER 2', {
     svg: g('a', '<circle class="disc" cx="180" cy="195" r="72"/><path class="ln2" d="M85 195 H275 M180 108 V282"/>' + P('sh', 'lr', ' style="stroke-width:7"') + arr('v', 'c', 4)) + num('n', 180, 302, 't', 16) + g('b', axis(Object.assign({}, c11, { X: [0, 6.6], Y: [-1.4, 1.4] }), { xt: [1, 2, 3, 4, 5, 6].map(n => [n]), yt: [[1], [-1, '−1']], xl: ' ' }) + P('st', 'lr', ' style="stroke-width:5"') + tx(490, 125, 'sin(nπ/2)', 'tr', 16)),
-    p0: {}, live: (q, p, t, j) => { const B = Ax(Object.assign({}, c11, { Y: [-1.4, 1.4] })), [n, u] = turn(t, 1.25), a = PI / 2 * (n + u), v = k => [0, 1, 0, -1][k % 4], y = 195 - 72 * sin(a); q.arr('v', 180, 195, 180 + 72 * cos(a), y); q.d('sh', 'M180 195V' + y.toFixed(1)); q.txt('n', 'n = ' + (n + 1) + '：' + (u > .97 ? '高度 = ' + fx(v(n + 1), 0) : '⋯')); const r = []; for (let k = 1; k <= 6; k++) r.push([k, v(k) * (k <= n || j > 3 ? 1 : k === n + 1 ? u : 0)]); q.d('st', stems(B, r)); } },
+    p0: {}, end: 4.95, live: (q, p, t, j) => { const B = Ax(Object.assign({}, c11, { Y: [-1.4, 1.4] })), [n, u] = turn(t, 1.25), a = PI / 2 * (n + u), v = k => [0, 1, 0, -1][k % 4], y = 195 - 72 * sin(a); q.arr('v', 180, 195, 180 + 72 * cos(a), y); q.d('sh', 'M180 195V' + y.toFixed(1)); q.txt('n', 'n = ' + (n + 1) + '：' + (u > .97 ? '高度 = ' + fx(v(n + 1), 0) : '⋯')); const r = []; for (let k = 1; k <= 6; k++) r.push([k, v(k) * (k <= n || j > 3 ? 1 : k === n + 1 ? u : 0)]); q.d('st', stems(B, r)); } },
     [['這個每次只轉 <b>90°</b>，看高度。', 'a'], ['n = 1、5、9：在頂端，<b>+1</b>。', 'b'], ['n = 3、7、11：在底端，<b>-1</b>。'], ['n 是偶數：躺平，高度 <b>0</b>。'], ['所以奇數項是<b>一正一負輪流</b>。']]);
 
   /* 13 奇偶 */
@@ -95,7 +95,7 @@
   const ev = pair(A13, cos, 'e'), od = pair(B13, sin, 'o'), pS = n => P(n + 'j', 'li dl') + P(n, 'lc') + dot(n + 'l', 'dr') + dot(n + 'r', 'dr');
   const s13 = V('偷懶大法：看左右', 'EVEN AND ODD', {
     svg: g('a', axis(a13) + pS('e') + tx(160, 252, '偶函數：像照鏡子', 't', 15)) + g('b', axis(b13) + pS('o') + tx(470, 252, '奇函數：左右差負號', 't', 15)) + tx(160, 287, 'b_n = 0', 'tr', 19, 'c') + tx(470, 287, 'a_0 = a_n = 0', 'tr', 19, 'd'),
-    p0: {}, live: (q, p, t) => { ev(q, t); od(q, t); } },
+    p0: {}, end: 2.95, live: (q, p, t) => { ev(q, t); od(q, t); } },
     [['看兩個紅點：左右永遠<b>一樣高</b>。這叫偶函數，cos 就是。', 'a'], ['這邊一個高、一個就低，<b>差一個負號</b>。叫奇函數，sin 就是。', 'b'], ['f(t) 是偶的，配方裡就只有偶的原料：<b>b_n 直接寫 0</b>。', 'c'], ['f(t) 是奇的，<b>a_0、a_n 直接寫 0</b>。少算兩個！', 'd'], ['拿到題目<b>第一件事就是看左右</b>，再動筆。']]);
 
   /* 14 一半 */

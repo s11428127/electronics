@@ -23,7 +23,7 @@
   const a2 = { x: 75, y: 120, w: 290, h: 155, X: [0, 3], Y: [0, 3] }, A2 = Ax(a2);
   const s2 = V('先複習：阻抗跟頻率有關', 'RECAP: IMPEDANCE', {
     svg: g('a', axis(a2, { xl: 'ω', yl: '阻抗大小' }) + P('r', 'ly') + dot('dr', 'dy', 5) + tx(430, 145, 'R：不變', 'ty', 16, null, 'start')) + g('b', P('l', 'lc') + dot('dl', 'dc', 5) + tx(430, 185, 'ωL：越來越大', 'tc', 16, null, 'start')) + g('c', P('c', 'lr') + dot('dc', 'dr', 5) + tx(430, 225, '1/ωC：越來越小', 'tr', 16, null, 'start')) + g('a', P('v', 'li dl') + num('w', 500, 275, 't', 15)),
-    p0: {}, live: (q, p, t) => { const u = 1.5 + 1.1 * sin(t * .9); q.d('r', A2.ln(() => 1.4, 0, 2.95, 2)); q.d('l', A2.ln(x => x, 0, 2.95, 2)); q.d('c', A2.ln(x => 1 / Math.max(.05, x), .34, 2.95)); q.dot('dr', A2.px(u), A2.py(1.4)); q.dot('dl', A2.px(u), A2.py(u)); q.dot('dc', A2.px(u), A2.py(1 / u)); q.d('v', 'M' + A2.px(u).toFixed(1) + ' 125V275'); q.txt('w', u > 1.5 ? '頻率高' : '頻率低'); } },
+    p0: {}, end: 5.24, live: (q, p, t) => { const u = 1.5 + 1.1 * sin(t * .9); q.d('r', A2.ln(() => 1.4, 0, 2.95, 2)); q.d('l', A2.ln(x => x, 0, 2.95, 2)); q.d('c', A2.ln(x => 1 / Math.max(.05, x), .34, 2.95)); q.dot('dr', A2.px(u), A2.py(1.4)); q.dot('dl', A2.px(u), A2.py(u)); q.dot('dc', A2.px(u), A2.py(1 / u)); q.d('v', 'M' + A2.px(u).toFixed(1) + ' 125V275'); q.txt('w', u > 1.5 ? '頻率高' : '頻率低'); } },
     [['CH9 學過：每個元件都有一個阻抗。電阻不管頻率。', 'a'], ['電感的阻抗 ωL：頻率越高越大。', 'b'], ['電容的阻抗 1/ωC：頻率越高越<b>小</b>。', 'c'], ['所以同一個電路，換頻率就等於<b>換了元件值</b>。', '']]);
 
   /* 3 */
@@ -36,7 +36,7 @@
   /* 4 */
   const s4 = V('轉移函數 H(ω)', 'TRANSFER FUNCTION', {
     svg: g('a', wire('M185 190 H250 M390 190 H455') + flow('f1', [[185, 190], [250, 190]], 3, 'y', 4) + flow('f2', [[390, 190], [455, 190]], 3, 'r', 4) + box(250, 155, 140, 70, 'H(ω)', null, 'c', 22) + '<circle class="ln2" cx="110" cy="190" r="62"/><circle class="ln2" cx="530" cy="190" r="62"/>' + arr('x', 'y', 4.5) + arr('y', 'r', 4.5) + tx(110, 276, '輸入 X', 'ty', 15) + tx(530, 276, '輸出 Y', 'tr', 15)) + g('b', tx(320, 262, 'H(ω) = Y / X', 'tr', 19)) + g('c', P('gh', 'ly dl') + num('m', 320, 292, 't', 14.5)),
-    p0: {}, live: (q, p, t) => { const u = 1.05 + .85 * sin(t * .5), m = lo(u), f = Math.atan(u), a = t * 1.6, c = (x, r, b) => [x + r * cos(b), 190 - r * sin(b)]; q.arr('x', 110, 190, ...c(110, 58, a)); q.arr('y', 530, 190, ...c(530, 58 * m, a - f)); const e = c(530, 58, a); q.d('gh', 'M530 190L' + e[0].toFixed(1) + ' ' + e[1].toFixed(1)); q.txt('m', '變 ' + fx(m, 2) + ' 倍，慢 ' + Math.round(f * DEG) + '°'); q.flow('f1', t * 30); q.flow('f2', t * 30); } },
+    p0: {}, end: 6.98, live: (q, p, t) => { const u = 1.05 + .85 * sin(t * .9), m = lo(u), f = Math.atan(u), a = t * 1.6, c = (x, r, b) => [x + r * cos(b), 190 - r * sin(b)]; q.arr('x', 110, 190, ...c(110, 58, a)); q.arr('y', 530, 190, ...c(530, 58 * m, a - f)); const e = c(530, 58, a); q.d('gh', 'M530 190L' + e[0].toFixed(1) + ' ' + e[1].toFixed(1)); q.txt('m', '變 ' + fx(m, 2) + ' 倍，慢 ' + Math.round(f * DEG) + '°'); q.flow('f1', t * 30); q.flow('f2', t * 30); } },
     [['把電路看成一個黑盒子：左邊進一個相量，右邊出來一個相量。', 'a'], ['<b>轉移函數</b> H(ω) = 輸出 ÷ 輸入（初始條件為零）。', 'b'], ['每一個頻率，它都告訴你：<b>變幾倍、轉幾度</b>。', 'c']]);
 
   /* 5 */
@@ -55,7 +55,7 @@
   /* 7 */
   const s7 = V('大小與相位', 'MAGNITUDE AND PHASE', {
     svg: g('a', '<path class="ln" style="stroke-width:1.3" d="M60 265 H300 M80 280 V118"/>' + P('up', 'lr') + P('ba', 'ly', ' style="stroke-width:4"') + arr('z', 'c', 4.5) + tx(125, 285, '1', 'ty', 16) + num('h', 180, 0, 'tr', 15, 'start') + num('u', 255, 125, 't', 15)) + g('c', P('an', 'li') + num('dg', 255, 148, 't', 15)) + card([['ω₀ = 1/RC', 'tc', 16.5], ['H = 1/(1 + jω/ω₀)', 't', 16], ['|H| = 1/√(1 + (ω/ω₀)^2)', 'tr', 16], ['φ = -tan^{-1}(ω/ω₀)', 'tr', 16]], { x: 345, y: 122, w: 270, lh: 38, p: 'q' }),
-    p0: {}, live: (q, p, t) => { const u = .85 + .7 * sin(t * .9), S = 90, y = 265 - S * u, a = Math.atan(u); q.arr('z', 80, 265, 80 + S, y); q.d('ba', 'M80 265H170'); q.d('up', 'M170 265V' + y.toFixed(1)); q.m.h.setAttribute('y', Math.min(255, (265 + y) / 2 + 5).toFixed(1)); q.m.h.style.textAnchor = 'start'; q.txt('h', 'ω/ω₀'); q.txt('u', '|H| = 1/' + fx(sq(1 + u * u), 2)); q.d('an', 'M112 265A32 32 0 0 0 ' + (80 + 32 * cos(a)).toFixed(1) + ' ' + (265 - 32 * sin(a)).toFixed(1)); q.txt('dg', '角度 ' + Math.round(a * DEG) + '°'); } },
+    p0: {}, end: 6.98, live: (q, p, t) => { const u = .85 + .7 * sin(t * .9), S = 90, y = 265 - S * u, a = Math.atan(u); q.arr('z', 80, 265, 80 + S, y); q.d('ba', 'M80 265H170'); q.d('up', 'M170 265V' + y.toFixed(1)); q.m.h.setAttribute('y', Math.min(255, (265 + y) / 2 + 5).toFixed(1)); q.m.h.style.textAnchor = 'start'; q.txt('h', 'ω/ω₀'); q.txt('u', '|H| = 1/' + fx(sq(1 + u * u), 2)); q.d('an', 'M112 265A32 32 0 0 0 ' + (80 + 32 * cos(a)).toFixed(1) + ' ' + (265 - 32 * sin(a)).toFixed(1)); q.txt('dg', '角度 ' + Math.round(a * DEG) + '°'); } },
     [['把 RC 寫成一個特別的頻率 ω₀ = 1/RC。左邊青色箭頭就是<b>分母</b>。', 'a cc q1 q2'], ['頻率越高，箭頭越長。H 的大小 = 1 ÷ 箭頭長，所以越來越小。', 'q3'], ['相位 = 負的箭頭角度。', 'c q4']]);
 
   /* 8 */
@@ -97,13 +97,13 @@
   /* 13 */
   const s13 = V('貝爾與分貝', 'BEL AND DECIBEL', {
     svg: g('a', '<path class="ln" style="stroke-width:1.4" d="M70 270 H290"/>' + P('b1', 'fy', ' style="fill-opacity:.7"') + P('b2', 'fr', ' style="fill-opacity:.75"') + tx(125, 292, 'P_1', 'ty', 16) + tx(235, 292, 'P_2', 'tr', 16) + num('r', 180, 118, 't', 16)) + g('b', num('d', 480, 262, 'tr', 24)) + card([['貝爾 = log(P_2/P_1)', 't', 16], ['分貝 = 10 log(P_2/P_1)', 'tr', 17]], { x: 350, y: 128, w: 260, lh: 42, p: 'q' }),
-    p0: { x: .6, z: 0 }, k: 1.8, live: (q, p, t) => { const x = p.x + (p.z ? 0 : .3 * sin(t * 1.2)), r = pw(x) * (1 + (p.z ? .0 : 0)), h = 30; q.d('b1', rect(95, 270, 60, h * 1)); q.d('b2', rect(205, 270, 60, Math.min(140, h * r) * (1 + .012 * sin(t * 5)))); q.txt('r', 'P₂ = ' + fx(r, r < 1 ? 2 : 1) + ' × P₁'); const d = 10 * x; q.txt('d', (d > .05 ? '+' : '') + fx(d, Math.abs(d) < 9.5 ? 1 : 0) + ' dB'); } },
+    p0: { x: .6, z: 0 }, k: 1.8, end: 5.24, live: (q, p, t) => { const x = p.x + (p.z ? 0 : .3 * sin(t * 1.2)), r = pw(x) * (1 + (p.z ? .0 : 0)), h = 30; q.d('b1', rect(95, 270, 60, h * 1)); q.d('b2', rect(205, 270, 60, Math.min(140, h * r) * (1 + .012 * sin(t * 5)))); q.txt('r', 'P₂ = ' + fx(r, r < 1 ? 2 : 1) + ' × P₁'); const d = 10 * x; q.txt('d', (d > .05 ? '+' : '') + fx(d, Math.abs(d) < 9.5 ? 1 : 0) + ' dB'); } },
     [['最早的單位叫<b>貝爾</b>（紀念發明電話的貝爾），比兩個功率的大小。', 'a cc q1'], ['貝爾太大，常用十分之一：<b>分貝</b> dB。', 'b q2'], ['功率變 2 倍 ≈ <b>+3 dB</b>。', '', '', { p: { x: .30103, z: 1 } }], ['變一半 ≈ <b>−3 dB</b>：倒過來，就是加個負號。', '', '', { p: { x: -.30103 } }]]);
 
   /* 14 */
   const s14 = V('電壓、電流用 20', 'WHY 20 FOR VOLTAGE', {
     svg: g('a', P('sq', 'fr', ' style="fill-opacity:.45"') + P('gr', 'ln2') + P('sd', 'ly', ' style="stroke-width:5"') + num('v', 0, 292, 'ty', 16) + num('ar', 245, 150, 'tr', 16, 'start') + tx(75, 118, '面積 = 功率', 'tr', 14.5, null, 'start')) + card([['P = V^2/R', 't', 17], ['10 log(V_2/V_1)^2', 't', 16], ['= 20 log(V_2/V_1)', 'tr', 17.5], ['功率 × 10，電壓電流 × 20', 'tr', 15]], { x: 350, y: 122, w: 265, lh: 38, p: 'q' }),
-    p0: {}, live: (q, p, t) => { const c = (t % 5), v = c < 1 ? 1 : c < 2 ? 1 + (c - 1) : c < 3.4 ? 2 : c < 4.4 ? 2 + (c - 3.4) : 3, S = 46, w = S * v; q.d('sq', rect(75, 272, w, w)); let d = ''; for (let i = 0; i <= Math.floor(v + .01); i++) d += 'M' + (75 + S * i) + ' 272v' + (-w).toFixed(1) + 'M75 ' + (272 - S * i) + 'h' + w.toFixed(1); q.d('gr', d); q.d('sd', 'M75 272H' + (75 + w).toFixed(1)); q.m.v.setAttribute('x', (75 + w / 2).toFixed(1)); q.txt('v', '電壓 × ' + fx(v)); q.m.ar.style.textAnchor = 'start'; q.txt('ar', '功率 × ' + fx(v * v)); } },
+    p0: {}, end: 4.9, live: (q, p, t) => { const c = (t % 5), v = c < 1 ? 1 : c < 2 ? 1 + (c - 1) : c < 3.4 ? 2 : c < 4.4 ? 2 + (c - 3.4) : 3, S = 46, w = S * v; q.d('sq', rect(75, 272, w, w)); let d = ''; for (let i = 0; i <= Math.floor(v + .01); i++) d += 'M' + (75 + S * i) + ' 272v' + (-w).toFixed(1) + 'M75 ' + (272 - S * i) + 'h' + w.toFixed(1); q.d('gr', d); q.d('sd', 'M75 272H' + (75 + w).toFixed(1)); q.m.v.setAttribute('x', (75 + w / 2).toFixed(1)); q.txt('v', '電壓 × ' + fx(v)); q.m.ar.style.textAnchor = 'start'; q.txt('ar', '功率 × ' + fx(v * v)); } },
     [['功率跟電壓的<b>平方</b>成正比。電壓 2 倍，功率 4 倍。', 'a cc q1'], ['平方提到 log 外面變成 2 倍，10 就變 <b>20</b>。', 'q2 q3'], ['記：功率比 × 10、電壓或電流比 × 20。', 'q4'], ['分貝是「同一種量」的比，所以用在電壓增益、電流增益。', '']]);
 
   /* 15 */

@@ -18,13 +18,13 @@
   const C2 = [180, 200], R2 = 78;
   const s2 = V('一支箭頭，帶兩個資訊', "EULER'S FORMULA", {
     svg: g('a', '<circle class="disc" cx="180" cy="200" r="78"/><path class="ln2" d="M80 200 H285 M180 105 V295"/>') + g('b', P('x', 'lr', ' style="stroke-width:6"') + P('y', 'lr', ' style="stroke-width:6;stroke-dasharray:9 7"')) + g('a', arr('v', 'c', 4)) + tx(440, 140, 'e^{jθ}', 'tc', 28, 'a') + tx(440, 185, '= cos θ + j sin θ', 't', 20, 'b') + g('b', num('c', 440, 225, 'tr', 16) + num('s', 440, 252, 'tr', 16)),
-    p0: {}, live: (q, p, t) => { const a = .9 * t, x = 180 + R2 * cos(a), y = 200 - R2 * sin(a); q.arr('v', 180, 200, x, y); q.d('x', 'M180 200H' + s1f(x)); q.d('y', 'M' + s1f(x) + ' 200V' + s1f(y)); q.txt('c', '橫的 cos θ = ' + fx(cos(a), 2)); q.txt('s', '直的 sin θ = ' + fx(sin(a), 2)); } },
+    p0: {}, end: 7.76, live: (q, p, t) => { const a = .9 * t, x = 180 + R2 * cos(a), y = 200 - R2 * sin(a); q.arr('v', 180, 200, x, y); q.d('x', 'M180 200H' + s1f(x)); q.d('y', 'M' + s1f(x) + ' 200V' + s1f(y)); q.txt('c', '橫的 cos θ = ' + fx(cos(a), 2)); q.txt('s', '直的 sin θ = ' + fx(sin(a), 2)); } },
     [['期中用過的<b>尤拉公式</b>：e^{jθ} 就是一支轉圈的箭頭。', 'a'], ['它的橫向是 cos，縱向是 sin。', 'b'], ['<b>一支箭頭，一次帶兩個</b>。這就是合成一張的關鍵。'], ['j 只是記號，意思是「這份是直的」。']]);
 
   /* 3 兩支 */
   const s3 = V('一支正轉、一支倒轉', 'TWO SPINS MAKE A COSINE', {
     svg: g('a', '<circle class="disc" cx="190" cy="200" r="58"/><path class="ln2" d="M55 200 H325"/>' + arr('u', 'c', 3)) + g('b', arr('v', 'c', 3)) + g('c', P('ds', 'li dl') + arr('z', 'y', 5)) + tx(465, 150, 'e^{jωt}：正轉', 'tc', 17, 'a') + tx(465, 185, 'e^{-jωt}：倒轉', 'tc', 17, 'b') + tx(465, 225, '相加 = 2 cos ωt', 'ty', 18, 'c') + tx(465, 268, '倒轉 = 負的頻率', 't', 16, 'd'),
-    p0: {}, live: (q, p, t) => { const a = 1.5 * t, x = 58 * cos(a), y = 58 * sin(a); q.arr('u', 190, 200, 190 + x, 200 - y); q.arr('v', 190, 200, 190 + x, 200 + y); q.arr('z', 190, 200, 190 + 2 * x, 200); q.d('ds', 'M' + s1f(190 + x) + ' ' + s1f(200 - y) + 'L' + s1f(190 + 2 * x) + ' 200L' + s1f(190 + x) + ' ' + s1f(200 + y)); } },
+    p0: {}, end: 4.59, live: (q, p, t) => { const a = 1.5 * t, x = 58 * cos(a), y = 58 * sin(a); q.arr('u', 190, 200, 190 + x, 200 - y); q.arr('v', 190, 200, 190 + x, 200 + y); q.arr('z', 190, 200, 190 + 2 * x, 200); q.d('ds', 'M' + s1f(190 + x) + ' ' + s1f(200 - y) + 'L' + s1f(190 + 2 * x) + ' 200L' + s1f(190 + x) + ' ' + s1f(200 + y)); } },
     [['箭頭可以正著轉。', 'a'], ['也可以倒著轉，次方多一個負號。', 'b'], ['兩支加起來：上下抵消，只剩左右晃，就是 <b>cos</b>。', 'c'], ['所以等一下 ω 會從 <b>-∞</b> 開始：負的就是倒著轉。', 'd']]);
 
   /* 4 step1 */
@@ -60,7 +60,7 @@
   const O8 = [80, 135], K8 = 210;
   const s8 = V('兩張配方和一張配方的橋', 'THE BRIDGE', {
     svg: g('a', '<path class="ln2" d="M70 135 H315 M80 112 V292"/>' + tx(322, 140, '實', 'ts', 13) + tx(66, 292, '虛', 'ts', 13) + P('tr', 'lr thin')) + g('b', P('x', 'lr', ' style="stroke-width:6"')) + g('c', P('y', 'lr', ' style="stroke-width:6;stroke-dasharray:9 7"')) + g('a', arr('F', 'r', 4)) + tx(470, 140, 'F(ω) = πA(ω) - jπB(ω)', 'tr', 19, 'a') + g('b', tx(470, 190, 'A = 實部 ÷ π', 't', 18) + num('a', 470, 214, 'tr', 14)) + g('c', tx(470, 254, 'B = -虛部 ÷ π', 't', 18) + num('n', 470, 278, 'tr', 14)),
-    p0: {}, live: (q, p, t) => { const w = 1.6 - 1.55 * cos(t * .6), d = 1 + w * w, x = O8[0] + K8 / d, y = O8[1] + K8 * w / d; let s = ''; for (let i = 0; i <= 60; i++) { const k = .05 + 3.1 * i / 60, c = 1 + k * k; s += (i ? 'L' : 'M') + s1f(O8[0] + K8 / c) + ' ' + s1f(O8[1] + K8 * k / c); } q.d('tr', s); q.arr('F', O8[0], O8[1], x, y); q.d('x', 'M80 135H' + s1f(x)); q.d('y', 'M' + s1f(x) + ' 135V' + s1f(y)); q.txt('a', 'πA = ' + fx(1 / d, 2)); q.txt('n', 'πB = ' + fx(w / d, 2)); } },
+    p0: {}, end: 5.24, live: (q, p, t) => { const w = 1.6 - 1.55 * cos(t * .6), d = 1 + w * w, x = O8[0] + K8 / d, y = O8[1] + K8 * w / d; let s = ''; for (let i = 0; i <= 60; i++) { const k = .05 + 3.1 * i / 60, c = 1 + k * k; s += (i ? 'L' : 'M') + s1f(O8[0] + K8 / c) + ' ' + s1f(O8[1] + K8 * k / c); } q.d('tr', s); q.arr('F', O8[0], O8[1], x, y); q.d('x', 'M80 135H' + s1f(x)); q.d('y', 'M' + s1f(x) + ' 135V' + s1f(y)); q.txt('a', 'πA = ' + fx(1 / d, 2)); q.txt('n', 'πB = ' + fx(w / d, 2)); } },
     [['e^{-jωt} = cos ωt - j sin ωt，拆開就看到 A 和 B。', 'a'], ['<b>橫的影子</b>（沒有 j）是 A 的。', 'b'], ['<b>直的影子</b>（有 j）是 B 的，而且要<b>加負號</b>。', 'c'], ['所以算一邊就好，另一邊用換的。']]);
 
   /* 9 例題 12 */
@@ -123,7 +123,7 @@
   /* 17 */
   const s17 = V('最常掉的三個坑', 'COMMON MISTAKES', {
     svg: g('a', '<circle class="disc" cx="165" cy="200" r="62"/><path class="ln2" d="M75 200 H255 M165 112 V288"/>' + P('ds', 'li dl') + arr('u', 'c', 3) + arr('v', 'c', 3) + arr('z', 'r', 5)) + card([['sin θ = (e^{jθ} - e^{-jθ})/2j', 't', 17], ['1/j = -j，1/(-j) = j', 't', 17], ['1/2π 放在「拼回去」那條', 't', 16]], { x: 325, y: 135, w: 290, lh: 44, k: 'c', p: 'q' }),
-    p0: {}, live: (q, p, t) => { const a = 1.2 * t, x = 62 * cos(a), y = 62 * sin(a); q.arr('u', 165, 200, 165 + x, 200 - y); q.arr('v', 165, 200, 165 - x, 200 - y); q.arr('z', 165, 200, 165, 200 - 1.35 * y); q.d('ds', 'M' + s1f(165 + x) + ' ' + s1f(200 - y) + 'H' + s1f(165 - x)); } },
+    p0: {}, end: 5.99, live: (q, p, t) => { const a = 1.2 * t, x = 62 * cos(a), y = 62 * sin(a); q.arr('u', 165, 200, 165 + x, 200 - y); q.arr('v', 165, 200, 165 - x, 200 - y); q.arr('z', 165, 200, 165, 200 - 1.35 * y); q.d('ds', 'M' + s1f(165 + x) + ' ' + s1f(200 - y) + 'H' + s1f(165 - x)); } },
     [['正轉減倒轉，剩下<b>直的</b>。直的有 j，所以 sin 要除以 <b>2j</b>。', 'a c q1'], ['筆記 p.41 漏了那個 j，記得補。'], ['j 從下面搬上來會<b>變號</b>。', 'q2'], ['轉換本身前面沒有係數，反轉換才有 1/2π。', 'q3']]);
 
   /* 18 */

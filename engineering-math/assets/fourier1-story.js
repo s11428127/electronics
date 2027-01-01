@@ -53,20 +53,20 @@
   const a8 = { x: 60, y: 130, w: 290, h: 130, X: [0, 4], Y: [0, 1.2] }, A8 = Ax(a8), F8 = s => 1 / (s + 1);
   const s8 = V('反過來也成對', 'MIRROR PAIRS', {
     svg: g('a', axis(a8, { xl: 's', yl: 'F(s)' }) + P('c', 'lr') + P('tg', 'lc') + dot('d', 'dr', 6)) + num('s', 490, 135, 'tc', 16) + num('v', 490, 163, 'tr', 16) + card([['t 微分　⇔　乘 s', 't', 17], ['乘 -t　⇔　s 微分', 'tr', 18]], { x: 375, y: 190, w: 240, lh: 44, k: 'c', p: 'q' }),
-    p0: {}, live: (q, p, t, j) => { const s = 1.7 - 1.5 * cos(t * .7), m = -(F8(s) ** 2), L = .55; q.d('c', A8.ln(F8, 0, 4)); q.dot('d', A8.px(s), A8.py(F8(s))); q.d('tg', A8.pl([[s - L, F8(s) - m * L], [s + L, F8(s) + m * L]].map(z => [z[0], clamp(z[1], 0, 1.25)]))); q.txt('s', j > 1 ? '斜率 = ' + fx(m, 2) : ''); q.txt('v', j > 1 ? '乘 −t 的面積 = ' + fx(-integ(x => x * e(-(1 + s) * x), 0, 25, 600), 2) : ''); } },
+    p0: {}, end: 4.49, live: (q, p, t, j) => { const s = 1.7 - 1.5 * cos(t * .7), m = -(F8(s) ** 2), L = .55; q.d('c', A8.ln(F8, 0, 4)); q.dot('d', A8.px(s), A8.py(F8(s))); q.d('tg', A8.pl([[s - L, F8(s) - m * L], [s + L, F8(s) + m * L]].map(z => [z[0], clamp(z[1], 0, 1.25)]))); q.txt('s', j > 1 ? '斜率 = ' + fx(m, 2) : ''); q.txt('v', j > 1 ? '乘 −t 的面積 = ' + fx(-integ(x => x * e(-(1 + s) * x), 0, 25, 600), 2) : ''); } },
     [['紅線是 e^{-t} 翻過去的 F(s) = 1/(s + 1)。', 'a'], ['t 微分對到乘 s。那 <b>s 微分</b>（看紅線多斜）對到什麼？', 'c q1'], ['把 f(t) 先乘 -t 再量面積，數字<b>跟斜率一模一樣</b>。', 'q2'], ['所以對到<b>乘 -t</b>。像照鏡子，只多一個負號。']]);
 
   /* 9 除以 t */
   const s9 = V('除以 t：從 s 積到 ∞', 'DIVIDE BY T', {
     svg: g('a', axis(a8, { xl: 's', yl: 'F(s)' }) + P('ar', 'fr', ' style="fill-opacity:.45"') + P('c', 'lr') + P('ln', 'li dl') + dot('d', 'dr', 6)) + num('s', 490, 140, 'tc', 16) + num('v', 490, 168, 'tr', 16) + box(375, 200, 240, 60, 'ℒ( f/t ) = ∫_s^{∞} F(σ) dσ', 'b', 'r', 17),
-    p0: { s: 1, z: 0 }, k: 1.8, live: (q, p, t, j) => { const s = j > 1 ? 1.2 - .7 * cos(t * .8) : 1, F = x => 1 / (x + 1) ** 2, a = p.z > .5 ? 0 : s; q.d('c', A8.ln(F, 0, 4)); q.d('ar', A8.ar(F, a, a + (4 - a) * Math.max(.01, j > 1 ? 1 : sweep(t, 2.4, 1)))); q.d('ln', 'M' + r1(A8.px(s)) + ' 135V262'); q.dot('d', A8.px(s), A8.py(F(s))); q.txt('s', 's = ' + fx(s, 2)); q.txt('v', '面積 = ' + fx(1 / (a + 1), 2)); } },
+    p0: { s: 1, z: 0 }, k: 1.8, end: 3.93, live: (q, p, t, j) => { const s = j > 1 ? 1.2 - .7 * cos(t * .8) : 1, F = x => 1 / (x + 1) ** 2, a = p.z > .5 ? 0 : s; q.d('c', A8.ln(F, 0, 4)); q.d('ar', A8.ar(F, a, a + (4 - a) * Math.max(.01, j > 1 ? 1 : sweep(t, 2.4, 1)))); q.d('ln', 'M' + r1(A8.px(s)) + ' 135V262'); q.dot('d', A8.px(s), A8.py(F(s))); q.txt('s', 's = ' + fx(s, 2)); q.txt('v', '面積 = ' + fx(1 / (a + 1), 2)); } },
     [['另一對：t 積分是除以 s，那<b>除以 t</b> 呢？', 'a'], ['從 s 開始，往右把 F 的面積<b>全部加起來</b>。', 'b'], ['s 一動，面積就跟著變，所以答案還是 s 的函數。'], ['下限寫成 0，面積就固定不動，<b>s 不見了</b>。筆記這裡寫錯。', '', '', { p: { z: 1 } }], ['下限是 <b>s，不是 0</b>。', '', '', { p: { z: 0 } }]]);
 
   /* 10 鐘 */
   const a10 = { x: 330, y: 130, w: 255, h: 110, X: [0, 5], Y: [-1.1, 1.15] }, A10 = Ax(a10), H10 = x => e(-.8 * x) * cos(7 * x);
   const s10 = V('敲一下鐘', 'STRIKE THE BELL', {
     svg: g('a', '<g data-l="bell"><path class="ly" style="stroke-width:3" d="M150 130 C120 140 122 200 100 225 H200 C178 200 180 140 150 130Z"/><circle class="dy" cx="150" cy="234" r="8"/></g>') + g('b', '<g data-l="ham"><path class="li" style="stroke-width:5" d="M30 262 L82 190"/><rect class="di" x="70" y="170" width="34" height="20" rx="4" transform="rotate(-52 87 180)"/></g>') + g('c', axis(a10) + run('h', 'r')) + tx(460, 285, '脈衝響應 h(t)', 'tr', 18, 'd') + tx(110, 288, 'δ(t)：又短又用力', 'ty', 15, 'b'),
-    p0: {}, live: (q, p, t, j) => { const z = t % 4, sw = z < .25 ? -26 * (1 - z / .25) : -26 * ease((z - .5) / .9); q.tr('ham', 'rotate(' + r1(sw) + ' 30 262)'); const on = j && z > .25 ? z - .25 : 9; q.tr('bell', 'rotate(' + r1(7 * e(-1.1 * on) * sin(16 * on)) + ' 150 130)'); go(q, 'h', A10, H10, 0, 5, z > .25 ? Math.min(1, (z - .25) / 3) : 0, 260); } },
+    p0: {}, end: 3.9, live: (q, p, t, j) => { const z = t % 4, sw = z < .25 ? -26 * (1 - z / .25) : -26 * ease((z - .5) / .9); q.tr('ham', 'rotate(' + r1(sw) + ' 30 262)'); const on = j && z > .25 ? z - .25 : 9; q.tr('bell', 'rotate(' + r1(7 * e(-1.1 * on) * sin(16 * on)) + ' 150 130)'); go(q, 'h', A10, H10, 0, 5, z > .25 ? Math.min(1, (z - .25) / 3) : 0, 260); } },
     [['先用生活想：想知道一口鐘的聲音，怎麼辦？', 'a'], ['<b>敲它一下</b>。又短又用力，這叫脈衝 δ(t)。', 'b'], ['噹～～慢慢變小。這就是鐘的反應。', 'c'], ['名字叫<b>脈衝響應</b>，寫成 h(t)。', 'd']]);
 
   /* 11 擠扁 */

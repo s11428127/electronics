@@ -46,7 +46,7 @@
   const s4 = V('設計流程', 'DESIGN FLOW', {
     svg: box(60, 130, 160, 60, '① 目標 Q', '', 'y', 16) + g('a', box(260, 130, 160, 60, '② 算電阻', '', 'r', 16) + box(260, 220, 160, 60, '② 畫負載線驗證', '', 'c', 14)) +
       g('b', card([['飽和區？', 't', 14], ['擺幅夠嗎？', 't', 14], ['功率合理？', 't', 14]], { x: 460, y: 130, w: 150, lh: 38, k: 'k1', p: 'c' })) + dot('pt', 'dy', 6),
-    p0: {}, live: (q, p, t) => { const u = (t % 2) / 2; q.dot('pt', 220 + 40 * u, 160 + (u > .5 ? 0 : 0)); } },
+    p0: {}, end: 1.99, live: (q, p, t) => { const u = (t % 2) / 2; q.dot('pt', 220 + 40 * u, 160 + (u > .5 ? 0 : 0)); } },
     [['講義 3-110 的流程：先設定目標 Q。', ''], ['兩種走法：從 Q 算電阻；或給電路畫負載線驗證 Q。', 'a'], ['選 Q 要看：飽和區？擺幅夠？功率合理？', 'b k1 c1 c2 c3'], ['這一題 Q 已經點好，直接走「算電阻」。', '']]);
 
   /* ---- 5 讀圖 ---- */
@@ -98,7 +98,7 @@
   const cross = v => { let lo = 0, hi = 5; for (let i = 0; i < 50; i++) { const m = (lo + hi) / 2; (iD(v, m, K, VT) > ll(m) ? hi = m : lo = m); } return lo; };
   const s12 = V('很多候選點', 'CANDIDATES', {
     svg: ocSvg() + P('ld', 'lr') + VG.map((v, i) => dot('k' + i, 'dc', 5)).join('') + g('a', card([['截距只由 V_{DD}、R_D 決定', 't', 14], ['還不知道 Q 是哪一個', 'tr', 14]], { x: 400, y: 150, w: 220, lh: 44, k: 'k1', p: 'c' })),
-    p0: {}, live: (q, p, t) => { ocLive(q, 0); q.d('ld', OC.ln(ll, 0, 5)); VG.forEach((v, i) => { const x = cross(v), on = ((t * 1.2) | 0) % 4 === i; q.dot('k' + i, OC.px(x), OC.py(ll(x))); const e = q.m['k' + i]; if (e) e.setAttribute('r', on ? 7 : 4.5); }); } },
+    p0: {}, end: 3.3, live: (q, p, t) => { ocLive(q, 0); q.d('ld', OC.ln(ll, 0, 5)); VG.forEach((v, i) => { const x = cross(v), on = ((t * 1.2) | 0) % 4 === i; q.dot('k' + i, OC.px(x), OC.py(ll(x))); const e = q.m['k' + i]; if (e) e.setAttribute('r', on ? 7 : 4.5); }); } },
     [['這條線跟每一條曲線都交一點（青點輪流亮）。', ''], ['都是「候選點」：截距只由外在電路 V<sub>DD</sub>、R<sub>D</sub> 決定，還不知道 Q 是哪個。', 'a k1 c1 c2'], ['V<sub>GS</sub> 越大的曲線，交點越往左上。', ''], ['曲線是電晶體的規則，負載線是電路的規則：交點兩個都滿足。', '']]);
 
   /* ---- 13 V_GSQ 挑曲線 ---- */
@@ -110,7 +110,7 @@
   /* ---- 14 Q 放哪 ---- */
   const s14 = V('Q 放哪最好？', 'Q<sub>1</sub>、Q<sub>2</sub>、Q<sub>3</sub>', {
     svg: ocSvg() + P('ld', 'lr') + P('sw', 'ly', ' style="stroke-width:6;opacity:.45"') + dot('q', 'dy', 7) + num('qt', 515, 140, 'ty', 15) + num('qn', 515, 175, 't', 14),
-    p0: { v: 1.25 }, k: 1.6, live: (q, p, t) => { ocLive(q, 0); q.d('ld', OC.ln(ll, 0, 5)); const lo = 1.03, s = Math.min(p.v - lo, 5 - p.v), x = p.v + s * sin(2.4 * t); q.dot('q', OC.px(x), OC.py(ll(x))); q.d('sw', 'M' + OC.px(p.v - s).toFixed(1) + ' ' + OC.py(ll(p.v - s)).toFixed(1) + 'L' + OC.px(p.v + s).toFixed(1) + ' ' + OC.py(ll(p.v + s)).toFixed(1)); q.txt('qt', '能擺 ± ' + fx(s, 1) + ' V'); st(q, 'qn', p.v < 2 ? 'Q_1：貼轉態點' : p.v > 4 ? 'Q_3：貼 V_{DD}' : 'Q_2：中間'); } },
+    p0: { v: 1.25 }, k: 1.6, end: 5.24, live: (q, p, t) => { ocLive(q, 0); q.d('ld', OC.ln(ll, 0, 5)); const lo = 1.03, s = Math.min(p.v - lo, 5 - p.v), x = p.v + s * sin(2.4 * t); q.dot('q', OC.px(x), OC.py(ll(x))); q.d('sw', 'M' + OC.px(p.v - s).toFixed(1) + ' ' + OC.py(ll(p.v - s)).toFixed(1) + 'L' + OC.px(p.v + s).toFixed(1) + ' ' + OC.py(ll(p.v + s)).toFixed(1)); q.txt('qt', '能擺 ± ' + fx(s, 1) + ' V'); st(q, 'qn', p.v < 2 ? 'Q_1：貼轉態點' : p.v > 4 ? 'Q_3：貼 V_{DD}' : 'Q_2：中間'); } },
     [['甲班板書：同一條負載線上放三個 Q。Q<sub>1</sub> 貼轉態點，往左一擺就非飽和。', ''], ['Q<sub>3</sub> 貼 V<sub>DD</sub>，往右一擺就截止。', '', '', { p: { v: 4.6 } }], ['Q<sub>2</sub> 在中間：上下都能擺最大。這就是畫圖的好處：看得到能振多大。', '', '', { p: { v: 3 } }], ['最大擺幅：看 Q 離兩邊界限哪一邊比較近。', '', '', { p: { v: 2 } }], ['所以設計時 Q 盡量放中間。', '', '', { p: { v: 3 } }]]);
 
   /* ---- 15 參考：IC 偏壓 ---- */
@@ -127,7 +127,7 @@
   const s16 = V('反相器：輸入大、輸出小', 'VTC', {
     svg: axis(vt, { xl: 'v_I', yl: 'v_O', xt: [[1], [2.35, '2.35']], yt: [[5], [1.35, '1.35']] }) + P('cv', 'lr') + dot('pt', 'dy', 6.5) + P('pj', 'ly dl') +
       g('a', tx(VTC.px(.5), 140, '截止', 'tm', 12.5) + tx(VTC.px(1.7), 200, '飽和', 'tr', 12.5) + tx(VTC.px(3.8), 262, '非飽和', 'tm', 12.5)) + num('io', 520, 150, 't', 15) + g('b', box(420, 200, 200, 64, '只有中間斜坡能放大', '', 'r', 14)),
-    p0: {}, live: (q, p, t) => { q.d('cv', VTC.ln(vo, 0, 5, 160)); const x = 2.5 + 2.45 * sin(.9 * t), y = vo(x); q.dot('pt', VTC.px(x), VTC.py(y)); q.d('pj', 'M' + VTC.px(x).toFixed(1) + ' ' + VTC.py(0) + ' V' + VTC.py(y).toFixed(1) + ' H' + VTC.px(0)); st(q, 'io', 'v_I = ' + fx(x, 1) + ' → v_O = ' + fx(y, 2)); } },
+    p0: {}, end: 6.98, live: (q, p, t) => { q.d('cv', VTC.ln(vo, 0, 5, 160)); const x = 2.5 + 2.45 * sin(.9 * t), y = vo(x); q.dot('pt', VTC.px(x), VTC.py(y)); q.d('pj', 'M' + VTC.px(x).toFixed(1) + ' ' + VTC.py(0) + ' V' + VTC.py(y).toFixed(1) + ' H' + VTC.px(0)); st(q, 'io', 'v_I = ' + fx(x, 1) + ' → v_O = ' + fx(y, 2)); } },
     [['把輸入當橫軸、輸出當縱軸：這叫電壓轉移特性。', ''], ['左邊截止（輸出高）、中間飽和（斜坡）、右邊非飽和（輸出低）。', 'a'], ['飽和跟非飽和的交界：v<sub>I</sub> ≈ 2.35 V、v<sub>O</sub> ≈ 1.35 V。', ''], ['只有中間斜坡能放大：PART 9 從這裡接反相器與放大器。', 'b'], ['斜坡越陡，放大越多：這就是增益。', ''], ['反相器、放大器，都是這張圖。', '']]);
 
   /* ---- 16.5 陷阱 ---- */
@@ -140,7 +140,7 @@
   /* ---- 17 收尾 ---- */
   const s17 = V('恍然大悟：兩條路同一個答案', 'THE ANSWER', {
     svg: ocSvg() + P('ld', 'lr') + dot('q', 'dy', 7) + card([['Q → 電阻：', 't', 14], ['R_1 = 30K、R_2 = 20K、R_D = 20K', 'tr', 13.5], ['電阻 → 負載線 → V_{GSQ} 挑曲線 → Q', 't', 12.5], ['Q 放中間，擺幅最大', 'tm', 13]], { x: 395, y: 118, w: 225, lh: 40, k: 'cc', p: 'r' }),
-    p0: {}, live: (q, p, t) => { ocLive(q, 1); q.d('ld', OC.ln(ll, 0, 5)); const x = 3 + 1.6 * sin(2 * t); q.dot('q', OC.px(x), OC.py(ll(x))); } },
+    p0: {}, end: 3.14, live: (q, p, t) => { ocLive(q, 1); q.d('ld', OC.ln(ll, 0, 5)); const x = 3 + 1.6 * sin(2 * t); q.dot('q', OC.px(x), OC.py(ll(x))); } },
     [['謎題解開：湊並聯就能從 Q 算出電阻。', 'cc r1 r2'], ['反過來畫負載線，又回到同一個 Q。', 'r3'], ['下面是老師板書的完整寫法。', 'r4'], ['設計題、分析題，其實是同一組式子正著用、倒著用。', '']]);
 
   W.mount('#story', { id: 'ch3p8', title: 'CH3 PART 8', after: '#terms-pic', scenes: [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, sP, s17] });

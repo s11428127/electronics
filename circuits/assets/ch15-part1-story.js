@@ -9,7 +9,7 @@
   const e = Math.exp, cos = Math.cos, sin = Math.sin, PI = Math.PI, H = PI / 2;
   const axis = (o, more) => G(Object.assign({ x: o.x, y: o.y, w: o.w, h: o.h, X: o.X, Y: o.Y }, more));
   /* 掃描：跑 a 秒、停 b 秒，回傳 0～1 */
-  const sweep = (t, a, b) => Math.min(1, (t % (a + b)) / a);
+  const sweep = W.sweep;
 
   /* ---- 1 謎題 ---- */
   const a1 = { x: 70, y: 135, w: 220, h: 135, X: [0, 4.2], Y: [0, 12] }, A1 = Ax(a1), gate = t => t >= 2 && t <= 3 ? 10 : 0;
@@ -24,13 +24,13 @@
   const s2 = V('你已經學過兩支箭頭', 'TWO ARROWS YOU KNOW', {
     svg: g('a', '<path class="ln2" d="M60 200 H290"/>' + P('lf', 'ly thin') + P('lw', 'ly') + P('ld', 'li dl') + arr('la', 'y', 4) + dot('lo', 'dy') + tx(170, 116, '暫態（CH7）', 't', 15) + tx(170, 298, '只會縮，不會轉', 'tm', 13.5)) +
       g('b', '<path class="ln2" d="M330 200 H612"/><circle class="disc" cx="400" cy="200" r="64"/>' + P('rw', 'ly') + P('rd', 'li dl') + arr('ra', 'y', 4) + dot('ro', 'dy') + tx(480, 116, '相量（CH9）', 't', 15) + tx(480, 298, '只會轉，不會縮', 'tm', 13.5)) + g('c', '<path class="ln dsh" d="M311 112 V292" style="stroke-width:1.3"/>'),
-    p0: {}, live: (q, p, t) => { const T = (t % 5.6) * .9, v = e(-.75 * T), y = 200 - 64 * v, f = x => .853 * e(-.75 * x); q.d('lf', A2.ln(f, 0, 5)); q.d('lw', A2.ln(f, 0, Math.max(.01, Math.min(5, T)))); q.arr('la', 84, 200, 84, y); const X = A2.px(Math.min(5, T)); q.dot('lo', X, y); q.d('ld', 'M84 ' + y + 'H' + X);
+    p0: {}, end: 5.5, live: (q, p, t) => { const T = (t % 5.6) * .9, v = e(-.75 * T), y = 200 - 64 * v, f = x => .853 * e(-.75 * x); q.d('lf', A2.ln(f, 0, 5)); q.d('lw', A2.ln(f, 0, Math.max(.01, Math.min(5, T)))); q.arr('la', 84, 200, 84, y); const X = A2.px(Math.min(5, T)); q.dot('lo', X, y); q.d('ld', 'M84 ' + y + 'H' + X);
       const w = 2.4, h = sin(w * t), Y = 200 - 64 * h; q.arr('ra', 400, 200, 400 + 64 * cos(w * t), Y); q.dot('ro', 480, Y); q.d('rd', 'M' + (400 + 64 * cos(w * t)) + ' ' + Y + 'H480'); q.d('rw', B2.ln(x => .853 * sin(w * (t - x * .8)), 0, 5)); } },
     [['開關打開以後的<b>暫態</b>：一支只會縮小的箭頭。', 'a'], ['交流電的<b>相量</b>：一支只會轉圈的箭頭。', 'b'], ['可是開關剛接上交流電，兩個<b>同時</b>發生。', 'c'], ['相量只看「已經穩定」以後，這一段它算不了。', '']]);
 
   /* ---- 3 合成一支 ---- */
   const a3 = { x: 300, y: 115, w: 300, h: 180, X: [0, 6], Y: [-1.12, 1.12] }, A3 = Ax(a3), R3 = 90 / 1.12, C3 = [165, 205];
-  const spin = (q, p, t, A, c, R, T) => { const u = t % (T + .6), z = Math.min(T, u), f = x => e(p.sg * x) * cos(p.om * x), m = e(p.sg * z), a = H + p.om * z, x = c[0] + R * m * cos(a), y = c[1] - R * m * sin(a), top = A.o.Y[1];
+  const spin = (q, p, t, A, c, R, T) => { const z = T * sweep(t, T), f = x => e(p.sg * x) * cos(p.om * x), m = e(p.sg * z), a = H + p.om * z, x = c[0] + R * m * cos(a), y = c[1] - R * m * sin(a), top = A.o.Y[1];
     q.d('all', A.ln(f, 0, T, 170)); q.d('w', A.ln(f, 0, Math.max(.01, z), 170)); const ok = m <= top * 1.02; q.op('arr', ok ? 1 : 0); q.arr('z', c[0], c[1], x, y);
     let d = ''; for (let i = 0; i <= 60; i++) { const k = Math.max(0, z - 2.2) + (z - Math.max(0, z - 2.2)) * i / 60, mm = Math.min(top, e(p.sg * k)); d += (i ? 'L' : 'M') + (c[0] + R * mm * cos(H + p.om * k)).toFixed(1) + ' ' + (c[1] - R * mm * sin(H + p.om * k)).toFixed(1); } q.d('tr', d);
     if (ok) { q.dot('o', A.px(z), y); q.d('ds', 'M' + x.toFixed(1) + ' ' + y.toFixed(1) + 'H' + A.px(z).toFixed(1)); } else { q.dot('o', -50, -50); q.d('ds', 'M0 0'); } };
@@ -43,7 +43,7 @@
   /* ---- 4 換你拖 ---- */
   const a4 = { x: 60, y: 118, w: 210, h: 170, X: [-1.4, .7], Y: [-5, 5] }, A4 = Ax(a4), b4 = { x: 340, y: 118, w: 265, h: 170, X: [0, 6], Y: [-1.6, 1.6] }, B4 = Ax(b4);
   const plane = (a, A) => '<rect class="fy" x="' + a.x + '" y="' + a.y + '" width="' + (A.px(0) - a.x) + '" height="' + a.h + '" style="fill-opacity:.09"/>' + sp(Object.assign({}, a, { p: [] }));
-  const wave = (q, p, t, B, T) => { const A = Math.min(1, B.o.Y[1] * .98 / e(p.sg * T)), z = Math.min(T, t % (T + .7)), f = x => A * e(p.sg * x) * cos(p.om * x), v = f(z); q.d('all', B.ln(f, 0, T, 170)); q.d('w', B.ln(f, 0, Math.max(.01, z), 170)); if (Math.abs(v) <= B.o.Y[1]) q.dot('o', B.px(z), B.py(v)); else q.dot('o', -50, -50); };
+  const wave = (q, p, t, B, T) => { const A = Math.min(1, B.o.Y[1] * .98 / e(p.sg * T)), z = T * sweep(t, T), f = x => A * e(p.sg * x) * cos(p.om * x), v = f(z); q.d('all', B.ln(f, 0, T, 170)); q.d('w', B.ln(f, 0, Math.max(.01, z), 170)); if (Math.abs(v) <= B.o.Y[1]) q.dot('o', B.px(z), B.py(v)); else q.dot('o', -50, -50); };
   const s4 = V('換你拖：s 放哪，波形就長怎樣', 'DRAG THE POINT', {
     svg: g('a', plane(a4, A4) + '<path class="ln2" d="M340 203 H612"/>' + P('all', 'ly thin') + P('w', 'ly') + dot('o', 'dy') + num('s', 472, 112, 't', 16) + '<circle data-l="ha" class="disc" r="17" cx="-50" cy="-50"/>' + dot('pt', 'dy', 8) + '<rect data-l="hit" class="grab" x="46" y="100" width="240" height="205" fill="transparent"/>'),
     p0: { sg: -.4, om: 3 }, setup: (q, h) => drag(q, h, A4, { x: a4.X, y: a4.Y }),
@@ -54,7 +54,7 @@
   const C5 = [180, 205], R5 = 78;
   const s5 = V('這支箭頭的超能力', 'ITS RATE IS ITSELF TIMES s', {
     svg: g('a', '<circle class="disc" cx="180" cy="205" r="78"/>' + P('tr', 'ly thin') + arr('z', 'y', 4)) + g('b', arr('v', 'r', 3) + tx(180, 112, '紅：它下一刻往哪走（變化率）', 'tr', 13.5)) + card([['變化率 = s × 自己', 'tr', 17], ['微分　⇒　乘 s', 't', 17], ['微分方程　⇒　代數題', 't', 16]], { x: 335, y: 135, w: 270, lh: 42, k: 'c', p: 'q' }),
-    p0: { sg: 0, om: 1.6 }, live: (q, p, t) => { const T = p.sg < -.6 ? 2.6 : 5.5, z = t % T, m = e(p.sg * z), a = p.om * z + .5, x = C5[0] + R5 * m * cos(a), y = C5[1] - R5 * m * sin(a), k = .42; q.arr('z', C5[0], C5[1], x, y); const vx = (p.sg * cos(a) - p.om * sin(a)) * m * R5 * k, vy = (p.sg * sin(a) + p.om * cos(a)) * m * R5 * k; q.arr('v', x, y, x + vx, y - vy);
+    p0: { sg: 0, om: 1.6 }, live: (q, p, t) => { const T = p.sg < 0 ? Math.min(5.5, 1.05 / -p.sg) : 5.5, z = T * sweep(t, T), m = e(p.sg * z), a = p.om * z + .5, x = C5[0] + R5 * m * cos(a), y = C5[1] - R5 * m * sin(a), k = .42; q.arr('z', C5[0], C5[1], x, y); const vx = (p.sg * cos(a) - p.om * sin(a)) * m * R5 * k, vy = (p.sg * sin(a) + p.om * cos(a)) * m * R5 * k; q.arr('v', x, y, x + vx, y - vy);
       let d = ''; for (let i = 0; i <= 50; i++) { const u = Math.max(0, z - 1.6) + Math.min(z, 1.6) * i / 50, b = p.om * u + .5, n = R5 * e(p.sg * u); d += (i ? 'L' : 'M') + (C5[0] + n * cos(b)).toFixed(1) + ' ' + (C5[1] - n * sin(b)).toFixed(1); } q.d('tr', d); } },
     [['為什麼要用這種箭頭？看它「下一刻往哪走」。', 'a b'], ['只轉的時候，紅箭頭永遠垂直，所以一直繞圈。', ''], ['只縮的時候，紅箭頭永遠指回來，所以一直變小。', '', '', { p: { sg: -.8, om: 0 } }], ['不管哪一種，都是<b>自己乘上 s</b>。', 'c q1', '', { p: { sg: -.35, om: 1.6 } }], ['所以微分變成「乘 s」，微積分不見了。', 'q2 q3']]);
 
@@ -90,7 +90,7 @@
   /* ---- 10 sin cos ---- */
   const s10 = V('兩支箭頭，變成 cos', 'SINUSOIDS', {
     svg: g('a', '<circle class="disc" cx="180" cy="200" r="58"/><path class="ln2" d="M52 200 H308"/>' + arr('u', 'i', 2.6) + arr('v', 'i', 2.6)) + g('b', P('ds', 'li dl') + arr('z', 'y', 5) + tx(180, 288, '黃：兩支相加 = 2cos ωt', 'ty', 13.5)) + card([['cos ωt = (e^{jωt} + e^{-jωt})/2', 't', 15], ['½[1/(s - jω) + 1/(s + jω)]', 'tr', 15], ['cos ωt ⇔ s/(s^2 + ω^2)', 'tr', 16.5], ['sin ωt ⇔ ω/(s^2 + ω^2)', 'tr', 16.5]], { x: 330, y: 118, w: 285, lh: 40, k: 'c', p: 'q' }),
-    p0: {}, live: (q, p, t) => { const a = 1.5 * t, x = 58 * cos(a), y = 58 * sin(a); q.arr('u', 180, 200, 180 + x, 200 - y); q.arr('v', 180, 200, 180 + x, 200 + y); q.arr('z', 180, 200, 180 + 2 * x, 200); q.d('ds', 'M' + (180 + x).toFixed(1) + ' ' + (200 - y).toFixed(1) + 'L' + (180 + 2 * x).toFixed(1) + ' 200L' + (180 + x).toFixed(1) + ' ' + (200 + y).toFixed(1)); } },
+    p0: {}, end: 4.65, live: (q, p, t) => { const a = 1.5 * t, x = 58 * cos(a), y = 58 * sin(a); q.arr('u', 180, 200, 180 + x, 200 - y); q.arr('v', 180, 200, 180 + x, 200 + y); q.arr('z', 180, 200, 180 + 2 * x, 200); q.d('ds', 'M' + (180 + x).toFixed(1) + ' ' + (200 - y).toFixed(1) + 'L' + (180 + 2 * x).toFixed(1) + ' 200L' + (180 + x).toFixed(1) + ' ' + (200 + y).toFixed(1)); } },
     [['兩支箭頭，一支往前轉，一支往回轉。', 'a'], ['加起來：上下抵消，只剩左右晃。這就是 <b>cos</b>。', 'b c q1'], ['每一支都是指數，剛剛學過，直接套。', 'q2'], ['通分：cos 的分子是 <b>s</b>。', 'q3'], ['sin 一樣做法，分子是 <b>ω</b>。分母相同。', 'q4']]);
 
   /* ---- 11 整理 ---- */
