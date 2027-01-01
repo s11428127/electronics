@@ -4,17 +4,15 @@
 
 ## 現在狀態
 
-- **1/1 電路學 CH14 PART 1 故事也改成會動版**（CH14、CH15 全部會動了）。分支 `claude/vibrant-gauss-oglenc` 已把工數／CH16／CH19（`vibrant-johnson`）、電子學 CH4（`jolly-tesla`）、主分支（投資、英文）**全部合併在一起**，1/1 使用者同意後已推進主分支，**以後做完都直接推主分支**（規則在 CLAUDE.md 標準流程第 7 條）。
-
-- **2027/1/1 使用者要求：做完都要自己推上 GitHub**（規則在 `CLAUDE.md` 標準流程第 7 條）。電路學 CH15 會動版、CH16、CH19 前半目前在 `claude/vibrant-johnson-msqg1s`，**還沒合併進主分支 `claude/eloquent-shannon-we2wx7`**，已問使用者要不要合併（試合併只有 `docs/HANDOFF.md` 衝突）。
+- **1/1 電路學 CH14 PART 1 故事也改成會動版**（CH14、CH15 全部會動了）；電子學 CH3 PART 8、9、CH4（`claude/jolly-tesla-92d4pj`）也在 1/1 使用者同意後一起合併進主分支。
+- **2027/1/1 使用者要求：做完都要自己推上 GitHub，並且每次都直接合併進主分支 `claude/eloquent-shannon-we2wx7`**（不用再問，規則在 `CLAUDE.md` 標準流程第 7 條）。GitHub 版網址 https://s11428127.github.io/electronics/ 讀的就是主分支。1/1 已合併：電路學 CH14、CH15 會動版、CH16、CH19 前半，工數期末四頁會動版。
+- **1/1 新科目「投資」`invest/`**（《持續買進》）1/1 使用者同意後已合併進預設分支（GitHub Pages）。做好推薦序、前言、第 1～5 章，接著等 p.71 起的照片。規則與進度見 `invest/docs/CONTENT_MAP.md`。
+- **⚠ artifact 一版最多 512 個檔，線上已有 505 個（1/1）**：投資科 16 個檔放不下，所以只放 GitHub，artifact 沒動。之後其他科要加新頁也會碰到，要先跟使用者談要刪哪些檔或合併檔案。
 
 - **12/31 電路學 CH16 整章、CH19 前半（19.1～19.5）做好並更新線上版**（分支 `claude/vibrant-johnson-msqg1s`）。電路學期末 **1/13**、工數期末 **1/11**；期末範圍 14.4 ～ CH16、CH19 前半。使用者說電路學幾乎還沒讀，已給讀書計畫。PSpice／電腦算的一律不做。
 - CH19 的 19.6、19.7、19.9 還沒做：老師有教再補（`assets/ch19-*.js` 接著加）。
 
-- **12/29 工數期末四頁故事改成會動版**（分支 `claude/vibrant-johnson-msqg1s`，已更新線上版；還沒合併進預設分支）。`shared/live.js`、`tools/live-check.js`、live-story skill、CLAUDE.md 故事規則取自 `claude/vibrant-gauss-oglenc`，內容相同。工數其他故事（拉普拉斯、ODE、期中、摺積）維持舊版，**不要改**（使用者 12/29：只改期末考範圍，也就是上次給的筆記 p.27～43）。
-- **1/1 新科目「投資」`invest/`**（《持續買進》）1/1 使用者同意後已合併進預設分支（GitHub Pages）。做好推薦序、前言、第 1～5 章，接著等 p.71 起的照片。規則與進度見 `invest/docs/CONTENT_MAP.md`。
-- **⚠ artifact 一版最多 512 個檔，線上已有 505 個（1/1）**：投資科 16 個檔放不下，所以只放 GitHub，artifact 沒動。之後其他科要加新頁也會碰到，要先跟使用者談要刪哪些檔或合併檔案。
-
+- **12/29 工數期末四頁故事改成會動版**（分支 `claude/vibrant-johnson-msqg1s`，1/1 已合併進主分支）。`shared/live.js`、`tools/live-check.js`、live-story skill、CLAUDE.md 故事規則取自 `claude/vibrant-gauss-oglenc`，內容相同。工數其他故事（拉普拉斯、ODE、期中、摺積）維持舊版，**不要改**（使用者 12/29：只改期末考範圍，也就是上次給的筆記 p.27～43）。
 - **12/26 英文期末考（12/28）三頁做好並發佈**，在分支 `claude/amazing-shannon-vhlusm`。考試資訊見 `english/docs/EXAM.md`。
 - ⚠ 線上 artifact 的 `shared/terms.js` 等檔可能含別的分支的內容，發佈前先比對，不要整份蓋掉。
 - 12/27：使用者要在 GitHub（預設分支 `claude/eloquent-shannon-we2wx7`，Pages 由它部署）看得到。英文期末＋工數期末（原分支 `claude/vibrant-johnson-msqg1s`）已合併進預設分支。**還沒合併**：電路學 CH15（`claude/vibrant-gauss-oglenc`）、電子學 CH3 PART 8～CH4（`claude/jolly-tesla-92d4pj`），線上 artifact 都有。
@@ -23,15 +21,8 @@
 
 - 分支：`claude/eloquent-shannon-we2wx7`，最後 commit：「精簡 CLAUDE.md…」（e2549bf）。**不要開 PR**，只 push 到這個分支。
 - 網站（artifact，同一個網址）：https://claude.ai/artifact/C1jbSvFB1hGPNceKabZ8MT ，最後發佈 v159（12/16 夜）。之後只改了 `CLAUDE.md` 和 `docs/`，網站內容沒變，不用重發。
-- 分支：`claude/jolly-tesla-92d4pj`（12/20 起；之前是 `claude/eloquent-shannon-we2wx7`），最後 commit：「CLAUDE.md 故事模式一節再壓縮…」。**不要開 PR**，只 push 到這個分支。
-- 網站（artifact，同一個網址）：https://claude.ai/artifact/C1jbSvFB1hGPNceKabZ8MT ，最後發佈 seq 172（12/29，電子學 CH3 PART 8～CH4 PART 3 故事會動版；只傳自己改的 11 個檔，其他對話改的工數、英文、index、hw.js、terms.js 線上比 repo 新，沒動）。
 - 發佈方式：`Artifact` publish，`file_path = /home/user/electronics/index.html`，`root = /home/user/electronics`，`files` 帶改過的檔，**不要傳 `capabilities`**。若被擋「未讀過的檔」，用 `git show <上次發佈的 commit>:<檔> | sha256sum` 對過後用 `overwrite_unread`。
 - 本機測試：`cd /home/user/electronics && (setsid nohup npx http-server -p 8099 -s . >/dev/null 2>&1 &); sleep 4`，用 Playwright 在 320／390／680／1180 四寬度檢查（沒有 console 錯誤、沒有水平捲動）。上一個對話的 scratchpad 腳本（`vp.js` 等）**可能已經不在**，要用就重寫。
-
-## 12/29：故事模式改「會動」版（電路學期末範圍全部做完）
-
-- **三科的故事模式都改成「會動」版**，做法在 `.claude/skills/live-story/SKILL.md`（舊規格已蓋掉）。
-- 電路學期末範圍（CH14 PART 2～5、CH15 PART 1～4）已全部改完並更新網站（`claude/vibrant-gauss-oglenc`）；**電子學、工程數學由各自的對話改**，先改考試範圍。
 
 ## 12/29：電子學期末範圍故事改「會動」版（這個對話）
 
@@ -39,6 +30,16 @@
 - 新零件 `electronics/assets/fet-live.js`（`__LF`）：`iD`、`mos`、`cs`（分壓偏壓 CS／CD，電流點 `id`）、`ssm`（小訊號等效電路，受控源電流點 `ig`）、`st(q, 名, 字串)`（會變的字也有上下標）。頁面載入順序 `story.js → live.js → … → fet-live.js → <頁>-story.js`。
 - **踩過的坑**：`card()` 的列、`tx()` 在 SVG 裡 **`[[a|b]]` 分數和 `√{}` 不能用**（會變 HTML span，後面的元素全壞）→ 寫成 `a/(b)`、`√(…)`；要上下分數用 `frac()`。`card()` 外面不要再包 `g('a', …)`（字幕沒開 `a` 就整張不見）；step 指到不存在的陣列索引會出 NaN（用 `Math.min(j, n)`）。
 - `live-check.js` 一頁約 100 秒，Bash 預設 120 秒 timeout，一次只跑一頁。
+
+## 12/23 做完的事
+
+- **電子學第 4 次（期末）範圍**：使用者給 CH3_FINAL2、CH4_PART1、12/15、12/16 板書。做了 `electronics/ch3-part8.html`、`ch3-part9.html`、`ch4-part1.html`、`ch3-1215.html`、`ch4-1216.html`，首頁加 `#ex4` 帶、錯題本加三頁＋三個填充庫。細節在 `docs/NOTES-electronics.md` 最後一條、`electronics/docs/CONTENT_MAP.md` 檔尾。
+- **（續）CH4_PART2／PART3、12/22、12/23 板書**：做了 `electronics/ch4-part2.html`（4-24～4-74）、`ch4-part3.html`（4-75～4-115）、`ch4-1222.html`、`ch4-1223.html`；首頁 `#ex4` 加卡片、錯題本加 ch4-part2／ch42c／ch4-part3／ch43c。
+
+## 12/29：故事模式改「會動」版（電路學期末範圍全部做完）
+
+- **三科的故事模式都改成「會動」版**，做法在 `.claude/skills/live-story/SKILL.md`（舊規格已蓋掉）。
+- 電路學期末範圍（CH14 PART 2～5、CH15 PART 1～4）已全部改完並更新網站（`claude/vibrant-gauss-oglenc`）；**電子學、工程數學由各自的對話改**，先改考試範圍。
 
 ## 12/23：電路學 CH15（分支 `claude/vibrant-gauss-oglenc`）
 
@@ -51,10 +52,6 @@
 - **工程數學期末（考試 1/11）傅立葉**：`engineering-math/fourier1～4.html`＋`final.html`（老師例題 14 題＋仿題 11 題），檔案說明與筆記勘誤在 `engineering-math/docs/CONTENT_MAP.md`。使用者說考古題＝老師上課例題；拉普拉斯只整理公式。
 - **⚠ 三個分支還沒合併**：電子學 CH3 PART 8、9／CH4 在 `claude/jolly-tesla-92d4pj`，電路學 CH15 在 `claude/vibrant-gauss-oglenc`，工數期末在這個分支；線上版＝三個合起來。發佈前先用 `list_files` 的 sha256 比對，只帶自己改的檔。`shared/terms.js` 這個分支已含 jolly-tesla 的名詞。
 - p.28 內積積分上限（t 還是 T）等使用者確認。
-## 12/23 做完的事
-
-- **電子學第 4 次（期末）範圍**：使用者給 CH3_FINAL2、CH4_PART1、12/15、12/16 板書。做了 `electronics/ch3-part8.html`、`ch3-part9.html`、`ch4-part1.html`、`ch3-1215.html`、`ch4-1216.html`，首頁加 `#ex4` 帶、錯題本加三頁＋三個填充庫。細節在 `docs/NOTES-electronics.md` 最後一條、`electronics/docs/CONTENT_MAP.md` 檔尾。
-- **（續）CH4_PART2／PART3、12/22、12/23 板書**：做了 `electronics/ch4-part2.html`（4-24～4-74）、`ch4-part3.html`（4-75～4-115）、`ch4-1222.html`、`ch4-1223.html`；首頁 `#ex4` 加卡片、錯題本加 ch4-part2／ch42c／ch4-part3／ch43c。
 
 ## 12/15～12/20 做完的事
 
@@ -66,9 +63,8 @@
 
 ## 待辦
 
-0. **CH15 勘誤請使用者確認**（`circuits/docs/CONTENT_MAP.md`「CH15」）；CH16、CH19 的勘誤也在同一份檔案。
 0. **電子學第 4 次範圍勘誤請使用者確認**（`electronics/docs/CONTENT_MAP.md` 檔尾）：12/15 乙班 Note (4)「0.1 (A)」、3-124 ±0.87%、3-152 K<sub>GS2</sub>、4-21 V<sub>DS</sub>(sat) 1.82 − 1；12/22 (6) v<sub>O</sub> 直流 0.82 → 2.5 V、12/22 r<sub>o</sub> 指數、12/23 ② 字跡。
-0. **CH15 勘誤請使用者確認**（`circuits/docs/CONTENT_MAP.md`「CH15」）；期末如果還考 CH16，等使用者說。
+0. **CH15 勘誤請使用者確認**（`circuits/docs/CONTENT_MAP.md`「CH15」）；CH16、CH19 的勘誤也在同一份檔案。
 1. **CH14 勘誤請使用者確認**（列在 `circuits/docs/CONTENT_MAP.md`「CH14 14.4～14.12」）：Example 14.5 的 dB 少負號、圖 14.26 圖說、式 14.75 下標、PP 14.13 C₁C₂ 對調、Ex 14.12 的 Rᵢ、圖 14.48(b) mH、IF 445→455 kHz、Problem 14.82 轉角 0.5 rad/s、Problem 14.98 數字不吻合。
 2. **12/17 小考結果不知道**，有需要再問；老師沒說考哪一型，衝刺頁涵蓋六種題型。
 
