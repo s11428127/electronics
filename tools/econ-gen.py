@@ -14,7 +14,7 @@ def top(n):return '''<div class="topbar">
 '''%n
 # 章名（中文, 英文原名）；GRP＝六段（名稱, 第一章, 最後一章）
 CH=[('冷靜的頭，溫暖的心','Cool Heads and Warm Hearts'),('高飛的天鵝','The Soaring Swans'),('神的經濟','God’s Economy'),('去找黃金','Going for Gold'),('大自然的禮物','Nature’s Bounty'),('看不見的手','The Invisible Hand'),('穀物遇上鐵','Corn Meets Iron'),('理想的世界','An Ideal World'),('太多張嘴','Too Many Mouths'),
-('全世界的工人','Workers of the World'),('剛剛好的平衡','A Perfect Balance'),('把太陽擋掉','Shut Out the Sun'),('戰爭的利潤','The Profits of War'),('吵人的小號手','The Noisy Trumpeter'),('可口可樂還是百事？','Coke or Pepsi?'),('有計畫的人','The Man With a Plan'),('炫耀你的錢','Flashing your Cash'),
+('全世界的工人','Workers of the World'),('剛剛好的平衡','A Perfect Balance'),('把太陽擋掉','Shut Out the Sun'),('戰爭的利潤','The Profits of War'),('吵人的喇叭手','The Noisy Trumpeter'),('可口可樂還是百事？','Coke or Pepsi?'),('有計畫的人','The Man With a Plan'),('炫耀你的錢','Flashing your Cash'),
 ('流進排水孔','Down the Plughole'),('一邊破壞，一邊創造','Creative Destruction'),('囚徒困境','The Prisoners’ Dilemma'),('政府的暴政','The Tyranny of Government'),('大推一把','The Big Push'),('什麼都能用經濟學','The Economics of Everything'),('長大','Growing Up'),('甜美的和諧','Sweet Harmony'),
 ('切成兩半的世界','A World in Two'),('把浴缸加滿','Fill Up the Bath'),('被小丑統治','Ruled by Clowns'),('錢的錯覺','Money Illusion'),('看見未來','Future Gazing'),('投機客來攻擊','Speculators on the Attack'),
 ('幫助弱的人','Saving the Underdog'),('你知道我，我知道你','Knowing Me, Knowing You'),('說好的，又反悔','Broken Promises'),('消失的女人','Missing Women'),('霧裡的腦袋','Minds in Fog'),
@@ -29,9 +29,42 @@ TL={1:[('兩千多年前','古希臘人','economics 這個字從希臘文來，�
 6:[('1723～1790','亞當・斯密','現代經濟學的爸爸。'),('1776','《國富論》','寫了十年。同一年美國獨立。'),('十八世紀後半','工業革命開始','分工和機器，讓東西變多。→ 第 7 章')],
 7:[('1772～1823','李嘉圖','從股票大賺，再來研究經濟。'),('1815','滑鐵盧','他借錢給英國打仗。同一年有了新的穀物法。'),('1819','彼得盧','曼徹斯特工人集會，被騎兵衝進去。'),('1846','穀物法取消','他死後 23 年。')],
 8:[('1772～1837','傅立葉','想蓋法倫斯泰爾，人人做喜歡的工作。'),('1771～1858','歐文','新拉納克的好工廠。'),('1760～1825','聖西門','讓科學家和工業家來管。'),('1825','新和諧村','歐文去美國試，沒有成功。'),('1848','《共產黨宣言》','馬克思說他們太天真。→ 第 10 章')],
-9:[('1766～1834','馬爾薩斯','人口比食物長得快。'),('1798','《人口論》','第一版沒有放名字。'),('1834','新濟貧法','要進濟貧院才有東西吃。'),('1843','《小氣財神》','狄更斯寫的史古基，就像在罵這種想法。'),('現在','世界八十多億人','人變多，也變得比較有錢。')]}
+9:[('1766～1834','馬爾薩斯','人口比食物長得快。'),('1798','《人口論》','第一版沒有放名字。'),('1834','新濟貧法','要進濟貧院才有東西吃。'),('1843','《小氣財神》','狄更斯寫的史古基，就像在罵這種想法。'),('現在','世界八十多億人','人變多，也變得比較有錢。')],
+10:[('1818～1883','馬克思','哲學家、經濟學家、革命家。'),('1848','《共產黨宣言》','同一年，巴黎趕走國王。'),('1867','《資本論》第一冊','大約寫了二十年。'),('1917','俄國革命','第一個共產國家，可是還在種田。'),('二十世紀初','開始有失業的錢','法國、丹麥等國家。')],
+11:[('1835～1882','傑文斯','邊際效用：第二十顆太妃糖。'),('1842～1924','馬歇爾','需求、供給、均衡，在阿爾卑斯山想的。'),('十九世紀末','新古典經濟學','主角換成「理性經濟人」。')],
+12:[('1789～1846','李斯特','幼稚產業要先保護。'),('1819','李嘉圖的書在美國出版','傑佛遜不喜歡它。'),('1840 年代','英國取消穀物法','同時，巴斯夏寫了蠟燭工廠的信（1845）。'),('十九世紀中','鴉片戰爭','中國被逼開放市場。'),('1880 年代','方法大戰','看事實，還是靠推理？')],
+13:[('1858～1940','霍布森','錢太集中 → 存太多 → 搶殖民地。'),('1870～1924','列寧','戰爭是資本主義逼出來的。'),('1899','英國去南非打仗','那裡有金礦。'),('1914','第一次世界大戰','歐洲帝國占了三分之一的陸地。'),('1916','《帝國主義》','列寧寫的。'),('1917','俄國革命','後來變成蘇聯。')],
+14:[('1877～1959','皮古','外部性、課稅和補貼。'),('1911','標準石油被拆開','最常見的說法是 34 家。'),('2000～2001','微軟','差點被切兩半，最後和解。')],
+15:[('1903～1983','羅賓遜','不完全競爭、買方獨占。'),('1899～1967','張伯倫','壟斷性競爭。'),('1933','兩本書差幾個月出版','一個在英國劍橋，一個在美國劍橋。'),('2009','第一位女生得經濟學獎','歐斯壯。之後是 2019 杜芙洛、2023 戈丁。')],
+16:[('1920','米塞斯的文章','沒有價錢，就算不出來。'),('1930 年代初','第一個五年計畫','很多目標沒做到，幾百萬人餓死。'),('1930 年代','蘭格、勒納','用方程式算價錢。'),('1940','米塞斯到美國','躲納粹。'),('1950 年代','三分之一的人','住在共產國家。')],
+17:[('1857～1929','韋伯倫','炫耀性消費、有閒階級。'),('1865','美國南北戰爭結束','工業開始衝。'),('十九世紀末','鍍金時代','美國贏過英國。'),('1899','《有閒階級論》','他最有名的書。'),('1929/10','股市大崩盤','他幾個月前過世。→ 第 18 章')]}
 # 連到《持續買進》：頁 → (檔名, 按鈕文字)
 INV={'1-2':('ch7','買股票的機會成本')}
+# 「書上說／我查到」對照（使用者 1/2：「書上跟查到的不一樣，可以寫，我覺得很好」）：頁 → [(書上說, 我查到, 來源名, 網址)…]。每一條都要真的查過、附來源
+DIFF={
+'1-1':[('5 歲以下的小孩，很多活不下來','全世界有變好：1990 年每 100 個有 9.4 個，2024 年剩 3.7 個','聯合國兒童基金會','https://data.unicef.org/resources/levels-and-trends-in-child-mortality-2024/')],
+'1-3':[('拿東芝當例子，買它的股票就是小老闆','東芝 2023 年 12 月已經下市，現在買不到它的股票了','Inquirer 新聞','https://business.inquirer.net/437962/toshiba-delisted-after-74-years-faces-future-with-new-owners')],
+'2-3':[('第一批硬幣在西元前六世紀','考古多半說七世紀末就有了','薩迪斯考古隊','https://sardisexpedition.org/en/essays/latw-kroll-coins-of-sardis')],
+'7-1':[('李嘉圖靠滑鐵盧，一個晚上變超有錢','學者查舊帳本：他是慢慢賺來的，1813 年賺更多','劍橋經濟學期刊 2024','https://ideas.repec.org/a/oup/cambje/v48y2024i2p187-212..html')],
+'8-2':[('傅立葉說人會長出有眼睛的尾巴','那一段是他死後才印出來的，也有人說他在開玩笑','Public Domain Review','https://publicdomainreview.org/2019/05/01/get-thee-to-a-phalanstery-or-how-fourier-can-still-teach-us-to-make-lemonade/')],
+'9-3':[('「沉悶的科學」是在說馬爾薩斯那種想法','這個外號第一次出現，是在卡萊爾 1849 年談奴隸的文章','Econlib','https://www.econlib.org/library/Columns/LevyPeartdismal.html')],
+'11-1':[('傑文斯是第一個念經濟學學位的有名經濟學家','他先念化學和植物，後來的碩士是邏輯、哲學和政治經濟學一起考的','史丹佛哲學百科','https://plato.stanford.edu/archives/sum2011/entries/william-jevons/')],
+'12-1':[('「一個經濟學家」寫了蠟燭工廠的信','他叫巴斯夏，1845 年寫的','Cato 研究所','https://www.cato.org/blog/draft-bastiat')],
+'12-2':[('傑佛遜想擋住李嘉圖的書在美國出版','他寫信給書商，說這本書推理很混濁；書商 1819 年還是印了','美國國家檔案館：傑佛遜的信','https://founders.archives.gov/documents/Jefferson/03-13-02-0513')],
+'13-3':[('英國跟「南非」打仗','那時候還沒有南非這個國家，是跟兩個波耳人的共和國打；1910 年才合成南非','World History Encyclopedia','https://www.worldhistory.org/Boer_War/')],
+'13-4':[('列寧變裝溜回俄國','1917 年 4 月他是坐火車回去的；變裝是後來躲去芬蘭、秋天再回來的時候','史密森尼雜誌','https://www.smithsonianmag.com/travel/vladimir-lenin-return-journey-russia-changed-world-forever-180962127/')],
+'14-4':[('標準石油拆成「幾十家」','1911 年，最常見的說法是 34 家（也有人算 33 或 38）','Merriam-Webster 法律詞典','https://www.merriam-webster.com/legal/Standard%20Oil%20Co.%20of%20New%20Jersey%20v.%20United%20States'),('法院限制微軟怎麼賣東西','2000 年本來要切成兩家，2001 年上級法院取消，最後和解','PBS 新聞','https://www.pbs.org/newshour/politics/law-jan-june01-microsoft_06-28')],
+'15-3':[('第一位女生得獎是 2009 年','後來又有 2019 杜芙洛、2023 戈丁，到 2026 年一共三位','諾貝爾獎官網','https://www.nobelprize.org/prizes/facts/facts-on-the-prize-in-economic-sciences')],
+'16-1':[('共產國家，大家拿一樣多','史達林 1931 年就公開罵「薪水一樣」，有技術的、做得多的拿比較多','史達林 1931 年演講','https://www.marxists.org/reference/archive/stalin/works/1931/06/23.htm')],
+'17-1':[('韋伯倫是站在外面看的孤單外人','新的研究說，他在大學圈子裡很深','洛杉磯書評','https://dev.lareviewofbooks.org/article/imagining-a-different-economy')],
+'17-4':[('德魯用手帕騙大家，拿下鐵路','找不到可靠的來源；確定的是他那邊一直多印股票，范德比爾特虧了一大筆','維基百科：德魯','https://en.wikipedia.org/wiki/Daniel_Drew'),('范德比爾特說「法律關我什麼事」','常被引用，但我找不到當時的紀錄','Wikiquote','https://en.wikiquote.org/wiki/Cornelius_Vanderbilt')]}
+REF=lambda i:'''    <section class="sec" id="ref">
+      <div class="eyebrow">Fact check · 我查過的</div>
+      <h2>書上說，和我查到<span class="h2-en">BOOK VS. CHECKED</span></h2>
+%s
+    </section>
+
+'''%'\n'.join('      <div class="ec-df"><p class="a"><i>📖 書上說</i>%s</p><p class="b"><i>🔍 我查到</i>%s</p><a href="%s" target="_blank" rel="noopener">出處：%s</a></div>'%(a,b,u,n) for a,b,n,u in DIFF[i]) if i in DIFF else ''
 # 用 node 讀 chN-story.js：把畫圖零件換成假的，只取每頁的標題、總整理、幕數
 STUB="""
 const fs=require('fs');const out=[];const f=()=>({});
@@ -52,10 +85,11 @@ TIME='''    <section class="sec" id="time">
 
 '''
 tm=lambda w:'<button class="tm" data-t="%s">%s</button>'%(w,w)
+assert set(DIFF)<={p['id'] for p in P},set(DIFF)-{p['id'] for p in P}
 for k,p in enumerate(P):
   i=p['id'];n=p['ch'];nm,en=CH[n-1];N,e,q=p['c'];same=[x for x in P if x['ch']==n];last=p is same[-1]
   for w in p['tms']:assert w in EN,(i,'名詞沒寫',w)
-  rail=[('story-sec','▶','故事（%d 個畫面）'%N),('sum','★','一張圖看完')]+([('time','🕰','時間線')] if last else [])+[('ex-sec','例','例子小卡'),('text-sec','📖','文字版'),('quiz-sec','?','簡單選擇題')]
+  rail=[('story-sec','▶','故事（%d 個畫面）'%N),('sum','★','一張圖看完')]+([('time','🕰','時間線')] if last else [])+([('ref','🔍','書上說／我查到')] if i in DIFF else [])+[('ex-sec','例','例子小卡'),('text-sec','📖','文字版'),('quiz-sec','?','簡單選擇題')]
   links=''.join('<a href="c%s.html">%s</a>'%(x['id'],f%x['id']) for x,f in ((P[k-1] if k else None,'← %s'),(P[k+1] if k+1<len(P) else None,'%s →')) if x)+'<a href="index.html">全部章節</a>'
   part=next('第 %d 段　%s'%(j,g[0]) for j,g in enumerate(GRP,1) if g[1]<=n<=g[2])
   b=HEAD%('經濟學小史 %s：%s'%(i,p['t']),p['sub'],'<link rel="stylesheet" href="../shared/story.css">\n')+'<body data-subject="econ" data-look="clean" data-sec="%s">\n'%i+top('<a href="index.html">經濟學小史</a><span>›</span><b>%s</b>'%i)+'''
@@ -119,7 +153,7 @@ for k,p in enumerate(P):
   '\n'.join('        <li><span class="e">%s</span><b>%s</b>%s%s</li>'%(a,x,'<span class="n">%s</span>'%y if y else '','<p>%s</p>'%z if z else '') for a,x,y,z in p['m']),
   ''.join('<li>%s</li>'%x for x in p['do']),''.join('<li>%s<small>%s</small></li>'%(tm(a),EN[a]) for a in p['tms']),
   '\n      <div class="lec-links"><a href="../invest/%s.html">📈 連到《持續買進》：%s</a></div>'%INV[i] if i in INV else '',
-  TIME%'\n'.join('        <li><span class="yr">%s</span><b>%s</b><p>%s</p></li>'%x for x in TL[n]) if last else '',e,links,SRC)
+  (TIME%'\n'.join('        <li><span class="yr">%s</span><b>%s</b><p>%s</p></li>'%x for x in TL[n]) if last else '')+REF(i),e,links,SRC)
   b+='\n'.join('<script src="%s"></script>'%s for s in ['../shared/app.js','../shared/terms.js','../shared/story.js','../shared/live.js','../invest/assets/kit.js','../invest/assets/live-kit.js','../sunzi/assets/sunzi-kit.js','../logic/assets/logic-kit.js','assets/econ-kit.js','assets/ch%d-story.js'%n,'../shared/sync.js','../shared/annot.js','../shared/track.js'])+'\n</body>\n</html>\n'
   open(R+'c%s.html'%i,'w').write(b)
 print('頁',len(P),'幕',sum(p['c'][0] for p in P),' '.join('%s:%d'%(p['id'],p['c'][0]) for p in P))

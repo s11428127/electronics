@@ -37,3 +37,11 @@ body[data-subject="econ"] { --v-m: #7d7d8c; }
 /* 名詞：中文＋英文 */
 .ec-terms { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px 16px; margin: 10px 0 0; padding: 0; list-style: none; }
 .ec-terms small { display: block; opacity: .75; }
+
+/* 書上說／我查到 */
+.ec-df { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 0 0 12px; background: var(--surface); }
+.ec-df p { margin: 0 0 8px; line-height: 1.7; }
+.ec-df i { display: inline-block; font-style: normal; font-weight: 700; margin-right: 10px; }
+.ec-df .a { color: var(--ink-3); }
+.ec-df .b i { color: var(--accent); }
+.ec-df a { font-size: 13px; color: var(--accent); }
