@@ -26,6 +26,16 @@
   window.__LG = Object.assign({}, Z, { Circ, Pie, Orb, Ln, Add, Cu, Tub, Bomb, Hits, Lev });
 
   window.__EE.registerTerms({
+    '知行合一': { zh: '知行合一', en: 'unity of knowing and acting', plain: '真的知道，就一定會去做。知道卻不做，就是還沒真的懂。', unit: '王陽明', why: '提醒大家：光聽道理不算學會。' },
+    '優越感': { zh: '優越感', en: 'superiority', plain: '覺得自己比別人厲害一點的感覺。', unit: '', why: '書裡用它說明：看到別人出糗，我們會笑。' },
+    '錯愕感': { zh: '錯愕感', en: 'surprise', plain: '結果跟你想的完全不一樣。像走樓梯少踩一階。', unit: '', why: '很多笑話都是前面騙你往左，最後往右。' },
+    '釋放感': { zh: '釋放感', en: 'relief', plain: '先緊張，發現沒事，一下子放鬆。', unit: '', why: '緊張一放掉，人就會笑。' },
+    '打比方': { zh: '打比方', en: 'analogy', plain: '用你熟的東西，講你不熟的。電壓像水塔的高度。', unit: '', why: '新的東西沒地方接，借舊的來接就懂了。' },
+    '邊界感': { zh: '邊界感', en: 'sense of boundaries', plain: '知道什麼是我的、什麼是你的。用你的，先問你。', unit: '', why: '時間、秘密看不到，很容易踩到別人。' },
+    '所有權': { zh: '所有權', en: 'ownership', plain: '這個東西歸誰、誰可以決定怎麼用。', unit: '', why: '知道是誰的，就知道要問誰。' },
+    '巨嬰': { zh: '巨嬰', en: 'adult baby', plain: '年紀是大人，可是還像小寶寶，覺得大家都要順著他。', unit: '心理學家武志紅', why: '形容沒有邊界感的大人。' },
+    '內啡肽': { zh: '內啡肽', en: 'endorphin', plain: '身體自己做的止痛藥。', unit: '也叫腦內啡', why: '很痛或很累時，讓你撐得下去。' },
+    '血清素': { zh: '血清素', en: 'serotonin', plain: '大腦裡傳話的東西，跟心情、睡覺、吃東西都有關。', unit: '', why: '書裡說它管單純的開心，真的情況更複雜。' },
     '底層邏輯': { zh: '底層邏輯', en: 'underlying logic', plain: '外表一直變，裡面不變的那個道理。像換了幾百種遊戲，規則都是「先了解規則，再想策略」。', unit: '', why: '記做法會過時，抓住不變的，換了環境還能自己想出新做法。' },
     '環境變數': { zh: '環境變數', en: 'environment variable', plain: '會變的條件：時間、地點、對象。像同一道菜，客人不同就要調整鹹淡。', unit: '', why: '同一個道理，碰到不同環境，做法就不一樣。' },
     '方法論': { zh: '方法論', en: 'methodology', plain: '實際怎麼做的步驟。像食譜。', unit: '＝底層邏輯＋環境變數', why: '食譜只能做一道菜；懂原理才能換材料。' },
