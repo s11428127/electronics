@@ -12,9 +12,16 @@
   const Orb = (k, x, y, rx, ry, turns, c, sec) => { const n = id(); return { svg: g(k, '<ellipse class="l' + c + ' thin" cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + ry + '"/>' + W.dot(n, 'd' + c, 10)), live: q => { const e = lin(k, sec || 3), a = 2 * Math.PI * turns * e * e; q.dot(n, x + rx * Math.sin(a), y - ry * Math.cos(a)); } }; };
   /* 橫線（底線、上限）由左往右畫 */
   const Ln = (k, x1, y, x2, c, w) => { const n = id(); return { svg: g(k, W.P(n, 'l' + c, ' style="stroke-width:' + (w || 4) + '"')), live: q => q.d(n, 'M' + x1 + ' ' + y + 'H' + (x1 + (x2 - x1) * U(k, 1)).toFixed(1)) }; };
+  /* 彎箭頭（迴路用）：bend＝往左手邊凸多少 px */
+  const Cu = (k, x1, y1, x2, y2, bend, c, w, d) => { const n = id(), L = Math.hypot(x2 - x1, y2 - y1) || 1, cx = (x1 + x2) / 2 + (y2 - y1) / L * bend * 2, cy = (y1 + y2) / 2 - (x2 - x1) / L * bend * 2; return { svg: g(k, W.P(n, 'l' + c, ' style="stroke-width:' + (w || 3.5) + '"') + W.P(n + 'h', 'd' + c)), live: q => { const u = Math.max(.02, U(k, .9, d)), ax = x1 + (cx - x1) * u, ay = y1 + (cy - y1) * u, bx = cx + (x2 - cx) * u, by = cy + (y2 - cy) * u, x = ax + (bx - ax) * u, y = ay + (by - ay) * u, a = Math.atan2(by - ay, bx - ax), P = (r, t) => (x + r * Math.cos(a + t)).toFixed(1) + ' ' + (y + r * Math.sin(a + t)).toFixed(1); q.d(n, 'M' + x1 + ' ' + y1 + 'Q' + ax.toFixed(1) + ' ' + ay.toFixed(1) + ' ' + x.toFixed(1) + ' ' + y.toFixed(1)); q.d(n + 'h', 'M' + P(3, 0) + 'L' + P(-14, .5) + 'L' + P(-14, -.5) + 'Z'); } }; };
+  /* 浴缸：lv＝[[key, 水位加減 0～1]…]，水位會升降；左上角是進水口、右下角是排水口 */
+  const Tub = (k, x, y, w, h, lv, c) => { const n = id(); return { svg: g(k, W.P(n, 'f' + c, ' style="fill-opacity:.55"') + '<path class="li" style="fill:none;stroke-width:4;stroke-linejoin:round" d="M' + (x - 8) + ' ' + y + 'H' + x + 'V' + (y + h) + 'H' + (x + w) + 'V' + y + 'H' + (x + w + 8) + '"/>'), live: q => { let v = 0; lv.forEach(r => v += r[1] * U(r[0], r[2] || 1.6)); const H = Math.max(.5, v * (h - 6)); q.d(n, Z.R(x + 2, y + h - 2 - H, w - 4, H)); } }; };
+  /* 從上面看的轟炸機（機頭朝上）；Hits＝彈孔 */
+  const Bomb = (k, x, y, s, c) => g(k, '<g transform="translate(' + x + ' ' + y + ') scale(' + (s || 1) + ')"><path style="fill:var(--v-' + (c || 'c') + ');fill-opacity:.22;stroke:var(--v-' + (c || 'c') + ');stroke-width:2.5;stroke-linejoin:round" d="M0 -92Q13 -84 13 -58V-30L112 -12V10L13 14V56L44 68V82L0 78L-44 82V68L-13 56V14L-112 10V-12L-13 -30V-58Q-13 -84 0 -92Z"/>' + [-62, -34, 34, 62].map(a => '<rect x="' + (a - 5) + '" y="-34" width="10" height="24" rx="4" style="fill:var(--v-' + (c || 'c') + ');fill-opacity:.6"/>').join('') + '</g>');
+  const Hits = (k, pts, c, r) => { const n = id(); return { svg: g(k, pts.map((_, i) => W.dot(n + i, 'd' + (c || 'r'), r || 5)).join('')), live: q => { const u = Z.lin(k, 1.4); pts.forEach((p, i) => { const v = Z.clamp(u * (pts.length + 2) - i, 0, 1); q.dot(n + i, v ? p[0] : -50, v ? p[1] : -50); }); } }; };
   /* 左上角小標：這一幕是我補的，書裡沒有 */
   const Add = s => '<g><rect class="iv-accbox" x="12" y="12" width="124" height="34" rx="9"/>' + tx(74, 35, s || '✏️ 我補的', 't', 17) + '</g>';
-  window.__LG = Object.assign({}, Z, { Circ, Pie, Orb, Ln, Add });
+  window.__LG = Object.assign({}, Z, { Circ, Pie, Orb, Ln, Add, Cu, Tub, Bomb, Hits });
 
   window.__EE.registerTerms({
     '底層邏輯': { zh: '底層邏輯', en: 'underlying logic', plain: '外表一直變，裡面不變的那個道理。像換了幾百種遊戲，規則都是「先了解規則，再想策略」。', unit: '', why: '記做法會過時，抓住不變的，換了環境還能自己想出新做法。' },
@@ -41,6 +48,42 @@
     '邊際效用': { zh: '邊際效用', en: 'marginal utility', plain: '再多一個，能多開心多少。餓的時候第一個包子最好吃，第三個就還好。', unit: '', why: '說明同樣的東西，價值會一直變。' },
     '交易成本': { zh: '交易成本', en: 'transaction cost', plain: '為了做成一筆買賣，多花的時間和錢：找人、談價錢、簽約、怕被騙。', unit: '', why: '寇斯提醒大家：現實裡這些都要花錢。' },
     '寇斯定理': { zh: '寇斯定理', en: 'Coase theorem', plain: '如果談條件不用花力氣，東西最後會到最會用它的人手上。', unit: '前提：交易成本是零或很低', why: '大家常忘記前面那個「如果」。' },
-    '996': { zh: '996', en: '996 work schedule', plain: '早上 9 點到晚上 9 點，一週工作 6 天。', unit: '', why: '中國網路公司常見的加班說法。' }
+    '996': { zh: '996', en: '996 work schedule', plain: '早上 9 點到晚上 9 點，一週工作 6 天。', unit: '', why: '中國網路公司常見的加班說法。' },
+    '事實': { zh: '事實', en: 'fact', plain: '不管誰來看都一樣的事。像溫度計寫 30 度。', unit: '', why: '可以查、可以量，所以有真有假。' },
+    '觀點': { zh: '觀點', en: 'opinion', plain: '你對一件事的看法。同樣 30 度，有人說熱、有人說剛好。', unit: '', why: '看法會不同很正常，先別急著說對方錯。' },
+    '立場': { zh: '立場', en: 'stand', plain: '因為自己坐在這個位置、有這個好處，才這樣說。像賣冰的人說「今天超熱」。', unit: '', why: '跟立場爭對錯沒有用，要談的是好處。' },
+    '信仰': { zh: '信仰', en: 'belief', plain: '自己說得通、也願意相信的一整套想法。', unit: '書裡的定義', why: '沒辦法用一個事實證明它錯，只能選擇信或不信。' },
+    '自洽': { zh: '自洽', en: 'self-consistent', plain: '裡面的說法不會互相打架。像一個故事，前面和後面對得起來。', unit: '', why: '說得通，不代表一定是真的。' },
+    '注射式洗腦': { zh: '注射式洗腦', en: 'loaded question', plain: '把想法藏在「為什麼」後面，你急著找原因，就先相信了。', unit: '', why: '這是作者取的名字；英文常叫 loaded question，帶陷阱的問題。' },
+    '論據': { zh: '論據', en: 'evidence', plain: '你拿出來的證據。「我昨天吃了大餐。」', unit: '', why: '辯論高手常常不打這裡。' },
+    '論證': { zh: '論證', en: 'reasoning', plain: '從證據走到結論的那條路。「吃大餐，所以心情會好。」', unit: '', why: '路斷了，證據再真也沒用。' },
+    '論點': { zh: '論點', en: 'claim', plain: '你最後想說的那句話。「所以我今天心情好。」', unit: '＝論據＋論證', why: '最後要別人相信的就是它。' },
+    '倖存者偏差': { zh: '倖存者偏差', en: 'survivorship bias', plain: '只看到活下來、成功的，沒看到消失的。像只問考上的人怎麼讀書。', unit: '', why: '看不到的那一群，常常才是答案。' },
+    '系統': { zh: '系統', en: 'system', plain: '一堆零件，加上它們怎麼連在一起。像手錶：齒輪要互相咬住才會走。', unit: '要素 × 連接關係', why: '只換零件常常沒用，要看怎麼連。' },
+    '存量': { zh: '存量', en: 'stock', plain: '某個時間點「存了多少」。像浴缸裡的水、存款。', unit: '', why: '事情變好變壞，常常是存量慢慢滿了。' },
+    '流量': { zh: '流量', en: 'flow', plain: '一段時間「進來或出去多少」。像水龍頭、每月薪水。', unit: '', why: '想改存量，只能從流量下手。' },
+    '因果鏈': { zh: '因果鏈', en: 'causal link', plain: '誰影響誰，用箭頭畫出來。「＋」是跟著同方向，「−」是反方向。', unit: '', why: '畫出來才看得到問題在哪一段。' },
+    '增強迴路': { zh: '增強迴路', en: 'reinforcing loop', plain: '繞一圈回來，又把自己推得更大。像越會越有興趣，越有興趣越會。', unit: '也叫滾雪球', why: '好的會越好，壞的也會越壞。' },
+    '調節迴路': { zh: '調節迴路', en: 'balancing loop', plain: '繞一圈回來，把變化拉回去。像冷氣：太熱就吹，夠冷就停。', unit: '', why: '東西長到一半長不動，常常是它在踩煞車。' },
+    '滯後效應': { zh: '滯後效應', en: 'delay', plain: '做了之後，要等一陣子才看到結果。像轉熱水，過一下才變燙。', unit: '', why: '沒考慮到等待，就會轉過頭。' },
+    '流程': { zh: '流程', en: 'process', plain: '照順序把一件事做完的步驟。像食譜。', unit: '', why: '步驟少、人少，就更快。' },
+    '制度': { zh: '制度', en: 'rules', plain: '大家說好一定要遵守的規定。像紅綠燈。', unit: '', why: '擋住大事故。' },
+    '治理': { zh: '治理', en: 'governance', plain: '改掉大家之間的關係，讓好結果自己發生。', unit: '', why: '不用一直盯著人。' },
+    '科氏力': { zh: '科氏力', en: 'Coriolis effect', plain: '因為地球在轉，走很遠的風和海流看起來會轉彎。', unit: '', why: '颱風看得到，洗手台太小看不到。' },
+    '邏輯閉環': { zh: '邏輯閉環', en: 'closed loop of logic', plain: '從頭到尾都說得通，中間沒有斷掉。', unit: '', why: '作者提醒：說得通只是開始，還要能被打破再長大。' },
+    '單利': { zh: '單利', en: 'simple interest', plain: '每年只用一開始的本金算利息。', unit: '', why: '跟複利比，才知道差在哪。' },
+    '複利': { zh: '複利', en: 'compound interest', plain: '利息也會再生利息。像雪球越滾越大。', unit: '本金 ×（1＋收益率）的「年數」次方', why: '時間短時，跟單利差不多。' },
+    '第一桶金': { zh: '第一桶金', en: 'first pot of gold', plain: '靠工作或做生意，先存到的第一筆比較大的錢。', unit: '', why: '本金太小，再高的收益也沒多少。' },
+    '期望值': { zh: '期望值', en: 'expected value', plain: '同一件事做很多很多次，平均一次會拿到多少。', unit: '機率 × 結果，全部加起來', why: '一次的結果會騙人，平均比較準。' },
+    '確定效應': { zh: '確定效應', en: 'certainty effect', plain: '人喜歡「一定拿得到」，就算另一個平均比較多。', unit: '', why: '知道自己有這個習慣，才不會每次都選少的。' },
+    '網路效應': { zh: '網路效應', en: 'network effect', plain: '越多人用就越好用。像通訊軟體，朋友都在才有用。', unit: '', why: '所以常常最後只剩一兩家。' },
+    '對沖': { zh: '對沖', en: 'hedging', plain: '用別的方法，把不好的機率拉低一點。', unit: '本書的用法', why: '運氣管不了，但可以多做幾件有幫助的事。' },
+    '微分': { zh: '微分', en: 'differentiation', plain: '看「這一瞬間」變多快。像車子的時速表。', unit: '', why: '從大結果往回找，那一刻發生什麼事。' },
+    '積分': { zh: '積分', en: 'integration', plain: '把每一小段加起來。像把每秒走的距離加成總路程。', unit: '', why: '結果都是慢慢加出來的。' },
+    '公理體系': { zh: '公理體系', en: 'axiomatic system', plain: '先說好幾條規則，其他全部從這裡推出來。像樹根長出整棵樹。', unit: '', why: '換了根，就長出另一棵樹。' },
+    '向量': { zh: '向量', en: 'vector', plain: '有大小、也有方向的量。像「往東推 30 牛頓」。', unit: '', why: '方向相反，力氣就互相抵掉。' },
+    '零和博弈': { zh: '零和博弈', en: 'zero-sum game', plain: '我多拿一塊，你就少一塊。像分同一個披薩。', unit: '', why: '另一種是「一起把披薩變大」。' },
+    '商業模式': { zh: '商業模式', en: 'business model', plain: '誰跟誰、用什麼換什麼，大家怎麼一起賺錢。', unit: '書：利益相關者的交易結構', why: '結構變了，東西再好也可能沒人買。' },
+    '千位、百位、十位、個位': { zh: '千位、百位、十位、個位', en: 'four levels', plain: '時代、戰略、治理、管理。越前面的影響越大。', unit: '作者的比喻', why: '先看大的對不對，再努力小的。' }
   });
 })();
