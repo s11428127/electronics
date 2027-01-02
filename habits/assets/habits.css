@@ -1,0 +1,27 @@
+/* 原子習慣：顏色＋打勾任務＋總表（其他樣式用 ../invest/assets/invest.css，放在它後面載入） */
+body[data-subject="habits"] { --accent: #4f7312; --v-m: #7d7d8c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body[data-subject="habits"] { --accent: #b9d873; --v-m: #a5a5b5; } }
+:root[data-theme="dark"] body[data-subject="habits"] { --accent: #b9d873; --v-m: #a5a5b5; }
+.st-svg .lm { fill: none; stroke: var(--v-m); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.st-svg .dm { fill: var(--v-m); stroke: none; }
+.st-svg .fm { fill: var(--v-m); fill-opacity: .25; stroke: none; }
+
+/* 這禮拜就做 */
+.hb-do { list-style: none; margin: 16px 0; padding: 0; display: grid; gap: 11px; }
+.hb-do li { margin: 0; }
+.hb-do button { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 13px; width: 100%; min-height: 58px; padding: 12px 16px; font: inherit; font-size: 17px; line-height: 1.6; text-align: left; color: var(--ink); background: var(--surface); border: 1.5px solid var(--line); border-radius: 14px; cursor: pointer; box-shadow: var(--shadow); }
+.hb-do i { width: 30px; height: 30px; border: 2.5px solid var(--accent); border-radius: 9px; font: 700 21px/26px var(--font-sans, sans-serif); text-align: center; color: transparent; }
+.hb-do small { font-size: 13.5px; color: var(--ink-3); white-space: nowrap; }
+.hb-do button[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
+.hb-do button[aria-pressed="true"] i { background: var(--accent); color: var(--surface); }
+.chap-tags i.hb-n { color: var(--accent); font-weight: 700; }
+
+/* 四法則總表 */
+.hb-laws { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); margin: 18px 0; }
+.hb-law { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 17px; box-shadow: var(--shadow); }
+.hb-law h3 { margin: 0 0 8px; font-family: var(--font-body); font-size: 19px; }
+.hb-law h3 small { display: block; font-size: 13.5px; font-weight: 500; color: var(--ink-3); }
+.hb-law p { margin: 10px 0 3px; font-weight: 700; color: var(--accent); }
+.hb-law p.bad { color: var(--ink-2); }
+.hb-law ul { margin: 0; padding-left: 1.2em; }
+.hb-law li { margin: 3px 0; font-size: 15.5px; line-height: 1.65; }
