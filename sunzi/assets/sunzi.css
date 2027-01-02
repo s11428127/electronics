@@ -1,0 +1,19 @@
+/* 孫子兵法：顏色＋少量專用樣式（其他樣式用 ../invest/assets/invest.css，放在它後面載入） */
+body[data-subject="sunzi"] { --accent: #a3401c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body[data-subject="sunzi"] { --accent: #f09a6c; } }
+:root[data-theme="dark"] body[data-subject="sunzi"] { --accent: #f09a6c; }
+
+/* 學起來的句子 */
+.sz-say { list-style: none; margin: 18px 0; padding: 0; display: grid; gap: 12px; }
+.sz-say li { margin: 0; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 13px 16px; }
+.sz-say b { display: block; font: 700 22px/1.5 var(--font-display, "Noto Serif TC", serif); color: var(--ink); }
+.sz-say span { display: block; margin-top: 3px; font-size: 15.5px; line-height: 1.7; color: var(--ink-2); }
+
+/* 比一比 */
+.sz-cmp { display: grid; gap: 9px; }
+.sz-cmp > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); padding: 9px 13px; }
+.sz-cmp b { flex: 1 1 190px; font-size: 16px; font-weight: 600; }
+.sz-cmp button { font: inherit; font-size: 15px; min-height: 40px; padding: 5px 15px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); cursor: pointer; }
+.sz-cmp button[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, var(--surface)); color: var(--accent); font-weight: 700; }
+@media (max-width: 560px) { .sz-cmp b { flex-basis: 100%; } .sz-cmp button { flex: 1; } }
+#calc .bench { padding: 14px; }
