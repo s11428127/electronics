@@ -4,6 +4,7 @@
 
 ## 現在狀態
 
+- **1/2 筆記功能加「停住＝變工整」**（照 GoodNotes，所有有「寫筆記」和手寫板的頁面都有；細節 `docs/NOTES-annot.md`）。等使用者用 iPad 試停留時間 0.5 秒順不順手。
 - **1/1 電路學 CH14 PART 1 故事也改成會動版**（CH14、CH15 全部會動了）；電子學 CH3 PART 8、9、CH4（`claude/jolly-tesla-92d4pj`）也在 1/1 使用者同意後一起合併進主分支。
 - **2027/1/1 使用者要求：做完都要自己推上 GitHub，並且每次都直接合併進主分支 `claude/eloquent-shannon-we2wx7`**（不用再問，規則在 `CLAUDE.md` 標準流程第 7 條）。GitHub 版網址 https://s11428127.github.io/electronics/ 讀的就是主分支。1/1 已合併：電路學 CH14、CH15 會動版、CH16、CH19 前半，工數期末四頁會動版。
 - **1/1 使用者新規則：會動版故事「只播一次就停」**（四科都要，細節在 live-story skill 最前面）。1/1 已改好（`shared/live.js` ＋ 各幕的 `end:`），電路 CH14～16、CH19，電子 CH3 PART 8、9、CH4，工數期末四頁，投資科整本都套用（推薦序、前言、第 1～11 章使用者同意後，1/1 也改成會動版）。

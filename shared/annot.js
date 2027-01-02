@@ -28,7 +28,7 @@
   const TYPES = { f: '鋼筆', b: '原子筆', r: '畫筆' };
   const PRESET = { pen: [0.4, 0.8, 1.5], hl: [8, 14, 22] };
   const COLORS = ['0', '1', '2', '3', '4', '5'];
-  let cfg = { tool: 'pen', type: 'b', color: { pen: '0', hl: '5' }, w: { pen: 0.8, hl: 14 }, stab: 50, scrub: true };
+  let cfg = { tool: 'pen', type: 'b', color: { pen: '0', hl: '5' }, w: { pen: 0.8, hl: 14 }, stab: 50, scrub: true, snap: true, hold: 0.5 };
   try { const s = JSON.parse(localStorage.getItem('ee-pen') || 'null'); if (s) cfg = Object.assign(cfg, s, { tool: 'pen' }); } catch (e) {}
   const saveCfg = () => { try { localStorage.setItem('ee-pen', JSON.stringify(cfg)); } catch (e) {} };
   const kindOf = () => (cfg.tool === 'hl' ? 'hl' : 'pen');
@@ -210,8 +210,10 @@
       '<div class="ann-pcs">' + COLORS.map(c => '<button type="button" data-pc="' + c + '" title="顏色"><i class="c' + c + '"></i></button>').join('') + '</div>' +
       '<label class="ann-sl"><span>粗細</span><b data-v="w"></b><input type="range" data-s="w" min="' + (isPen ? 0.2 : 4) + '" max="' + (isPen ? 4 : 30) + '" step="' + (isPen ? 0.1 : 1) + '" value="' + cfg.w[kind] + '"></label>' +
       (isPen ? '<label class="ann-sl"><span>筆畫穩定</span><b data-v="stab"></b><input type="range" data-s="stab" min="0" max="200" step="5" value="' + cfg.stab + '"></label>' +
-        '<label class="ann-sl ann-ck"><span>塗抹＝擦掉<small>在字上來回塗三趟以上，就把塗到的筆畫擦掉</small></span><input type="checkbox" data-s="scrub"' + (cfg.scrub ? ' checked' : '') + '></label>' +
-        '<p class="ann-pop-n">穩定度越高，手抖的地方越平滑，但線會稍微「跟在筆後面」；超過 100% 是加強版，放開筆後線條會再修順一次。鋼筆、畫筆會跟著下筆力道變粗變細。</p>' : '') +
+        '<label class="ann-sl ann-ck"><span>塗抹＝擦掉<small>在字上來回塗三趟以上，就把塗到的筆畫擦掉</small></span><input type="checkbox" data-s="scrub"' + (cfg.scrub ? ' checked' : '') + '></label>' : '') +
+      '<label class="ann-sl ann-ck"><span>停住＝變工整<small>畫完筆不要放開、停一下：直線、圓、三角形、方形、直角、箭頭、曲線會自動變工整；不放開可以再拖著調大小和角度</small></span><input type="checkbox" data-s="snap"' + (cfg.snap ? ' checked' : '') + '></label>' +
+      '<label class="ann-sl"><span>停多久</span><b data-v="hold"></b><input type="range" data-s="hold" min="0.3" max="1.2" step="0.1" value="' + cfg.hold + '"></label>' +
+      (isPen ? '<p class="ann-pop-n">穩定度越高，手抖的地方越平滑，但線會稍微「跟在筆後面」；超過 100% 是加強版，放開筆後線條會再修順一次。鋼筆、畫筆會跟著下筆力道變粗變細。</p>' : '') +
       '<p class="ann-pop-n">' + statusTxt() + '</p>';
     pop.dataset.kind = kind; pop.hidden = false;
     const btn = (anchorBtn || bar.querySelector('[data-tool="' + kind + '"]')).getBoundingClientRect();
@@ -226,6 +228,7 @@
     if (pop.hidden) return;
     const kind = pop.dataset.kind, isPen = kind === 'pen';
     const wv = pop.querySelector('[data-v="w"]'); if (wv) wv.textContent = cfg.w[kind] + ' px';
+    const hv = pop.querySelector('[data-v="hold"]'); if (hv) hv.textContent = (+cfg.hold).toFixed(1) + ' 秒';
     const sv = pop.querySelector('[data-v="stab"]'); if (sv) sv.textContent = cfg.stab + '%';
     pop.querySelectorAll('[data-type]').forEach(b => b.classList.toggle('on', b.dataset.type === cfg.type));
     pop.querySelectorAll('[data-pc]').forEach(b => b.classList.toggle('on', b.dataset.pc === cfg.color[kind]));
@@ -235,7 +238,7 @@
   }
   pop.addEventListener('input', e => {
     const s = e.target.dataset.s; if (!s) return;
-    if (s === 'w') cfg.w[pop.dataset.kind] = +e.target.value; else if (s === 'scrub') cfg.scrub = e.target.checked; else cfg.stab = +e.target.value;
+    if (s === 'w') cfg.w[pop.dataset.kind] = +e.target.value; else if (s === 'scrub' || s === 'snap') cfg[s] = e.target.checked; else if (s === 'hold') cfg.hold = +e.target.value; else cfg.stab = +e.target.value;
     saveCfg(); paintPop(); paintBar();
   });
   pop.addEventListener('click', e => {
@@ -289,7 +292,7 @@
     if (!r.width) return;
     const k = kindOf();
     cur = { el, a: keyOf(el), pid: e.pointerType + e.pointerId, touch: e.pointerType === 'touch', n: { t: k === 'hl' ? 'h' : cfg.type, c: cfg.color[k], w: cfg.w[k], z: Z }, raw: [], q: [], sm: null, pr: !!(cfg.type !== 'b' && k === 'pen') };
-    svg.appendChild(live); addPt(e);
+    svg.appendChild(live); addPt(e); holdAt(e);
   }, { capture: true, passive: false });
   const pres = e => (e.pointerType === 'mouse' || !e.pressure ? 0.5 : Math.max(0.05, Math.min(1, e.pressure)));
   /* 筆畫穩定：讓筆尖位置「慢慢追上」真的筆尖（指數平滑），stab 越大越平滑 */
@@ -313,8 +316,11 @@
     setLive(cur.n, cur.raw.map(p => [p[0] - L.left, p[1] - L.top, p[2]]));
   }
   document.addEventListener('pointermove', e => {
-    if (cur && e.pointerType + e.pointerId === cur.pid) { e.preventDefault(); (e.getCoalescedEvents ? e.getCoalescedEvents() : [e]).forEach(ev => addPt(ev)); }
-    else if (erasing === e.pointerId) { e.preventDefault(); eraseAt(lpos(e)); }
+    if (cur && e.pointerType + e.pointerId === cur.pid) {
+      e.preventDefault();
+      if (cur.shape) { adjust(e); return; }
+      const ce = e.getCoalescedEvents ? e.getCoalescedEvents() : []; (ce.length ? ce : [e]).forEach(ev => addPt(ev)); holdAt(e);
+    } else if (erasing === e.pointerId) { e.preventDefault(); eraseAt(lpos(e)); }
   }, { capture: true, passive: false });
   function end(e) {
     if (erasing != null && e.pointerId === erasing) {
@@ -323,6 +329,8 @@
       return;
     }
     if (!cur || e.pointerType + e.pointerId !== cur.pid) return;
+    clearTimeout(holdT);
+    if (cur.shape) { endShape(); return; }
     if (cfg.stab > 0 && e.type === 'pointerup') { for (let i = 0, n = cfg.stab > 100 ? 6 : 3; i < n; i++) addPt(e); addPt(e, true); }
     /* 塗抹＝擦掉（像 GoodNotes）：用筆在同一塊來回塗 → 擦掉塗到的筆畫，這一筆本身不留 */
     if (cfg.scrub !== false && cur.n.t !== 'h' && e.type === 'pointerup' && isScribble(cur.q)) {
@@ -336,11 +344,190 @@
       }
     }
     if (cfg.stab > 100 && cur.raw.length > 4) cur.raw = soften(cur.raw, Math.round((cfg.stab - 100) / 34) + 1);
-    const r = cur.el.getBoundingClientRect(), sc = Z / r.width, s = { a: cur.a, y: cur.n.t, c: cur.n.c, w: cur.n.w, z: Z, p: [] };
-    if (cur.pr) s.r = [];
-    cur.raw.forEach(p => { s.p.push(Math.round((p[0] - r.left) * sc), Math.round((p[1] - r.top) * sc)); if (s.r) s.r.push(Math.round(p[2] * 99)); });
+    const s = strokeOf(cur.raw);
     cur = null; live.remove();
     if (s.p.length) { begin(); put('s:' + uid(), s); commit(); }
+  }
+  function strokeOf(raw) {
+    const r = cur.el.getBoundingClientRect(), sc = Z / r.width, s = { a: cur.a, y: cur.n.t, c: cur.n.c, w: cur.n.w, z: Z, p: [] };
+    if (cur.pr) s.r = [];
+    raw.forEach(p => { s.p.push(Math.round((p[0] - r.left) * sc), Math.round((p[1] - r.top) * sc)); if (s.r) s.r.push(Math.round(p[2] * 99)); });
+    return s;
+  }
+
+  /* ---------- 停住＝變工整（像 GoodNotes 的 Draw and Hold） ----------
+     筆尖停在 3 px 內超過 cfg.hold 秒 → recognize() 認形狀；認不出來就維持手寫。
+     變工整後還沒放開：拖動可調大小、角度（直線＝拖終點）。放開時先存手寫版、再換成工整版，所以按一次 ↶ 會回到手寫的樣子。 */
+  let holdT = 0;
+  function holdAt(e) {
+    if (cfg.snap === false || !cur) return;
+    const h = cur.hp;
+    if (h && Math.hypot(e.clientX - h[0], e.clientY - h[1]) <= 3) return;   /* 手抖不算移動 */
+    cur.hp = [e.clientX, e.clientY]; clearTimeout(holdT);
+    const me = cur; holdT = setTimeout(() => { if (cur === me) snap(); }, cfg.hold * 1000);
+  }
+  function snap() {
+    if (cur.shape || (cur.n.t !== 'h' && isScribble(cur.q))) return;
+    const sh = recognize(cur.q); if (!sh) return;
+    const pr = cur.raw.map(p => p[2]).sort((a, b) => a - b);
+    cur.shape = sh; cur.mid = pr[pr.length >> 1]; cur.grab = cur.hp; drawShape(sh.v);
+    if (navigator.vibrate) { try { navigator.vibrate(8); } catch (e) {} }
+  }
+  function drawShape(v) {
+    cur.out = shapePts(cur.shape, v).map(p => [p[0], p[1], cur.mid]);
+    const L = layer.getBoundingClientRect();
+    setLive(cur.n, cur.out.map(p => [p[0] - L.left, p[1] - L.top, p[2]]));
+  }
+  function adjust(e) {
+    const g = cur.grab, sh = cur.shape, dx = e.clientX - g[0], dy = e.clientY - g[1];
+    if (!cur.moved && Math.hypot(dx, dy) < 6) return;   /* 放開筆那一下的小抖動不算 */
+    cur.moved = true;
+    if (sh.k === 'line') { const a = sh.v[0], b = sh.v[1]; drawShape(axis([a, [b[0] + dx, b[1] + dy]], 4)); return; }
+    const c = sh.c, gx = g[0] - c[0], gy = g[1] - c[1], R = Math.hypot(gx, gy); if (R < 4) return;
+    const px = gx + dx, py = gy + dy, k = Math.max(0.1, Math.hypot(px, py) / R);
+    let th = Math.atan2(gx * py - gy * px, gx * px + gy * py); if (Math.abs(th) < 0.1) th = 0;
+    const co = Math.cos(th) * k, si = Math.sin(th) * k;
+    drawShape(sh.v.map(p => { const x = p[0] - c[0], y = p[1] - c[1]; return [c[0] + x * co - y * si, c[1] + x * si + y * co]; }));
+  }
+  function endShape() {
+    const id = 's:' + uid(), raw = strokeOf(cur.raw), nice = strokeOf(cur.out); cur = null; live.remove();
+    begin(); put(id, raw); commit(); begin(); put(id, nice); commit();
+  }
+  /* 頂點 → 一串密一點的點；頂點放兩次，畫出來才是尖角（center() 會把單一點磨圓） */
+  function shapePts(sh, v) {
+    if (sh.k === 'ellipse') {   /* v = [中心, 長軸端點, 短軸端點] */
+      const o = [], a = [v[1][0] - v[0][0], v[1][1] - v[0][1]], b = [v[2][0] - v[0][0], v[2][1] - v[0][1]], n = Math.max(40, Math.min(140, Math.round(Math.hypot(a[0], a[1]) * 1.2)));
+      for (let i = 0; i <= n + 5; i++) { const t = i / n * 2 * Math.PI, c = Math.cos(t), s = Math.sin(t); o.push([v[0][0] + a[0] * c + b[0] * s, v[0][1] + a[1] * c + b[1] * s]); }
+      return o;
+    }
+    if (sh.k === 'curve') { const o = []; for (let i = 0; i <= 48; i++) o.push(bez(v, i / 48)); return o; }
+    const w = sh.closed ? v.concat([v[0]]) : v, o = [w[0]];
+    for (let i = 1; i < w.length; i++) {
+      const a = w[i - 1], b = w[i], n = Math.max(1, Math.min(60, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 8)));
+      if (i > 1) o.push(a);
+      for (let j = 1; j <= n; j++) o.push([a[0] + (b[0] - a[0]) * j / n, a[1] + (b[1] - a[1]) * j / n]);
+    }
+    if (sh.closed) o.push(...o.slice(0, 6));   /* 接縫多疊幾點，鋼筆、畫筆才不會有缺口 */
+    return o;
+  }
+  const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  const bez = (v, t) => { const u = 1 - t, a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, d = t * t * t; return [0, 1].map(k => a * v[0][k] + b * v[1][k] + c * v[2][k] + d * v[3][k]); };
+  const segD = (p, a, b) => { const x = b[0] - a[0], y = b[1] - a[1], l = x * x + y * y, t = l ? Math.max(0, Math.min(1, ((p[0] - a[0]) * x + (p[1] - a[1]) * y) / l)) : 0; return Math.hypot(p[0] - a[0] - t * x, p[1] - a[1] - t * y); };
+  const turn = (a, b, c) => Math.abs(Math.atan2((b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]), (b[0] - a[0]) * (c[0] - b[0]) + (b[1] - a[1]) * (c[1] - b[1]))) * 180 / Math.PI;
+  function resample(q, n) {
+    const L = [0]; for (let i = 1; i < q.length; i++) L.push(L[i - 1] + dist(q[i], q[i - 1]));
+    const T = L[L.length - 1], o = []; let j = 1;
+    for (let i = 0; i < n; i++) { const d = T * i / (n - 1); while (j < q.length - 1 && L[j] < d) j++; const s = L[j] - L[j - 1] || 1, f = Math.max(0, Math.min(1, (d - L[j - 1]) / s)); o.push([q[j - 1][0] + (q[j][0] - q[j - 1][0]) * f, q[j - 1][1] + (q[j][1] - q[j - 1][1]) * f]); }
+    return o;
+  }
+  function rdp(p, i, j, eps, out) {
+    let m = 0, k = -1; for (let t = i + 1; t < j; t++) { const d = segD(p[t], p[i], p[j]); if (d > m) { m = d; k = t; } }
+    if (m > eps) { rdp(p, i, k, eps, out); out.push(k); rdp(p, k, j, eps, out); }
+  }
+  /* 這一段是直的還是彎的：前半和後半的方向差幾度（頭尾 12% 不看，那裡是轉角） */
+  function bend(p, i, j) {
+    const c = Math.max(1, Math.round((j - i) * 0.12)), a = i + c, b = j - c; if (b - a < 10) return 0;
+    const m = (a + b) >> 1; return turn(p[a], p[m], [p[m][0] + p[b][0] - p[m][0], p[m][1] + p[b][1] - p[m][1]]);
+  }
+  /* 差不多水平／垂直的邊 → 拉成剛好水平／垂直 */
+  function axis(v, deg, closed) {
+    const o = v.map(p => p.slice()), n = o.length, e = closed ? n : n - 1;
+    [1, 0].forEach(k => {   /* k=1：水平邊，y 對齊；k=0：垂直邊，x 對齊 */
+      const g = o.map((_, i) => i), root = i => (g[i] === i ? i : root(g[i]));
+      for (let i = 0; i < e; i++) { const a = v[i], b = v[(i + 1) % n]; if (Math.atan2(Math.abs(b[k] - a[k]), Math.abs(b[1 - k] - a[1 - k])) * 180 / Math.PI < deg) g[root((i + 1) % n)] = root(i); }
+      o.forEach((_, i) => { const m = v.filter((_, j) => root(j) === root(i)); if (m.length > 1) o[i][k] = (n === 2 ? v[0][k] : m.reduce((s, p) => s + p[k], 0) / m.length); });
+    });
+    return o;
+  }
+  const mean = v => [0, 1].map(k => v.reduce((s, p) => s + p[k], 0) / v.length);
+  /* 平滑曲線：用一條三次貝茲曲線去貼，回傳最大誤差與平均誤差 */
+  function fitCurve(p) {
+    const A = p[0], B = p[96];
+    let us = p.map((_, i) => i / 96), v = null, max = 1e9, rms = 0;
+    for (let it = 0; it < 8; it++) {
+      let a = 0, b = 0, c = 0; const r1 = [0, 0], r2 = [0, 0];
+      p.forEach((q, i) => { const t = us[i], u = 1 - t, B1 = 3 * u * u * t, B2 = 3 * u * t * t; a += B1 * B1; b += B1 * B2; c += B2 * B2; [0, 1].forEach(k => { const z = q[k] - u * u * u * A[k] - t * t * t * B[k]; r1[k] += B1 * z; r2[k] += B2 * z; }); });
+      const det = a * c - b * b; if (Math.abs(det) < 1e-9) return null;
+      v = [A, [0, 1].map(k => (c * r1[k] - b * r2[k]) / det), [0, 1].map(k => (a * r2[k] - b * r1[k]) / det), B];
+      const g = []; for (let i = 0; i <= 200; i++) g.push(bez(v, i / 200));
+      let lo = 0; max = 0; rms = 0; us = p.map((q, i) => { let bd = 1e9, bi = lo; for (let j = lo; j <= Math.min(200, lo + 30); j++) { const d = dist(q, g[j]); if (d < bd) { bd = d; bi = j; } } max = Math.max(max, bd); rms += bd * bd; lo = bi; return i === 0 ? 0 : i === 96 ? 1 : bi / 200; });
+    }
+    return { v, max, rms: Math.sqrt(rms / 97) };
+  }
+  function recognize(q0) {
+    if (q0.length < 3) return null;
+    let p = resample(q0, 97), D = 0; const xs = p.map(a => a[0]), ys = p.map(a => a[1]);
+    D = Math.hypot(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
+    if (D < 24) return null;   /* 太小＝在寫字，不動它 */
+    let len = 0; for (let i = 1; i < p.length; i++) len += dist(p[i], p[i - 1]);
+    const A = p[0], B = p[96];
+    /* 直線 */
+    if (len < 1.25 * D && Math.max(...p.map(a => segD(a, A, B))) < Math.max(2.5, 0.055 * D)) return { k: 'line', v: axis([A, B], 4) };
+    /* 封閉：圓、橢圓、多邊形。頭尾多畫一點、差一點沒接上都算 */
+    let bi = -1, bs = 1e9; for (let s = 0; s < 14; s++) for (let t = 76; t < 97; t++) { const d = dist(p[s], p[t]) + (s + 96 - t) * 0.0015 * D; if (d < bs) { bs = d; bi = [s, t]; } }
+    if (bs < 0.2 * D && len > 2 * D) {
+      const c = resample(p.slice(bi[0], bi[1] + 1).concat([p[bi[0]]]), 97).slice(0, 96), n = 96;
+      let S = 0, X = 0, Y = 0, xx = 0, yy = 0, xy = 0; const o = mean(c);
+      for (let i = 0; i < n; i++) { const a = [c[i][0] - o[0], c[i][1] - o[1]], e = c[(i + 1) % n], b = [e[0] - o[0], e[1] - o[1]], w = a[0] * b[1] - a[1] * b[0]; S += w / 2; X += (a[0] + b[0]) * w / 6; Y += (a[1] + b[1]) * w / 6; xx += (a[0] * a[0] + a[0] * b[0] + b[0] * b[0]) * w / 12; yy += (a[1] * a[1] + a[1] * b[1] + b[1] * b[1]) * w / 12; xy += (a[0] * b[1] + 2 * a[0] * a[1] + 2 * b[0] * b[1] + b[0] * a[1]) * w / 24; }
+      if (Math.abs(S) > 0.08 * D * D) {
+        X /= S; Y /= S; xx = xx / S - X * X; yy = yy / S - Y * Y; xy = xy / S - X * Y;
+        const C = [o[0] + X, o[1] + Y], h = Math.hypot((xx - yy) / 2, xy); let ra = 2 * Math.sqrt((xx + yy) / 2 + h), rb = 2 * Math.sqrt(Math.max(1, (xx + yy) / 2 - h)), th = Math.atan2(2 * xy, xx - yy) / 2;
+        const co = Math.cos(th), si = Math.sin(th);
+        const eE = Math.sqrt(c.reduce((s, a) => { const x = a[0] - C[0], y = a[1] - C[1], u = Math.hypot((x * co + y * si) / ra, (-x * si + y * co) / rb) - 1; return s + u * u; }, 0) / n) * Math.sqrt(ra * rb) / D;
+        /* 多邊形：從離中心最遠的點（一定是角）開始切 */
+        let f = 0; c.forEach((a, i) => { if (dist(a, C) > dist(c[f], C)) f = i; });
+        const w = c.slice(f).concat(c.slice(0, f + 1)); let best = null;
+        [0.045, 0.06, 0.08].forEach(k => {
+          const id = [0]; rdp(w, 0, 96, k * D, id); id.push(96);
+          /* 幾乎沒轉彎的頂點拿掉 */
+          for (let i = 1; i < id.length - 1;) { if (turn(w[id[i - 1]], w[id[i]], w[id[i + 1]]) < 24) id.splice(i, 1); else i++; }
+          const m = id.length - 1; if (m < 3 || m > 6) return;
+          for (let i = 0; i < m; i++) if (bend(w, id[i], id[i + 1]) > 17) return;
+          let e = 0; for (let i = 0; i < m; i++) for (let j = id[i]; j < id[i + 1]; j++) { const d = segD(w[j], w[id[i]], w[id[i + 1]]); e += d * d; }
+          e = Math.sqrt(e / 96) / D + 0.0015 * m; if (!best || e < best.e) best = { e, v: id.slice(0, m).map(i => w[i]) };
+        });
+        if (best && best.e < 0.055 && best.e < eE * (best.v.length > 4 ? 1.5 : 1.15)) return poly(best.v);
+        if (eE < 0.065) {
+          if (rb / ra > 0.86) { ra = rb = Math.sqrt(ra * rb); th = 0; }
+          else { const q = Math.PI / 2, z = Math.round(th / q) * q; if (Math.abs(th - z) < 0.16) th = z; }
+          const a = Math.cos(th), b = Math.sin(th); return { k: 'ellipse', c: C, v: [C, [C[0] + ra * a, C[1] + ra * b], [C[0] - rb * b, C[1] + rb * a]] };
+        }
+      }
+    }
+    /* 連續直線（直角、折線、箭頭） */
+    let pl = null, ep = 0;
+    [0.035, 0.05, 0.065].some(k => {
+      const id = [0]; rdp(p, 0, 96, Math.max(2.5, k * D), id); id.push(96);
+      for (let i = 1; i < id.length - 1;) { if (turn(p[id[i - 1]], p[id[i]], p[id[i + 1]]) < 20) id.splice(i, 1); else i++; }
+      const m = id.length - 1; if (m < 2 || m > 8) return false;
+      for (let i = 0; i < m; i++) if (bend(p, id[i], id[i + 1]) > 28) return false;
+      pl = id.map(i => p[i]); ep = 0; for (let i = 0; i < m; i++) for (let j = id[i]; j < id[i + 1]; j++) { const d = segD(p[j], p[id[i]], p[id[i + 1]]); ep += d * d; }
+      ep = Math.sqrt(ep / 96); return true;
+    });
+    const cv = fitCurve(p);
+    if (pl && !(cv && cv.rms < ep * [0, 0, 0.5, 1, 1.6][Math.min(4, pl.length - 1)] && cv.max < Math.max(3, 0.05 * D))) {
+      const m = pl.length - 1, L0 = dist(pl[0], pl[1]), rest = pl.slice(1).reduce((s, a, i, r) => Math.max(s, dist(a, pl[1])), 0);
+      if (m >= 3 && m <= 4 && rest < 0.5 * L0 && turn(pl[0], pl[1], pl[2]) > 110 && dist(pl[m], pl[1]) > 0.3 * rest) {   /* 箭頭：一直線＋頭上兩撇 */
+        const s = axis([pl[0], pl[1]], 4), a = Math.atan2(s[1][1] - s[0][1], s[1][0] - s[0][0]), h = Math.max(7, Math.min(0.4 * L0, rest)), t = s[1], g = d => [t[0] - h * Math.cos(a + d), t[1] - h * Math.sin(a + d)];
+        return { k: 'arrow', c: s[0], v: [s[0], t, g(0.5), t, g(-0.5)] };
+      }
+      const v = axis(pl, 9);
+      if (m === 2) { const t = turn(v[0], v[1], v[2]), d1 = [v[1][0] - v[0][0], v[1][1] - v[0][1]]; if (Math.abs(t - 90) < 10 && Math.abs(t - 90) > 0.01) { const l = dist(v[1], v[2]), n = Math.hypot(d1[0], d1[1]), sg = Math.sign(d1[0] * (v[2][1] - v[1][1]) - d1[1] * (v[2][0] - v[1][0])); v[2] = [v[1][0] - sg * d1[1] / n * l, v[1][1] + sg * d1[0] / n * l]; } }
+      return { k: 'poly', c: v[0], v };
+    }
+    return cv && cv.max < Math.max(3, 0.05 * D) ? { k: 'curve', c: A, v: cv.v } : null;
+  }
+  function poly(v) {
+    const n = v.length, out = w => ({ k: 'poly', closed: 1, c: mean(w), v: w });
+    if (n === 4 && v.every((b, i) => Math.abs(turn(v[(i + 3) % 4], b, v[(i + 1) % 4]) - 90) < 17)) {   /* 長方形／正方形 */
+      let sx = 0, sy = 0; const E = v.map((a, i) => { const b = v[(i + 1) % 4], x = b[0] - a[0], y = b[1] - a[1], t = Math.atan2(y, x) * 4, l = Math.hypot(x, y); sx += l * Math.cos(t); sy += l * Math.sin(t); return l; });
+      let th = Math.atan2(sy, sx) / 4; if (Math.abs(th) < 0.17) th = 0;
+      const c = mean(v), d0 = Math.atan2(v[1][1] - v[0][1], v[1][0] - v[0][0]); th += Math.round((d0 - th) / (Math.PI / 2)) * Math.PI / 2;
+      let a = (E[0] + E[2]) / 4, b = (E[1] + E[3]) / 4; if (Math.min(a, b) / Math.max(a, b) > 0.9) a = b = (a + b) / 2;
+      const s = (v[1][0] - v[0][0]) * (v[2][1] - v[1][1]) - (v[1][1] - v[0][1]) * (v[2][0] - v[1][0]) > 0 ? 1 : -1, C = Math.cos(th), S = Math.sin(th);
+      return out([[-a, -b * s], [a, -b * s], [a, b * s], [-a, b * s]].map(q => [c[0] + q[0] * C - q[1] * S, c[1] + q[0] * S + q[1] * C]));
+    }
+    return out(axis(v, 8, true));
   }
   document.addEventListener('pointerup', end, true);
   document.addEventListener('pointercancel', end, true);
@@ -580,5 +767,5 @@
   window.addEventListener('load', later);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
   render();
-  window.__ANN = { store, render, setOn, keyOf, resolve, anchorAt, toggleEraser, cfg: () => cfg, pad: mountPad };
+  window.__ANN = { store, render, setOn, keyOf, resolve, anchorAt, toggleEraser, cfg: () => cfg, pad: mountPad, recognize };
 })();
