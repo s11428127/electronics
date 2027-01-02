@@ -1,0 +1,27 @@
+/* 經濟學小史：只有顏色（其他樣式用 ../invest/assets/invest.css，放在它後面載入） */
+body[data-subject="econ"] { --accent: #5f6f12; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body[data-subject="econ"] { --accent: #c3d25e; } }
+:root[data-theme="dark"] body[data-subject="econ"] { --accent: #c3d25e; }
+/* 灰色（m）：線、箭頭、框；其他四色在 invest.css 與 live.js */
+body[data-subject="econ"] { --v-m: #7d7d8c; }
+:root[data-theme="dark"] body[data-subject="econ"] { --v-m: #a5a5b5; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body[data-subject="econ"] { --v-m: #a5a5b5; } }
+.st-svg .lm { fill: none; stroke: var(--v-m); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.st-svg .dm { fill: var(--v-m); stroke: none; }
+.st-svg .fm { fill: var(--v-m); fill-opacity: .25; stroke: none; }
+/* 分小段的按鈕 */
+.ec-parts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.ec-parts .btn { flex: 1 1 150px; min-height: 44px; text-align: left; }
+.ec-parts .btn i { font-style: normal; font-weight: 700; color: var(--accent); margin-right: 6px; }
+.ec-parts .btn.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+/* 時間線 */
+.ec-tl { list-style: none; margin: 0; padding: 0 0 0 18px; border-left: 3px solid var(--accent); }
+.ec-tl li { position: relative; padding: 0 0 18px 8px; }
+.ec-tl li::before { content: ''; position: absolute; left: -26px; top: 7px; width: 13px; height: 13px; border-radius: 50%; background: var(--accent); }
+.ec-tl b { display: block; }
+.ec-tl .yr { color: var(--accent); font-weight: 700; }
+.ec-tl p { margin: 2px 0 0; }
+.ec-tl li:last-child { padding-bottom: 0; }
+/* 名詞：中文＋英文 */
+.ec-terms { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px 16px; margin: 10px 0 0; padding: 0; list-style: none; }
+.ec-terms small { display: block; opacity: .75; }
