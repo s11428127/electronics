@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>底層邏輯 審定序：掌握事物的變與不變</title>
+<meta name="description" content="什麼會變、什麼不會變？抓住不變的，遇到什麼情況都不慌。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/app.css">
+<link rel="stylesheet" href="../shared/story.css">
+<link rel="stylesheet" href="../invest/assets/invest.css">
+<link rel="stylesheet" href="assets/logic.css">
+</head>
+<body data-subject="logic" data-look="clean">
+<div class="topbar">
+  <div class="topbar-in">
+    <nav class="crumbs" aria-label="所在位置"><a href="../index.html">主頁</a><span>›</span><a href="index.html">底層邏輯</a><span>›</span><b>審定序</b></nav>
+    <span class="spacer"></span>
+    <button class="btn" id="theme-btn" type="button" aria-label="切換明暗主題">明 / 暗</button>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="rail" aria-label="章節導覽">
+    <div class="rail-title">審定序</div>
+    <ol>
+      <li><a href="#story-sec"><i>▶</i>故事（7 個畫面）</a></li>
+      <li><a href="#sum"><i>★</i>一張圖看完</a></li>
+      <li><a href="#ex-sec"><i>例</i>例子小卡</a></li>
+      <li><a href="#text-sec"><i>📖</i>文字版</a></li>
+      <li><a href="#quiz-sec"><i>?</i>簡單選擇題</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <div class="hero">
+      <div class="eyebrow"><span class="part-tag">開頭</span>書 p.2 · Foreword</div>
+      <h1>掌握事物的變與不變</h1>
+      <p class="sub">什麼會變、什麼不會變？抓住不變的，遇到什麼情況都不慌。</p>
+    </div>
+
+    <section class="sec" id="story-sec">
+      <div class="eyebrow">Story mode · 點畫面或往左滑前進</div>
+      <h2>7 個畫面讀完這節<span class="h2-en">THE STORY</span></h2>
+      <div id="story"></div>
+    </section>
+
+    <section class="sec" id="sum">
+      <div class="eyebrow">Summary · 複習看這裡</div>
+      <h2>一張圖看完<span class="h2-en">AT A GLANCE</span></h2>
+      <ol class="iv-map">
+        <li><span class="e">🪨</span><b>底層邏輯</b><span class="n">不變的道理</span><p>天氣、地方、人都會變，裡面有一樣不變。</p></li>
+        <li><span class="e">🔮</span><b>貝佐斯的反問</b><span class="n">什麼不會變？</span><p>不變的東西，才適合做長期計畫。</p></li>
+        <li><span class="e">💬</span><b>溝通不變的三件事</b><span class="n">同理心、傾聽、交流</span><p>跟誰講話都要做。</p></li>
+        <li><span class="e">🎛️</span><b>溝通會變的三件事</b><span class="n">對象、場合、目的</span><p>每次都要看情況調整。</p></li>
+        <li><span class="e">🔁</span><b>解決問題的圈</b><span class="n">猜 → 試 → 改</span><p>題目會換，步驟不換。</p></li>
+        <li><span class="e">🏋️</span><b>懂了還要練</b><p>知道道理，不代表每次都會成功。</p></li>
+      </ol>
+      <div class="iv-do"><b>現在就能用</b><ul><li>下次報告前先想：這次的對象、場合、目的是什麼？</li><li>解題卡住時，照「問題 → 猜 → 試 → 改」走一圈。</li></ul></div>
+      <p>名詞忘了就點：<button class="tm" data-t="底層邏輯">底層邏輯</button></p>
+    </section>
+
+    <section class="sec" id="ex-sec">
+      <div class="eyebrow">Examples · 書裡的例子</div>
+      <h2>4 個例子，各在說什麼<span class="h2-en">EXAMPLE CARDS</span></h2>
+      <div class="iv-cards" id="iv-ex"></div>
+    </section>
+
+    <section class="sec" id="text-sec">
+      <div class="eyebrow">Read · 想用讀的</div>
+      <h2>文字版<span class="h2-en">FULL TEXT</span></h2>
+      <div id="iv-text"></div>
+    </section>
+
+    <section class="sec" id="quiz-sec">
+      <div class="eyebrow">Quiz · 簡單複習</div>
+      <h2>簡單選擇題<span class="h2-en">QUICK CHECK</span></h2>
+      <div class="quiz" id="quiz"></div>
+      <div class="lec-links"><a href="intro.html">序言 →</a><a href="index.html">全部章節</a></div>
+      <p class="iv-src">讀《底層邏輯：看清這個世界的底牌》（劉潤 著）的個人讀書筆記。文字用自己的話重寫，圖是重畫的；標「我補的／我舉的例子」的書裡沒有。要看完整內容請讀原書。</p>
+    </section>
+  </main>
+</div>
+
+<script src="../shared/app.js"></script>
+<script src="../shared/terms.js"></script>
+<script src="../shared/story.js"></script>
+<script src="../shared/live.js"></script>
+<script src="../invest/assets/kit.js"></script>
+<script src="../invest/assets/live-kit.js"></script>
+<script src="../sunzi/assets/sunzi-kit.js"></script>
+<script src="assets/logic-kit.js"></script>
+<script src="assets/preface-story.js"></script>
+<script src="../shared/sync.js"></script>
+<script src="../shared/annot.js"></script>
+<script src="../shared/track.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+/* 底層邏輯：只有顏色（其他樣式用 ../invest/assets/invest.css，放在它後面載入） */
+body[data-subject="logic"] { --accent: #a0386f; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body[data-subject="logic"] { --accent: #f09ac6; } }
+:root[data-theme="dark"] body[data-subject="logic"] { --accent: #f09ac6; }
