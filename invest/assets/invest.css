@@ -78,3 +78,14 @@ body[data-subject="invest"] { --accent: #96640a; }
 .iv-rules li{counter-increment:r;display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel,transparent)}
 .iv-rules li::before{content:counter(r);flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font-weight:700;font-size:14px}
 .iv-rules a{color:inherit;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
+
+/* 手機直拿：字幕放大、往下貼近按鈕列（使用者 2027/1/2；平板、電腦不動）。--sub-h＝留給字幕的高度，圖放在它上面 */
+@media (max-width: 620px) {
+  .story { --sub-fs: 17px; --sub-h: 92px; }
+  .story.full { --sub-fs: 21px; --sub-h: 116px; }
+  .story .st-sub { bottom: 8px; width: 96%; max-width: 96%; }
+  .story .st-sub span { font-size: var(--sub-fs); line-height: 1.45; padding: .25em .6em; }
+  .story .st-art { bottom: var(--sub-h); }
+  .story .st-hint { bottom: calc(var(--sub-h) + 4px); }
+  .story .st-end { bottom: calc(var(--sub-h) - 12px); }
+}
