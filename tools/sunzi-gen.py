@@ -4,7 +4,7 @@ B='/home/user/electronics/';R=B+'sunzi/'
 src=open(B+'tools/invest-gen.py').read()
 HEAD=re.search(r"HEAD='''(.*?)'''",src,re.S).group(1).replace('<link rel="stylesheet" href="assets/invest.css">','<link rel="stylesheet" href="../invest/assets/invest.css">\n<link rel="stylesheet" href="assets/sunzi.css">').replace('<meta name="robots" content="noindex, nofollow">\n','')
 THEME=re.search(r"<script>\n\(function \(\) \{\n  var btn.*?</script>",open(B+'circuits/mistakes.html').read(),re.S).group(0)
-SRC='<p class="iv-src">《孫子兵法》，傳為春秋末年孫武所著。這裡是用白話重講，圖是自己畫的；標「我舉的例子」的數字原文沒有。</p>'
+SRC='<p class="iv-src">《孫子兵法》，傳為春秋末年孫武所著。這裡是用白話重講，圖是自己畫的；標「我舉的例子」的數字原文沒有。有「📜」的是後來的真實戰役，不是孫子寫的，取自《左傳》《史記》《三國志》《資治通鑑》等史書。</p>'
 tm=lambda w:'<button class="tm" data-t="%s">%s</button>'%(w,w.replace('（孫子）',''))
 def top(n):return '''<div class="topbar">
   <div class="topbar-in">
@@ -21,7 +21,18 @@ P=[dict(n=1,en='Laying Plans',sub='打仗是大事。先看五件事，再比七
   do=['重要的事先列出「我有什麼、對方有什麼」，再決定。','考前先算：哪一科差最多、哪一科補得回來。'],
   say=[('兵者，詭道也。','打仗，就是要讓敵人猜錯你。'),('攻其無備，出其不意。','打他沒準備的地方，在他沒想到的時候。'),('多算勝，少算不勝。','算得多的會贏，算得少的會輸。')],
   calc=('換你比比看','COMPARE','<p>想一件你要跟別人比的事，例如比賽或分組報告。每一題選<b>哪一邊比較好</b>。</p>\n      <div class="bench"><div class="sz-cmp" id="sz-cmp"></div><div class="iv-out" id="c-out" aria-live="polite"></div></div>\n      <p class="note">孫子只問這七題，沒有說贏幾項才可以打。這裡只是幫你數。</p>'),
-  tms=['五事','道（孫子）','法（孫子）','勢（孫子）','詭道','廟算','算籌'])]
+  tms=['五事','道（孫子）','法（孫子）','勢（孫子）','詭道','廟算','算籌']),
+ dict(n=2,en='Waging War',sub='打仗一天就要花千金，所以要快，還要會用敵人的糧。',
+  m=[('💰','很花錢','一天千金','車、馬、10 萬人，每天都在花。'),('🐌','拖久了','刀鈍、人累、錢光','別的國家還會趁機打你。'),('⏱️','笨一點也要快','','沒看過拖很久還有好處的。'),('🌾','吃敵人的糧','1 份抵 20 份','從家裡送，路上就吃掉一大堆。'),('🎁','獎勵','第一個有獎','有獎勵，大家才會往前衝。'),('🤝','對俘虜好','越打越強','敵人的人變成自己的人。')],
+  do=['作業先做出一個普通的版本，再慢慢改。','開始一件事之前，先算每天要花多少時間和錢。'],
+  say=[('兵貴勝，不貴久。','打仗要的是贏，不是拖。'),('兵聞拙速，未睹巧之久也。','聽過笨但是快的，沒看過巧妙卻拖很久的。')],
+  tms=['作戰（孫子）','千金','糧道']),
+ dict(n=3,en='Attack by Stratagem',sub='最厲害的是不用打就贏。先了解對方，也了解自己。',
+  m=[('🥇','不打就贏','最厲害','打一百次贏一百次，還不是最好。'),('🧠','四種贏法','計畫 > 朋友 > 出兵 > 打城','越前面越好。'),('🧱','打城牆','最差','半年準備，還死三分之一。'),('🔢','看人數','10 圍、5 打、2 分','比他少就躲開。'),('👑','不要亂插手','','懂的人在做，老闆不要亂管。'),('🔍','知彼知己','百戰不殆','兩邊都了解，才不會有危險。')],
+  do=['考前列兩張表：老師會考什麼、我哪裡不會。','吵架前先想：能不能不吵就解決？'],
+  say=[('知彼知己，百戰不殆。','了解對方，也了解自己，打一百次都不會有危險。'),('不戰而屈人之兵，善之善者也。','不用打就讓敵人服氣，是最厲害的。'),('上兵伐謀。','最好的方法，是破壞敵人的計畫。')],
+  tms=['謀攻','伐謀','伐交','百戰不殆'])]
+exec(open(B+'tools/sunzi-data.py').read());P+=[x for x in MORE if os.path.exists(R+'assets/ch%d-story.js'%x['n'])]
 rd=lambda n:open(R+'assets/ch%d-story.js'%n).read()
 cnt=lambda s:(len(re.findall(r'^V\(',s,re.M)),len(re.findall(r"^\s*\{ t: '",s,re.M)),len(re.findall(r"\{ q: '",s)))
 for i,p in enumerate(P):
@@ -81,7 +92,7 @@ for i,p in enumerate(P):
 '''%c
   b+='''
     <section class="sec" id="ex-sec">
-      <div class="eyebrow">Cards · 孫子舉的情況</div>
+      <div class="eyebrow">Cards · 孫子舉的情況＋📜 後來的戰役</div>
       <h2>%d 張圖，各在說什麼<span class="h2-en">PICTURE CARDS</span></h2>
       <div class="iv-cards" id="iv-ex"></div>
     </section>
