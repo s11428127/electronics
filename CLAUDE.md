@@ -16,6 +16,7 @@
 | 投資（《持續買進》讀書筆記） | `invest/docs/CONTENT_MAP.md` |
 | 孫子兵法（白話圖解，一篇一頁） | `sunzi/docs/CONTENT_MAP.md` |
 | 底層邏輯（劉潤，讀書筆記，一節一頁） | `logic/docs/CONTENT_MAP.md` |
+| 原子習慣（讀書筆記，一章一頁） | `habits/docs/CONTENT_MAP.md` |
 | 工程數學（期中、期末傅立葉） | `engineering-math/docs/CONTENT_MAP.md` |
 | 改筆記功能 `annot.js` | `docs/NOTES-annot.md` |
 | **做或改故事模式（任何一科）** | `.claude/skills/live-story/SKILL.md` |
