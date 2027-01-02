@@ -9,11 +9,23 @@ body[data-subject="econ"] { --v-m: #7d7d8c; }
 .st-svg .lm { fill: none; stroke: var(--v-m); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .st-svg .dm { fill: var(--v-m); stroke: none; }
 .st-svg .fm { fill: var(--v-m); fill-opacity: .25; stroke: none; }
-/* 分小段的按鈕 */
+/* 同一章的其他頁 */
 .ec-parts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
-.ec-parts .btn { flex: 1 1 150px; min-height: 44px; text-align: left; }
-.ec-parts .btn i { font-style: normal; font-weight: 700; color: var(--accent); margin-right: 6px; }
-.ec-parts .btn.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.ec-parts a.btn { box-sizing: border-box; flex: 1 1 150px; padding: 8px 14px; border: 1px solid var(--line, #ccc); border-radius: 10px; background: var(--surface); color: inherit; min-height: 44px; display: flex; align-items: center; text-align: left; text-decoration: none; white-space: normal; }
+.ec-parts .btn i { font-style: normal; font-weight: 700; color: var(--accent); margin-right: 8px; flex: none; }
+.ec-parts a.btn.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+/* 科目首頁：一章一列，點開才看到裡面的頁 */
+.ec-chs { display: grid; gap: 10px; }
+.ec-ch { border: 1px solid var(--line, #ddd); border-radius: 12px; background: var(--surface); padding: 0 16px; }
+.ec-ch summary, .ec-ch.soon { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; cursor: pointer; }
+.ec-ch summary { position: relative; padding: 14px 30px 14px 0; list-style: none; }
+.ec-ch summary::-webkit-details-marker { display: none; }
+.ec-ch summary::after { content: '＋'; position: absolute; right: 2px; top: 14px; color: var(--accent); font-weight: 700; }
+.ec-ch[open] summary::after { content: '－'; }
+.ec-ch summary span, .ec-ch.soon span { opacity: .7; font-size: 14px; }
+.ec-ch.soon { padding: 10px 16px; opacity: .6; cursor: default; }
+.ec-ch .chap-tags i { display: inline-block; white-space: nowrap; }
+.ec-ch .chapters { padding: 0 0 16px; }
 /* 時間線 */
 .ec-tl { list-style: none; margin: 0; padding: 0 0 0 18px; border-left: 3px solid var(--accent); }
 .ec-tl li { position: relative; padding: 0 0 18px 8px; }
