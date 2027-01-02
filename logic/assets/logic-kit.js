@@ -19,9 +19,11 @@
   /* 從上面看的轟炸機（機頭朝上）；Hits＝彈孔 */
   const Bomb = (k, x, y, s, c) => g(k, '<g transform="translate(' + x + ' ' + y + ') scale(' + (s || 1) + ')"><path style="fill:var(--v-' + (c || 'c') + ');fill-opacity:.22;stroke:var(--v-' + (c || 'c') + ');stroke-width:2.5;stroke-linejoin:round" d="M0 -92Q13 -84 13 -58V-30L112 -12V10L13 14V56L44 68V82L0 78L-44 82V68L-13 56V14L-112 10V-12L-13 -30V-58Q-13 -84 0 -92Z"/>' + [-62, -34, 34, 62].map(a => '<rect x="' + (a - 5) + '" y="-34" width="10" height="24" rx="4" style="fill:var(--v-' + (c || 'c') + ');fill-opacity:.6"/>').join('') + '</g>');
   const Hits = (k, pts, c, r) => { const n = id(); return { svg: g(k, pts.map((_, i) => W.dot(n + i, 'd' + (c || 'r'), r || 5)).join('')), live: q => { const u = Z.lin(k, 1.4); pts.forEach((p, i) => { const v = Z.clamp(u * (pts.length + 2) - i, 0, 1); q.dot(n + i, v ? p[0] : -50, v ? p[1] : -50); }); } }; };
+  /* 槓桿：左邊石頭、右邊出力。Lev(key, 支點 x, y, 桿長, 支點離左端幾成, 顏色, 石頭表情, 動的 key)；mk 出現時桿子從左低變右低 */
+  const Lev = (k, x, y, w, r, c, ch, mk) => { const n = id(); return { svg: g(k, '<path style="fill:var(--v-y);fill-opacity:.6;stroke:var(--v-y);stroke-width:2;stroke-linejoin:round" d="M' + x + ' ' + y + 'l26 44h-52Z"/>' + mv(n, '<path style="stroke:var(--v-' + c + ');stroke-width:9;stroke-linecap:round" d="M' + (-w * r) + ' 0H' + w * (1 - r) + '"/>' + Z.I.emo(-w * r + 34, -36, ch || '🪨', 62))), live: q => at(q, n, x, y - 5, 1, -9 + 18 * (mk ? U(mk, 1.4) : 0)) }; };
   /* 左上角小標：這一幕是我補的，書裡沒有 */
   const Add = s => '<g><rect class="iv-accbox" x="12" y="12" width="124" height="34" rx="9"/>' + tx(74, 35, s || '✏️ 我補的', 't', 17) + '</g>';
-  window.__LG = Object.assign({}, Z, { Circ, Pie, Orb, Ln, Add, Cu, Tub, Bomb, Hits });
+  window.__LG = Object.assign({}, Z, { Circ, Pie, Orb, Ln, Add, Cu, Tub, Bomb, Hits, Lev });
 
   window.__EE.registerTerms({
     '底層邏輯': { zh: '底層邏輯', en: 'underlying logic', plain: '外表一直變，裡面不變的那個道理。像換了幾百種遊戲，規則都是「先了解規則，再想策略」。', unit: '', why: '記做法會過時，抓住不變的，換了環境還能自己想出新做法。' },
@@ -84,6 +86,27 @@
     '向量': { zh: '向量', en: 'vector', plain: '有大小、也有方向的量。像「往東推 30 牛頓」。', unit: '', why: '方向相反，力氣就互相抵掉。' },
     '零和博弈': { zh: '零和博弈', en: 'zero-sum game', plain: '我多拿一塊，你就少一塊。像分同一個披薩。', unit: '', why: '另一種是「一起把披薩變大」。' },
     '商業模式': { zh: '商業模式', en: 'business model', plain: '誰跟誰、用什麼換什麼，大家怎麼一起賺錢。', unit: '書：利益相關者的交易結構', why: '結構變了，東西再好也可能沒人買。' },
-    '千位、百位、十位、個位': { zh: '千位、百位、十位、個位', en: 'four levels', plain: '時代、戰略、治理、管理。越前面的影響越大。', unit: '作者的比喻', why: '先看大的對不對，再努力小的。' }
+    '千位、百位、十位、個位': { zh: '千位、百位、十位、個位', en: 'four levels', plain: '時代、戰略、治理、管理。越前面的影響越大。', unit: '作者的比喻', why: '先看大的對不對，再努力小的。' },
+    '槓桿': { zh: '槓桿', en: 'leverage', plain: '用一點點力，推動很重的東西。像用棍子撬石頭。', unit: '書裡四種：團隊、產品、資本、影響力', why: '一天只有 24 小時，想做更大，就要借力。' },
+    '支點': { zh: '支點', en: 'fulcrum', plain: '棍子下面墊的那塊石頭。沒有它，棍子再長也撬不動。', unit: '', why: '顧問公司的支點，是留下來的知識和方法。' },
+    '刻意練習': { zh: '刻意練習', en: 'deliberate practice', plain: '一直做「比現在難一點點」的事，做完馬上知道對不對，再改。', unit: '心理學家艾利克森', why: '只是重複做同一件事，不會變強。' },
+    '知識庫': { zh: '知識庫', en: 'knowledge base', plain: '把大家做過的經驗存在一起，新人也查得到。', unit: '', why: '老手離開了，經驗還在。' },
+    'MECE': { zh: 'MECE', en: 'mutually exclusive, collectively exhaustive', plain: '分東西時，不重複、也不漏掉。像把衣服分成夏天、冬天和春秋。', unit: '', why: '檢查有沒有想漏。' },
+    '邊際交付時間': { zh: '邊際交付時間', en: 'marginal delivery time', plain: '每多賣一份，你要再多花多少時間。畫一幅畫 3 小時；歌錄好之後，多一個人聽是 0。', unit: '作者的說法', why: '決定你做的是服務還是產品。' },
+    '常態分布': { zh: '常態分布', en: 'normal distribution', plain: '中間的人最多，很差和很好的都少。像全班的身高。', unit: '也叫鐘形曲線', why: '做服務的人，收入大概長這樣（作者的簡化）。' },
+    '冪律分布': { zh: '冪律分布', en: 'power law', plain: '極少數拿走大部分，其他很多人只分到一點點。像歌手的播放次數。', unit: '', why: '做產品的市場，常常是這樣。' },
+    '頭部市場': { zh: '頭部市場', en: 'winner-take-most market', plain: '前一兩名拿走大部分的客人。', unit: '', why: '進去之前要先知道，這裡第二名都很難活。' },
+    '時間顆粒度': { zh: '時間顆粒度', en: 'time granularity', plain: '你安排時間的最小一格。有人一格是半天，有人是 15 分鐘。', unit: '', why: '知道別人的格子多大，才知道怎麼算「守時」。' },
+    '分時': { zh: '分時', en: 'time sharing', plain: '電腦一次只做一件事，只是換得很快，看起來像同時。', unit: '', why: '人也一樣，一心多用其實是一直切換。' },
+    '四象限': { zh: '四象限', en: 'quadrants', plain: '用一條橫線、一條直線，把東西分成四格。', unit: '', why: '兩件事不是相反的時候，用它來看比較清楚。' },
+    '人脈': { zh: '人脈', en: 'network', plain: '你能幫到、對方也願意幫你的人。不是通訊錄裡的名字。', unit: '書裡的定義', why: '加了好友，不等於有交情。' },
+    '信用': { zh: '信用', en: 'credibility', plain: '別人相信你說的話。像存款，用一次就少一點。', unit: '', why: '亂介紹人，就是把它花掉。' },
+    '心理帳戶': { zh: '心理帳戶', en: 'mental accounting', plain: '同樣是錢，心裡會分成不同的袋子：吃飯的、玩的、送禮的。', unit: '', why: '換一個袋子，就比較捨得花。' },
+    '自嘲': { zh: '自嘲', en: 'self-mockery', plain: '自己先拿自己開玩笑。', unit: '書裡叫「自汙」', why: '別人笑一笑，就不想再攻擊你。' },
+    '優先、劣後': { zh: '優先、劣後', en: 'senior and junior', plain: '賠錢時，劣後的人先賠；賺很多時，劣後的人也拿比較多。', unit: '', why: '誰擔風險，誰拿多出來的錢。' },
+    '股權': { zh: '股權', en: 'equity', plain: '公司的一小份是你的。公司賺錢你分，賠錢你也一起痛。', unit: '', why: '讓員工變成一起做事業的人。' },
+    '無限責任': { zh: '無限責任', en: 'unlimited liability', plain: '賠的錢沒有上限，要用自己的財產還。', unit: '', why: '人生沒辦法關掉重開一家。' },
+    '獎勵機制': { zh: '獎勵機制', en: 'reward system', plain: '做了對活下去有用的事，大腦就讓你覺得舒服。像吃到東西會開心。', unit: '', why: '讓你還想再做一次。' },
+    '多巴胺': { zh: '多巴胺', en: 'dopamine', plain: '大腦裡傳話的東西，跟「想要」和「開心」有關。', unit: '', why: '聽到很喜歡的音樂時，也會增加。' }
   });
 })();

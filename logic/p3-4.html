@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>底層邏輯 3-4：指數級增長、常態分布和冪律分布</title>
+<meta name="description" content="畫一幅畫要 3 小時，多賣一張 CD 是 0 小時。結局完全不一樣。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/app.css">
+<link rel="stylesheet" href="../shared/story.css">
+<link rel="stylesheet" href="../invest/assets/invest.css">
+<link rel="stylesheet" href="assets/logic.css">
+</head>
+<body data-subject="logic" data-look="clean">
+<div class="topbar">
+  <div class="topbar-in">
+    <nav class="crumbs" aria-label="所在位置"><a href="../index.html">主頁</a><span>›</span><a href="index.html">底層邏輯</a><span>›</span><b>3-4</b></nav>
+    <span class="spacer"></span>
+    <button class="btn" id="theme-btn" type="button" aria-label="切換明暗主題">明 / 暗</button>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="rail" aria-label="章節導覽">
+    <div class="rail-title">3-4</div>
+    <ol>
+      <li><a href="#story-sec"><i>▶</i>故事（17 個畫面）</a></li>
+      <li><a href="#sum"><i>★</i>一張圖看完</a></li>
+      <li><a href="#ex-sec"><i>例</i>例子小卡</a></li>
+      <li><a href="#text-sec"><i>📖</i>文字版</a></li>
+      <li><a href="#quiz-sec"><i>?</i>簡單選擇題</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <div class="hero">
+      <div class="eyebrow"><span class="part-tag">PART 3　個體進化的底層邏輯</span>書 p.186 · Normal vs. power law</div>
+      <h1>指數級增長、常態分布和冪律分布</h1>
+      <p class="sub">畫一幅畫要 3 小時，多賣一張 CD 是 0 小時。結局完全不一樣。</p>
+    </div>
+
+    <section class="sec" id="story-sec">
+      <div class="eyebrow">Story mode · 點畫面或往左滑前進</div>
+      <h2>17 個畫面讀完這節<span class="h2-en">THE STORY</span></h2>
+      <div id="story"></div>
+    </section>
+
+    <section class="sec" id="sum">
+      <div class="eyebrow">Summary · 複習看這裡</div>
+      <h2>一張圖看完<span class="h2-en">AT A GLANCE</span></h2>
+      <ol class="iv-map">
+        <li><span class="e">🎨</span><b>賣時間</b><span class="n">再做一份，再花一次時間</span><p>收入大多在中間。</p></li>
+        <li><span class="e">💿</span><b>賣產品</b><span class="n">再賣一份，幾乎不花時間</span><p>第一名拿走大部分。</p></li>
+        <li><span class="e">🎲</span><b>常態分布</b><span class="n">中間最多</span><p>像兩顆骰子加起來。</p></li>
+        <li><span class="e">📉</span><b>冪律分布</b><span class="n">頭很高，尾巴很長</span><p>像有名的鋼琴家。</p></li>
+        <li><span class="e">🍔</span><b>拆開來</b><span class="n">把做一次就好的部分拆出來</span><p>麥當勞賣流程。</p></li>
+      </ol>
+      <div class="iv-do"><b>現在就能用</b><ul><li>選事情前先問：再賣一份，要再花多少時間？</li><li>兩種都可以，知道自己選了哪一種就好。</li></ul></div>
+      <p>名詞忘了就點：<button class="tm" data-t="邊際交付時間">邊際交付時間</button>、<button class="tm" data-t="常態分布">常態分布</button>、<button class="tm" data-t="冪律分布">冪律分布</button>、<button class="tm" data-t="頭部市場">頭部市場</button></p>
+    </section>
+
+    <section class="sec" id="ex-sec">
+      <div class="eyebrow">Examples · 書裡的例子</div>
+      <h2>6 個例子，各在說什麼<span class="h2-en">EXAMPLE CARDS</span></h2>
+      <div class="iv-cards" id="iv-ex"></div>
+    </section>
+
+    <section class="sec" id="text-sec">
+      <div class="eyebrow">Read · 想用讀的</div>
+      <h2>文字版<span class="h2-en">FULL TEXT</span></h2>
+      <div id="iv-text"></div>
+    </section>
+
+    <section class="sec" id="quiz-sec">
+      <div class="eyebrow">Quiz · 簡單複習</div>
+      <h2>簡單選擇題<span class="h2-en">QUICK CHECK</span></h2>
+      <div class="quiz" id="quiz"></div>
+      <div class="lec-links"><a href="p3-3.html">← 3-3</a><a href="p3-5.html">3-5 →</a><a href="index.html">全部章節</a></div>
+      <p class="iv-src">讀《底層邏輯：看清這個世界的底牌》（劉潤 著）的個人讀書筆記。文字用自己的話重寫，圖是重畫的；標「我補的／我舉的例子」的書裡沒有。要看完整內容請讀原書。</p>
+    </section>
+  </main>
+</div>
+
+<script src="../shared/app.js"></script>
+<script src="../shared/terms.js"></script>
+<script src="../shared/story.js"></script>
+<script src="../shared/live.js"></script>
+<script src="../invest/assets/kit.js"></script>
+<script src="../invest/assets/live-kit.js"></script>
+<script src="../sunzi/assets/sunzi-kit.js"></script>
+<script src="assets/logic-kit.js"></script>
+<script src="assets/p3-4-story.js"></script>
+<script src="../shared/sync.js"></script>
+<script src="../shared/annot.js"></script>
+<script src="../shared/track.js"></script>
+</body>
+</html>

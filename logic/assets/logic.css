@@ -2,3 +2,10 @@
 body[data-subject="logic"] { --accent: #a0386f; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body[data-subject="logic"] { --accent: #f09ac6; } }
 :root[data-theme="dark"] body[data-subject="logic"] { --accent: #f09ac6; }
+/* 灰色（m）：線、箭頭、框；其他四色在 invest.css 與 live.js */
+body[data-subject="logic"] { --v-m: #7d7d8c; }
+:root[data-theme="dark"] body[data-subject="logic"] { --v-m: #a5a5b5; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body[data-subject="logic"] { --v-m: #a5a5b5; } }
+.st-svg .lm { fill: none; stroke: var(--v-m); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.st-svg .dm { fill: var(--v-m); stroke: none; }
+.st-svg .fm { fill: var(--v-m); fill-opacity: .25; stroke: none; }
